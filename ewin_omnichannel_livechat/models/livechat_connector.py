@@ -56,8 +56,11 @@ class LivechatConnector(models.AbstractModel):
         if not channel or not channel.exists():
             raise NonRetriableError(_(
                 "The livechat session is no longer available."))
-        operator_partner = channel.livechat_operator_id \
-            or account.livechat_bridge_user_id.partner_id
+        operator_partner = self._operator_partner(account, channel)
+        extra = {}
+        parent = self._reply_parent(channel, message)
+        if parent:
+            extra["parent_id"] = parent.id
         mail_message = channel.sudo().with_context(
             omni_livechat_outbound=True).message_post(
             body=message.body_text() or "",
@@ -65,6 +68,7 @@ class LivechatConnector(models.AbstractModel):
             message_type="comment",
             subtype_xmlid="mail.mt_comment",
             attachment_ids=message.attachment_ids.ids,
+            **extra,
         )
         message.write({
             "state": "sent",
@@ -73,6 +77,35 @@ class LivechatConnector(models.AbstractModel):
             "error_message": False, "error_code": False,
         })
         return True
+
+    @api.model
+    def _operator_partner(self, account, channel):
+        return channel.livechat_operator_id \
+            or account.livechat_bridge_user_id.partner_id
+
+    @api.model
+    def _reply_parent(self, channel, message):
+        """The visitor's message of this session the reply answers, if any.
+        An inbound Live Chat message keeps its mail.message id as the external
+        id; a message of another session is never quoted."""
+        ext = message.reply_to_id.external_message_id or ""
+        if not ext.isdigit():
+            return self.env["mail.message"]
+        parent = self.env["mail.message"].sudo().browse(int(ext)).exists()
+        if parent.model != "discuss.channel" or parent.res_id != channel.id:
+            return self.env["mail.message"]
+        return parent
+
+    @api.model
+    def send_typing(self, account, conversation):
+        channel = conversation.livechat_channel_id
+        if not channel or not channel.exists():
+            return None
+        partner = self._operator_partner(account, channel)
+        member = channel.sudo().channel_member_ids.filtered(
+            lambda m: m.partner_id == partner)
+        member[:1]._notify_typing(True)
+        return None
 
     @api.model
     def download_attachment(self, account, provider_attachment):
