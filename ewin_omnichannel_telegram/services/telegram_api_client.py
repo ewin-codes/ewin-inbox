@@ -1,3 +1,4 @@
+import json
 import re
 import requests
 
@@ -64,19 +65,32 @@ class TelegramApiClient:
     def get_webhook_info(self):
         return self._call("getWebhookInfo")
 
-    def send_message(self, chat_id, text, reply_to=None):
-        payload = {"chat_id": chat_id, "text": text}
+    @staticmethod
+    def _with_reply(payload, reply_to):
+        """Quote ``reply_to`` (a message id of this chat). Bot API 7.0 replaced
+        reply_to_message_id with reply_parameters; allow_sending_without_reply
+        still delivers the answer when the customer deleted their message."""
         if reply_to:
-            payload["reply_to_message_id"] = reply_to
-        return self._call("sendMessage", payload)
+            payload["reply_parameters"] = json.dumps(
+                {"message_id": reply_to, "allow_sending_without_reply": True})
+        return payload
 
-    def send_photo(self, chat_id, file_bytes, filename, caption=None):
-        return self._call("sendPhoto", {"chat_id": chat_id, "caption": caption or ""},
-                          files={"photo": (filename, file_bytes)})
+    def send_message(self, chat_id, text, reply_to=None):
+        return self._call("sendMessage", self._with_reply(
+            {"chat_id": chat_id, "text": text}, reply_to))
 
-    def send_document(self, chat_id, file_bytes, filename, caption=None):
-        return self._call("sendDocument", {"chat_id": chat_id, "caption": caption or ""},
-                          files={"document": (filename, file_bytes)})
+    def send_photo(self, chat_id, file_bytes, filename, caption=None, reply_to=None):
+        return self._call("sendPhoto", self._with_reply(
+            {"chat_id": chat_id, "caption": caption or ""}, reply_to),
+            files={"photo": (filename, file_bytes)})
+
+    def send_document(self, chat_id, file_bytes, filename, caption=None, reply_to=None):
+        return self._call("sendDocument", self._with_reply(
+            {"chat_id": chat_id, "caption": caption or ""}, reply_to),
+            files={"document": (filename, file_bytes)})
+
+    def send_chat_action(self, chat_id, action="typing"):
+        return self._call("sendChatAction", {"chat_id": chat_id, "action": action})
 
     def get_file(self, file_id):
         return self._call("getFile", {"file_id": file_id})
