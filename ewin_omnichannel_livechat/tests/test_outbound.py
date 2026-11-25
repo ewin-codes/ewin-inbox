@@ -52,3 +52,34 @@ class TestLivechatOutbound(LivechatCase):
             self.account, {"attachment_id": att.id})
         self.assertTrue(result)
         self.assertNotEqual(result.id, att.id)
+
+    def test_reply_posts_with_parent(self):
+        conv, channel = self._open_conversation()
+        question = conv.omni_message_ids.filtered(lambda m: m.direction == "inbound")
+        self.env["omnichannel.message.service"].create_outbound(
+            conv, "Sure", sender_type="bot", reply_to=question)
+        out = conv.omni_message_ids.filtered(lambda m: m.direction == "outbound")
+        posted = self.env["mail.message"].browse(int(out.external_message_id))
+        self.assertEqual(posted.parent_id.id, int(question.external_message_id))
+
+    def test_reply_parent_from_other_channel_ignored(self):
+        conv, channel = self._open_conversation()
+        other = self._make_session(anonymous_name="Visitor #2")
+        foreign = self._visitor_post(other, body="elsewhere")
+        question = conv.omni_message_ids.filtered(lambda m: m.direction == "inbound")
+        question.external_message_id = str(foreign.id)
+        self.env["omnichannel.message.service"].create_outbound(
+            conv, "Sure", sender_type="bot", reply_to=question)
+        out = conv.omni_message_ids.filtered(lambda m: m.direction == "outbound")
+        self.assertFalse(self.env["mail.message"].browse(int(out.external_message_id)).parent_id)
+
+    def test_send_typing_marks_operator_typing(self):
+        from unittest.mock import patch
+        conv, channel = self._open_conversation()
+        Member = type(self.env["discuss.channel.member"])
+        with patch.object(Member, "_notify_typing", autospec=True) as typing:
+            self.env["omnichannel.connector.livechat"].send_typing(self.account, conv)
+        member = typing.call_args.args[0]
+        self.assertEqual(member.partner_id, self.bridge_user.partner_id)
+        self.assertEqual(member.channel_id, channel)
+        self.assertIs(typing.call_args.args[1], True)

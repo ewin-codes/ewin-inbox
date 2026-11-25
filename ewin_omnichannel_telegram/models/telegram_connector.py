@@ -146,11 +146,14 @@ class TelegramConnector(models.AbstractModel):
         conv = message.conversation_id
         chat_id = conv.identity_id.external_id
         client = self._client(account)
+        reply_to = self._reply_to(message)
         try:
             if message.attachment_ids:
-                result = self._send_with_attachments(client, chat_id, message)
+                result = self._send_with_attachments(
+                    client, chat_id, message, reply_to=reply_to)
             else:
-                result = client.send_message(chat_id, message.body_text())
+                result = client.send_message(
+                    chat_id, message.body_text(), reply_to=reply_to)
         except TelegramApiError as err:
             self.handle_provider_error(account, err, message=message)
             if not err.retriable:
@@ -167,17 +170,38 @@ class TelegramConnector(models.AbstractModel):
         return True
 
     @api.model
-    def _send_with_attachments(self, client, chat_id, message):
+    def _reply_to(self, message):
+        """The Telegram id of the message this reply answers, or None."""
+        ext = message.reply_to_id.external_message_id or ""
+        return int(ext) if ext.isdigit() else None
+
+    @api.model
+    def _send_with_attachments(self, client, chat_id, message, reply_to=None):
         result = None
         caption = message.body_text()
         for att in message.attachment_ids:
             data = att.raw.content
             if (att.mimetype or "").startswith("image/"):
-                result = client.send_photo(chat_id, data, att.name, caption)
+                result = client.send_photo(chat_id, data, att.name, caption,
+                                           reply_to=reply_to)
             else:
-                result = client.send_document(chat_id, data, att.name, caption)
-            caption = None
+                result = client.send_document(chat_id, data, att.name, caption,
+                                              reply_to=reply_to)
+            # one quote per answer: the files after the first follow it
+            caption = reply_to = None
         return result or {}
+
+    @api.model
+    def send_typing(self, account, conversation):
+        try:
+            self._client(account).send_chat_action(
+                conversation.identity_id.external_id, "typing")
+        except (TelegramApiError, UserError) as err:
+            self.env["omnichannel.error.log"].log(
+                "provider", _("Could not show typing in Telegram"),
+                account=account, conversation_id=conversation.id,
+                technical=getattr(err, "description", str(err)))
+        return None
 
     @api.model
     def download_attachment(self, account, provider_attachment):

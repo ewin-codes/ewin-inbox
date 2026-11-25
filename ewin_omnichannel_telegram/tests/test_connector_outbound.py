@@ -111,3 +111,62 @@ class TestConnectorOutbound(TransactionCase):
                     403, "Forbidden: bot was blocked by the user",
                     retriable=False))
         self.assertIsInstance(summary, str)
+
+
+@tagged("post_install", "-at_install")
+class TestConnectorReplies(TransactionCase):
+    CLIENT = "odoo.addons.ewin_omnichannel_telegram.services.telegram_api_client.TelegramApiClient"
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        channel = cls.env.ref("ewin_omnichannel_telegram.channel_telegram")
+        cls.account = cls.env["omnichannel.account"].create({
+            "name": "Bot", "channel_id": channel.id, "tg_bot_token": "T"})
+        identity = cls.env["omnichannel.identity"].create(
+            {"account_id": cls.account.id, "external_id": "555"})
+        cls.conv = cls.env["omnichannel.conversation"].create({
+            "name": "c", "account_id": cls.account.id, "identity_id": identity.id})
+        cls.connector = cls.env["omnichannel.connector.telegram"]
+
+    def message(self, reply_ext="77", **vals):
+        Message = self.env["omnichannel.message"]
+        question = Message.create({
+            "conversation_id": self.conv.id, "direction": "inbound", "sender_type": "customer",
+            "body": "Q", "external_message_id": reply_ext})
+        return Message.create({
+            "conversation_id": self.conv.id, "direction": "outbound", "sender_type": "bot",
+            "body": "Reply", "state": "queued", "reply_to_id": question.id, **vals})
+
+    def test_reply_sends_reply_to_message_id(self):
+        with patch(f"{self.CLIENT}.send_message", return_value={"message_id": 42}) as send:
+            self.connector.send_message(self.account, self.message())
+        send.assert_called_once_with("555", "Reply", reply_to=77)
+
+    def test_reply_to_without_external_id_sends_plain(self):
+        with patch(f"{self.CLIENT}.send_message", return_value={"message_id": 42}) as send:
+            self.connector.send_message(self.account, self.message(reply_ext=False))
+        send.assert_called_once_with("555", "Reply", reply_to=None)
+
+    def test_reply_with_attachments_quotes_first_file(self):
+        files = self.env["ir.attachment"].create([
+            {"name": "a.png", "raw": b"x", "mimetype": "image/png"},
+            {"name": "b.pdf", "raw": b"y", "mimetype": "application/pdf"}])
+        msg = self.message(attachment_ids=[(6, 0, files.ids)])
+        with patch(f"{self.CLIENT}.send_photo", return_value={"message_id": 1}) as photo, \
+                patch(f"{self.CLIENT}.send_document", return_value={"message_id": 2}) as doc:
+            self.connector.send_message(self.account, msg)
+        self.assertEqual(photo.call_args.kwargs["reply_to"], 77)
+        self.assertIsNone(doc.call_args.kwargs["reply_to"])
+
+    def test_send_typing_calls_chat_action(self):
+        with patch(f"{self.CLIENT}.send_chat_action", return_value=True) as action:
+            self.assertIsNone(self.connector.send_typing(self.account, self.conv))
+        action.assert_called_once_with("555", "typing")
+
+    def test_send_typing_error_logged_not_raised(self):
+        logs = self.env["omnichannel.error.log"].search_count([])
+        with patch(f"{self.CLIENT}.send_chat_action",
+                   side_effect=TelegramApiError(403, "Forbidden: bot was blocked by the user")):
+            self.connector.send_typing(self.account, self.conv)
+        self.assertEqual(self.env["omnichannel.error.log"].search_count([]), logs + 1)
