@@ -129,9 +129,13 @@ class MessengerApiClient:
             payload["tag"] = tag
         return payload
 
-    def send_text(self, recipient_id, text, messaging_type="RESPONSE", tag=None):
+    def send_text(self, recipient_id, text, messaging_type="RESPONSE", tag=None,
+                  reply_to=None):
         payload = self._recipient_message(
             recipient_id, {"text": text}, messaging_type, tag)
+        if reply_to:
+            # Send API: reply_to sits next to message, not inside it
+            payload["reply_to"] = {"mid": reply_to}
         return self._post("me/messages", json_body=payload)
 
     def send_attachment(self, recipient_id, attachment_type, file_bytes,

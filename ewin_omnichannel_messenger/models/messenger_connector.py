@@ -302,11 +302,14 @@ class MessengerConnector(models.AbstractModel):
     def send_message(self, account, message):
         recipient = message.conversation_id.identity_id.external_id
         client = self._client(account)
+        reply_to = message.reply_to_id.external_message_id or None
         try:
             if message.attachment_ids:
-                result = self._send_with_attachments(client, recipient, message)
+                result = self._send_with_attachments(
+                    client, recipient, message, reply_to=reply_to)
             else:
-                result = client.send_text(recipient, message.body_text())
+                result = client.send_text(recipient, message.body_text(),
+                                          reply_to=reply_to)
         except MessengerApiError as err:
             self.handle_provider_error(account, err, message=message)
             if not err.retriable:
@@ -321,13 +324,14 @@ class MessengerConnector(models.AbstractModel):
         return True
 
     @api.model
-    def _send_with_attachments(self, client, recipient, message):
+    def _send_with_attachments(self, client, recipient, message, reply_to=None):
         # A Messenger attachment message cannot carry text, so any caption is
         # delivered first as its own text message, then each file follows.
+        # The quote goes on the caption; files are sent plain.
         result = None
         caption = message.body_text()
         if caption:
-            result = client.send_text(recipient, caption)
+            result = client.send_text(recipient, caption, reply_to=reply_to)
         for att in message.attachment_ids:
             result = client.send_attachment(
                 recipient, self._attachment_type(att.mimetype), att.raw.content,

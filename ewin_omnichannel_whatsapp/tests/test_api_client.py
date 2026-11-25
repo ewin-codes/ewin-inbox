@@ -62,3 +62,24 @@ class TestApiClient(TransactionCase):
             with self.assertRaises(WhatsAppApiError) as cm:
                 client.send_text("15551234567", "hi")
         self.assertTrue(cm.exception.retriable)
+
+
+    def test_reply_sends_context(self):
+        with patch("requests.post", return_value=self._resp(
+                200, {"messages": [{"id": "wamid.OUT"}]})) as post:
+            self._client().send_text("15551234567", "hi", reply_to="wamid.X")
+        self.assertEqual(post.call_args.kwargs["json"]["context"], {"message_id": "wamid.X"})
+
+    def test_reply_media_sends_context(self):
+        with patch("requests.post", return_value=self._resp(
+                200, {"messages": [{"id": "wamid.OUT"}]})) as post:
+            self._client().send_media("15551234567", "image", "M1", reply_to="wamid.X")
+        self.assertEqual(post.call_args.kwargs["json"]["context"], {"message_id": "wamid.X"})
+
+    def test_no_reply_to_payload_unchanged(self):
+        with patch("requests.post", return_value=self._resp(
+                200, {"messages": [{"id": "wamid.OUT"}]})) as post:
+            self._client().send_text("15551234567", "hi")
+        self.assertEqual(post.call_args.kwargs["json"], {
+            "to": "15551234567", "type": "text", "text": {"preview_url": True, "body": "hi"},
+            "messaging_product": "whatsapp", "recipient_type": "individual"})

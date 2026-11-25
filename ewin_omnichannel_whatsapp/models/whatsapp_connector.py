@@ -162,11 +162,14 @@ class WhatsAppConnector(models.AbstractModel):
         conv = message.conversation_id
         to = conv.identity_id.external_id
         client = self._client(account)
+        reply_to = message.reply_to_id.external_message_id or None
         try:
             if message.attachment_ids:
-                result = self._send_with_attachments(client, to, message)
+                result = self._send_with_attachments(
+                    client, to, message, reply_to=reply_to)
             else:
-                result = client.send_text(to, message.body_text())
+                result = client.send_text(to, message.body_text(),
+                                          reply_to=reply_to)
         except WhatsAppApiError as err:
             self.handle_provider_error(account, err, message=message)
             if not err.retriable:
@@ -182,7 +185,7 @@ class WhatsAppConnector(models.AbstractModel):
         return True
 
     @api.model
-    def _send_with_attachments(self, client, to, message):
+    def _send_with_attachments(self, client, to, message, reply_to=None):
         result = None
         caption = message.body_text()
         for att in message.attachment_ids:
@@ -198,8 +201,9 @@ class WhatsAppConnector(models.AbstractModel):
             media_id = client.upload_media(att.raw.content, att.name, mime)
             result = client.send_media(
                 to, media_type, media_id, caption=caption or None,
-                filename=att.name if media_type == "document" else None)
-            caption = None  # caption only on the first media
+                filename=att.name if media_type == "document" else None,
+                reply_to=reply_to)
+            caption = reply_to = None  # caption and quote only on the first media
         return result or {}
 
     @api.model
