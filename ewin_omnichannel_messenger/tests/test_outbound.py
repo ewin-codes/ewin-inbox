@@ -63,3 +63,15 @@ class TestOutbound(TransactionCase):
                 MessengerApiError(
                     10, 2018278, "Outside window", retriable=False))
         self.assertIsInstance(summary, str)
+
+
+    def test_reply_passes_quoted_message_id(self):
+        question = self.env["omnichannel.message"].create({
+            "conversation_id": self.conversation.id, "direction": "inbound",
+            "sender_type": "customer", "body": "Q", "external_message_id": "m_Q"})
+        msg = self._msg("answer")
+        msg.reply_to_id = question
+        with patch("odoo.addons.ewin_omnichannel_messenger.services.messenger_api_client.MessengerApiClient.send_text",
+                   return_value={"messages": [{"id": "x"}], "message_id": "x"}) as send:
+            self.env["omnichannel.connector.messenger"].send_message(self.account, msg)
+        self.assertEqual(send.call_args.kwargs["reply_to"], "m_Q")

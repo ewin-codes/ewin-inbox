@@ -66,3 +66,15 @@ class TestOutbound(TransactionCase):
         connector = self.env["omnichannel.connector.whatsapp"]
         self.assertIsInstance(
             connector._friendly_status_error({"code": 131047}), str)
+
+
+    def test_reply_passes_quoted_message_id(self):
+        question = self.env["omnichannel.message"].create({
+            "conversation_id": self.conversation.id, "direction": "inbound",
+            "sender_type": "customer", "body": "Q", "external_message_id": "wamid.Q"})
+        msg = self._msg("answer")
+        msg.reply_to_id = question
+        with patch("odoo.addons.ewin_omnichannel_whatsapp.services.whatsapp_api_client.WhatsAppApiClient.send_text",
+                   return_value={"messages": [{"id": "x"}], "message_id": "x"}) as send:
+            self.env["omnichannel.connector.whatsapp"].send_message(self.account, msg)
+        self.assertEqual(send.call_args.kwargs["reply_to"], "wamid.Q")
