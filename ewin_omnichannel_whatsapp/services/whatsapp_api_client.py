@@ -99,23 +99,28 @@ class WhatsAppApiClient:
                          params={"fields": "display_phone_number,verified_name"})
 
     # --- messages ---
-    def _message(self, payload):
+    def _message(self, payload, reply_to=None):
         payload["messaging_product"] = "whatsapp"
         payload["recipient_type"] = "individual"
+        if reply_to:
+            # the answer shows as a reply to that message (Cloud API "context")
+            payload["context"] = {"message_id": reply_to}
         return self._post(f"{self.phone_number_id}/messages", json=payload)
 
-    def send_text(self, to, body):
+    def send_text(self, to, body, reply_to=None):
         return self._message({"to": to, "type": "text",
-                              "text": {"preview_url": True, "body": body}})
+                              "text": {"preview_url": True, "body": body}},
+                             reply_to=reply_to)
 
-    def send_media(self, to, media_type, media_id, caption=None, filename=None):
+    def send_media(self, to, media_type, media_id, caption=None, filename=None,
+                   reply_to=None):
         media = {"id": media_id}
         if caption and media_type in ("image", "video", "document"):
             media["caption"] = caption
         if filename and media_type == "document":
             media["filename"] = filename
         return self._message({"to": to, "type": media_type,
-                              media_type: media})
+                              media_type: media}, reply_to=reply_to)
 
     def send_template(self, to, name, language, components):
         return self._message({"to": to, "type": "template", "template": {

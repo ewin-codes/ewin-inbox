@@ -72,3 +72,19 @@ class TestApiClient(TransactionCase):
             data, ctype = client.download("https://cdn.example/x.jpg")
         self.assertEqual(data, b"\xff\xd8\xff")
         self.assertEqual(ctype, "image/jpeg")
+
+
+    def test_reply_sends_reply_to_mid(self):
+        with patch("requests.post", return_value=self._resp(
+                200, {"recipient_id": "U1", "message_id": "m_OUT"})) as post:
+            self._client().send_text("U1", "hi", reply_to="m_Q")
+        body = post.call_args.kwargs["json"]
+        self.assertEqual(body["reply_to"], {"mid": "m_Q"})
+        self.assertEqual(body["message"], {"text": "hi"})
+
+    def test_no_reply_to_payload_unchanged(self):
+        with patch("requests.post", return_value=self._resp(
+                200, {"recipient_id": "U1", "message_id": "m_OUT"})) as post:
+            self._client().send_text("U1", "hi")
+        self.assertEqual(post.call_args.kwargs["json"], {
+            "recipient": {"id": "U1"}, "messaging_type": "RESPONSE", "message": {"text": "hi"}})
