@@ -153,7 +153,8 @@ class MessageService(models.AbstractModel):
         return mail_message
 
     @api.model
-    def _finalize_send(self, conversation, message, is_internal=False):
+    def _finalize_send(self, conversation, message, is_internal=False,
+                       operator=True):
         """Turn a created outbound row into a message the customer, the thread
         and the reports all agree happened.
 
@@ -166,13 +167,18 @@ class MessageService(models.AbstractModel):
         The Discuss-reply path (``create_outbound_from_discuss``) finalizes
         separately because its message is already in the channel and must not
         be mirrored twice.
+
+        ``operator`` is False for a reply nobody here typed (a bot): it moves
+        the conversation clock but neither operator clock, so the first
+        response in the reports stays a person's and "an operator answered a
+        minute ago" means one did.
         """
         now = fields.Datetime.now()
-        conv_vals = {
-            "last_message_at": now,
-            "last_operator_message_at": now,
-        }
-        if not is_internal and not conversation.first_operator_message_at:
+        conv_vals = {"last_message_at": now}
+        if operator:
+            conv_vals["last_operator_message_at"] = now
+        if operator and not is_internal \
+                and not conversation.first_operator_message_at:
             conv_vals["first_operator_message_at"] = now
         conversation.write(conv_vals)
         self._mirror_to_discuss(conversation, message)
@@ -185,37 +191,58 @@ class MessageService(models.AbstractModel):
 
     @api.model
     def create_outbound(self, conversation, body, is_internal=False,
-                        attachments=None, scheduled_at=None, quote=None):
-        """Write and deliver an operator's reply.
+                        attachments=None, scheduled_at=None, quote=None,
+                        sender_type="operator", reply_to=None,
+                        author_partner=None):
+        """Write and deliver a reply.
 
         ``quote`` is the quote the operator edited under the reply, sent
         instead of the one the channel would build; None leaves that to the
         channel, and an empty string sends the reply without one.
+
+        ``sender_type`` is who wrote it: "operator" (the current user) or
+        "bot" for an automated reply, which neither takes the conversation nor
+        counts as an operator's response. ``author_partner`` names the author
+        when it is not the current user's contact. ``reply_to`` is the message
+        of this conversation the reply answers: channels that can quote send
+        the reply as an answer to it, the others send it plain.
         """
+        if reply_to and reply_to.conversation_id != conversation:
+            raise UserError(_(
+                "A reply can only quote a message of its own conversation."))
+        operator = sender_type == "operator"
+        extra = {
+            "sender_type": sender_type,
+            "reply_to_id": reply_to.id if reply_to else False,
+            "author_partner_id": (
+                author_partner or self.env.user.partner_id).id,
+        }
         if scheduled_at:
             if is_internal:
                 raise UserError(_(
                     "An internal note is never delivered to the customer, so "
                     "there is nothing to schedule."))
             return self._create_scheduled(
-                conversation, body, attachments, scheduled_at, quote=quote)
+                conversation, body, attachments, scheduled_at, quote=quote,
+                extra=extra)
         # Replying to a customer takes an unassigned conversation automatically
-        # (internal notes do not — writing a note is not answering the customer).
-        if not is_internal:
+        # (internal notes do not — writing a note is not answering the
+        # customer, and a bot's reply is nobody's to take).
+        if operator and not is_internal:
             conversation._ensure_operator()
         message = self.env["omnichannel.message"].create({
             "conversation_id": conversation.id,
             "direction": "outbound",
-            "sender_type": "operator",
             "is_internal": is_internal,
             "message_type": "text",
             "body": body,
-            "author_partner_id": self.env.user.partner_id.id,
             "state": "queued" if not is_internal else "sent",
             "attachment_ids": [(6, 0, (attachments or self.env["ir.attachment"]).ids)],
+            **extra,
             **self._quote_vals(quote),
         })
-        self._finalize_send(conversation, message, is_internal)
+        self._finalize_send(conversation, message, is_internal,
+                            operator=operator)
         return message
 
     @api.model
@@ -226,7 +253,7 @@ class MessageService(models.AbstractModel):
 
     @api.model
     def _create_scheduled(self, conversation, body, attachments, scheduled_at,
-                          quote=None):
+                          quote=None, extra=None):
         """Park an outbound reply until ``scheduled_at``.
 
         Everything an immediate reply does beyond creating the row is
@@ -242,7 +269,9 @@ class MessageService(models.AbstractModel):
         Scheduling does take the conversation, though: committing to a reply is
         answering, the same as sending one.
         """
-        conversation._ensure_operator()
+        extra = extra or {}
+        if extra.get("sender_type", "operator") == "operator":
+            conversation._ensure_operator()
         message = self.env["omnichannel.message"].create({
             "conversation_id": conversation.id,
             "direction": "outbound",
@@ -251,6 +280,7 @@ class MessageService(models.AbstractModel):
             "message_type": "text",
             "body": body,
             "author_partner_id": self.env.user.partner_id.id,
+            **extra,
             "state": "scheduled",
             "scheduled_at": scheduled_at,
             "scheduled_by": self.env.uid,
@@ -326,7 +356,8 @@ class MessageService(models.AbstractModel):
             # "Always send": a reply the operator committed to is not swallowed
             # because the thread was closed in the meantime.
             conversation.action_reopen()
-        self._finalize_send(conversation, message, is_internal=False)
+        self._finalize_send(conversation, message, is_internal=False,
+                            operator=message.sender_type == "operator")
         return True
 
     @api.model
