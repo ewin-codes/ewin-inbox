@@ -431,6 +431,7 @@ by name from the account — it never imports a connector directly.
 | `handle_provider_error` | Provider error → operator-friendly text + error log |
 | `composer_signature` | Optional. Plain text the composer opens a reply with, below the operator's words, for the current user |
 | `composer_quote` | Optional. HTML the channel sends under the next reply by itself, folded at the bottom of the reply box. A channel that has one honours `message.quote_edited` / `quote_body` when it sends |
+| `send_typing` | Optional. Shows the customer that a reply is being written (Telegram `sendChatAction`, Live Chat typing). Swallows and logs its own errors; the default does nothing |
 | `_notify_ui` | The toast a button answers with — implemented here, not per connector |
 
 Unimplemented methods raise `NotImplementedError`, and the core tolerates that
@@ -458,6 +459,22 @@ wizard's send just the same:
   `ewin_omnichannel_core.tools.security.secret_equals`**, never with
   `hmac.compare_digest` directly. It compares bytes and refuses an unset
   expected value; SECURITY.md explains what each of those prevents.
+
+### Bot replies and quoting
+
+`omnichannel.message.service.create_outbound` takes three optional arguments
+for automated replies (the EWIN Brain bot uses them):
+
+- `sender_type="bot"`: the reply is written by a bot. It does not take an
+  unassigned conversation and does not move `first_operator_message_at` or
+  `last_operator_message_at`, so reports keep measuring people.
+- `author_partner`: the contact shown as the author, when it is not the
+  current user's.
+- `reply_to`: a message of the same conversation the reply answers (stored in
+  `reply_to_id`). Telegram (`reply_parameters`), Live Chat (`parent_id`),
+  WhatsApp (`context.message_id`) and Messenger (`reply_to.mid`) send the reply
+  as an answer to it; Instagram, Viber and email send it plain (email already
+  replies in the thread).
 
 ## Job queue and scheduled actions
 
