@@ -83,3 +83,13 @@ class TestLivechatOutbound(LivechatCase):
         self.assertEqual(member.partner_id, self.bridge_user.partner_id)
         self.assertEqual(member.channel_id, channel)
         self.assertIs(typing.call_args.args[1], True)
+
+    def test_send_typing_false_clears_it(self):
+        """The bot's typing hint ends with its reply: Odoo's window would otherwise keep it for 60 s."""
+        from unittest.mock import patch
+        conv, channel = self._open_conversation()
+        Member = type(self.env["discuss.channel.member"])
+        with patch.object(Member, "_notify_typing", autospec=True) as typing:
+            self.env["omnichannel.connector.livechat"].send_typing(self.account, conv, typing=False)
+        self.assertEqual(typing.call_args.args[0].partner_id, self.bridge_user.partner_id)
+        self.assertIs(typing.call_args.args[1], False)

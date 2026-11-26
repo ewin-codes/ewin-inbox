@@ -192,7 +192,9 @@ class TelegramConnector(models.AbstractModel):
         return result or {}
 
     @api.model
-    def send_typing(self, account, conversation):
+    def send_typing(self, account, conversation, typing=True):
+        if not typing:  # Telegram ends the chat action itself when the message arrives
+            return None
         try:
             self._client(account).send_chat_action(
                 conversation.identity_id.external_id, "typing")
