@@ -97,14 +97,15 @@ class LivechatConnector(models.AbstractModel):
         return parent
 
     @api.model
-    def send_typing(self, account, conversation):
+    def send_typing(self, account, conversation, typing=True):
         channel = conversation.livechat_channel_id
         if not channel or not channel.exists():
             return None
         partner = self._operator_partner(account, channel)
         member = channel.sudo().channel_member_ids.filtered(
             lambda m: m.partner_id == partner)
-        member[:1]._notify_typing(True)
+        # Odoo's chat window keeps a hint without an explicit stop for 60 s
+        member[:1]._notify_typing(bool(typing))
         return None
 
     @api.model

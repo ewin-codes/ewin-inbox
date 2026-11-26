@@ -20,4 +20,5 @@ class TestConnectorContract(OmnichannelCase):
             {"name": "c", "account_id": account.id, "identity_id": identity.id})
         logs = self.env["omnichannel.error.log"].search_count([])
         self.assertIsNone(self.env["omnichannel.connector"].send_typing(account, conv))
+        self.assertIsNone(self.env["omnichannel.connector"].send_typing(account, conv, typing=False))
         self.assertEqual(self.env["omnichannel.error.log"].search_count([]), logs)
