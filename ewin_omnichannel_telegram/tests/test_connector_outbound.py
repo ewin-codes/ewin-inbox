@@ -164,6 +164,12 @@ class TestConnectorReplies(TransactionCase):
             self.assertIsNone(self.connector.send_typing(self.account, self.conv))
         action.assert_called_once_with("555", "typing")
 
+    def test_send_typing_false_sends_nothing(self):
+        """Telegram ends the chat action by itself when the message arrives; there is no call to stop it."""
+        with patch(f"{self.CLIENT}.send_chat_action", return_value=True) as action:
+            self.assertIsNone(self.connector.send_typing(self.account, self.conv, typing=False))
+        action.assert_not_called()
+
     def test_send_typing_error_logged_not_raised(self):
         logs = self.env["omnichannel.error.log"].search_count([])
         with patch(f"{self.CLIENT}.send_chat_action",

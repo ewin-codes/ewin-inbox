@@ -431,7 +431,7 @@ by name from the account — it never imports a connector directly.
 | `handle_provider_error` | Provider error → operator-friendly text + error log |
 | `composer_signature` | Optional. Plain text the composer opens a reply with, below the operator's words, for the current user |
 | `composer_quote` | Optional. HTML the channel sends under the next reply by itself, folded at the bottom of the reply box. A channel that has one honours `message.quote_edited` / `quote_body` when it sends |
-| `send_typing` | Optional. Shows the customer that a reply is being written (Telegram `sendChatAction`, Live Chat typing). Swallows and logs its own errors; the default does nothing |
+| `send_typing` | Optional. Shows the customer that a reply is being written (Telegram `sendChatAction`, Live Chat typing); `typing=False` ends the hint (Live Chat clears it, Telegram ends it by itself when the message arrives). Swallows and logs its own errors; the default does nothing |
 | `_notify_ui` | The toast a button answers with — implemented here, not per connector |
 
 Unimplemented methods raise `NotImplementedError`, and the core tolerates that

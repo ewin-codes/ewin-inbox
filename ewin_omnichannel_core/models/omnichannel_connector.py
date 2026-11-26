@@ -50,11 +50,12 @@ class OmnichannelConnector(models.AbstractModel):
         raise NotImplementedError
 
     @api.model
-    def send_typing(self, account, conversation):
+    def send_typing(self, account, conversation, typing=True):
         """Show the customer that a reply is being written, where the channel
-        can. Optional: the default does nothing. A channel that implements it
-        swallows its own errors and logs them - a typing hint never fails the
-        reply it announces."""
+        can; ``typing=False`` ends the hint (the reply was sent, or none is
+        coming). Optional: the default does nothing. A channel that implements
+        it swallows its own errors and logs them - a typing hint never fails
+        the reply it announces."""
         return None
 
     # ---- the composer ----
