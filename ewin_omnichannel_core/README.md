@@ -503,8 +503,10 @@ conversations and messages additionally by operator/team for the operator role â
 a message inherits its scope from the conversation it belongs to, the same
 operator, unassigned, or team-member test.
 
-Menus that read `omnichannel.*` are invisible to users outside these groups â€”
-after installing, grant yourself **EWIN Inbox / Administrator**.
+Menus that read `omnichannel.*` are invisible to users outside these groups.
+The install puts the `admin` user into **Administrator**, so whoever set the
+database up can configure the Inbox at once; every other user gets a role on
+their user form.
 
 Three boundaries are worth naming, because each of them is somewhere a
 reasonable reading would put the control elsewhere:
