@@ -21,6 +21,7 @@
         <field name="name">Omnichannel: Administrator</field>
         <field name="category_id" ref="module_category_omnichannel"/>
         <field name="implied_ids" eval="[(4, ref('group_omni_manager'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
     </record>
 
     <!-- Multi-company rules -->

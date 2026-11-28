@@ -99,7 +99,8 @@ free, where each one can be downloaded on its own. From this repository:
 3. Update the Apps list.
 4. Install EWIN Inbox.
 5. Install the required channel connectors.
-6. Grant the user the EWIN Inbox administrator role.
+6. Grant your operators their EWIN Inbox role. The `admin` user gets the
+   Administrator role on install.
 
 Or install from the command line — the core plus the channels you need:
 
@@ -108,8 +109,8 @@ odoo -d <db> -i ewin_omnichannel_core,ewin_omnichannel_telegram --stop-after-ini
 ```
 
 > Menus that read `omnichannel.*` are visible only to users in an EWIN Inbox
-> security group. Grant yourself the **EWIN Inbox / Administrator** group after
-> install.
+> security group. The install puts the `admin` user into **EWIN Inbox /
+> Administrator**; any other user needs a role granted on their user form.
 
 ## Requirements
 
