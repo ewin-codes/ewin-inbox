@@ -30,5 +30,6 @@
         <field name="privilege_id" ref="privilege_omnichannel"/>
         <field name="comment">Connects channel accounts, holds their credentials and configures the Inbox.</field>
         <field name="implied_ids" eval="[(4, ref('group_omni_manager'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
     </record>
 </odoo>

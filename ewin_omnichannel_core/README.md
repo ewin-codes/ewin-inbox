@@ -511,8 +511,10 @@ close reasons and error logs inside the user's companies. Templates, tags and
 close reasons may be left company-less to be offered everywhere; a canned
 reply carries prices and internal wording, so it is never company-blind.
 
-Menus that read `omnichannel.*` are invisible to users outside these groups —
-after installing, grant yourself **EWIN Inbox / Administrator**.
+Menus that read `omnichannel.*` are invisible to users outside these groups.
+The install puts the `admin` user into **Administrator**, so whoever set the
+database up can configure the Inbox at once; every other user gets a role on
+their user form.
 
 Three boundaries are worth naming, because each of them is somewhere a
 reasonable reading would put the control elsewhere:
