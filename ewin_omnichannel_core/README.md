@@ -463,7 +463,7 @@ wizard's send just the same:
 ### Bot replies and quoting
 
 `omnichannel.message.service.create_outbound` takes three optional arguments
-for automated replies (the EWIN Brain bot uses them):
+for automated replies (the EWIN AI bot uses them):
 
 - `sender_type="bot"`: the reply is written by a bot. It does not take an
   unassigned conversation and does not move `first_operator_message_at` or
