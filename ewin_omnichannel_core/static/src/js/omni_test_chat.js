@@ -40,8 +40,9 @@ export class OmniTestChat extends Component {
         onWillUnmount(() => bus.unsubscribe("omni.inbox", this.onEvent));
     }
 
-    optionValue(option) {
-        return String(this.state.values[option.name] ?? "");
+    isSelected(option, choice) {
+        // templates see the component, not the globals: the comparison lives here
+        return String(choice[0]) === String(this.state.values[option.name] ?? "");
     }
 
     onOption(option, ev) {
