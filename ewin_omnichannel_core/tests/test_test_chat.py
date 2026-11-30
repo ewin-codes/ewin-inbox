@@ -64,3 +64,12 @@ class TestTestChat(OmnichannelCase):
                                  groups="base.group_user,ewin_omnichannel_core.group_omni_operator")
         with self.assertRaises(AccessError):
             self.env["omnichannel.test"].with_user(operator).omni_test_start({})
+
+
+@tagged("post_install", "-at_install")
+class TestTestChatWindow(OmnichannelCase):
+    def test_window_action_and_menu_for_managers(self):
+        action = self.env.ref("ewin_omnichannel_core.action_test_chat")
+        self.assertEqual((action.tag, action.target), ("ewin_omnichannel_core.test_chat", "new"))
+        menu = self.env.ref("ewin_omnichannel_core.menu_omni_test_chat")
+        self.assertEqual(menu.groups_id, self.env.ref("ewin_omnichannel_core.group_omni_manager"))
