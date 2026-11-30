@@ -1,0 +1,22 @@
+.o_omni_test_chat {
+    min-height: 420px;
+
+    .o_omni_test_chat_feed {
+        height: 360px;
+        overflow-y: auto;
+        background: $o-view-background-color;
+    }
+
+    .o_omni_test_chat_msg {
+        max-width: 80%;
+
+        &.o_mine {
+            margin-left: auto;
+            text-align: right;
+        }
+    }
+
+    .o_omni_test_chat_body {
+        white-space: pre-wrap;
+    }
+}
