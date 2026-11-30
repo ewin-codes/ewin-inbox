@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ewin_omnichannel_core.OmniTestChat">
+        <div class="o_omni_test_chat d-flex flex-column p-3">
+            <div class="o_omni_test_chat_bar d-flex align-items-center gap-2 mb-2">
+                <t t-foreach="state.options" t-as="option" t-key="option.name">
+                    <label class="d-flex align-items-center gap-1 mb-0">
+                        <span class="text-muted" t-esc="option.label"/>
+                        <select class="form-select form-select-sm" t-on-change="(ev) => this.onOption(option, ev)">
+                            <t t-foreach="option.choices" t-as="choice" t-key="choice[0]">
+                                <option t-att-value="choice[0]" t-att-selected="String(choice[0]) === optionValue(option)"
+                                        t-esc="choice[1]"/>
+                            </t>
+                        </select>
+                    </label>
+                </t>
+                <div class="ms-auto d-flex gap-2">
+                    <button class="btn btn-sm btn-secondary d-flex align-items-center gap-1"
+                            t-on-click="newConversation" title="New conversation">
+                        <!-- Lucide icon (lucide.dev): rotate-ccw -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                        <span>New conversation</span>
+                    </button>
+                    <button class="btn btn-sm btn-secondary d-flex align-items-center gap-1"
+                            t-att-disabled="!state.conversationId" t-on-click="openInInbox" title="Open in Inbox">
+                        <!-- Lucide icon (lucide.dev): external-link -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6"/>
+                            <path d="M10 14 21 3"/>
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        </svg>
+                        <span>Open in Inbox</span>
+                    </button>
+                </div>
+            </div>
+            <div class="o_omni_test_chat_feed flex-grow-1 border rounded p-2" t-ref="feed">
+                <div t-if="!state.messages.length" class="text-muted text-center py-4">
+                    Write as a customer: the message goes the Inbox way, the answer appears here.
+                </div>
+                <t t-foreach="state.messages" t-as="message" t-key="message.id">
+                    <div t-attf-class="o_omni_test_chat_msg mb-2 {{ message.author === 'customer' ? 'o_mine' : '' }}">
+                        <div class="small text-muted" t-esc="authorLabel(message.author)"/>
+                        <div class="o_omni_test_chat_body" t-esc="message.body"/>
+                        <t t-foreach="message.notes" t-as="note" t-key="note_index">
+                            <div class="small text-muted fst-italic" t-esc="note"/>
+                        </t>
+                    </div>
+                </t>
+            </div>
+            <div class="d-flex gap-2 mt-2">
+                <textarea class="form-control" rows="2" t-model="state.text" t-on-keydown="onKeydown"
+                          placeholder="Message as a customer"/>
+                <button class="btn btn-primary d-flex align-items-center gap-1" t-att-disabled="state.sending"
+                        t-on-click="send" title="Send">
+                    <!-- Lucide icon (lucide.dev): send -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/>
+                        <path d="m21.854 2.147-10.94 10.939"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </t>
+</templates>
