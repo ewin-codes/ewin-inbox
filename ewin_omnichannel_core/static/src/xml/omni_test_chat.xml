@@ -8,7 +8,7 @@
                         <span class="text-muted" t-esc="option.label"/>
                         <select class="form-select form-select-sm" t-on-change="(ev) => this.onOption(option, ev)">
                             <t t-foreach="option.choices" t-as="choice" t-key="choice[0]">
-                                <option t-att-value="choice[0]" t-att-selected="String(choice[0]) === optionValue(option)"
+                                <option t-att-value="choice[0]" t-att-selected="isSelected(option, choice)"
                                         t-esc="choice[1]"/>
                             </t>
                         </select>
