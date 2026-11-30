@@ -19,6 +19,7 @@
         "security/ir.model.access.csv",
         "data/cron_data.xml",
         "data/close_reason_data.xml",
+        "data/test_chat_channel_data.xml",
         "views/omnichannel_channel_views.xml",
         "views/omnichannel_account_views.xml",
         "views/omnichannel_team_views.xml",

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Test chat: a manager writes as a customer to try the Inbox path (and the bot, with the EWIN AI bridge).
+         Nothing leaves Odoo; the conversation stays out of the operators' queue. Its connector is part of the
+         core, so no connector module and no brand marker. -->
+    <record id="channel_test_chat" model="omnichannel.channel">
+        <field name="name">Test chat</field>
+        <field name="code">test_chat</field>
+        <field name="capabilities" eval="{'text': True}"/>
+    </record>
+</odoo>
