@@ -58,6 +58,12 @@ class OmnichannelConversation(models.Model):
     account_id = fields.Many2one(
         "omnichannel.account", required=True, ondelete="restrict", index=True)
     channel_id = fields.Many2one(related="account_id.channel_id", store=True)
+    omni_is_test = fields.Boolean(
+        "Test", compute="_compute_omni_is_test", store=True, index=True,
+        help="A test conversation of the Test chat channel: out of the operators' queue and counters.")
+    omni_tester_id = fields.Many2one(
+        "res.users", "Tester", index=True, readonly=True,
+        help="The manager who writes as the customer in this test conversation.")
     channel_icon = fields.Html(
         compute="_compute_channel_icon", sanitize=False, string="Channel Icon")
     send_shortcut = fields.Char(
@@ -621,6 +627,11 @@ class OmnichannelConversation(models.Model):
                             self.close_reason_id.name))
         return escape(_("Reopened."))
 
+    @api.depends("account_id.channel_code")
+    def _compute_omni_is_test(self):
+        for conv in self:
+            conv.omni_is_test = conv.account_id.channel_code == "test_chat"
+
     def _notify_omni_event(self, event_name, payload=None):
         """Push a lightweight realtime signal so the Inbox thread and list
         refresh without a manual reload.
@@ -688,10 +699,12 @@ class OmnichannelConversation(models.Model):
             ("direction", "=", "inbound"),
             ("conversation_id.operator_id", "=", False),
             ("conversation_id.state", "in", ACTIVE_STATES),
+            ("conversation_id.omni_is_test", "=", False),
         ])
         mine = sum(self.search([
             ("operator_id", "=", self.env.uid),
             ("state", "in", ACTIVE_STATES),
+            ("omni_is_test", "=", False),
         ]).mapped("unread_count"))
         return {"unassigned": unassigned, "mine": mine}
 
