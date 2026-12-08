@@ -80,6 +80,14 @@ class OmnichannelConversation(models.Model):
     compose_hint = fields.Char(
         compute="_compute_compose_hint",
         help="Channel-aware heading for the reply composer.")
+    customer_name = fields.Char(
+        compute="_compute_customer_name", string="Customer Name",
+        help="Who the conversation is with, as plain text: the contact, or the "
+             "channel address when there is no contact. Card and header.")
+    customer_has_avatar = fields.Boolean(
+        compute="_compute_customer_has_avatar",
+        help="The contact has a picture of their own; without one the card "
+             "shows initials rather than Odoo's grey silhouette.")
     customer_label = fields.Html(
         compute="_compute_customer_label", sanitize=False, string="Customer",
         help="Channel icon + customer name + unread badge for the list.")
@@ -336,6 +344,20 @@ class OmnichannelConversation(models.Model):
         for conv in self:
             channel = conv.channel_id.name or _("the customer's channel")
             conv.compose_hint = _("Reply to customer in %s", channel)
+
+    @api.depends("partner_id.image_128")
+    def _compute_customer_has_avatar(self):
+        # bin_size: the size of the picture, not the picture, is enough to know
+        for conv in self:
+            conv.customer_has_avatar = bool(
+                conv.partner_id.with_context(bin_size=True).image_128)
+
+    @api.depends("partner_id", "identity_id", "name")
+    def _compute_customer_name(self):
+        for conv in self:
+            conv.customer_name = (
+                conv.partner_id.display_name
+                or conv.identity_id.display_name or conv.name or _("Unknown"))
 
     @api.depends_context("uid")
     @api.depends("channel_id.code", "channel_id.name", "partner_id",

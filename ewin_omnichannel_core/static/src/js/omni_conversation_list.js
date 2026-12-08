@@ -27,10 +27,14 @@ export class OmniConversationListController extends ListController {
         // even when a just-assigned mirror channel is not yet live on the bus.
         this._omniOnEvent = () => reload();
         bus.subscribe("omni.inbox", this._omniOnEvent);
+        // A conversation nobody has taken has no operator to carry either signal
+        // above; what reaches the whole floor then is the menu badges' own.
+        bus.subscribe("omni.menu.counters", this._omniOnEvent);
         onWillUnmount(() => {
             clearTimeout(timer);
             bus.unsubscribe("discuss.channel/new_message", this._omniOnNewMessage);
             bus.unsubscribe("omni.inbox", this._omniOnEvent);
+            bus.unsubscribe("omni.menu.counters", this._omniOnEvent);
         });
     }
 }
