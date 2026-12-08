@@ -161,3 +161,19 @@ class TestChatSplit(OmnichannelCase):
             "SELECT 1 FROM pg_indexes WHERE tablename = 'omnichannel_message' AND indexdef ILIKE %s",
             ["%(mail_message_id)%"])
         self.assertTrue(self.env.cr.fetchone())
+
+    # ---- unread on the card ----
+
+    def test_untaken_conversation_counts_what_the_customer_wrote(self):
+        """Nobody is in an untaken conversation's channel, so nobody's unread counter moves: the card counts
+        the customer's messages instead, as the Inbox menu badge does."""
+        conversation = self._inbound(text="Hola").conversation_id
+        self._inbound(text="¿Hay alguien?")
+        self._reply(conversation, "Soy el bot", sender_type="bot")
+        conversation.invalidate_recordset(["unread_count"])
+        self.assertFalse(conversation.operator_id)
+        self.assertEqual(conversation.unread_count, 2)
+        operator = self.env["res.users"].create({
+            "name": "Op queue", "login": "op_queue_unread",
+            "groups_id": [(4, self.env.ref("ewin_omnichannel_core.group_omni_operator").id)]})
+        self.assertEqual(conversation.with_user(operator).unread_count, 2)

@@ -221,8 +221,20 @@ $omni-brand: #714B67;
     text-align: center;
 }
 
-// an unread conversation reads bold, as in the table
+// an unread conversation stands out as a whole: a tinted card, bold, a red count
+.o_omni_split_card.o_omni_card_is_unread:not(.o_omni_split_selected) {
+    background-color: rgba(#e5484d, 0.08);
+
+    &:hover {
+        background-color: rgba(#e5484d, 0.13);
+    }
+}
+
 .o_omni_card_is_unread {
+    .o_omni_card_name {
+        font-weight: 700;
+    }
+
     .o_omni_card_preview {
         font-weight: 600;
         color: $body-color;
