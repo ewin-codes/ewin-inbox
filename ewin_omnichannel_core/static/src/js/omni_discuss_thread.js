@@ -44,9 +44,20 @@ export class OmniDiscussThreadField extends Component {
             this._refreshMessages();
         };
         this.busService.subscribe("omni.inbox", this._onOmniEvent);
-        onWillUnmount(() =>
-            this.busService.unsubscribe("omni.inbox", this._onOmniEvent)
-        );
+        // A conversation nobody has taken has no operator to receive the
+        // signal above, and whoever reads it from the queue is usually not a
+        // member of its channel; the menu badges' signal reaches the whole
+        // floor on every message of such a conversation.
+        this._onFloorEvent = () => {
+            if (!this.props.record.data.operator_id) {
+                this._refreshMessages();
+            }
+        };
+        this.busService.subscribe("omni.menu.counters", this._onFloorEvent);
+        onWillUnmount(() => {
+            this.busService.unsubscribe("omni.inbox", this._onOmniEvent);
+            this.busService.unsubscribe("omni.menu.counters", this._onFloorEvent);
+        });
     }
 
     async _refreshMessages() {

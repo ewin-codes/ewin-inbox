@@ -56,7 +56,8 @@ class OmnichannelMessage(models.Model):
         help="Not copied: a duplicated message starts life as 'received' "
              "rather than reproducing a state like 'scheduled', which would "
              "carry no scheduled_at and fail the constraint that pairs them.")
-    mail_message_id = fields.Many2one("mail.message")
+    # looked up by every message of an Inbox thread sent to the browser (its side)
+    mail_message_id = fields.Many2one("mail.message", index="btree_not_null")
     attachment_ids = fields.Many2many("ir.attachment", string="Attachments")
     history_message_ids = fields.Many2many(
         "mail.message", "omni_message_history_rel", "omni_message_id",
