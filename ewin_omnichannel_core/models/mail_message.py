@@ -14,3 +14,26 @@ class MailMessage(models.Model):
         "mail_message_id", "omni_message_id", string="Mirrored Messages",
         copy=False,
         help="The conversation messages this chatter entry is a copy of.")
+
+    def _extras_to_store(self, store, format_reply):
+        """A message of a conversation's thread says whose side it is on
+        (``omniSide``: customer, bot or staff), so the Inbox draws the
+        customer on the left and the company on the right. Only messages of a
+        channel linked to a conversation carry it."""
+        super()._extras_to_store(store, format_reply=format_reply)
+        in_channels = self.filtered(lambda m: m.model == "discuss.channel" and m.res_id)
+        if not in_channels:
+            return
+        # sudo: the side is drawn for whoever sees the thread; it names no
+        # record the reader could not already open
+        channels = self.env["discuss.channel"].sudo().browse(set(in_channels.mapped("res_id")))
+        linked = set(channels.filtered("omni_conversation_id").ids)
+        mine = in_channels.filtered(lambda m: m.res_id in linked)
+        if not mine:
+            return
+        omni = self.env["omnichannel.message"].sudo().search([("mail_message_id", "in", mine.ids)])
+        sides = {m.mail_message_id.id: m._omni_side() for m in omni}
+        posting = self.env.context.get("omni_mirror_side")
+        for message in mine:
+            side = sides.get(message.id) or posting or "staff"
+            store.add(message, {"omniSide": side})

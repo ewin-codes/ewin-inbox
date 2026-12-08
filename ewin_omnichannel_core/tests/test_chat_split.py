@@ -1,0 +1,137 @@
+from datetime import timedelta
+from unittest.mock import patch
+
+from odoo import fields
+from odoo.addons.mail.tools.discuss import Store
+from odoo.tests import tagged
+
+from .common import OmnichannelCase
+
+
+@tagged("post_install", "-at_install")
+class TestChatSplit(OmnichannelCase):
+    """What the conversation list and its chat need from the server: the side of each message in the thread,
+    and the start of the conversation's last message for its card."""
+
+    def setUp(self):
+        super().setUp()
+        self.account = self.env["omnichannel.account"].create(
+            {"name": "Bot", "channel_id": self.channel.id})
+        self.service = self.env["omnichannel.message.service"]
+
+    def _event(self, text="Hola", uid="555", mtype="text", name="Ana Garcia"):
+        return {
+            "event_id": f"test:update:{uid}:{text}:{mtype}",
+            "external_message_id": f"{uid}-{text}-{mtype}",
+            "external_user": {"id": uid, "name": name, "username": "ana", "language_code": "es"},
+            "conversation": {"external_id": uid, "type": "private"},
+            "message": {"type": mtype, "text": text, "attachments": [], "reply_to_external_message_id": None},
+            "raw_payload": {},
+        }
+
+    def _inbound(self, **kw):
+        return self.env["omnichannel.routing.service"].process_event(self.account, self._event(**kw))
+
+    def _side(self, mail_message):
+        rows = Store(mail_message).get_result().get("mail.message", [])
+        row = next(r for r in rows if r["id"] == mail_message.id)
+        return row.get("omniSide")
+
+    def _reply(self, conversation, body, **kw):
+        with self._with_connector(self._fake_connector()):
+            return self.service.create_outbound(conversation, body, **kw)
+
+    # ---- the side of a message ----
+
+    def test_customer_message_is_on_the_customer_side(self):
+        msg = self._inbound()
+        self.assertEqual(self._side(msg.mail_message_id), "customer")
+
+    def test_customer_without_contact_is_on_the_customer_side(self):
+        """Without a contact the mirror signs the customer's message as OdooBot: the side still says customer."""
+        msg = self._inbound()
+        msg.conversation_id.partner_id = False
+        second = self.service.create_inbound(
+            msg.conversation_id, {"type": "text", "text": "otra", "external_message_id": "x-2"})
+        self.assertEqual(second.mail_message_id.author_id, self.env.ref("base.partner_root"))
+        self.assertEqual(self._side(second.mail_message_id), "customer")
+
+    def test_bot_and_operator_replies(self):
+        conversation = self._inbound().conversation_id
+        bot = self._reply(conversation, "Soy el bot", sender_type="bot")
+        operator = self._reply(conversation, "Soy Maria")
+        note = self._reply(conversation, "nota", is_internal=True)
+        self.assertEqual(self._side(bot.mail_message_id), "bot")
+        self.assertEqual(self._side(operator.mail_message_id), "staff")
+        self.assertEqual(self._side(note.mail_message_id), "staff")
+
+    def test_live_message_carries_its_side(self):
+        """The bus sends a new message while it is posted, before the conversation's record links to it."""
+        sent = []
+        bus = type(self.env["bus.bus"])
+        original = bus._sendone
+
+        def record(this, target, notification_type, message):
+            sent.append((notification_type, message))
+            return original(this, target, notification_type, message)
+
+        with patch.object(bus, "_sendone", record):
+            msg = self._inbound(text="en vivo")
+        sides = [row.get("omniSide") for kind, payload in sent if kind == "discuss.channel/new_message"
+                 for row in (payload.get("data") or payload).get("mail.message", [])
+                 if row.get("id") == msg.mail_message_id.id]
+        self.assertTrue(sides)
+        self.assertEqual(set(sides), {"customer"})
+
+    def test_message_outside_inbox_has_no_side(self):
+        partner = self.env["res.partner"].create({"name": "Somebody"})
+        message = partner.message_post(body="hello")
+        self.assertIsNone(self._side(message))
+
+    # ---- the start of the last message ----
+
+    def test_preview_follows_the_last_message(self):
+        msg = self._inbound(text="<b>Hola</b>, ¿cuánto cuesta?")
+        conversation = msg.conversation_id
+        self.assertEqual(conversation.last_message_preview, "Hola, ¿cuánto cuesta?")
+        self._reply(conversation, "<p>Es gratis</p>")
+        self.assertEqual(conversation.last_message_preview, "Es gratis")
+
+    def test_note_does_not_change_the_preview(self):
+        conversation = self._inbound(text="Hola").conversation_id
+        self._reply(conversation, "nota interna", is_internal=True)
+        self.assertEqual(conversation.last_message_preview, "Hola")
+
+    def test_message_without_text_is_named_by_its_kind(self):
+        conversation = self._inbound(text="", mtype="image").conversation_id
+        self.assertEqual(conversation.last_message_preview, "Photo")
+        self.service.create_inbound(conversation, {"type": "voice", "text": "", "external_message_id": "v-1"})
+        self.assertEqual(conversation.last_message_preview, "Voice message")
+
+    def test_long_text_is_cut(self):
+        conversation = self._inbound(text="palabra " * 60).conversation_id
+        self.assertLessEqual(len(conversation.last_message_preview), 120)
+        self.assertTrue(conversation.last_message_preview.startswith("palabra palabra"))
+
+    def test_email_shows_the_subject(self):
+        """A channel that carries a subject (email) shows it rather than the start of a letter."""
+        conversation = self._inbound(text="Texto largo del correo").conversation_id
+        conversation.subject = "Pedido 42"
+        self.assertEqual(conversation.last_message_preview, "Pedido 42")
+        self.service.create_inbound(conversation, {"type": "text", "text": "Re: hola", "external_message_id": "e-1"})
+        self.assertEqual(conversation.last_message_preview, "Pedido 42")
+
+    def test_scheduled_reply_changes_the_preview_when_it_leaves(self):
+        conversation = self._inbound(text="Hola").conversation_id
+        later = fields.Datetime.now() + timedelta(hours=1)
+        scheduled = self._reply(conversation, "Mañana", scheduled_at=later)
+        self.assertEqual(conversation.last_message_preview, "Hola")
+        with self._with_connector(self._fake_connector()):
+            self.service.release_scheduled(scheduled)
+        self.assertEqual(conversation.last_message_preview, "Mañana")
+
+    def test_preview_filled_for_old_conversations(self):
+        conversation = self._inbound(text="Antigua").conversation_id
+        conversation.last_message_preview = False
+        self.env["omnichannel.conversation"]._omni_fill_previews()
+        self.assertEqual(conversation.last_message_preview, "Antigua")
