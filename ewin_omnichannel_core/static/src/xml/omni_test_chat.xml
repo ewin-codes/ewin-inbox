@@ -38,16 +38,18 @@
                     </button>
                 </div>
             </div>
-            <div class="o_omni_test_chat_feed flex-grow-1 border rounded p-2" t-ref="feed">
-                <div t-if="!state.messages.length" class="text-muted text-center py-4">
+            <div class="o_omni_test_chat_feed flex-grow-1 rounded p-3 d-flex flex-column" t-ref="feed">
+                <div t-if="!state.messages.length" class="o_omni_test_chat_hint align-self-center">
                     Write as a customer: the message goes the Inbox way, the answer appears here.
                 </div>
                 <t t-foreach="state.messages" t-as="message" t-key="message.id">
-                    <div t-attf-class="o_omni_test_chat_msg mb-2 {{ message.author === 'customer' ? 'o_mine' : '' }}">
-                        <div class="small text-muted" t-esc="authorLabel(message.author)"/>
-                        <div class="o_omni_test_chat_body" t-esc="message.body"/>
+                    <div t-if="showAuthor(message_index)" class="o_omni_test_chat_who" t-esc="authorLabel(message.author)"/>
+                    <div class="o_omni_test_chat_msg" t-att-data-author="message.author"
+                         t-attf-class="o_omni_test_chat_{{ side(message) }} o_omni_test_chat_{{ message.author }}">
+                        <span class="o_omni_test_chat_body" t-esc="message.body"/>
+                        <span class="o_omni_test_chat_time" t-esc="clock(message)"/>
                         <t t-foreach="message.notes" t-as="note" t-key="note_index">
-                            <div class="small text-muted fst-italic" t-esc="note"/>
+                            <div class="o_omni_test_chat_note" t-esc="note"/>
                         </t>
                     </div>
                 </t>

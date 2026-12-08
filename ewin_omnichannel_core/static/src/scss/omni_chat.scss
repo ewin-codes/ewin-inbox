@@ -1,0 +1,117 @@
+// A conversation's chat in the Inbox as a messenger: the customer on the left
+// in white, the bot on the right in the brand colour, the company's people on
+// the right in a light bubble, the time inside the bubble, no avatars. The
+// side comes from omni_message_patch.js; the ground is in omni_messages.scss.
+// Scoped to the Inbox's thread panel: Discuss and the chat windows keep theirs.
+$omni-chat-brand: #714B67;
+
+.o_omni_thread_panel {
+    .o-mail-Thread {
+        background: transparent !important;
+    }
+
+    .o_omni_msg {
+        background: transparent !important;
+
+        .o-mail-Message-sidebar {
+            display: none !important;
+        }
+
+        .o-mail-Message-header {
+            margin: 0.5rem 0.25rem 0.125rem !important;
+
+            .o-mail-Message-date {
+                display: none;
+            }
+
+            .o-mail-Message-author {
+                color: #4b5563;
+                font-size: 0.75rem;
+            }
+        }
+
+        .o-mail-Message-content {
+            max-width: 80%;
+        }
+
+        .o-mail-Message-body {
+            padding: 0.4375rem 0.6875rem 0.375rem !important;
+            border-radius: 1rem !important;
+            background: #fff;
+            color: #1f2328;
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+            overflow-wrap: anywhere;
+            display: flow-root; // holds the floated time inside the bubble
+        }
+
+        // the last paragraph's margin would push the time a line down
+        .o-mail-Message-richBody > :last-child {
+            margin-bottom: 0;
+        }
+
+        .o-mail-Message-richBody {
+            display: inline;
+        }
+
+        .o-mail-Message-bubble {
+            display: none;
+        }
+    }
+
+    // the customer: the name is the conversation's own, no need to repeat it
+    .o_omni_side_customer {
+        .o-mail-Message-header {
+            display: none !important;
+        }
+
+        .o-mail-Message-body {
+            border-bottom-left-radius: 0.25rem !important;
+        }
+    }
+
+    .o_omni_side_bot,
+    .o_omni_side_staff {
+        .o-mail-Message-header {
+            justify-content: flex-end;
+        }
+
+        .o-mail-Message-body {
+            border-bottom-right-radius: 0.25rem !important;
+        }
+    }
+
+    .o_omni_side_bot .o-mail-Message-body {
+        background: $omni-chat-brand;
+        color: #fff;
+
+        a {
+            color: #fff;
+            text-decoration: underline;
+        }
+    }
+
+    .o_omni_side_staff .o-mail-Message-body {
+        background: #f6eff4;
+        box-shadow: 0 0 0 1px #e6d7e2;
+    }
+
+    // an internal note stays amber: it never reaches the customer
+    .o_omni_msg:has(.o_omni_internal_marker) .o-mail-Message-body {
+        background: #fff3cd;
+        box-shadow: 0 0 0 1px #f0d58a;
+        color: #5c4400;
+    }
+
+    .o_omni_msg_time {
+        float: right;
+        margin: 0.375rem 0 -0.125rem 0.625rem;
+        font-size: 0.6875rem;
+        line-height: 1.2;
+        color: #6b7280;
+        white-space: nowrap;
+    }
+
+    .o_omni_side_bot .o_omni_msg_time {
+        color: rgba(255, 255, 255, 0.75);
+    }
+}
