@@ -64,6 +64,7 @@ class MessageService(models.AbstractModel):
             "last_message_at": now,
             "last_customer_message_at": now,
             "state": self._state_after_customer_message(conversation),
+            **conversation._omni_preview_vals(message),
         }
         if not conversation.first_customer_message_at:
             conv_vals["first_customer_message_at"] = now
@@ -142,7 +143,11 @@ class MessageService(models.AbstractModel):
             body = INTERNAL_BADGE + body
         # omni_mirror flags this as our own mirror so the discuss.channel
         # override does not treat it as an operator reply to forward.
-        mail_message = channel.with_context(omni_mirror=True).message_post(
+        # The bus sends the new message to the thread while it is being posted,
+        # before ``mail_message_id`` links it here: the side it is drawn on
+        # travels in the context for that moment (see mail.message).
+        side = message._omni_side()
+        mail_message = channel.with_context(omni_mirror=True, omni_mirror_side=side).message_post(
             body=body,
             author_id=author.id,
             message_type="comment",
@@ -174,7 +179,7 @@ class MessageService(models.AbstractModel):
         minute ago" means one did.
         """
         now = fields.Datetime.now()
-        conv_vals = {"last_message_at": now}
+        conv_vals = {"last_message_at": now, **conversation._omni_preview_vals(message)}
         if operator:
             conv_vals["last_operator_message_at"] = now
         if operator and not is_internal \
@@ -394,6 +399,7 @@ class MessageService(models.AbstractModel):
         conv_vals = {
             "last_message_at": now,
             "last_operator_message_at": now,
+            **conversation._omni_preview_vals(message),
         }
         if not conversation.first_operator_message_at:
             conv_vals["first_operator_message_at"] = now
