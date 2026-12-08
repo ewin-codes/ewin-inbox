@@ -5,6 +5,14 @@ from markupsafe import Markup, escape
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import file_open, plaintext2html
+from odoo.tools.mail import html_to_inner_content
+
+PREVIEW_SIZE = 120
+# what a card says for a message that has no text of its own
+PREVIEW_KINDS = {
+    "image": "Photo", "video": "Video", "voice": "Voice message", "audio": "Audio",
+    "document": "File", "sticker": "Sticker", "location": "Location", "contact": "Contact",
+}
 
 # Channel code -> (fontawesome class, brand colour) for the list icon.
 CHANNEL_ICONS = {
@@ -93,6 +101,10 @@ class OmnichannelConversation(models.Model):
     priority = fields.Selection(
         [("0", "Normal"), ("1", "High"), ("2", "Urgent")], default="0")
     last_message_at = fields.Datetime(index=True)
+    # The start of the last message the customer and the company exchanged,
+    # plain text, for the conversation's card in the list. An internal note is
+    # not part of that exchange and leaves it alone.
+    last_message_preview = fields.Char(readonly=True)
     last_customer_message_at = fields.Datetime()
     last_operator_message_at = fields.Datetime()
     first_customer_message_at = fields.Datetime(readonly=True, index=True)
@@ -254,6 +266,10 @@ class OmnichannelConversation(models.Model):
         never needs to know which field changed or which models a bridge
         module added — only that the set of targets moved.
         """
+        if vals.get("subject") and "last_message_preview" not in vals:
+            # a channel that carries a subject (email) is recognised by it in
+            # the list, not by the start of a letter full of quotes
+            vals = dict(vals, last_message_preview=vals["subject"][:PREVIEW_SIZE])
         if not any(field in vals for field in self._history_link_fields()):
             return super().write(vals)
         before = {conv.id: conv._history_target_map() for conv in self}
@@ -631,6 +647,34 @@ class OmnichannelConversation(models.Model):
     def _compute_omni_is_test(self):
         for conv in self:
             conv.omni_is_test = conv.account_id.channel_code == "test_chat"
+
+    @api.model
+    def _omni_preview_text(self, message):
+        """The start of ``message`` as one line of plain text."""
+        text = " ".join(html_to_inner_content(message.body or "").split()) if message.body else ""
+        if not text:
+            text = PREVIEW_KINDS.get(message.message_type) or ("File" if message.attachment_ids else "")
+        if len(text) > PREVIEW_SIZE:
+            text = text[:PREVIEW_SIZE - 1].rstrip() + "…"
+        return text
+
+    def _omni_preview_vals(self, message):
+        """What the conversation's card shows after ``message``; nothing for an internal note."""
+        self.ensure_one()
+        if message.is_internal:
+            return {}
+        return {"last_message_preview": self.subject[:PREVIEW_SIZE] if self.subject
+                else self._omni_preview_text(message)}
+
+    @api.model
+    def _omni_fill_previews(self):
+        """Fill the card text of the conversations that have none yet (they predate it)."""
+        Message = self.env["omnichannel.message"]
+        for conversation in self.search([("last_message_preview", "=", False)]):
+            last = Message.search([("conversation_id", "=", conversation.id), ("is_internal", "=", False),
+                                   ("state", "not in", ("scheduled", "cancelled"))], order="id desc", limit=1)
+            if last:
+                conversation.write(conversation._omni_preview_vals(last))
 
     def _notify_omni_event(self, event_name, payload=None):
         """Push a lightweight realtime signal so the Inbox thread and list

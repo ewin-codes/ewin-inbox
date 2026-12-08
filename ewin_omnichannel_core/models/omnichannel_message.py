@@ -107,6 +107,14 @@ class OmnichannelMessage(models.Model):
             ON omnichannel_message (account_id, external_message_id)
         """)
 
+    def _omni_side(self):
+        """Where the conversation's thread draws this message: the customer's,
+        the bot's or the company's side."""
+        self.ensure_one()
+        if self.direction == "inbound":
+            return "customer"
+        return "bot" if self.sender_type == "bot" else "staff"
+
     @api.depends("attachment_ids", "attachment_ids.mimetype", "attachment_ids.name")
     def _compute_attachment_preview(self):
         for message in self:
