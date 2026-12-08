@@ -4,9 +4,14 @@
         <field name="name">omnichannel.conversation.list</field>
         <field name="model">omnichannel.conversation</field>
         <field name="arch" type="xml">
-            <list decoration-bf="unread_count &gt; 0" js_class="omni_conversation_list">
+            <list decoration-bf="unread_count &gt; 0" js_class="omni_split_list">
                 <field name="unread_count" column_invisible="1"/>
                 <field name="partner_id" column_invisible="1"/>
+                <!-- Read by the cards (omni_split_list), not shown as columns. -->
+                <field name="customer_name" column_invisible="1"/>
+                <field name="customer_has_avatar" column_invisible="1"/>
+                <field name="channel_icon" column_invisible="1"/>
+                <field name="last_message_preview" column_invisible="1"/>
                 <field name="customer_label" widget="html" string="Customer"/>
                 <field name="scheduled_badge" widget="html" string="⏰ Scheduled"
                        optional="show"/>
@@ -27,7 +32,7 @@
         <field name="name">omnichannel.conversation.form</field>
         <field name="model">omnichannel.conversation</field>
         <field name="arch" type="xml">
-            <form class="o_omni_conversation_form">
+            <form class="o_omni_conversation_form" js_class="omni_conversation_form">
                 <header>
                     <button name="action_take" string="Take" type="object"
                             class="btn-primary" invisible="operator_id == uid"/>
@@ -51,11 +56,16 @@
                              align on their own text baseline, which is what put
                              the customer's name a few pixels under the channel
                              icon. -->
-                        <summary class="o_omni_info_summary">
-                            <field name="channel_icon" widget="html"/>
-                            <field name="partner_id" nolabel="1" readonly="1"
-                                   class="fw-bold"
-                                   options="{'no_open': True}"/>
+                        <!-- Doubles as the conversation's header: who, and the
+                             channel as a chip (logo and name). -->
+                        <summary class="o_omni_info_summary o_omni_chat_head">
+                            <field name="customer_name" nolabel="1" readonly="1"
+                                   class="fw-bold o_omni_chat_head_name"/>
+                            <span class="o_omni_chip">
+                                <field name="channel_icon" widget="html"/>
+                                <field name="channel_id" nolabel="1" readonly="1"
+                                       options="{'no_open': True}"/>
+                            </span>
                             <!-- The channel address sits in the summary, not in
                                  the group below: the <details> is closed by
                                  default, and "who is this, exactly" is the one
@@ -177,9 +187,34 @@
                         <field name="composer_quote" invisible="1"/>
                         <field name="composer_quote_edited" invisible="1"/>
                         <field name="composer_quote_body" invisible="1"/>
-                        <field name="composer_body" nolabel="1"
-                               widget="omni_composer"
-                               placeholder="Type a reply to the customer..."/>
+                        <!-- The reply and the button that sends it on one row,
+                             as in a messenger: a round Send, or the word for
+                             what it does instead (Schedule, Reschedule). -->
+                        <div class="o_omni_compose_row">
+                            <field name="composer_body" nolabel="1"
+                                   widget="omni_composer"
+                                   placeholder="Type a reply to the customer..."/>
+                            <button name="action_send_reply" type="object"
+                                    class="btn-primary o_omni_send" title="Send"
+                                    aria-label="Send"
+                                    invisible="composer_scheduled_at or composer_editing_message_id">
+                                <span class="o_omni_send_icon"/>
+                            </button>
+                            <button name="action_schedule_reply" type="object"
+                                    string="Schedule" class="btn-primary o_omni_send_word"
+                                    invisible="not composer_scheduled_at or composer_editing_message_id"/>
+                            <!-- Editing: the primary button applies the edit,
+                                 and Send is not offered at all. The reply
+                                 already exists, so "send it now" belongs on the
+                                 reply itself, in the pane above. Shown even with
+                                 no time picked, so the way out of edit mode
+                                 never disappears: the action then asks for a
+                                 time. -->
+                            <button name="action_schedule_reply"
+                                    type="object" string="Reschedule"
+                                    class="btn-primary o_omni_send_word"
+                                    invisible="not composer_editing_message_id"/>
+                        </div>
                         <!-- o_omni_vrow, not d-flex align-items-center: this row
                              mixes a datetime field widget with buttons and the
                              attachment widget, and baseline alignment puts the
@@ -188,36 +223,8 @@
                              own bottom margin, in one place. -->
                         <div class="o_omni_vrow justify-content-between">
                             <div class="o_omni_vrow">
-                                <!-- One primary button, three meanings. Picking
-                                     a moment changes what it does rather than
-                                     adding a second button beside it: there is
-                                     only ever one thing to do with what is in
-                                     the composer, and offering two invites the
-                                     wrong one. -->
-                                <button name="action_send_reply" type="object"
-                                        string="Send" class="btn-primary"
-                                        invisible="composer_scheduled_at or composer_editing_message_id"/>
-                                <button name="action_schedule_reply" type="object"
-                                        string="Schedule" class="btn-primary"
-                                        invisible="not composer_scheduled_at or composer_editing_message_id"/>
-                                <!-- Editing: the primary button applies the
-                                     edit, and Send is not offered at all. The
-                                     reply already exists, so "send it now"
-                                     belongs on the reply itself, in the pane
-                                     above; offering it here as well would put
-                                     two buttons a keystroke apart, one of
-                                     which delivers hours early. Shown even
-                                     with no time picked, so the way out of
-                                     edit mode never disappears — the action
-                                     then asks for a time. -->
-                                <button name="action_schedule_reply"
-                                        type="object" string="Reschedule"
-                                        class="btn-primary"
-                                        invisible="not composer_editing_message_id"/>
-                                <!-- Send later belongs next to Send — it is the
-                                     other way to send this reply, not a
-                                     composer accessory. One clear gap apart so
-                                     neither is clicked for the other. -->
+                                <!-- Send later: picking a moment turns Send
+                                     into Schedule beside the reply. -->
                                 <span class="o_omni_later o_omni_vrow">
                                     <i class="oi text-muted" data-icon="schedule"
                                        title="Send later"/>

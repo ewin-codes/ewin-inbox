@@ -135,3 +135,22 @@ class TestChatSplit(OmnichannelCase):
         conversation.last_message_preview = False
         self.env["omnichannel.conversation"]._omni_fill_previews()
         self.assertEqual(conversation.last_message_preview, "Antigua")
+
+    # ---- the name on the card ----
+
+    def test_card_name_is_the_contact_or_the_address(self):
+        conversation = self._inbound(name="Ana Garcia").conversation_id
+        self.assertEqual(conversation.customer_name, conversation.partner_id.display_name)
+        conversation.partner_id = False
+        self.assertEqual(conversation.customer_name, conversation.identity_id.display_name)
+        self.assertNotIn("<", conversation.customer_name)
+
+    def test_card_knows_whether_the_contact_has_a_picture(self):
+        """Without a picture of their own the card shows initials, not Odoo's grey silhouette."""
+        conversation = self._inbound().conversation_id
+        self.assertFalse(conversation.customer_has_avatar)
+        # 1x1 PNG
+        conversation.partner_id.image_1920 = (
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
+        conversation.invalidate_recordset(["customer_has_avatar"])
+        self.assertTrue(conversation.customer_has_avatar)
