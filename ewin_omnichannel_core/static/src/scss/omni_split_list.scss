@@ -1,0 +1,288 @@
+// Conversations in two panels: the cards on the left, the open conversation on the right; each scrolls by itself.
+$omni-brand: #714B67;
+
+.o_omni_split_view > .o_content {
+    overflow: hidden;
+}
+
+.o_omni_split {
+    display: flex;
+    height: 100%;
+
+    .o_omni_split_list {
+        flex: 0 0 42%;
+        min-width: 0;
+        overflow: auto;
+    }
+
+    &.o_omni_split_closed .o_omni_split_list {
+        flex: 1 1 auto;
+    }
+
+    // a messenger's chat list
+    .o_omni_split_list.o_omni_split_list_cards {
+        flex: 0 0 30%;
+        min-width: 280px;
+        max-width: 400px;
+        overflow-x: hidden;
+        border-right: 1px solid $border-color;
+        padding: 6px;
+    }
+
+    .o_omni_split_panel {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background-color: $o-view-background-color;
+    }
+
+    .o_data_row {
+        cursor: pointer;
+    }
+
+    .o_data_row.o_omni_split_selected > td {
+        background-color: rgba($omni-brand, 0.1);
+    }
+
+    // nothing open: a quiet note in the middle of the panel
+    .o_omni_split_placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        flex: 1 1 auto;
+        text-align: center;
+        color: $text-muted;
+
+        svg {
+            margin-bottom: 0.5rem;
+            opacity: 0.6;
+        }
+    }
+
+    .o_omni_split_placeholder_title {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: $body-color;
+    }
+}
+
+// ---- the card ----
+
+.o_omni_split_card {
+    border-radius: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: rgba($omni-brand, 0.05);
+    }
+
+    &.o_omni_split_selected {
+        background-color: rgba($omni-brand, 0.12);
+    }
+}
+
+.o_omni_card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.o_omni_card_avatar {
+    position: relative;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+
+    > img,
+    .o_omni_card_initials {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+    }
+
+    > img {
+        object-fit: cover;
+    }
+
+    .o_omni_card_initials {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #2b2b2b;
+        color: #fff;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 0.02em;
+    }
+}
+
+// the channel's logo in the corner of the avatar, on a white ring
+.o_omni_card_channel {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 2px #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    img {
+        width: 18px !important;
+        height: 18px !important;
+        border-radius: 50% !important;
+    }
+
+    i {
+        font-size: 13px !important;
+    }
+}
+
+.o_omni_card_main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.o_omni_card_row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.o_omni_card_name,
+.o_omni_card_preview {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.o_omni_card_name {
+    font-weight: 600;
+    color: $body-color;
+}
+
+.o_omni_card_time {
+    flex: 0 0 auto;
+    font-size: 12px;
+    color: $text-muted;
+}
+
+.o_omni_card_preview {
+    font-size: 13px;
+    color: $text-muted;
+}
+
+.o_omni_card_scheduled {
+    color: #b7791f;
+    margin-right: 4px;
+
+    svg {
+        vertical-align: -1px;
+    }
+}
+
+.o_omni_card_unread {
+    flex: 0 0 auto;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: #e5484d;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+}
+
+// an unread conversation reads bold, as in the table
+.o_omni_card_is_unread {
+    .o_omni_card_preview {
+        font-weight: 600;
+        color: $body-color;
+    }
+
+    .o_omni_card_time {
+        color: #e5484d;
+    }
+}
+
+// ---- the open conversation in the panel ----
+
+.o_omni_split_panel_inner {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+
+    > .o_view_controller {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    > .o_view_controller > .o_content {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    // the panel is already a sheet: no paper margins around the form
+    .o_form_sheet_bg {
+        padding: 0;
+        background: none;
+        border: 0;
+    }
+
+    .o_form_sheet.o_omni_chat_sheet {
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+        padding: 10px 16px 12px;
+    }
+
+    .o_form_statusbar {
+        padding: 6px 16px;
+    }
+}
+
+.o_omni_split_back {
+    align-self: flex-start;
+    padding: 6px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+// small screens: the list, or the open conversation with a way back
+@include media-breakpoint-down(md) {
+    .o_omni_split {
+        .o_omni_split_list,
+        .o_omni_split_list.o_omni_split_list_cards {
+            flex: 1 1 auto;
+            max-width: none;
+            border-right: 0;
+        }
+
+        &.o_omni_split_detail .o_omni_split_list {
+            display: none;
+        }
+    }
+}

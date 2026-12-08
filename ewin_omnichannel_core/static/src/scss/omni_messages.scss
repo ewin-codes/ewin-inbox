@@ -219,8 +219,8 @@
     // by widget so it lands on the textarea alone: the attachment field and
     // the send-later picker are fields too, and they live inside the button
     // row this margin is meant to keep clear of.
-    > .o_field_omni_composer {
-        margin-bottom: 12px;
+    > .o_omni_compose_row {
+        margin-bottom: 8px;
     }
 
     // Not sticky: the sheet no longer scrolls, so the composer is already at
@@ -240,7 +240,6 @@
 // "Send later" sits beside Send, one clear gap away (the row's own 6px would
 // read as one control group and invite a misclick).
 .o_omni_later {
-    margin-left: 18px;
     gap: 4px; // the clock, the time and its cross are one control, not three
 
     // An input with no width of its own is sized by its `size` attribute — 20
@@ -583,4 +582,89 @@
     i.fa {
         font-size: 15px;
     }
+}
+
+// The reply box and its send button, one row as in a messenger: a rounded box
+// and a round brand button with Lucide's send arrow (an Odoo button cannot
+// hold an <svg>, so the icon is the same path as a mask).
+.o_omni_compose_row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+
+    > .o_field_omni_composer {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .o_omni_composer_box {
+        border-radius: 20px;
+        padding: 6px 14px;
+    }
+
+    .o_omni_send {
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #714B67;
+        border-color: #714B67;
+
+        &:hover,
+        &:focus {
+            background-color: #5f3e56;
+            border-color: #5f3e56;
+        }
+    }
+
+    .o_omni_send_word {
+        flex: 0 0 auto;
+        height: 40px;
+        border-radius: 20px;
+        padding: 0 16px;
+    }
+}
+
+.o_omni_send_icon {
+    width: 18px;
+    height: 18px;
+    background-color: #fff;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'/%3E%3Cpath d='m21.854 2.147-10.94 10.939'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'/%3E%3Cpath d='m21.854 2.147-10.94 10.939'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+// The header of the conversation: the customer's name and a chip with the
+// channel's logo and name.
+.o_omni_chat_head .o_omni_chat_head_name {
+    font-size: 15px;
+}
+
+.o_omni_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 10px 2px 6px;
+    border-radius: 999px;
+    background: #e3efe8;
+    color: #1f5e40;
+    font-size: 12px;
+    font-weight: 600;
+
+    .o_field_widget,
+    .o_field_widget span {
+        display: inline-flex;
+        align-items: center;
+        line-height: 1.2;
+    }
+}
+
+// Odoo's chat bubbles stand in the bottom right corner of the screen, which is
+// where the send button and the attachments are: while there are bubbles, the
+// composer keeps that corner free.
+body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .o_omni_composer {
+    padding-right: 72px;
 }

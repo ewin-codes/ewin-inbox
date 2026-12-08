@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Lucide icons (lucide.dev): panel-right-close, panel-right-open, arrow-left, mouse-pointer-click, clock -->
+    <t t-name="ewin_omnichannel_core.IconPanelClose">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/>
+        </svg>
+    </t>
+    <t t-name="ewin_omnichannel_core.IconPanelOpen">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m10 15-3-3 3-3"/>
+        </svg>
+    </t>
+    <t t-name="ewin_omnichannel_core.IconArrowLeft">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+        </svg>
+    </t>
+    <t t-name="ewin_omnichannel_core.IconPointerClick">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/>
+            <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/>
+        </svg>
+    </t>
+    <t t-name="ewin_omnichannel_core.IconClock">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+        </svg>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.SplitListView" t-inherit="web.ListView" t-inherit-mode="primary">
+        <xpath expr="//t[@t-set-slot='layout-buttons']" position="inside">
+            <button type="button" class="btn btn-secondary o_omni_split_toggle" t-on-click="togglePanel"
+                    t-att-title="split.open ? 'Show as a table' : 'Show the conversation beside the list'">
+                <t t-if="split.open" t-call="ewin_omnichannel_core.IconPanelClose"/>
+                <t t-else="" t-call="ewin_omnichannel_core.IconPanelOpen"/>
+            </button>
+        </xpath>
+        <xpath expr="//t[@t-component='props.Renderer']" position="replace">
+            <div class="o_omni_split" t-ref="split"
+                 t-att-class="{'o_omni_split_closed': !showPanel, 'o_omni_split_detail': env.isSmall and split.resId and showPanel}">
+                <div class="o_omni_split_list" t-att-class="{'o_omni_split_list_cards': showCards}">
+                    <OmniSplitCards t-if="showCards" list="model.root" split="split" onOpen.bind="openRecord"/>
+                    <t t-else="" t-component="props.Renderer"
+                        list="model.root"
+                        activeActions="activeActions"
+                        archInfo="archInfo"
+                        allowSelectors="props.allowSelectors"
+                        editable="editable"
+                        onOpenFormView="onOpenFormView"
+                        hasOpenFormViewButton="hasOpenFormViewButton"
+                        openRecord.bind="openRecord"
+                        noContentHelp="props.info.noContentHelp"
+                        onAdd.bind="createRecord"
+                        optionalActiveFields="optionalActiveFields"
+                    />
+                </div>
+                <div t-if="showPanel" class="o_omni_split_panel" t-att-data-res-id="split.resId or ''">
+                    <div t-if="!split.resId" class="o_omni_split_placeholder">
+                        <t t-call="ewin_omnichannel_core.IconPointerClick"/>
+                        <div class="o_omni_split_placeholder_title">Select a conversation</div>
+                        <div>It opens here.</div>
+                    </div>
+                    <OmniSplitPanel t-else="" resModel="props.resModel" resId="split.resId" context="props.context"
+                                    recorder="recorder" reloadList.bind="reloadList" isSmall="env.isSmall"
+                                    onBack.bind="onBack"/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.SplitCards">
+        <div class="o_omni_split_cards" role="list">
+            <div t-foreach="props.list.records" t-as="record" t-key="record.id" role="listitem"
+                 class="o_omni_split_card"
+                 t-att-class="{'o_omni_split_selected': record.resId === split.resId, 'o_omni_card_is_unread': record.data.unread_count > 0}"
+                 t-att-data-id="record.id" t-att-data-res-id="record.resId" t-on-click="() => props.onOpen(record)">
+                <OmniConversationCard record="record"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConversationCard">
+        <div class="o_omni_card">
+            <div class="o_omni_card_avatar">
+                <img t-if="avatarUrl" t-att-src="avatarUrl" alt=""/>
+                <span t-else="" class="o_omni_card_initials" t-esc="initials"/>
+                <span class="o_omni_card_channel" t-out="data.channel_icon"/>
+            </div>
+            <div class="o_omni_card_main">
+                <div class="o_omni_card_row">
+                    <span class="o_omni_card_name" t-esc="name"/>
+                    <span class="o_omni_card_time" t-esc="time"/>
+                </div>
+                <div class="o_omni_card_row">
+                    <span class="o_omni_card_preview">
+                        <span t-if="hasScheduled" class="o_omni_card_scheduled" title="A reply is waiting to be sent">
+                            <t t-call="ewin_omnichannel_core.IconClock"/>
+                        </span>
+                        <t t-esc="data.last_message_preview or ''"/>
+                    </span>
+                    <span t-if="data.unread_count" class="o_omni_card_unread" t-esc="unread"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.SplitPanel">
+        <div class="o_omni_split_panel_inner">
+            <button t-if="props.isSmall" type="button" class="btn btn-link o_omni_split_back" t-on-click="props.onBack">
+                <t t-call="ewin_omnichannel_core.IconArrowLeft"/> Back
+            </button>
+            <View t-key="props.resId" t-props="viewProps"/>
+        </div>
+    </t>
+</templates>
