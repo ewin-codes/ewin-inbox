@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, useState, onWillStart, onWillUpdateProps, onWillUnmount } from "@odoo/owl";
+import { Component, useState, useSubEnv, onWillStart, onWillUpdateProps, onWillUnmount } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
@@ -18,6 +18,8 @@ export class OmniDiscussThreadField extends Component {
     static props = { ...standardFieldProps };
 
     setup() {
+        // the messages below are drawn as chat bubbles (omni_message_patch.js)
+        useSubEnv({ omniThread: true });
         this.store = useState(useService("mail.store"));
         this.orm = useService("orm");
         this.busService = useService("bus_service");

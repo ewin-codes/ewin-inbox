@@ -1,22 +1,82 @@
+// The test chat looks like the Inbox's own chat (omni_chat.scss): mint ground
+// with the chat pattern, the customer on the left, the bot and the company on
+// the right, the time inside the bubble.
 .o_omni_test_chat {
     min-height: 420px;
 
     .o_omni_test_chat_feed {
         height: 360px;
         overflow-y: auto;
-        background: $o-view-background-color;
+        gap: 0.375rem;
+        background: #e3efe8 url("/ewin_omnichannel_core/static/src/img/chat_pattern.svg") 0 0 / 240px 240px;
+    }
+
+    .o_omni_test_chat_hint {
+        padding: 0.125rem 0.625rem;
+        border-radius: 0.625rem;
+        color: #fff;
+        background: rgba(30, 70, 50, 0.35);
+        font-size: 0.8125rem;
+    }
+
+    .o_omni_test_chat_who {
+        align-self: flex-end;
+        margin: 0.5rem 0.25rem -0.125rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #4b5563;
     }
 
     .o_omni_test_chat_msg {
         max-width: 80%;
+        padding: 0.4375rem 0.6875rem 0.375rem;
+        border-radius: 1rem;
+        background: #fff;
+        color: #1f2328;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+        overflow-wrap: anywhere;
+        display: flow-root;
+    }
 
-        &.o_mine {
-            margin-left: auto;
-            text-align: right;
+    .o_omni_test_chat_left {
+        align-self: flex-start;
+        border-bottom-left-radius: 0.25rem;
+    }
+
+    .o_omni_test_chat_right {
+        align-self: flex-end;
+        border-bottom-right-radius: 0.25rem;
+        background: #f6eff4;
+        box-shadow: 0 0 0 1px #e6d7e2;
+    }
+
+    .o_omni_test_chat_bot {
+        background: #714B67;
+        color: #fff;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+
+        .o_omni_test_chat_time,
+        .o_omni_test_chat_note {
+            color: rgba(255, 255, 255, 0.75);
         }
     }
 
     .o_omni_test_chat_body {
         white-space: pre-wrap;
+    }
+
+    .o_omni_test_chat_time {
+        float: right;
+        margin: 0.375rem 0 -0.125rem 0.625rem;
+        font-size: 0.6875rem;
+        line-height: 1.2;
+        color: #6b7280;
+    }
+
+    .o_omni_test_chat_note {
+        clear: both;
+        font-size: 0.75rem;
+        font-style: italic;
+        color: #6b7280;
     }
 }
