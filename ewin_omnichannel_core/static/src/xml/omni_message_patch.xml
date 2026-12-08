@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- In a conversation's chat in the Inbox the time sits inside the bubble,
+         as in a messenger (see omni_message_patch.js). -->
+    <t t-inherit="mail.Message" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-mail-Message-body')]/t[@t-else='']" position="inside">
+            <span t-if="env.omniThread and !message.is_transient" class="o_omni_msg_time"
+                  t-att-title="message.datetimeShort" t-esc="message.dateSimple"/>
+        </xpath>
+    </t>
+</templates>

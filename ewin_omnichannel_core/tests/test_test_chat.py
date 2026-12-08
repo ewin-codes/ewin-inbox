@@ -1,5 +1,6 @@
 """Test conversations: a manager writes as a customer in the Test chat channel; the conversation stays out of the
 operators' queue and nothing leaves Odoo."""
+from odoo import fields
 from odoo.exceptions import AccessError
 from odoo.tests import new_test_user, tagged
 
@@ -38,6 +39,13 @@ class TestTestChat(OmnichannelCase):
         message = self.env["omnichannel.message.service"].create_outbound(conv, "Hi there", sender_type="bot")
         self.assertEqual(message.state, "sent")
         self.assertEqual(self.Test.omni_test_messages(conv.id)[-1]["author"], "bot")
+
+    def test_messages_carry_their_time(self):
+        """The chat bubbles show when each message was written."""
+        conv = self.start()
+        self.Test.omni_test_send(conv.id, "Hello")
+        row = self.Test.omni_test_messages(conv.id)[-1]
+        self.assertEqual(row["at"], fields.Datetime.to_string(conv.omni_message_ids[-1].create_date))
 
     def test_test_conversation_not_in_queue(self):
         before = self.env["omnichannel.conversation"].with_user(self.manager).omni_menu_counters()

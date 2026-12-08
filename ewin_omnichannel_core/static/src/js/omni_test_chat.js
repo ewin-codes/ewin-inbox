@@ -5,6 +5,8 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
 
+const { DateTime } = luxon;
+
 /**
  * The test chat: the manager writes as a new customer of the Test chat channel and reads the conversation as
  * Inbox sees it. Options above the chat come from the server (bridges add theirs: the EWIN AI agent and version).
@@ -108,6 +110,22 @@ export class OmniTestChat extends Component {
             this.action.doAction({ type: "ir.actions.act_window", res_model: "omnichannel.conversation",
                                    res_id: this.state.conversationId, views: [[false, "form"]] });
         }
+    }
+
+    /** The customer writes on the left, the bot and the company answer on the right, as in the Inbox. */
+    side(message) {
+        return message.author === "customer" ? "left" : "right";
+    }
+
+    /** The author's name over a bubble on the right, only where the author changes. */
+    showAuthor(index) {
+        const message = this.state.messages[index];
+        const before = this.state.messages[index - 1];
+        return this.side(message) === "right" && (!before || before.author !== message.author);
+    }
+
+    clock(message) {
+        return message.at ? DateTime.fromSQL(message.at, { zone: "utc" }).toLocal().toFormat("HH:mm") : "";
     }
 
     authorLabel(author) {

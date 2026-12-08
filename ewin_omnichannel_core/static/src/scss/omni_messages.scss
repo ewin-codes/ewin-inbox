@@ -199,10 +199,9 @@
     flex: 1 1 auto;
     min-height: 180px;
     overflow: hidden; // the inner mail Thread owns its own scroll
-    // A quiet ground behind the bubbles rather than the form's own white, so
-    // the thread reads as a conversation surface and each message keeps its
-    // own edge against it.
-    background: #f3f2f2;
+    // The chat's own ground: mint with a pattern of chat icons, so a chat is
+    // told from a call (lilac, call icons) at a glance. Bubbles: omni_chat.scss.
+    background: #e3efe8 url("/ewin_omnichannel_core/static/src/img/chat_pattern.svg") 0 0 / 240px 240px;
 
     .o-mail-Thread {
         flex: 1 1 auto;

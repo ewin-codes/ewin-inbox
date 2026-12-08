@@ -1,6 +1,6 @@
 import uuid
 
-from odoo import _, api, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError
 
 
@@ -79,7 +79,8 @@ class OmnichannelTest(models.AbstractModel):
         conv = self._omni_check(conversation_id)
         messages = conv.omni_message_ids.filtered(lambda m: not m.is_internal).sorted("id")
         rows = [{"id": m.id, "author": m.sender_type if m.direction == "outbound" else "customer",
-                 "body": m.body_text() or "", "notes": []} for m in messages]
+                 "body": m.body_text() or "", "notes": [],
+                 "at": fields.Datetime.to_string(m.create_date)} for m in messages]
         self._omni_test_notes(conv, rows)
         return rows
 
