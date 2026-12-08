@@ -76,7 +76,9 @@
     </t>
 
     <t t-name="ewin_omnichannel_core.SplitCards">
-        <div class="o_omni_split_cards" role="list">
+        <!-- o_list_renderer: Odoo's list keeps and restores the scroll of the element by that name,
+             and has nothing to read without it (leaving for another menu failed). -->
+        <div class="o_omni_split_cards o_list_renderer" role="list">
             <div t-foreach="props.list.records" t-as="record" t-key="record.id" role="listitem"
                  class="o_omni_split_card"
                  t-att-class="{'o_omni_split_selected': record.resId === split.resId, 'o_omni_card_is_unread': record.data.unread_count > 0}"

@@ -214,6 +214,7 @@ export class OmniComposerField extends Component {
         await record.save();
         await this.orm.call("omnichannel.conversation", method, [[resId]]);
         await record.load();
+        await this.env.omniSplitReload?.();
     }
 }
 
