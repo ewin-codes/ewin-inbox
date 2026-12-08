@@ -24,8 +24,18 @@ $omni-brand: #714B67;
         flex: 0 0 30%;
         min-width: 280px;
         max-width: 400px;
-        overflow-x: hidden;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
         border-right: 1px solid $border-color;
+    }
+
+    // the cards scroll themselves: Odoo keeps this element's scroll as the list's
+    .o_omni_split_cards {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
         padding: 6px;
     }
 

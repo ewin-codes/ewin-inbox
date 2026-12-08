@@ -154,3 +154,10 @@ class TestChatSplit(OmnichannelCase):
             "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
         conversation.invalidate_recordset(["customer_has_avatar"])
         self.assertTrue(conversation.customer_has_avatar)
+
+    def test_messages_are_found_by_their_mirror_quickly(self):
+        """Every Inbox message sent to the browser looks up its record by the mirror: that column is indexed."""
+        self.env.cr.execute(
+            "SELECT 1 FROM pg_indexes WHERE tablename = 'omnichannel_message' AND indexdef ILIKE %s",
+            ["%(mail_message_id)%"])
+        self.assertTrue(self.env.cr.fetchone())

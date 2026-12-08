@@ -156,8 +156,8 @@ export class OmniSplitListController extends OmniConversationListController {
         // another filter or grouping is another list: its first conversation opens
         onWillUpdateProps(async (next) => {
             const key = (props) => JSON.stringify([props.domain, props.groupBy]);
-            if (key(next) !== key(this.props)) {
-                await this.saveDraft();
+            // a draft that could not be saved keeps its conversation open
+            if (key(next) !== key(this.props) && (await this.saveDraft())) {
                 this.split.resId = null;
             }
         });
@@ -233,6 +233,14 @@ export class OmniSplitListController extends OmniConversationListController {
         this.split.open = !this.split.open;
     }
 
+    onPageChangeScroll() {
+        // the pager starts the new page at its top, whichever of cards or table is on screen
+        const el = this.splitRef.el?.querySelector(".o_list_renderer");
+        if (el) {
+            el.scrollTop = 0;
+        }
+    }
+
     async reloadList() {
         await this.model.root.load();
     }
@@ -269,7 +277,7 @@ export class OmniSplitListController extends OmniConversationListController {
 
     async onScroll(ev) {
         const target = ev.target;
-        if (!target.classList?.contains("o_omni_split_list") || this.loadingMore) {
+        if (!target.classList?.contains("o_omni_split_cards") || this.loadingMore) {
             return;
         }
         const root = this.model.root;
