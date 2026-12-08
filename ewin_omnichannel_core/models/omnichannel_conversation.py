@@ -182,10 +182,32 @@ class OmnichannelConversation(models.Model):
             conv.composer_quote = connector.composer_quote(conv)
 
     @api.depends_context("uid")
-    @api.depends("discuss_channel_id.channel_member_ids.message_unread_counter")
+    @api.depends("discuss_channel_id.channel_member_ids.message_unread_counter",
+                 "operator_id", "state", "omni_message_ids")
     def _compute_unread_count(self):
+        """What the current user has not read yet.
+
+        A conversation nobody has taken has nobody in its channel, so nobody's
+        unread counter moves: it counts what the customer wrote, the same
+        messages the Inbox menu badge counts (omni_menu_counters), so the queue
+        and its badge agree. One query for the whole list.
+        """
         partner = self.env.user.partner_id
+        untaken = self.filtered(
+            lambda c: c.id and not c.operator_id and c.state in ACTIVE_STATES
+            and not c.omni_is_test)
+        inbound = {}
+        if untaken:
+            inbound = {
+                conversation.id: count
+                for conversation, count in self.env["omnichannel.message"]._read_group(
+                    [("conversation_id", "in", untaken.ids), ("direction", "=", "inbound")],
+                    ["conversation_id"], ["__count"])
+            }
         for conv in self:
+            if conv in untaken:
+                conv.unread_count = inbound.get(conv.id, 0)
+                continue
             member = conv.discuss_channel_id.channel_member_ids.filtered(
                 lambda m: m.partner_id == partner)[:1]
             conv.unread_count = member.message_unread_counter if member else 0
