@@ -9,7 +9,7 @@ const { DateTime } = luxon;
 
 /**
  * The test chat: the manager writes as a new customer of the Test chat channel and reads the conversation as
- * Inbox sees it. Options above the chat come from the server (bridges add theirs: the EWIN AI agent and version).
+ * Inbox sees it. Options above the chat come from the server (bridges add theirs: a bot agent and version).
  */
 export class OmniTestChat extends Component {
     static template = "ewin_omnichannel_core.OmniTestChat";
