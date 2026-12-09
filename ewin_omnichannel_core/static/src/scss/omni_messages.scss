@@ -501,6 +501,20 @@
         align-items: center;
         line-height: 1.2;
     }
+
+    // the form gives every field a bottom margin, which lifted the name
+    // inside the chip: 3px less room above it than below
+    .o_field_widget {
+        margin: 0;
+    }
+
+    // the font's line box has more room above the letters than below, so a
+    // box centred in the chip still shows the name low; trimming the box to
+    // the capitals and the baseline centres the letters themselves
+    .o_field_many2one span span {
+        display: block;
+        text-box: trim-both cap alphabetic;
+    }
 }
 // The composer at the bottom of the conversation: a card with a frame and a
 // shadow, as in a helpdesk. Tabs on top, the text, the tools and Send below.
