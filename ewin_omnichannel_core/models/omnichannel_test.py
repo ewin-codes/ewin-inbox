@@ -6,7 +6,7 @@ from odoo.exceptions import AccessError
 
 class OmnichannelTest(models.AbstractModel):
     """The test chat window: a manager writes as a new customer and reads the conversation. The window may be
-    opened by someone without Inbox rights (an EWIN AI manager through its bridge), so the methods work as the
+    opened by someone without Inbox rights (a bot manager through its bridge), so the methods work as the
     system and allow only the caller's own test conversations."""
     _name = "omnichannel.test"
     _description = "Inbox test chat"
@@ -59,7 +59,7 @@ class OmnichannelTest(models.AbstractModel):
 
     @api.model
     def _omni_test_started(self, conv, options):
-        """Hook: bridges read their options (the EWIN AI agent and version) into the conversation."""
+        """Hook: bridges read their options (a bot agent and version) into the conversation."""
         return None
 
     @api.model
