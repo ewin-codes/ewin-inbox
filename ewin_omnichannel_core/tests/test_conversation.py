@@ -74,9 +74,8 @@ class TestConversation(OmnichannelCase):
         self.assertIn(
             self.env.user.partner_id, channel.channel_member_ids.partner_id)
 
-    def test_unread_count_follows_discuss_and_mark_read(self):
-        # unread_count derives from the current user's Discuss member seen state:
-        # a mirrored inbound raises it, _mark_read clears it.
+    def test_unread_count_follows_reading(self):
+        # a mirrored inbound raises unread_count, opening the conversation clears it
         operator = self.env["res.users"].create({
             "name": "Op2", "login": "op2_unread",
             "group_ids": [(4, self.env.ref(
@@ -90,7 +89,7 @@ class TestConversation(OmnichannelCase):
                    "external_message_id": "u1"})
         conv_op.invalidate_recordset(["unread_count"])
         self.assertGreater(conv_op.unread_count, 0)
-        conv_op._mark_read()
+        conv_op.action_seen(conv.ids)
         conv_op.invalidate_recordset(["unread_count"])
         self.assertEqual(conv_op.unread_count, 0)
 
