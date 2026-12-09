@@ -161,3 +161,19 @@ class TestChatSplit(OmnichannelCase):
             "SELECT 1 FROM pg_indexes WHERE tablename = 'omnichannel_message' AND indexdef ILIKE %s",
             ["%(mail_message_id)%"])
         self.assertTrue(self.env.cr.fetchone())
+
+    # ---- a mirror channel opens in Inbox, not as an Odoo chat window ----
+
+    def test_mirror_channel_tells_the_client_its_conversation(self):
+        conv = self._inbound().conversation_id
+        channel = conv.discuss_channel_id
+        self.assertTrue(channel)
+        rows = Store(channel).get_result().get("discuss.channel", [])
+        row = next(r for r in rows if r["id"] == channel.id)
+        self.assertEqual(row.get("omniConversationId"), conv.id)
+
+    def test_ordinary_channel_has_no_conversation(self):
+        channel = self.env["discuss.channel"].create({"name": "Team", "channel_type": "channel"})
+        rows = Store(channel).get_result().get("discuss.channel", [])
+        row = next(r for r in rows if r["id"] == channel.id)
+        self.assertFalse(row.get("omniConversationId"))
