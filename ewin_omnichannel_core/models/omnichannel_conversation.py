@@ -708,11 +708,14 @@ class OmnichannelConversation(models.Model):
         """The reply did not reach the customer: nobody may wait for an answer to it.
 
         A waiting conversation goes back to its operator's open work, or to the
-        queue anyone free picks from when nobody has it.
+        queue anyone free picks from when nobody has it. It may have been set
+        waiting by hand meanwhile: a reply that never arrived outweighs that.
         """
-        for conv in self.filtered(lambda conv: conv.state == "pending"):
+        waiting = self.filtered(lambda conv: conv.state == "pending")
+        for conv in waiting:
             conv.state = "open" if conv.operator_id else "new"
-        self._notify_menu_counters()
+        if waiting:
+            waiting._notify_menu_counters()
 
     def action_close(self):
         """Close the conversations — asking why first when the setting
@@ -924,7 +927,8 @@ class OmnichannelConversation(models.Model):
         return self.composer_quote_body or ""
 
     def _post_composer(self, scheduled_at=None):
-        """Post the composed reply, clearing the composer after.
+        """Post the composed reply, clearing the composer after; returns the
+        message it wrote or edited (none when the composer was empty).
 
         Shared logic for immediate send and scheduling: read the composer,
         validate it has content, call the service, mark read, and reset the
@@ -937,16 +941,17 @@ class OmnichannelConversation(models.Model):
         body = self._composer_html()
         attachments = self.composer_attachment_ids
         if not body and not attachments:
-            return False
+            return self.env["omnichannel.message"]
         # Whoever answers has read what they answer. Marked before the reply
         # leaves: the thread marks the same row on every live message, and a
         # clash after delivery would retry the whole call and send it twice.
         self.env["omnichannel.conversation"].action_seen(self.ids)
         editing = self.composer_editing_message_id
         if editing:
+            message = editing
             self._apply_scheduled_edit(editing, body, attachments, scheduled_at)
         else:
-            self.env["omnichannel.message.service"].create_outbound(
+            message = self.env["omnichannel.message.service"].create_outbound(
                 self, body, is_internal=self.composer_is_internal,
                 attachments=attachments, scheduled_at=scheduled_at,
                 quote=self._composer_quote())
@@ -958,7 +963,7 @@ class OmnichannelConversation(models.Model):
             "composer_quote_edited": False,
             "composer_quote_body": False,
         })
-        return True
+        return message
 
     def _apply_scheduled_edit(self, message, body, attachments, scheduled_at):
         """Write the composer back onto the reply it was loaded from.
@@ -993,6 +998,9 @@ class OmnichannelConversation(models.Model):
         message.write(vals)
         if not scheduled_at:
             message.action_send_now()
+        # rewritten now, it answers what the customer wrote meanwhile
+        if message.state != "failed":
+            self.env["omnichannel.message.service"]._await_customer(self)
 
     def action_edit_scheduled(self, message_id):
         """Load a waiting reply back into the composer for editing.
@@ -1081,7 +1089,9 @@ class OmnichannelConversation(models.Model):
         wizard when the setting wants one, whose action is returned.
         """
         conv = self.with_context(omni_after_reply="open") if after == "open" else self
-        if conv._post_composer() and after == "close":
+        sent = conv._post_composer()
+        # a reply that did not reach the customer keeps the conversation in sight
+        if sent and after == "close" and sent.state != "failed":
             return conv.action_close()
         return True
 

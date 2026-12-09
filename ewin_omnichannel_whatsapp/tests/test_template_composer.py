@@ -73,6 +73,15 @@ class TestTemplateComposer(TransactionCase):
         self.assertEqual(message.body_text(), "Hi Ann, order A-100.")
         self.assertEqual(message.state, "sent")
 
+    def test_a_template_waits_for_the_customer(self):
+        self.conversation.state = "open"
+        with patch("odoo.addons.ewin_omnichannel_whatsapp.services."
+                   "whatsapp_api_client.WhatsAppApiClient.send_template",
+                   return_value={"messages": [{"id": "wamid.T"}]}):
+            self.env["omnichannel.connector.whatsapp"].send_template(
+                self.account, self.conversation, self.template, ["Ann", "A-100"])
+        self.assertEqual(self.conversation.state, "pending")
+
     def test_a_template_send_reaches_the_customer_history(self):
         """A template is how an operator re-opens the 24-hour window, so it is
         still something the customer was told and belongs on their contact like
