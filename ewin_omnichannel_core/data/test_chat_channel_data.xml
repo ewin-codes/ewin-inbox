@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
-    <!-- Test chat: a manager writes as a customer to try the Inbox path (and the bot, with the EWIN AI bridge).
+    <!-- Test chat: a manager writes as a customer to try the Inbox path (and a bot, through its bridge).
          Nothing leaves Odoo; the conversation stays out of the operators' queue. Its connector is part of the
          core, so no connector module and no brand marker. -->
     <record id="channel_test_chat" model="omnichannel.channel">
