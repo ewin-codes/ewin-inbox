@@ -1,0 +1,400 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ewin_omnichannel_messenger
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:11+0000\n"
+"PO-Revision-Date: 2026-12-09 14:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid ""
+"<b>App Secret</b> — open\n"
+"                            <i>App settings → Basic</i>, click <i>Show</i> next\n"
+"                            to <i>App secret</i>, and paste it into\n"
+"                            <b>App Secret</b> below."
+msgstr ""
+"<b>App Secret</b>: Öffnen Sie <i>App settings → Basic</i>, klicken Sie neben"
+" <i>App secret</i> auf <i>Show</i> und fügen Sie es unten in <b>App "
+"Secret</b> ein."
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid ""
+"<b>Page ID &amp; token</b> — open\n"
+"                            <i>Use cases → Engage customers in Messenger →\n"
+"                            Customize → Messenger API settings →\n"
+"                            Generate access tokens</i> and select your Page.\n"
+"                            Optionally copy the <b>Page ID</b> shown under the\n"
+"                            Page name into <b>Page ID</b> below (it is learned\n"
+"                            automatically otherwise); click <i>Generate</i> to\n"
+"                            create the access token and\n"
+"                            paste it into <b>Page Access Token</b> below.\n"
+"                            Then <b>Save</b>."
+msgstr ""
+"<b>Page ID &amp; Token</b>: Öffnen Sie <i>Use cases → Engage customers in "
+"Messenger → Customize → Messenger API settings → Generate access tokens</i> "
+"und wählen Sie Ihre Seite aus. Kopieren Sie optional die unter dem "
+"Seitennamen angezeigte <b>Page ID</b> unten in <b>Page ID</b> (sie wird "
+"sonst automatisch erkannt). Klicken Sie auf <i>Generate</i>, um das Access "
+"Token zu erzeugen (Zugriffstoken), und fügen Sie es unten in <b>Page Access "
+"Token</b> ein. Klicken Sie dann auf <b>Speichern</b>."
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid ""
+"<b>Page subscriptions</b> — in the\n"
+"                            <i>Webhooks subscription</i> for your Page, enable\n"
+"                            exactly these four fields:\n"
+"                            <code>messages</code>,\n"
+"                            <code>messaging_postbacks</code>,\n"
+"                            <code>message_deliveries</code>,\n"
+"                            <code>message_reads</code>."
+msgstr ""
+"<b>Page subscriptions</b>: Aktivieren Sie in den <i>Webhooks "
+"subscription</i> Ihrer Seite genau diese vier Felder: <code>messages</code>,"
+" <code>messaging_postbacks</code>, <code>message_deliveries</code>, "
+"<code>message_reads</code>."
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid ""
+"<b>Setup — connect your Facebook Page (in the Meta\n"
+"                    developer dashboard):</b>"
+msgstr ""
+"<b>Einrichtung: Verbinden Sie Ihre Facebook-Seite (im Meta-"
+"Entwicklerdashboard):</b>"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid ""
+"<b>Webhook</b> — on that same page, paste the\n"
+"                            <b>Webhook Callback URL</b> and <b>Verify Token</b>\n"
+"                            shown below into the <i>Webhooks</i> section, then\n"
+"                            <i>Verify and Save</i>. It fails until steps 1–2 are\n"
+"                            saved here."
+msgstr ""
+"<b>Webhook</b>: Fügen Sie auf derselben Seite die unten angezeigte "
+"<b>Webhook Callback URL</b> und das <b>Verify Token</b> im Abschnitt "
+"<i>Webhooks</i> ein und klicken Sie dann auf <i>Verify and Save</i>. Das "
+"schlägt fehl, bis die Schritte 1 und 2 hier gespeichert sind."
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "App Secret"
+msgstr "App Secret"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Auto-create Contacts"
+msgstr "Kontakte automatisch erstellen"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Check Connection"
+msgstr "Verbindung prüfen"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Click <b>Check Connection</b> (top of the form)."
+msgstr "Klicken Sie oben im Formular auf <b>Verbindung prüfen</b>."
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/models/messenger_connector.py:0
+msgid ""
+"Connected. Messaging is ready. (The Page name is optional and not shown — it"
+" needs the 'pages_read_engagement' permission.)"
+msgstr ""
+"Verbunden. Das Messaging ist bereit. (Der Seitenname ist optional und wird "
+"nicht angezeigt: Er braucht die Berechtigung 'pages_read_engagement'.)"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/models/messenger_connector.py:0
+msgid "Connected: %s"
+msgstr "Verbunden: %s"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Credentials"
+msgstr "Zugangsdaten"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Download Files"
+msgstr "Dateien herunterladen"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Fetch User Profiles"
+msgstr "Benutzerprofile abrufen"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,help:ewin_omnichannel_messenger.field_omnichannel_account__mg_verify_token
+msgid ""
+"Generated automatically. Paste it into Meta → Webhooks as the Verify Token —"
+" you do not invent this value."
+msgstr ""
+"Wird automatisch erzeugt. Fügen Sie es in Meta → Webhooks als Verify Token "
+"ein: Sie denken sich diesen Wert nicht selbst aus."
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Graph API Version"
+msgstr "Graph-API-Version"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid ""
+"In development mode the bot only replies to people with an\n"
+"                    app role (Admin / Developer / Tester); public customers\n"
+"                    require Meta App Review."
+msgstr ""
+"Im Entwicklungsmodus antwortet der Bot nur Personen mit einer App-Rolle "
+"(Admin / Developer / Tester). Für öffentliche Kunden ist ein Meta App Review"
+" nötig."
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,help:ewin_omnichannel_messenger.field_omnichannel_account__mg_fetch_profile
+msgid ""
+"Look up the customer's name and picture via the Graph profile API when a new"
+" conversation starts."
+msgstr ""
+"Name und Bild des Kunden über die Graph-Profil-API abrufen, wenn eine neue "
+"Unterhaltung beginnt."
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Max File Size (MB)"
+msgstr "Max. Dateigröße (MB)"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Messenger"
+msgstr "Messenger"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_app_secret
+msgid "Messenger App Secret"
+msgstr "Messenger-App-Secret"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model,name:ewin_omnichannel_messenger.model_omnichannel_messenger_attachment_service
+msgid "Messenger Attachment Service"
+msgstr "Messenger-Anhangsdienst"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_create_contacts
+msgid "Messenger Auto-create Contacts"
+msgstr "Messenger: Kontakte automatisch erstellen"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model,name:ewin_omnichannel_messenger.model_omnichannel_connector_messenger
+msgid "Messenger Connector"
+msgstr "Messenger-Connector"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_download_files
+msgid "Messenger Download Files"
+msgstr "Messenger: Dateien herunterladen"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_fetch_profile
+msgid "Messenger Fetch User Profiles"
+msgstr "Messenger: Benutzerprofile abrufen"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_graph_version
+msgid "Messenger Graph API Version"
+msgstr "Messenger-Graph-API-Version"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_max_file_size
+msgid "Messenger Max File Size (MB)"
+msgstr "Messenger: Max. Dateigröße (MB)"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/models/messenger_connector.py:0
+msgid "Messenger Page access token / Page ID is not set."
+msgstr "Das Messenger-Page-Access-Token bzw. die Page ID ist nicht gesetzt."
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model,name:ewin_omnichannel_messenger.model_omnichannel_messenger_normalizer
+msgid "Messenger Payload Normalizer"
+msgstr "Messenger-Payload-Normalisierer"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_access_token_masked
+msgid "Messenger Token"
+msgstr "Messenger-Token"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_webhook_url
+msgid "Messenger Webhook Callback URL"
+msgstr "Messenger-Webhook-Callback-URL"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_verify_token
+msgid "Messenger Webhook Verify Token"
+msgstr "Messenger-Webhook-Verify-Token"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/models/messenger_connector.py:0
+msgid "Messenger error: %s"
+msgstr "Messenger-Fehler: %s"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,help:ewin_omnichannel_messenger.field_omnichannel_account__mg_app_secret
+msgid ""
+"Meta → App Settings → Basic → App Secret. Required: inbound webhooks are "
+"rejected unless their signature matches it."
+msgstr ""
+"Meta → App Settings → Basic → App Secret. Erforderlich: Eingehende Webhooks "
+"werden abgelehnt, wenn ihre Signatur nicht dazu passt."
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_conversation__mg_is_messenger
+msgid "Mg Is Messenger"
+msgstr "Mg ist Messenger"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_conversation__mg_window_closed
+msgid "Mg Window Closed"
+msgstr "Mg-Fenster geschlossen"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,help:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_id
+msgid ""
+"Numeric Page ID (shown under the Page name in Meta). Optional: the Page "
+"access token is already page-scoped, so sending and receiving work without "
+"it. If set, inbound webhooks are checked against it; if left blank it is "
+"learned automatically from the first event."
+msgstr ""
+"Numerische Page ID (in Meta unter dem Seitennamen angezeigt). Optional: Das "
+"Page Access Token gilt bereits für die Seite, daher funktionieren Senden und"
+" Empfangen auch ohne sie. Wenn gesetzt, werden eingehende Webhooks damit "
+"abgeglichen. Bleibt das Feld leer, wird sie automatisch aus dem ersten "
+"Ereignis übernommen."
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model,name:ewin_omnichannel_messenger.model_omnichannel_account
+msgid "Omnichannel Channel Account"
+msgstr "Omnichannel-Kanalkonto"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model,name:ewin_omnichannel_messenger.model_omnichannel_conversation
+msgid "Omnichannel Conversation"
+msgstr "Omnichannel-Unterhaltung"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Options"
+msgstr "Optionen"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_access_token
+msgid "Page Access Token"
+msgstr "Page Access Token"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_id
+msgid "Page ID"
+msgstr "Page ID"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_name
+msgid "Page Name"
+msgstr "Seitenname"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,help:ewin_omnichannel_messenger.field_omnichannel_account__mg_webhook_url
+msgid ""
+"Paste this into Meta → Messenger → Settings → Webhooks as the Callback URL."
+msgstr ""
+"Fügen Sie dies in Meta → Messenger → Settings → Webhooks als Callback-URL "
+"ein."
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,help:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_access_token
+msgid ""
+"The 'Access token' generated for your Page in Meta → Messenger → Settings. "
+"Prefer a permanent System User token for production."
+msgstr ""
+"Das 'Access token' (Zugriffstoken), das für Ihre Seite in Meta → Messenger →"
+" Settings erzeugt wurde. Verwenden Sie in der Produktion bevorzugt ein "
+"dauerhaftes System-User-Token."
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_conversation_form_messenger
+msgid ""
+"The 24-hour messaging window looks closed — Messenger only\n"
+"                    allows free-form replies within 24 hours of the customer's\n"
+"                    last message. The customer must reply before you can\n"
+"                    message them again."
+msgstr ""
+"Das 24-Stunden-Nachrichtenfenster scheint geschlossen zu sein: Messenger "
+"erlaubt freie Antworten nur innerhalb von 24 Stunden nach der letzten "
+"Nachricht des Kunden. Der Kunde muss antworten, bevor Sie ihm wieder "
+"schreiben können."
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/models/messenger_connector.py:0
+msgid "The Facebook Page access token is invalid or has expired."
+msgstr ""
+"Das Page Access Token der Facebook-Seite ist ungültig oder abgelaufen."
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/models/messenger_connector.py:0
+msgid "The app doesn't have permission to message this person."
+msgstr "Die App hat keine Berechtigung, dieser Person zu schreiben."
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/models/messenger_connector.py:0
+msgid ""
+"This message is outside the 24-hour messaging window — the customer must "
+"reply before you can message them again."
+msgstr ""
+"Diese Nachricht liegt außerhalb des 24-Stunden-Nachrichtenfensters: Der "
+"Kunde muss antworten, bevor Sie ihm wieder schreiben können."
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/models/messenger_connector.py:0
+msgid "This person is currently unavailable on Messenger."
+msgstr "Diese Person ist auf Messenger derzeit nicht erreichbar."
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Token"
+msgstr "Token"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Webhook"
+msgstr "Webhook"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Webhook Callback URL"
+msgstr "Webhook-Callback-URL"
+
+#. module: ewin_omnichannel_messenger
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
+msgid "Webhook Verify Token"
+msgstr "Webhook-Verify-Token"

@@ -22,7 +22,7 @@
                             Optionally copy the <b>Page ID</b> shown under the
                             Page name into <b>Page ID</b> below (it is learned
                             automatically otherwise); click <i>Generate</i> to
-                            create the access token (RU: «Маркер доступа») and
+                            create the access token and
                             paste it into <b>Page Access Token</b> below.
                             Then <b>Save</b>.</li>
                         <li><b>Webhook</b> — on that same page, paste the

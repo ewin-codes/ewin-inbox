@@ -1,0 +1,408 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ewin_omnichannel_instagram
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:01+0000\n"
+"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid ""
+"<b>Access token</b> — open\n"
+"                            <i>Instagram → API setup with Instagram business\n"
+"                            login → Generate access tokens</i>, add and select\n"
+"                            your Instagram account, click <i>Generate token</i>,\n"
+"                            and paste the long-lived token into\n"
+"                            <b>Access Token</b> below. Then <b>Save</b> (the\n"
+"                            token is auto-refreshed before it expires)."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid ""
+"<b>App Secret</b> — open\n"
+"                            <i>App settings → Basic</i>, click <i>Show</i> next\n"
+"                            to <i>App secret</i>, and paste it into\n"
+"                            <b>App Secret</b> below."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid ""
+"<b>Setup — connect your Instagram professional account\n"
+"                    (Instagram business login, in the Meta developer\n"
+"                    dashboard):</b>"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid ""
+"<b>Subscribe fields</b> — enable these Instagram\n"
+"                            webhook fields:\n"
+"                            <code>messages</code>,\n"
+"                            <code>messaging_postbacks</code>,\n"
+"                            <code>messaging_seen</code>."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid ""
+"<b>Webhook</b> — in\n"
+"                            <i>Instagram → API setup with Instagram business\n"
+"                            login → Configure webhooks</i>, paste the\n"
+"                            <b>Webhook Callback URL</b> and <b>Verify Token</b>\n"
+"                            shown below, then <i>Verify and Save</i>. It fails\n"
+"                            until steps 1–2 are saved here."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Access Token"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/models/omnichannel_account.py:0
+msgid "Access token refreshed."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "App Secret"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Auto-create Contacts"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Check Connection"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Click <b>Check Connection</b> (top of the form)."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/models/instagram_connector.py:0
+msgid "Connected: @%s"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Credentials"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Download Files"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Fetch User Profiles"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,help:ewin_omnichannel_instagram.field_omnichannel_account__ig_verify_token
+msgid ""
+"Generated automatically. Paste it into Meta → Webhooks as the Verify Token —"
+" you do not invent this value."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Graph API Version"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_human_agent
+msgid "Human Agent Tag"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_conversation__ig_is_instagram
+msgid "Ig Is Instagram"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_conversation__ig_window_closed
+msgid "Ig Window Closed"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid ""
+"In development mode the account only exchanges messages with\n"
+"                    people who have an app role (Admin / Developer / Tester);\n"
+"                    reaching the public requires Meta App Review of the\n"
+"                    <code>instagram_business_manage_messages</code> permission."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Instagram"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_access_token
+msgid "Instagram Access Token"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_user_id
+msgid "Instagram Account ID"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_app_secret
+msgid "Instagram App Secret"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model,name:ewin_omnichannel_instagram.model_omnichannel_instagram_attachment_service
+msgid "Instagram Attachment Service"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_create_contacts
+msgid "Instagram Auto-create Contacts"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model,name:ewin_omnichannel_instagram.model_omnichannel_connector_instagram
+msgid "Instagram Connector"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_download_files
+msgid "Instagram Download Files"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_fetch_profile
+msgid "Instagram Fetch User Profiles"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_graph_version
+msgid "Instagram Graph API Version"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_max_file_size
+msgid "Instagram Max File Size (MB)"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model,name:ewin_omnichannel_instagram.model_omnichannel_instagram_normalizer
+msgid "Instagram Payload Normalizer"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_access_token_masked
+msgid "Instagram Token"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_webhook_url
+msgid "Instagram Webhook Callback URL"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_verify_token
+msgid "Instagram Webhook Verify Token"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/models/instagram_connector.py:0
+msgid "Instagram access token is not set."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/models/instagram_connector.py:0
+msgid "Instagram error: %s"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/models/omnichannel_account.py:0
+msgid "Instagram refused the refresh."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/models/instagram_connector.py:0
+msgid "Instagram returned no new token."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.actions.server,name:ewin_omnichannel_instagram.ir_cron_ig_refresh_tokens_ir_actions_server
+msgid "Instagram: refresh access tokens"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,help:ewin_omnichannel_instagram.field_omnichannel_account__ig_fetch_profile
+msgid ""
+"Look up the customer's name, @username and picture via the Graph profile API"
+" when a new conversation starts."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Max File Size (MB)"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,help:ewin_omnichannel_instagram.field_omnichannel_account__ig_app_secret
+msgid ""
+"Meta → App settings → Basic → App Secret. Required: inbound webhooks are "
+"rejected unless their signature matches it."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/models/instagram_connector.py:0
+msgid "No Instagram access token to refresh."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,help:ewin_omnichannel_instagram.field_omnichannel_account__ig_user_id
+msgid ""
+"Numeric Instagram account ID. Optional: the token is already account-scoped,"
+" so sending and receiving work without it. If set, inbound webhooks are "
+"checked against it; if left blank it is learned automatically from Check "
+"Connection or the first event."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model,name:ewin_omnichannel_instagram.model_omnichannel_account
+msgid "Omnichannel Channel Account"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model,name:ewin_omnichannel_instagram.model_omnichannel_conversation
+msgid "Omnichannel Conversation"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Options"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,help:ewin_omnichannel_instagram.field_omnichannel_account__ig_webhook_url
+msgid ""
+"Paste this into Meta → your app → Instagram → Webhooks as the Callback URL."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Refresh Token"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_conversation_form_instagram
+msgid ""
+"The 24-hour messaging window looks closed — Instagram only\n"
+"                    allows free-form replies within 24 hours of the customer's\n"
+"                    last message. The customer must reply before you can message\n"
+"                    them again (unless the Human Agent tag is enabled on the\n"
+"                    account, which extends the window to 7 days)."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/models/instagram_connector.py:0
+msgid "The Instagram access token is invalid or has expired."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/models/instagram_connector.py:0
+msgid "The app doesn't have permission to message this person."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,help:ewin_omnichannel_instagram.field_omnichannel_account__ig_access_token
+msgid ""
+"The long-lived Instagram access token generated in Meta → your app → "
+"Instagram → API setup with Instagram business login → Generate token. It is "
+"auto-refreshed before it expires."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/models/instagram_connector.py:0
+msgid ""
+"This message is outside the 24-hour messaging window — the customer must "
+"reply before you can message them again (or enable the Human Agent tag)."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/models/instagram_connector.py:0
+msgid "This person is currently unavailable on Instagram."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Token"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_token_expires_at
+msgid "Token Expires"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_username
+msgid "Username"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Webhook"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Webhook Callback URL"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
+msgid "Webhook Verify Token"
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,help:ewin_omnichannel_instagram.field_omnichannel_account__ig_human_agent
+msgid ""
+"When on, replies sent after the 24-hour window use the HUMAN_AGENT tag, "
+"which extends the window to 7 days. Requires Meta's Human Agent feature "
+"approved for your app; leave off otherwise, or messages outside the window "
+"are rejected."
+msgstr ""
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,help:ewin_omnichannel_instagram.field_omnichannel_account__ig_token_expires_at
+msgid ""
+"When the current access token expires. Refreshed automatically by a daily "
+"job ahead of this date."
+msgstr ""

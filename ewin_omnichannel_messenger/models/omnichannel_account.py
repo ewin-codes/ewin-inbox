@@ -17,7 +17,7 @@ class OmnichannelAccount(models.Model):
     mg_page_access_token = fields.Char(
         string="Page Access Token",
         groups="ewin_omnichannel_core.group_omni_admin", copy=False,
-        help="The 'Access token' (RU: «Маркер доступа») generated for your "
+        help="The 'Access token' generated for your "
              "Page in Meta → Messenger → Settings. Prefer a permanent System "
              "User token for production.")
     mg_webhook_url = fields.Char(

@@ -1,0 +1,133 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ewin_omnichannel_livechat
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:01+0000\n"
+"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_account__livechat_bridge_user_id
+msgid "Bridge Operator"
+msgstr "Operador del puente"
+
+#. module: ewin_omnichannel_livechat
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_livechat.view_account_form_livechat
+msgid "Check Connection"
+msgstr "Comprobar conexión"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "Canal de conversaciones"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.actions.server,name:ewin_omnichannel_livechat.cron_livechat_bridge_presence_ir_actions_server
+msgid "EWIN Inbox: Live Chat bridge presence heartbeat"
+msgstr "EWIN Inbox: señal de presencia del puente de Live Chat"
+
+#. module: ewin_omnichannel_livechat
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_livechat.view_account_form_livechat
+msgid "Live Chat"
+msgstr "Chat en directo"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_account__livechat_channel_id
+msgid "Live Chat Channel"
+msgstr "Canal de Live Chat"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_omnichannel_connector_livechat
+msgid "Live Chat Connector"
+msgstr "Conector de Live Chat"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_omnichannel_livechat_normalizer
+msgid "Live Chat Message Normalizer"
+msgstr "Normalizador de mensajes de Live Chat"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__livechat_channel_id
+msgid "Live Chat Session"
+msgstr "Sesión de Live Chat"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/models/livechat_connector.py:0
+msgid "Live Chat bridge connected."
+msgstr "Puente de Live Chat conectado."
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_omnichannel_account
+msgid "Omnichannel Channel Account"
+msgstr "Cuenta de canal omnicanal"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_omnichannel_conversation
+msgid "Omnichannel Conversation"
+msgstr "Conversación omnicanal"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/models/livechat_connector.py:0
+msgid "Set the Live Chat channel to bridge."
+msgstr "Indique el canal de Live Chat que se usará como puente."
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/models/livechat_connector.py:0
+msgid "Set the bridge operator user."
+msgstr "Indique el usuario operador del puente."
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,help:ewin_omnichannel_livechat.field_omnichannel_account__livechat_bridge_user_id
+msgid ""
+"Technical operator that keeps livechat sessions open. EWIN owns the real "
+"routing; this user does no human work."
+msgstr ""
+"Operador técnico que mantiene abiertas las sesiones de Live Chat. EWIN "
+"gestiona el enrutamiento real; este usuario no hace ningún trabajo humano."
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,help:ewin_omnichannel_livechat.field_omnichannel_account__livechat_channel_id
+msgid "The Odoo Live Chat channel bridged into this account."
+msgstr ""
+"El canal de Live Chat de Odoo que se conecta a esta cuenta como puente."
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/models/livechat_connector.py:0
+msgid "The bridge operator must be an operator of the Live Chat channel '%s'."
+msgstr ""
+"El operador del puente debe ser un operador del canal de Live Chat '%s'."
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,help:ewin_omnichannel_livechat.field_omnichannel_conversation__livechat_channel_id
+msgid ""
+"The current livechat discuss.channel that transports this conversation to "
+"the visitor."
+msgstr ""
+"El discuss.channel de Live Chat actual que transporta esta conversación "
+"hasta el visitante."
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/models/livechat_connector.py:0
+msgid "The livechat session is no longer available."
+msgstr "La sesión de Live Chat ya no está disponible."
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/models/omnichannel_conversation.py:0
+msgid "The operator has closed this conversation."
+msgstr "El operador ha cerrado esta conversación."
