@@ -40,8 +40,8 @@ msgid ""
 "                                | click to expand customer &amp; routing\n"
 "                            </span>"
 msgstr ""
-"<span class=\"o_omni_info_hint text-muted\"> | zum Aufklappen von Kunde "
-"&amp; Weiterleitung klicken </span>"
+"<span class=\"o_omni_info_hint text-muted\"> | zum Aufklappen von Kunde und "
+"Weiterleitung klicken </span>"
 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_partner_form_omni
