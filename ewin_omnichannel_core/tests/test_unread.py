@@ -113,6 +113,31 @@ class TestUnread(OmnichannelCase):
             conv.action_send_reply()
         self.assertEqual(self._counts(conv, self.anna), (0, 0))
 
+    def test_the_reading_is_written_before_the_reply_leaves(self):
+        """A clash on the reading mark (the thread marks it on every live message)
+        must happen before the reply reaches the customer: a retried send after
+        delivery would send it twice."""
+        conv = self._inbound()
+        last_inbound = max(conv.omni_message_ids.ids)
+        conv = conv.with_user(self.anna)
+        conv.sudo().write({"operator_id": self.anna.id})
+        conv.composer_body = "Hola"
+        connector = self._fake_connector()
+        sent = connector.send_message.side_effect
+        seen_at_delivery = []
+
+        def send_message(account, message):
+            mark = self.env["omnichannel.conversation.seen"].sudo().search(
+                [("user_id", "=", self.anna.id), ("conversation_id", "=", conv.id)])
+            seen_at_delivery.append(mark.seen_message_id)
+            return sent(account, message)
+
+        connector.send_message.side_effect = send_message
+        with self._with_connector(connector):
+            conv.action_send_reply()
+        self.assertEqual(len(seen_at_delivery), 1)
+        self.assertGreaterEqual(seen_at_delivery[0], last_inbound)
+
     def test_without_a_mark_the_baseline_counts_as_read(self):
         """What existed when the module learned about reading is read for everyone."""
         conv = self._inbound()
