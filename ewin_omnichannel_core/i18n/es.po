@@ -1,0 +1,2724 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ewin_omnichannel_core
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:00+0000\n"
+"PO-Revision-Date: 2026-12-09 14:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_scheduled_pane.js:0
+msgid "%s attached"
+msgstr "%s adjunto(s)"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_wizard_form
+msgid ""
+"<i class=\"fa fa-info-circle me-1\"/>\n"
+"                    Pick a reason or write a comment — the conversation stays\n"
+"                    open until one of the two is filled in."
+msgstr ""
+"<i class=\"fa fa-info-circle me-1\"/> Elija un motivo o escriba un "
+"comentario: la conversación permanece abierta hasta que complete uno de los "
+"dos."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid ""
+"<span class=\"o_omni_info_hint text-muted\">\n"
+"                                | click to expand customer &amp; routing\n"
+"                            </span>"
+msgstr ""
+"<span class=\"o_omni_info_hint text-muted\"> | haga clic para ver el cliente"
+" &amp; el enrutamiento </span>"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_partner_form_omni
+msgid ""
+"<span class=\"o_stat_text\">Link</span>\n"
+"                        <span class=\"o_stat_text\">Conversation</span>"
+msgstr ""
+"<span class=\"o_stat_text\">Vincular</span> <span "
+"class=\"o_stat_text\">Conversación</span>"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "<span class=\"text-muted\">·</span>"
+msgstr "<span class=\"text-muted\">·</span>"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "<span>·</span>"
+msgstr "<span>·</span>"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "A closed conversation cannot wait for the customer. Re-open it first."
+msgstr ""
+"Una conversación cerrada no puede esperar al cliente. Reábrala primero."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/services/message_service.py:0
+msgid "A reply can only quote a message of its own conversation."
+msgstr "Una respuesta solo puede citar un mensaje de su propia conversación."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "A reply is waiting to be sent"
+msgstr "Hay una respuesta pendiente de envío"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
+msgid "A scheduled message must carry a send time."
+msgstr "Un mensaje programado debe tener una hora de envío."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__omni_is_test
+msgid ""
+"A test conversation of the Test chat channel: out of the operators' queue "
+"and counters."
+msgstr ""
+"Conversación de prueba del canal Chat de prueba: queda fuera de la cola y de"
+" los contadores de los operadores."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__account_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__account_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__account_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__account_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__account_id
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_account
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_accounts
+msgid "Accounts"
+msgstr "Cuentas"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__state__acknowledged
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
+msgid "Acknowledged"
+msgstr "Reconocido"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "Actions"
+msgstr "Acciones"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__active
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__active
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__active
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__active
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__active
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__active
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_close_reason
+msgid "Add a closing reason"
+msgstr "Añadir un motivo de cierre"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_wizard_form
+msgid "Add a comment..."
+msgstr "Añadir un comentario..."
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_conversation_all
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_all
+msgid "All Conversations"
+msgstr "Todas las conversaciones"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.constraint,message:ewin_omnichannel_core.constraint_omnichannel_identity_account_external_uniq
+msgid "An identity with this external id already exists for this account."
+msgstr "Ya existe una identidad con este ID externo para esta cuenta."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/services/message_service.py:0
+msgid ""
+"An internal note is never delivered to the customer, so there is nothing to "
+"schedule."
+msgstr ""
+"Una nota interna nunca se entrega al cliente, así que no hay nada que "
+"programar."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_close_wizard__note
+msgid "Anything the preset reasons do not cover."
+msgstr "Cualquier cosa que los motivos predefinidos no cubran."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_close_reason__active
+msgid ""
+"Archive a reason instead of deleting it: conversations already closed with "
+"it keep pointing at it."
+msgstr ""
+"Archive un motivo en lugar de eliminarlo: las conversaciones ya cerradas con"
+" él seguirán apuntando a él."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_reason_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__args
+msgid "Args"
+msgstr "Argumentos"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
+msgid "Ask the operator why a conversation is being closed."
+msgstr "Pregunte al operador por qué se cierra una conversación."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__res_config_settings__omni_close_reason_policy__required
+msgid "Ask, an answer is required"
+msgstr "Preguntar, la respuesta es obligatoria"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__res_config_settings__omni_close_reason_policy__optional
+msgid "Ask, may be skipped"
+msgstr "Preguntar, se puede omitir"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Assigned to %s on reply."
+msgstr "Asignada a %s al responder."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_compose_tabs.xml:0
+msgid "Attach files"
+msgstr "Adjuntar archivos"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__attachment
+msgid "Attachment"
+msgstr "Archivo adjunto"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de archivos adjuntos"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__attachment_preview
+msgid "Attachment Preview"
+msgstr "Vista previa del adjunto"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__composer_attachment_ids
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__attachment_ids
+msgid "Attachments"
+msgstr "Archivos adjuntos"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__audio
+msgid "Audio"
+msgstr "Audio"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__authentication
+msgid "Authentication"
+msgstr "Autenticación"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__author_partner_id
+msgid "Author Partner"
+msgstr "Contacto autor"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__avatar_attachment_id
+msgid "Avatar Attachment"
+msgstr "Adjunto del avatar"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "Back"
+msgstr "Atrás"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__body
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__body
+msgid "Body"
+msgstr "Cuerpo"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__bot
+msgid "Bot"
+msgstr "Bot"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_link_wizard_form
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_scheduled_list
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_scheduled_pane.js:0
+msgid "Cancel the reply"
+msgstr "Cancelar la respuesta"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_scheduled_pane.xml:0
+msgid "Cancel this reply"
+msgstr "Cancelar esta respuesta"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_scheduled_pane.js:0
+msgid "Cancel this reply?"
+msgstr "¿Cancelar esta respuesta?"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__cancelled
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__capabilities
+msgid "Capabilities"
+msgstr "Capacidades"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__category
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
+msgid "Category"
+msgstr "Categoría"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+#: code:addons/ewin_omnichannel_core/services/history_service.py:0
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__channel_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__channel_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__channel_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__channel_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__channel_id
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
+msgid "Channel"
+msgstr "Canal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__channel_icon
+msgid "Channel Icon"
+msgstr "Icono del canal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__identity_handle
+msgid ""
+"Channel address of the customer (email, @username or phone), shown in the "
+"conversation header."
+msgstr ""
+"Dirección del cliente en el canal (correo electrónico, @usuario o teléfono),"
+" que se muestra en el encabezado de la conversación."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.constraint,message:ewin_omnichannel_core.constraint_omnichannel_channel_code_uniq
+msgid "Channel code must be unique."
+msgstr "El código del canal debe ser único."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__customer_label
+msgid "Channel icon + customer name + unread badge for the list."
+msgstr ""
+"Icono del canal + nombre del cliente + indicador de no leídos para la lista."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__compose_hint
+msgid "Channel-aware heading for the reply composer."
+msgstr "Encabezado del campo de respuesta, adaptado al canal."
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_channel
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_channels
+msgid "Channels"
+msgstr "Canales"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_scheduled_pane.xml:0
+msgid "Chat"
+msgstr "Chat"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__history_message_ids
+msgid ""
+"Chatter copies of this message on the customer records this conversation is "
+"linked to. Tracked so unlinking a contact or a lead removes exactly the "
+"copies that link created."
+msgstr ""
+"Copias en el chatter de este mensaje, en los registros de cliente a los que "
+"está vinculada esta conversación. Se registran para que, al desvincular un "
+"contacto o un lead, se eliminen exactamente las copias que creó ese vínculo."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_send_button.xml:0
+msgid "Clear the send time"
+msgstr "Borrar la hora de envío"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_scheduled_pane.xml:0
+msgid "Click to edit this reply"
+msgstr "Haga clic para editar esta respuesta"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__scheduled_badge
+msgid ""
+"Clock badge for the list — empty when nothing is waiting, so the column "
+"stays quiet for the ordinary case."
+msgstr ""
+"Indicador de reloj para la lista: vacío cuando no hay nada pendiente, así la"
+" columna pasa desapercibida en el caso habitual."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__close_note
+msgid "Close Comment"
+msgstr "Comentario de cierre"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_close_wizard
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_wizard_form
+msgid "Close Conversation"
+msgstr "Cerrar conversación"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__close_reason_id
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Close Reason"
+msgstr "Motivo de cierre"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_close_reason
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_close_reasons
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
+msgid "Close Reasons"
+msgstr "Motivos de cierre"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_close_reason.py:0
+msgid "Close reason must be unique per company."
+msgstr "El motivo de cierre debe ser único por compañía."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__state__closed
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Closed"
+msgstr "Cerrado"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__closed_at
+msgid "Closed At"
+msgstr "Cerrada el"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__closed_by
+msgid "Closed By"
+msgstr "Cerrada por"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Closed by %(user)s"
+msgstr "Cerrada por %(user)s"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Closed by %(user)s — %(reason)s"
+msgstr "Cerrada por %(user)s: %(reason)s"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
+msgid "Closing"
+msgstr "Cierre"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_config_settings__omni_close_reason_policy
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
+msgid "Closing reason"
+msgstr "Motivo de cierre"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__channel_code
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__code
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__code
+msgid "Code"
+msgstr "Código"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__color
+msgid "Color"
+msgstr "Color"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__note
+msgid "Comment"
+msgstr "Comentario"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__company_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__company_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__company_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__company_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__company_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__company_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__company_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__company_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__company_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__company_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__compose_hint
+msgid "Compose Hint"
+msgstr "Encabezado de respuesta"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
+msgid "Composer"
+msgstr "Redacción"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__composer_body
+msgid "Composer Body"
+msgstr "Texto del mensaje en redacción"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__composer_quote_edited
+msgid "Composer Quote Edited"
+msgstr "Cita editada en el mensaje en redacción"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__send_shortcut
+msgid "Composer send shortcut ('enter' or 'ctrl_enter'), from settings."
+msgstr ""
+"Atajo de teclado para enviar desde el campo de respuesta ('enter' o "
+"'ctrl_enter'), según los ajustes."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__configuration
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_config
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_account__state__connected
+msgid "Connected"
+msgstr "Conectado"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__connector_config
+msgid "Connector Config"
+msgstr "Configuración del conector"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__connector_module
+msgid "Connector Module"
+msgstr "Módulo del conector"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+#: model:ir.model,name:ewin_omnichannel_core.model_res_partner
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__partner_id
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__contact
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid ""
+"Contact %(partner)s linked to this %(channel)s identity — future "
+"conversations from it land on the same contact."
+msgstr ""
+"Contacto %(partner)s vinculado a esta identidad de %(channel)s: las próximas"
+" conversaciones de esta identidad llegarán al mismo contacto."
+
+#. module: ewin_omnichannel_core
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_contacts
+msgid "Contacts"
+msgstr "Contactos"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_form
+msgid "Content"
+msgstr "Contenido"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__conversation_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__conversation_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__conversation_id
+msgid "Conversation"
+msgstr "Conversación"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_conversation_seen
+msgid "Conversation read by an operator"
+msgstr "Conversación leída por un operador"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/res_partner.py:0
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__conversation_ids
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__conversation_ids
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_conversation_ids
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_users__omni_conversation_ids
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_graph
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_pivot
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_partner_form_omni
+msgid "Conversations"
+msgstr "Conversaciones"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_report_conversations
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_report_conversations
+msgid "Conversations Analysis"
+msgstr "Análisis de conversaciones"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_navbar.js:0
+msgid "Conversations nobody has taken, waiting for someone here"
+msgstr "Conversaciones que nadie ha tomado, en espera de alguien de aquí"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_navbar.js:0
+msgid "Conversations nobody has taken, with messages you have not read"
+msgstr ""
+"Conversaciones que nadie ha tomado, con mensajes que usted no ha leído"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_template
+msgid "Create your first quick reply"
+msgstr "Cree su primera respuesta rápida"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__res_config_settings__omni_send_shortcut__ctrl_enter
+msgid "Ctrl + Enter"
+msgstr "Ctrl + Enter"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
+msgid "Ctrl+Enter"
+msgstr "Ctrl+Enter"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__customer_label
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__customer
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_list
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__customer_has_avatar
+msgid "Customer Has Avatar"
+msgstr "El cliente tiene avatar"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__customer_name
+msgid "Customer Name"
+msgstr "Nombre del cliente"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "Customer and routing"
+msgstr "Cliente y enrutamiento"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__unanswered_count
+msgid ""
+"Customer messages nobody has replied to yet: no reply (the bot's included) "
+"left after them. New and open conversations only."
+msgstr ""
+"Mensajes de clientes que nadie ha respondido aún: no hay ninguna respuesta "
+"(ni siquiera del bot) después de ellos. Solo conversaciones nuevas y "
+"abiertas."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__unread_count
+msgid ""
+"Customer messages the current user has not had on screen yet (their own "
+"reading mark). New and open conversations only."
+msgstr ""
+"Mensajes de clientes que el usuario actual aún no ha tenido en pantalla "
+"(según su propia marca de lectura). Solo conversaciones nuevas y abiertas."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__create_date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__default_user_id
+msgid "Default Operator"
+msgstr "Operador predeterminado"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__default_team_id
+msgid "Default Team"
+msgstr "Equipo predeterminado"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__delivered
+msgid "Delivered"
+msgstr "Entregado"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__delivered_at
+msgid "Delivered At"
+msgstr "Entregado el"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__direction
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
+msgid "Direction"
+msgstr "Dirección"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_account__state__disabled
+msgid "Disabled"
+msgstr "Desactivado"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_wizard_form
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__discuss_channel_id
+msgid "Discuss Channel"
+msgstr "Canal de conversaciones"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "Canal de conversaciones"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__res_config_settings__omni_close_reason_policy__off
+msgid "Do not ask"
+msgstr "No preguntar"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__document
+msgid "Document"
+msgstr "Documento"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_job__state__done
+msgid "Done"
+msgstr "Hecho"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_account__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.close.reason,name:ewin_omnichannel_core.close_reason_duplicate
+msgid "Duplicate"
+msgstr "Duplicado"
+
+#. module: ewin_omnichannel_core
+#: model:ir.module.category,name:ewin_omnichannel_core.module_category_omnichannel
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omnichannel_root
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
+msgid "EWIN Inbox"
+msgstr "EWIN Inbox"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_scheduled_pane.xml:0
+msgid "Edit"
+msgstr "Editar"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__composer_quote_body
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__quote_body
+msgid "Edited Quote"
+msgstr "Cita editada"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__composer_editing_message_id
+msgid "Editing Scheduled Reply"
+msgstr "Edición de una respuesta programada"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Editing a scheduled reply"
+msgstr "Edición de una respuesta programada"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__email
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__res_config_settings__omni_send_shortcut__enter
+msgid "Enter"
+msgstr "Enter"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__error
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_account__state__error
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_event_form
+msgid "Error"
+msgstr "Error"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__error_code
+msgid "Error Code"
+msgstr "Código de error"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_error_log
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_errorlogs
+msgid "Error Logs"
+msgstr "Registros de errores"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__error_message
+msgid "Error Message"
+msgstr "Mensaje de error"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__event_id
+msgid "Event"
+msgstr "Evento"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__event_type
+msgid "Event Type"
+msgstr "Tipo de evento"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.constraint,message:ewin_omnichannel_core.constraint_omnichannel_event_account_event_uniq
+msgid "Event already recorded for this account."
+msgstr "El evento ya está registrado para esta cuenta."
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_event
+msgid "Events"
+msgstr "Eventos"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__external_id
+msgid "External"
+msgstr "Externo"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__external_event_id
+msgid "External Event"
+msgstr "Evento externo"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_external_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_users__omni_external_id
+msgid "External ID"
+msgstr "ID externo"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_identity_ids
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_users__omni_identity_ids
+msgid "External Identities"
+msgstr "Identidades externas"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__external_message_id
+msgid "External Message"
+msgstr "Mensaje externo"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__external_reply_to_id
+msgid "External Reply To"
+msgstr "Respuesta externa a"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_username
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_users__omni_username
+msgid "External Username"
+msgstr "Nombre de usuario externo"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_event__state__failed
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_job__state__failed
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__failed
+msgid "Failed"
+msgstr "Fallido"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
+msgid "Failed to release a scheduled message"
+msgstr "No se pudo liberar un mensaje programado"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "File"
+msgstr "Archivo"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_first_contact
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_users__omni_first_contact
+msgid "First Contact"
+msgstr "Primer contacto"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__first_customer_message_at
+msgid "First Customer Message At"
+msgstr "Fecha del primer mensaje del cliente"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__first_operator_message_at
+msgid "First Operator Message At"
+msgstr "Fecha del primer mensaje del operador"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__first_seen_at
+msgid "First Seen At"
+msgstr "Visto por primera vez el"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__first_response_seconds
+msgid "First response (s)"
+msgstr "Primera respuesta (s)"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__identity_handle
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__handle
+msgid "Handle"
+msgstr "Identificador"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.close.reason,name:ewin_omnichannel_core.close_reason_elsewhere
+msgid "Handled elsewhere"
+msgstr "Atendido en otro lugar"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__has_attachments
+msgid "Has Attachments"
+msgstr "Tiene adjuntos"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__has_message
+msgid "Has Message"
+msgstr "Tiene un mensaje"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__priority__1
+msgid "High"
+msgstr "Alta"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__history_message_ids
+msgid "History Copies"
+msgstr "Copias en el historial"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_identity__handle
+msgid ""
+"How this person is addressed on their channel: the email address, the "
+"@username, the phone number, or the raw external id — whichever the channel "
+"gives us. Shown next to the customer so an operator can tell two same-named "
+"people apart."
+msgstr ""
+"Cómo se identifica a esta persona en su canal: la dirección de correo "
+"electrónico, el @usuario, el número de teléfono o el ID externo sin "
+"procesar, según lo que ofrezca el canal. Se muestra junto al cliente para "
+"que un operador distinga a dos personas con el mismo nombre."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__identity_id
+msgid "Identity"
+msgstr "Identidad"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los mensajes nuevos requieren su atención."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__image
+msgid "Image"
+msgstr "Imagen"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__direction__inbound
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
+msgid "Inbound"
+msgstr "Entrante"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_conversation_inbox
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_inbox
+msgid "Inbox"
+msgstr "Bandeja de entrada"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_test
+msgid "Inbox test chat"
+msgstr "Chat de prueba de Inbox"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__internal
+msgid "Internal"
+msgstr "Interno"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/services/message_service.py:0
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_compose_tabs.js:0
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__composer_is_internal
+msgid "Internal note"
+msgstr "Nota interna"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__is_internal
+msgid "Internal note, not sent to the customer."
+msgstr "Nota interna, no se envía al cliente."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__message_is_follower
+msgid "Is Follower"
+msgstr "Es un seguidor"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__is_internal
+msgid "Is Internal"
+msgstr "Es interno"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "It opens here."
+msgstr "Se abre aquí."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_scheduled_pane.js:0
+msgid ""
+"It will not be sent. The reply stays in the conversation's history, marked "
+"cancelled."
+msgstr ""
+"No se enviará. La respuesta permanece en el historial de la conversación, "
+"marcada como cancelada."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_scheduled_pane.js:0
+msgid "Keep it"
+msgstr "Conservarla"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_compose_tabs.xml:0
+msgid "Kept in Odoo, not sent to the customer"
+msgstr "Se guarda en Odoo, no se envía al cliente"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_res_config_settings__omni_send_shortcut
+msgid ""
+"Keyboard shortcut that sends the reply from the composer. Enter always "
+"inserts a newline when Ctrl+Enter is selected."
+msgstr ""
+"Atajo de teclado que envía la respuesta desde el campo de redacción. Con "
+"Ctrl+Enter seleccionado, Enter siempre inserta un salto de línea."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__language_code
+msgid "Language Code"
+msgstr "Código de idioma"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__last_customer_message_at
+msgid "Last Customer Message At"
+msgstr "Fecha del último mensaje del cliente"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__last_error
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__last_error
+msgid "Last Error"
+msgstr "Último error"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__last_message_at
+msgid "Last Message At"
+msgstr "Fecha del último mensaje"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__last_message_preview
+msgid "Last Message Preview"
+msgstr "Vista previa del último mensaje"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__last_operator_message_at
+msgid "Last Operator Message At"
+msgstr "Fecha del último mensaje del operador"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__last_seen_at
+msgid "Last Seen At"
+msgstr "Visto por última vez el"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__last_webhook_at
+msgid "Last Webhook At"
+msgstr "Último webhook el"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_close_reason__company_id
+msgid "Leave empty to offer this reason to every company."
+msgstr "Déjelo vacío para ofrecer este motivo a todas las compañías."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_tag__company_id
+msgid "Leave empty to offer this tag to every company."
+msgstr "Déjelo vacío para ofrecer esta etiqueta a todas las compañías."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_link_wizard_form
+msgid "Link"
+msgstr "Vincular"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/res_partner.py:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_link_wizard_form
+msgid "Link Conversations"
+msgstr "Vincular conversaciones"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_conversation_link_wizard
+msgid "Link Conversations to a Customer Record"
+msgstr "Vincular conversaciones a un registro de cliente"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__location
+msgid "Location"
+msgstr "Ubicación"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__mail_message_id
+msgid "Mail Message"
+msgstr "Mensaje de correo"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__manager_id
+msgid "Manager"
+msgstr "Responsable"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__max_retries
+msgid "Max Retries"
+msgstr "Máximo de reintentos"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_mail_message
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__message_id
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_template_form
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de envío de mensaje"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__message_type
+msgid "Message Type"
+msgstr "Tipo de mensaje"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_report_messages
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_report_messages
+msgid "Message Volume"
+msgstr "Volumen de mensajes"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
+msgid "Message as a customer"
+msgstr "Mensaje como cliente"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_template__body
+msgid "Message text. Use {{name}} to insert the customer's name."
+msgstr "Texto del mensaje. Use {{name}} para insertar el nombre del cliente."
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_message
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__message_ids
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_graph
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_pivot
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "Messages nobody has answered yet"
+msgstr "Mensajes que nadie ha respondido aún"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__method
+msgid "Method"
+msgstr "Método"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_mail_mail__omni_message_ids
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_mail_message__omni_message_ids
+msgid "Mirrored Messages"
+msgstr "Mensajes reflejados"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_close_wizard__policy
+msgid ""
+"Mirrors the Closing setting so the form can say whether an answer is "
+"mandatory."
+msgstr ""
+"Refleja el ajuste Cierre para que el formulario indique si es obligatoria "
+"una respuesta."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__model
+msgid "Model"
+msgstr "Modelo"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_send_button.xml:0
+msgid "More ways to send"
+msgstr "Más formas de enviar"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "My"
+msgstr "Mis"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_conversation_my
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_my
+msgid "My Conversations"
+msgstr "Mis conversaciones"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__network
+msgid "Network"
+msgstr "Red"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__state__new
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__state__new
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
+msgid "New"
+msgstr "Nuevo"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
+msgid "New conversation"
+msgstr "Nueva conversación"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__next_retry_at
+msgid "Next Retry At"
+msgstr "Próximo reintento el"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__next_run_at
+msgid "Next Run At"
+msgstr "Próxima ejecución el"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.close.reason,name:ewin_omnichannel_core.close_reason_no_answer
+msgid "No answer from customer"
+msgstr "Sin respuesta del cliente"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_account.py:0
+msgid "No connector installed for channel '%s'."
+msgstr "No hay ningún conector instalado para el canal '%s'."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "No contact"
+msgstr "Sin contacto"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_discuss_thread.xml:0
+msgid "No messages in this conversation yet."
+msgstr "Aún no hay mensajes en esta conversación."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__priority__0
+msgid "Normal"
+msgstr "Normal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__state
+msgid ""
+"Not copied: a duplicated message starts life as 'received' rather than "
+"reproducing a state like 'scheduled', which would carry no scheduled_at and "
+"fail the constraint that pairs them."
+msgstr ""
+"No se copia: un mensaje duplicado empieza como 'received' en lugar de "
+"reproducir un estado como 'scheduled', que no tendría scheduled_at y no "
+"cumpliría la restricción que los une."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_compose_tabs.js:0
+msgid "Note"
+msgstr "Nota"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de envío"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_conversation_count
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_users__omni_conversation_count
+msgid "Omni Conversation Count"
+msgstr "Número de conversaciones Omni"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_account
+msgid "Omnichannel Channel Account"
+msgstr "Cuenta de canal omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_channel
+msgid "Omnichannel Channel Type"
+msgstr "Tipo de canal omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_close_reason
+msgid "Omnichannel Close Reason"
+msgstr "Motivo de cierre omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_connector
+msgid "Omnichannel Connector Contract"
+msgstr "Contrato de conector omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_conversation
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_discuss_channel__omni_conversation_id
+msgid "Omnichannel Conversation"
+msgstr "Conversación omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_conversation_service
+msgid "Omnichannel Conversation Service"
+msgstr "Servicio de conversaciones omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_error_log
+msgid "Omnichannel Error Log"
+msgstr "Registro de errores omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_identity
+msgid "Omnichannel External Identity"
+msgstr "Identidad externa omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_history_service
+msgid "Omnichannel History Service"
+msgstr "Servicio de historial omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_identity_service
+msgid "Omnichannel Identity Service"
+msgstr "Servicio de identidades omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_job
+msgid "Omnichannel Job Queue"
+msgstr "Cola de trabajos omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_message
+msgid "Omnichannel Message"
+msgstr "Mensaje omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_message_service
+msgid "Omnichannel Message Service"
+msgstr "Servicio de mensajes omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__omni_message_ids
+msgid "Omnichannel Messages"
+msgstr "Mensajes omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_team
+msgid "Omnichannel Operator Team"
+msgstr "Equipo de operadores omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_event
+msgid "Omnichannel Provider Event"
+msgstr "Evento de proveedor omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_template
+msgid "Omnichannel Reply Template"
+msgstr "Plantilla de respuesta omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_routing_service
+msgid "Omnichannel Routing Service"
+msgstr "Servicio de enrutamiento omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_source
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_users__omni_source
+msgid "Omnichannel Source"
+msgstr "Origen omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_tag
+msgid "Omnichannel Tag"
+msgstr "Etiqueta omnicanal"
+
+#. module: ewin_omnichannel_core
+#: model:res.groups,name:ewin_omnichannel_core.group_omni_admin
+msgid "Omnichannel: Administrator"
+msgstr "Omnicanal: Administrador"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.server,name:ewin_omnichannel_core.cron_cleanup_events_ir_actions_server
+msgid "Omnichannel: Cleanup old events and logs"
+msgstr "Omnicanal: Limpiar eventos y registros antiguos"
+
+#. module: ewin_omnichannel_core
+#: model:res.groups,name:ewin_omnichannel_core.group_omni_manager
+msgid "Omnichannel: Manager"
+msgstr "Omnicanal: Responsable"
+
+#. module: ewin_omnichannel_core
+#: model:res.groups,name:ewin_omnichannel_core.group_omni_operator
+msgid "Omnichannel: Operator"
+msgstr "Omnicanal: Operador"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.server,name:ewin_omnichannel_core.cron_process_jobs_ir_actions_server
+msgid "Omnichannel: Process job queue"
+msgstr "Omnicanal: Procesar la cola de trabajos"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.server,name:ewin_omnichannel_core.cron_send_scheduled_messages_ir_actions_server
+msgid "Omnichannel: Send scheduled messages"
+msgstr "Omnicanal: Enviar mensajes programados"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.constraint,message:ewin_omnichannel_core.constraint_omnichannel_conversation_seen_user_conversation_unique
+msgid "One reading mark per operator and conversation."
+msgstr "Una marca de lectura por operador y conversación."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_test.py:0
+msgid "Only Inbox managers use the test chat."
+msgstr "Solo los responsables de Inbox usan el chat de prueba."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
+msgid ""
+"Only a scheduled reply can be cancelled — this one is already %(state)s."
+msgstr ""
+"Solo se puede cancelar una respuesta programada: esta ya está %(state)s."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_composer.js:0
+msgid "Only your colleagues see this note..."
+msgstr "Solo sus compañeros ven esta nota..."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__state__open
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Open"
+msgstr "Abierto"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
+msgid "Open in Inbox"
+msgstr "Abrir en Inbox"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__operator_id
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__operator
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Operator"
+msgstr "Operador"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__user_ids
+msgid "Operators"
+msgstr "Operadores"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_close_wizard__policy__optional
+msgid "Optional"
+msgstr "Opcional"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_template__shortcut
+msgid "Optional short code (e.g. 'hello') to find the template quickly."
+msgstr ""
+"Código corto opcional (por ejemplo 'hola') para encontrar la plantilla "
+"rápidamente."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_close_reason__sequence
+msgid ""
+"Order the reasons appear in when an operator closes a conversation. Put the "
+"everyday ones first."
+msgstr ""
+"Orden en que aparecen los motivos cuando un operador cierra una "
+"conversación. Ponga primero los más habituales."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__direction__outbound
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
+msgid "Outbound"
+msgstr "Saliente"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__partner_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__partner_id
+msgid "Partner"
+msgstr "Contacto"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__payload
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__payload
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_event_form
+msgid "Payload"
+msgstr "Carga útil"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_event__state__pending
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_job__state__pending
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__state__pending
+msgid "Pending Customer"
+msgstr "Esperando al cliente"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__permission
+msgid "Permission"
+msgstr "Permiso"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__phone
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Photo"
+msgstr "Foto"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Pick a date and time to send this reply later."
+msgstr "Elija una fecha y una hora para enviar esta respuesta más tarde."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__composer_scheduled_at
+msgid "Pick a moment to deliver this reply instead of sending it now."
+msgstr ""
+"Elija un momento para entregar esta respuesta en lugar de enviarla ahora."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_close_wizard.py:0
+msgid "Pick a reason or write a comment to close this conversation."
+msgstr ""
+"Elija un motivo o escriba un comentario para cerrar esta conversación."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__policy
+msgid "Policy"
+msgstr "Política"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__priority
+msgid "Priority"
+msgstr "Prioridad"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_event__state__processed
+msgid "Processed"
+msgstr "Procesado"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__processed_at
+msgid "Processed At"
+msgstr "Procesado el"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__processing
+msgid "Processing"
+msgstr "En proceso"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__provider
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__queued
+msgid "Queued"
+msgstr "En cola"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_template
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_templates
+msgid "Quick Replies"
+msgstr "Respuestas rápidas"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_template
+msgid ""
+"Quick replies let operators insert canned messages into the composer.\n"
+"               Use <b>{{name}}</b> to auto-fill the customer's name."
+msgstr ""
+"Las respuestas rápidas permiten a los operadores insertar mensajes "
+"predefinidos en el campo de redacción. Use <b>{{name}}</b> para rellenar "
+"automáticamente el nombre del cliente."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__quote_edited
+msgid "Quote Edited"
+msgstr "Cita editada"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__rate_limit
+msgid "Rate Limit"
+msgstr "Límite de frecuencia"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__rating_ids
+msgid "Ratings"
+msgstr "Calificaciones"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__raw_metadata
+msgid "Raw Metadata"
+msgstr "Metadatos sin procesar"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__raw_payload
+msgid "Raw Payload"
+msgstr "Carga útil sin procesar"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Re-open"
+msgstr "Reabrir"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__read
+msgid "Read"
+msgstr "Leído"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__read_at
+msgid "Read At"
+msgstr "Leído el"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
+msgid "Real Volume"
+msgstr "Volumen real"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__reason_id
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__received
+msgid "Received"
+msgstr "Recibido"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__received_at
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__received_at
+msgid "Received At"
+msgstr "Recibido el"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__attachment_preview
+msgid "Rendered thumbnails/chips for the message attachments."
+msgstr "Miniaturas y etiquetas generadas para los adjuntos del mensaje."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Reopened — clearing the close reason (%s)."
+msgstr "Reabierta: se borra el motivo de cierre (%s)."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Reopened."
+msgstr "Reabierta."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Replies waiting to be sent"
+msgstr "Respuestas pendientes de envío"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_compose_tabs.js:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_scheduled_list
+msgid "Reply"
+msgstr "Responder"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__reply_to_id
+msgid "Reply To"
+msgstr "Responde a"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_compose_tabs.js:0
+msgid "Reply in %s"
+msgstr "Responder por %s"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
+msgid "Reply rescheduled from %(old)s to %(new)s by %(user)s."
+msgstr "Respuesta reprogramada de %(old)s a %(new)s por %(user)s."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/services/message_service.py:0
+msgid "Reply scheduled for %(when)s by %(user)s."
+msgstr "Respuesta programada para %(when)s por %(user)s."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Reply to customer in %s"
+msgstr "Responder al cliente por %s"
+
+#. module: ewin_omnichannel_core
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_reporting
+msgid "Reporting"
+msgstr "Informes"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_close_wizard__policy__required
+msgid "Required"
+msgstr "Obligatorio"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
+msgid "Reschedule"
+msgstr "Reprogramar"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__state__resolved
+#: model:omnichannel.close.reason,name:ewin_omnichannel_core.close_reason_resolved
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
+msgid "Resolved"
+msgstr "Resuelto"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__responsible_id
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_template__channel_id
+msgid "Restrict this template to one channel. Empty = all channels."
+msgstr "Limite esta plantilla a un canal. Vacío = todos los canales."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__retry_count
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__retry_count
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__retry_count
+msgid "Retry Count"
+msgstr "Número de reintentos"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_job__state__running
+msgid "Running"
+msgstr "En ejecución"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
+msgid "Save note"
+msgstr "Guardar nota"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_scheduled_pane.xml:0
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_message_scheduled
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__scheduled
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_scheduled
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
+msgid "Scheduled"
+msgstr "Programados"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__scheduled_badge
+msgid "Scheduled Badge"
+msgstr "Indicador de programados"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__scheduled_count
+msgid "Scheduled Count"
+msgstr "Número de programados"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__scheduled_by
+msgid "Scheduled by"
+msgstr "Planificado por"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
+msgid "Scheduled reply for %(when)s cancelled by %(user)s."
+msgstr "Respuesta programada para %(when)s cancelada por %(user)s."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
+msgid "Scheduled reply sent now by %(user)s, ahead of %(when)s."
+msgstr "Respuesta programada enviada ahora por %(user)s, antes de %(when)s."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__first_response_seconds
+msgid ""
+"Seconds between the customer's first message and the operator's first reply."
+" 0 until the operator has responded."
+msgstr ""
+"Segundos entre el primer mensaje del cliente y la primera respuesta del "
+"operador. 0 hasta que el operador responda."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__seen_message_id
+msgid "Seen Message"
+msgstr "Mensaje visto"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "Select a conversation"
+msgstr "Seleccione una conversación"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
+msgid "Send"
+msgstr "Enviar"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
+msgid "Send %s"
+msgstr "Enviar %s"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__send_shortcut
+msgid "Send Shortcut"
+msgstr "Atajo de envío"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__composer_scheduled_at
+msgid "Send later"
+msgstr "Enviar más tarde"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_send_button.xml:0
+msgid "Send later..."
+msgstr "Enviar más tarde..."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_config_settings__omni_send_shortcut
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
+msgid "Send message with"
+msgstr "Enviar el mensaje con"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_scheduled_pane.xml:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_send_button.xml:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_scheduled_list
+msgid "Send now"
+msgstr "Enviar ahora"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__sender_type
+msgid "Sender Type"
+msgstr "Tipo de remitente"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__scheduled_at
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_scheduled_list
+msgid "Sends at"
+msgstr "Se envía el"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__sent
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__sent_at
+msgid "Sent At"
+msgstr "Enviado el"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__composer_quote
+msgid "Sent With the Reply"
+msgstr "Se envía con la respuesta"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__sequence
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__sequence
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_omni_settings
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_settings
+msgid "Settings"
+msgstr "Ajustes"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__shortcut
+msgid "Shortcut"
+msgstr "Atajo"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_split_list.js:0
+msgid "Show as a table"
+msgstr "Mostrar como tabla"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_composer.xml:0
+msgid "Show or hide what is sent with this reply"
+msgstr "Mostrar u ocultar lo que se envía con esta respuesta"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_split_list.js:0
+msgid "Show the conversation beside the list"
+msgstr "Mostrar la conversación junto a la lista"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__composer_signature
+msgid "Signature"
+msgstr "Firma"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_event__state__skipped
+msgid "Skipped"
+msgstr "Omitido"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.close.reason,name:ewin_omnichannel_core.close_reason_spam
+msgid "Spam"
+msgstr "Spam"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__state
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__state
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__state
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__state
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__state
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__state
+msgid "State"
+msgstr "Estado"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__sticker
+msgid "Sticker"
+msgstr "Sticker"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__subject
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_list
+msgid "Subject"
+msgstr "Asunto"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__summary
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_channel__capabilities
+msgid "Supported capabilities, e.g. {'text': true, 'image': true}."
+msgstr "Capacidades admitidas, por ejemplo {'text': true, 'image': true}."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__system
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__system
+msgid "System"
+msgstr "Sistema"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_tag.py:0
+msgid "Tag name must be unique per company."
+msgstr "El nombre de la etiqueta debe ser único por compañía."
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_tag
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__tag_ids
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_tags
+msgid "Tags"
+msgstr "Etiquetas"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Take"
+msgstr "Tomar"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Taken by %s"
+msgstr "Tomada por %s"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__team_id
+msgid "Team"
+msgstr "Equipo"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_team
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_teams
+msgid "Teams"
+msgstr "Equipos"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__technical
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_form
+msgid "Technical"
+msgstr "Técnico"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_form
+msgid "Technical details"
+msgstr "Detalles técnicos"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_channel__connector_module
+msgid "Technical name of the connector module."
+msgstr "Nombre técnico del módulo del conector."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_quick_replies.xml:0
+msgid "Templates"
+msgstr "Plantillas"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__omni_is_test
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Test"
+msgstr "Prueba"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_test.py:0
+#: model:ir.actions.client,name:ewin_omnichannel_core.action_test_chat
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_test_chat
+msgid "Test chat"
+msgstr "Chat de prueba"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_connector_test_chat
+msgid "Test chat connector"
+msgstr "Conector del chat de prueba"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_test.py:0
+msgid "Test customer"
+msgstr "Cliente de prueba"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__omni_tester_id
+msgid "Tester"
+msgstr "Probador"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__text
+msgid "Text"
+msgstr "Texto"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "That reply does not belong to this conversation."
+msgstr "Esa respuesta no pertenece a esta conversación."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__customer_has_avatar
+msgid ""
+"The contact has a picture of their own; without one the card shows initials "
+"rather than Odoo's grey silhouette."
+msgstr ""
+"El contacto tiene foto propia; sin ella, la tarjeta muestra las iniciales en"
+" lugar de la silueta gris de Odoo."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_mail_mail__omni_message_ids
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_mail_message__omni_message_ids
+msgid "The conversation messages this chatter entry is a copy of."
+msgstr ""
+"Los mensajes de la conversación de los que esta entrada del chatter es una "
+"copia."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__omni_tester_id
+msgid "The manager who writes as the customer in this test conversation."
+msgstr ""
+"El responsable que escribe como cliente en esta conversación de prueba."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
+msgid "The message was not sent."
+msgstr "El mensaje no se envió."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__quote_edited
+msgid ""
+"The operator opened the quote under the reply in the composer and changed "
+"it: the channel sends Edited Quote instead of the quote it would build "
+"itself — nothing at all when that is empty."
+msgstr ""
+"El operador abrió la cita bajo la respuesta en el campo de redacción y la "
+"modificó: el canal envía la cita editada en lugar de la que generaría por sí"
+" mismo, y nada en absoluto si está vacía."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__close_note
+msgid ""
+"The operator's own words about the closure, for anything the preset reasons "
+"do not cover."
+msgstr ""
+"Las palabras del propio operador sobre el cierre, para todo lo que los "
+"motivos predefinidos no cubran."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__quote_body
+msgid ""
+"The quote as the operator left it. Styles are kept: a mail client draws a "
+"quote with inline ones."
+msgstr ""
+"La cita tal como la dejó el operador. Se conservan los estilos: un cliente "
+"de correo dibuja una cita con estilos en línea."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__composer_quote_edited
+msgid ""
+"The quote under the reply was changed in the composer; the edited copy below"
+" is what goes out."
+msgstr ""
+"La cita bajo la respuesta se modificó en el campo de redacción; se envía la "
+"copia editada de abajo."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
+msgid "The scheduled send time must be in the future."
+msgstr "La hora de envío programada debe estar en el futuro."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__composer_editing_message_id
+msgid ""
+"The waiting reply currently loaded into the composer, if any. Set while an "
+"operator edits one; cleared when they save or leave."
+msgstr ""
+"La respuesta pendiente cargada actualmente en el campo de redacción, si hay "
+"alguna. Se establece mientras un operador edita una y se borra cuando la "
+"guarda o sale."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_close_reason
+msgid ""
+"These are the answers an operator picks from when closing a\n"
+"                conversation. Whether they are asked at all — and whether an\n"
+"                answer is mandatory — is set under Configuration → Settings."
+msgstr ""
+"Estas son las respuestas entre las que un operador elige al cerrar una "
+"conversación. Si se piden o no, y si la respuesta es obligatoria, se define "
+"en Configuración → Ajustes."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_test.py:0
+msgid "This is not your test conversation."
+msgstr "Esta no es su conversación de prueba."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
+msgid ""
+"This message is no longer scheduled (%(state)s) — its send time can no "
+"longer be changed."
+msgstr ""
+"Este mensaje ya no está programado (%(state)s): su hora de envío ya no se "
+"puede cambiar."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid ""
+"This reply is no longer waiting (%(state)s) and can no longer be edited."
+msgstr ""
+"Esta respuesta ya no está pendiente (%(state)s) y ya no se puede editar."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__subject
+msgid ""
+"Thread subject for channels that carry one (e.g. the email Subject line). "
+"Empty for chat channels, whose 'name' is the customer. Set once from the "
+"first inbound message."
+msgstr ""
+"Asunto del hilo para los canales que lo tienen (por ejemplo, la línea Asunto"
+" del correo). Vacío en los canales de chat, cuyo 'name' es el cliente. Se "
+"establece una sola vez con el primer mensaje entrante."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
+msgid "Type"
+msgstr "Tipo"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Type a reply to the customer..."
+msgstr "Escriba una respuesta al cliente..."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_template_form
+msgid "Type the reply text. Use {{name}} for the customer's name."
+msgstr ""
+"Escriba el texto de la respuesta. Use {{name}} para el nombre del cliente."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__unanswered_count
+msgid "Unanswered"
+msgstr "Sin responder"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Unassigned"
+msgstr "Sin asignar"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_account__channel_code
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_channel__code
+msgid "Unique channel code, e.g. 'telegram', 'whatsapp'."
+msgstr "Código único del canal, por ejemplo 'telegram', 'whatsapp'."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Unknown"
+msgstr "Desconocido"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__unread_count
+msgid "Unread"
+msgstr "No leído"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "Unread messages"
+msgstr "Mensajes no leídos"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__unsupported
+msgid "Unsupported"
+msgstr "No admitido"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__priority__2
+msgid "Urgent"
+msgstr "Urgente"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__username
+msgid "Username"
+msgstr "Nombre de usuario"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__validation
+msgid "Validation"
+msgstr "Validación"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__video
+msgid "Video"
+msgstr "Vídeo"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__voice
+msgid "Voice"
+msgstr "Voz"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Voice message"
+msgstr "Mensaje de voz"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Wait for customer"
+msgstr "Esperar al cliente"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.constraint,message:ewin_omnichannel_core.constraint_omnichannel_account_webhook_uuid_uniq
+msgid "Webhook UUID must be unique."
+msgstr "El UUID del webhook debe ser único."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__webhook_uuid
+msgid "Webhook Uuid"
+msgstr "UUID del webhook"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__composer_quote
+msgid ""
+"What the channel adds under the next reply by itself — for email, the "
+"conversation so far, quoted."
+msgstr ""
+"Lo que el canal añade por sí mismo bajo la próxima respuesta: en el correo, "
+"la conversación hasta ese momento, citada."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__composer_signature
+msgid ""
+"What the channel signs a reply with, for the current user. The composer "
+"starts every reply with it, below the cursor."
+msgstr ""
+"Con qué firma el canal una respuesta, para el usuario actual. El campo de "
+"redacción empieza cada respuesta con ella, debajo del cursor."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__scheduled_at
+msgid ""
+"When an outbound reply an operator deferred is due. Kept after delivery: "
+"'sent_at' says when it actually went out, this says when it was meant to."
+msgstr ""
+"Cuándo vence una respuesta saliente que un operador dejó diferida. Se "
+"conserva tras la entrega: 'sent_at' indica cuándo salió realmente y este "
+"campo, cuándo estaba previsto."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_res_config_settings__omni_close_reason_policy
+msgid ""
+"Whether closing a conversation asks the operator why. When an answer is "
+"required, a conversation stays open until one is given. The preset answers "
+"live under Close Reasons."
+msgstr ""
+"Si al cerrar una conversación se pregunta al operador el motivo. Cuando la "
+"respuesta es obligatoria, la conversación sigue abierta hasta que se da una."
+" Las respuestas predefinidas están en Motivos de cierre."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__customer_name
+msgid ""
+"Who the conversation is with, as plain text: the contact, or the channel "
+"address when there is no contact. Card and header."
+msgstr ""
+"Con quién es la conversación, como texto plano: el contacto o, si no hay "
+"contacto, la dirección del canal. Tarjeta y encabezado."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_wizard_form
+msgid "Why is this conversation being closed?"
+msgstr "¿Por qué se cierra esta conversación?"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__close_reason_id
+msgid ""
+"Why the conversation was closed. Cleared when it is reopened; the chatter "
+"keeps the history."
+msgstr ""
+"Por qué se cerró la conversación. Se borra al reabrirla; el chatter conserva"
+" el historial."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
+msgid "With Ctrl+Enter, plain Enter inserts a newline."
+msgstr "Con Ctrl+Enter, Enter a secas inserta un salto de línea."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "With send errors"
+msgstr "Con errores de envío"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Without tests"
+msgstr "Sin pruebas"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
+msgid ""
+"Write as a customer: the message goes the Inbox way, the answer appears "
+"here."
+msgstr ""
+"Escriba como un cliente: el mensaje sigue el camino de Inbox y la respuesta "
+"aparece aquí."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
+msgid "You (customer)"
+msgstr "Usted (cliente)"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_navbar.js:0
+msgid "Your conversations waiting for you"
+msgstr "Sus conversaciones en espera"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_navbar.js:0
+msgid "Your conversations with messages you have not read"
+msgstr "Sus conversaciones con mensajes que no ha leído"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "channel"
+msgstr "canal"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
+msgid "file"
+msgstr "archivo"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_scheduled_pane.js:0
+msgid "sends at %s"
+msgstr "se envía el %s"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "the customer's channel"
+msgstr "el canal del cliente"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
+msgid "today %s"
+msgstr "hoy %s"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
+msgid "tomorrow %s"
+msgstr "mañana %s"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_list
+msgid "⏰ Scheduled"
+msgstr "⏰ Programados"

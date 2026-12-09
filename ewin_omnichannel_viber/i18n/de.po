@@ -1,0 +1,235 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ewin_omnichannel_viber
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:01+0000\n"
+"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ewin_omnichannel_viber
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
+msgid "API Base URL"
+msgstr "API-Basis-URL"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__viber_auth_token
+msgid "Auth Token"
+msgstr "Auth-Token"
+
+#. module: ewin_omnichannel_viber
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
+msgid "Auto-create Contacts"
+msgstr "Kontakte automatisch erstellen"
+
+#. module: ewin_omnichannel_viber
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
+msgid "Bot ID"
+msgstr "Bot-ID"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__viber_bot_name
+msgid "Bot Name"
+msgstr "Bot-Name"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__viber_bot_uri
+msgid "Bot URI"
+msgstr "Bot-URI"
+
+#. module: ewin_omnichannel_viber
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
+msgid "Check Connection"
+msgstr "Verbindung prüfen"
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "Connected as %s"
+msgstr "Verbunden als %s"
+
+#. module: ewin_omnichannel_viber
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
+msgid "Download Files"
+msgstr "Dateien herunterladen"
+
+#. module: ewin_omnichannel_viber
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
+msgid "Max File Size (MB)"
+msgstr "Max. Dateigröße (MB)"
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "No webhook set."
+msgstr "Kein Webhook gesetzt."
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model,name:ewin_omnichannel_viber.model_omnichannel_account
+msgid "Omnichannel Channel Account"
+msgstr "Omnichannel-Kanalkonto"
+
+#. module: ewin_omnichannel_viber
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
+msgid "Register Webhook"
+msgstr "Webhook registrieren"
+
+#. module: ewin_omnichannel_viber
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
+msgid "Remove Webhook"
+msgstr "Webhook entfernen"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model.fields,help:ewin_omnichannel_viber.field_omnichannel_account__viber_bot_name
+msgid ""
+"Sender name shown to the customer (max 28 chars). Filled automatically on "
+"'Check Connection'."
+msgstr ""
+"Absendername, den der Kunde sieht (max. 28 Zeichen). Wird bei 'Verbindung "
+"prüfen' automatisch ausgefüllt."
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "The Viber auth token is invalid."
+msgstr "Das Viber-Auth-Token ist ungültig."
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "The Viber public account is suspended."
+msgstr "Das öffentliche Viber-Konto ist gesperrt."
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "The Viber public account was not found."
+msgstr "Das öffentliche Viber-Konto wurde nicht gefunden."
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "The bot is blocked by the customer."
+msgstr "Der Bot wurde vom Kunden blockiert."
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "The customer is not registered on Viber."
+msgstr "Der Kunde ist nicht bei Viber registriert."
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "The customer must message the bot before it can reply."
+msgstr "Der Kunde muss dem Bot zuerst schreiben, bevor dieser antworten kann."
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "The webhook URL is invalid."
+msgstr "Die Webhook-URL ist ungültig."
+
+#. module: ewin_omnichannel_viber
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
+msgid "Token"
+msgstr "Token"
+
+#. module: ewin_omnichannel_viber
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
+msgid "Viber"
+msgstr "Viber"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__viber_api_base_url
+msgid "Viber API Base URL"
+msgstr "Viber-API-Basis-URL"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model,name:ewin_omnichannel_viber.model_omnichannel_viber_attachment_service
+msgid "Viber Attachment Service"
+msgstr "Viber-Anhangsdienst"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__viber_create_contacts
+msgid "Viber Auto-create Contacts"
+msgstr "Viber: Kontakte automatisch erstellen"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__viber_bot_id
+msgid "Viber Bot ID"
+msgstr "Viber-Bot-ID"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model,name:ewin_omnichannel_viber.model_omnichannel_connector_viber
+msgid "Viber Connector"
+msgstr "Viber-Connector"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__viber_download_files
+msgid "Viber Download Files"
+msgstr "Viber: Dateien herunterladen"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__viber_max_file_size
+msgid "Viber Max File Size (MB)"
+msgstr "Viber: Max. Dateigröße (MB)"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__viber_auth_token_masked
+msgid "Viber Token"
+msgstr "Viber-Token"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model,name:ewin_omnichannel_viber.model_omnichannel_viber_normalizer
+msgid "Viber Update Normalizer"
+msgstr "Viber-Update-Normalisierer"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__viber_webhook_status
+msgid "Viber Webhook Status"
+msgstr "Viber-Webhook-Status"
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "Viber auth token is not set."
+msgstr "Das Viber-Auth-Token ist nicht gesetzt."
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "Viber error: %s"
+msgstr "Viber-Fehler: %s"
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "Viber rejected the message data."
+msgstr "Viber hat die Nachrichtendaten abgelehnt."
+
+#. module: ewin_omnichannel_viber
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
+msgid "Webhook Status"
+msgstr "Webhook-Status"
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "Webhook registered."
+msgstr "Webhook registriert."
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
+msgid "Webhook removed."
+msgstr "Webhook entfernt."

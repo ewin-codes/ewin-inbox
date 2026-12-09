@@ -1,0 +1,216 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ewin_omnichannel_telegram
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:01+0000\n"
+"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "API Base URL"
+msgstr "URL base da API"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "Auto-create Contacts"
+msgstr "Criar contatos automaticamente"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "Bot ID"
+msgstr "ID do bot"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_bot_token
+msgid "Bot Token"
+msgstr "Token do bot"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_bot_username
+msgid "Bot Username"
+msgstr "Nome de usuário do bot"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "Check Connection"
+msgstr "Verificar conexão"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+msgid "Connected as @%s"
+msgstr "Conectado como @%s"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+msgid "Could not show typing in Telegram"
+msgstr "Não foi possível mostrar a digitação no Telegram"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "Download Files"
+msgstr "Baixar arquivos"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "Max File Size (MB)"
+msgstr "Tamanho máximo de arquivo (MB)"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model,name:ewin_omnichannel_telegram.model_omnichannel_account
+msgid "Omnichannel Channel Account"
+msgstr "Conta de canal omnichannel"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+msgid ""
+"Open a conversation to send a message; test send requires a known chat id."
+msgstr ""
+"Abra uma conversa para enviar uma mensagem; o envio de teste exige um ID de "
+"chat conhecido."
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "Register Webhook"
+msgstr "Registrar webhook"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "Remove Webhook"
+msgstr "Remover webhook"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "Send Test"
+msgstr "Enviar teste"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "Telegram"
+msgstr "Telegram"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_api_base_url
+msgid "Telegram API Base URL"
+msgstr "URL base da API do Telegram"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model,name:ewin_omnichannel_telegram.model_omnichannel_telegram_attachment_service
+msgid "Telegram Attachment Service"
+msgstr "Serviço de anexos do Telegram"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_create_contacts
+msgid "Telegram Auto-create Contacts"
+msgstr "Criar contatos automaticamente (Telegram)"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_bot_external_id
+msgid "Telegram Bot ID"
+msgstr "ID do bot do Telegram"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model,name:ewin_omnichannel_telegram.model_omnichannel_connector_telegram
+msgid "Telegram Connector"
+msgstr "Conector do Telegram"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_download_files
+msgid "Telegram Download Files"
+msgstr "Baixar arquivos (Telegram)"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_max_file_size
+msgid "Telegram Max File Size (MB)"
+msgstr "Tamanho máximo de arquivo do Telegram (MB)"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_bot_token_masked
+msgid "Telegram Token"
+msgstr "Token do Telegram"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model,name:ewin_omnichannel_telegram.model_omnichannel_telegram_normalizer
+msgid "Telegram Update Normalizer"
+msgstr "Normalizador de atualizações do Telegram"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_webhook_status
+msgid "Telegram Webhook Status"
+msgstr "Status do webhook do Telegram"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+msgid "Telegram bot token is not set."
+msgstr "O token do bot do Telegram não está definido."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+msgid "Telegram error: %s"
+msgstr "Erro do Telegram: %s"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+msgid "The Telegram bot token is invalid."
+msgstr "O token do bot do Telegram é inválido."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+msgid "The Telegram chat was not found."
+msgstr "O chat do Telegram não foi encontrado."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+msgid "The bot lacks the required permissions."
+msgstr "O bot não tem as permissões necessárias."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+msgid "The user has blocked the Telegram bot."
+msgstr "O usuário bloqueou o bot do Telegram."
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "Token"
+msgstr "Token"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_webhook_secret
+msgid "Webhook Secret"
+msgstr "Segredo do webhook"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "Webhook Status"
+msgstr "Status do webhook"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+msgid "Webhook registered."
+msgstr "Webhook registrado."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+msgid "Webhook removed."
+msgstr "Webhook removido."

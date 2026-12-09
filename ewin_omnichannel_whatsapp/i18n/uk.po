@@ -1,0 +1,419 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ewin_omnichannel_whatsapp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:01+0000\n"
+"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.constraint,message:ewin_omnichannel_whatsapp.constraint_omnichannel_whatsapp_template_wa_template_uniq
+msgid "A template with this name and language already exists."
+msgstr "Шаблон із такою назвою й мовою вже існує."
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
+msgid "Access Token"
+msgstr "Access Token"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__account_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__account_id
+msgid "Account"
+msgstr "Акаунт"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__active
+msgid "Active"
+msgstr "Активно"
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
+msgid "App Secret"
+msgstr "App Secret"
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
+msgid "Auto-create Contacts"
+msgstr "Автоматично створювати контакти"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__body_preview
+msgid "Body Preview"
+msgstr "Попередній перегляд тексту"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_business_phone
+msgid "Business Phone"
+msgstr "Робочий телефон"
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_wa_send_template_wizard_form
+msgid "Cancel"
+msgstr "Скасувати"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__category
+msgid "Category"
+msgstr "Категорія"
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
+msgid "Check Connection"
+msgstr "Перевірити підключення"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__components
+msgid "Components"
+msgstr "Компоненти"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_connector.py:0
+msgid "Connected: %s"
+msgstr "Підключено: %s"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__conversation_id
+msgid "Conversation"
+msgstr "Розмова"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__create_uid
+msgid "Created by"
+msgstr "Створив"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__create_date
+msgid "Created on"
+msgstr "Створено"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_connector.py:0
+msgid "Delivery failed."
+msgstr "Не вдалося доставити."
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__display_name
+msgid "Display Name"
+msgstr "Назва для відображення"
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
+msgid "Download Files"
+msgstr "Завантажувати файли"
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
+msgid "Graph API Version"
+msgstr "Версія Graph API"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__language
+msgid "Language"
+msgstr "Мова"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__write_uid
+msgid "Last Updated by"
+msgstr "Востаннє оновив"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__write_date
+msgid "Last Updated on"
+msgstr "Останнє оновлення"
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
+msgid "Max File Size (MB)"
+msgstr "Макс. розмір файлу (МБ)"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__name
+msgid "Name"
+msgstr "Назва"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model,name:ewin_omnichannel_whatsapp.model_omnichannel_account
+msgid "Omnichannel Channel Account"
+msgstr "Акаунт омніканального каналу"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model,name:ewin_omnichannel_whatsapp.model_omnichannel_conversation
+msgid "Omnichannel Conversation"
+msgstr "Омніканальна розмова"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_phone_number_id
+msgid "Phone Number ID"
+msgstr "ID номера телефону"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__name
+msgid "Placeholder"
+msgstr "Змінна"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__preview
+msgid "Preview"
+msgstr "Попередній перегляд"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_send_template_wizard.py:0
+msgid "Select a template first."
+msgstr "Спершу виберіть шаблон."
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_wa_send_template_wizard_form
+msgid "Send"
+msgstr "Надіслати"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/omnichannel_conversation.py:0
+#: model:ir.model,name:ewin_omnichannel_whatsapp.model_omnichannel_whatsapp_send_template_wizard
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_conversation_form_wa_template
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_wa_send_template_wizard_form
+msgid "Send WhatsApp Template"
+msgstr "Надіслати шаблон WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model,name:ewin_omnichannel_whatsapp.model_omnichannel_whatsapp_send_template_wizard_line
+msgid "Send WhatsApp Template - Variable Line"
+msgstr "Надіслати шаблон WhatsApp: рядок змінної"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__sequence
+msgid "Sequence"
+msgstr "Послідовність"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__status
+msgid "Status"
+msgstr "Статус"
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
+msgid "Sync Templates"
+msgstr "Синхронізувати шаблони"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_connector.py:0
+msgid "Synced %s template(s)."
+msgstr "Синхронізовано шаблонів: %s."
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__template_id
+msgid "Template"
+msgstr "Шаблон"
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_conversation_form_wa_template
+msgid ""
+"The 24-hour window looks closed — only approved templates\n"
+"                    can be delivered until the customer replies."
+msgstr ""
+"Схоже, 24-годинне вікно закрито: до відповіді клієнта можна доставляти лише "
+"схвалені шаблони."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_connector.py:0
+msgid "The WhatsApp access token is invalid or expired."
+msgstr "Токен доступу WhatsApp недійсний або термін його дії минув."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_connector.py:0
+msgid ""
+"The customer has not messaged in the last 24 hours — only approved templates"
+" can be sent until they reply."
+msgstr ""
+"Клієнт не писав останні 24 години: до його відповіді можна надсилати лише "
+"схвалені шаблони."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_connector.py:0
+msgid ""
+"The message could not be delivered (recipient unavailable or not on "
+"WhatsApp)."
+msgstr ""
+"Повідомлення не вдалося доставити (одержувач недоступний або його немає в "
+"WhatsApp)."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_connector.py:0
+msgid "This message type is not allowed outside the 24-hour window."
+msgstr "Цей тип повідомлень не дозволено поза 24-годинним вікном."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_connector.py:0
+msgid "This template expects %s variable(s) but %s were provided."
+msgstr "Цей шаблон очікує змінних: %s, а передано: %s."
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
+msgid "Token"
+msgstr "Токен"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__value
+msgid "Value"
+msgstr "Значення"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__line_ids
+msgid "Variables"
+msgstr "Змінні"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__variables_count
+msgid "Variables Count"
+msgstr "Кількість змінних"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_conversation__wa_is_whatsapp
+msgid "Wa Is Whatsapp"
+msgstr "Це WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_conversation__wa_window_closed
+msgid "Wa Window Closed"
+msgstr "Вікно WhatsApp закрито"
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
+msgid "Webhook Verify Token"
+msgstr "Verify Token вебхука"
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_access_token
+msgid "WhatsApp Access Token"
+msgstr "Токен доступу WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_app_secret
+msgid "WhatsApp App Secret"
+msgstr "App Secret WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model,name:ewin_omnichannel_whatsapp.model_omnichannel_whatsapp_attachment_service
+msgid "WhatsApp Attachment Service"
+msgstr "Сервіс вкладень WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_create_contacts
+msgid "WhatsApp Auto-create Contacts"
+msgstr "Автоматичне створення контактів WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_waba_id
+msgid "WhatsApp Business Account ID"
+msgstr "ID акаунта WhatsApp Business"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model,name:ewin_omnichannel_whatsapp.model_omnichannel_connector_whatsapp
+msgid "WhatsApp Connector"
+msgstr "Конектор WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_download_files
+msgid "WhatsApp Download Files"
+msgstr "Завантаження файлів WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_graph_version
+msgid "WhatsApp Graph API Version"
+msgstr "Версія Graph API WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_max_file_size
+msgid "WhatsApp Max File Size (MB)"
+msgstr "Макс. розмір файлу WhatsApp (МБ)"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model,name:ewin_omnichannel_whatsapp.model_omnichannel_whatsapp_template
+msgid "WhatsApp Message Template"
+msgstr "Шаблон повідомлення WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model,name:ewin_omnichannel_whatsapp.model_omnichannel_whatsapp_normalizer
+msgid "WhatsApp Payload Normalizer"
+msgstr "Нормалізатор даних WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_wa_template_form
+msgid "WhatsApp Template"
+msgstr "Шаблон WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.actions.act_window,name:ewin_omnichannel_whatsapp.action_wa_template
+#: model:ir.ui.menu,name:ewin_omnichannel_whatsapp.menu_wa_template
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_wa_template_list
+msgid "WhatsApp Templates"
+msgstr "Шаблони WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_access_token_masked
+msgid "WhatsApp Token"
+msgstr "Токен WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_verify_token
+msgid "WhatsApp Webhook Verify Token"
+msgstr "Verify Token вебхука WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_connector.py:0
+msgid "WhatsApp access token / phone number ID is not set."
+msgstr "Токен доступу WhatsApp або ID номера телефону не задано."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_connector.py:0
+msgid "WhatsApp error: %s"
+msgstr "Помилка WhatsApp: %s"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Майстер"

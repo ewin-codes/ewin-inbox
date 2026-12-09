@@ -1,0 +1,133 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ewin_omnichannel_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:01+0000\n"
+"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ewin_omnichannel_crm
+#. odoo-python
+#: code:addons/ewin_omnichannel_crm/models/omnichannel_conversation.py:0
+msgid "%(channel)s conversation with %(customer)s"
+msgstr "Conversation %(channel)s avec %(customer)s"
+
+#. module: ewin_omnichannel_crm
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_link_wizard_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: ewin_omnichannel_crm
+#. odoo-python
+#: code:addons/ewin_omnichannel_crm/models/omnichannel_conversation.py:0
+msgid "Chat"
+msgstr "Chat"
+
+#. module: ewin_omnichannel_crm
+#. odoo-python
+#: code:addons/ewin_omnichannel_crm/models/crm_lead.py:0
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_crm_lead__omni_conversation_ids
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.crm_lead_view_form_omni
+msgid "Conversations"
+msgstr "Conversations"
+
+#. module: ewin_omnichannel_crm
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_form_crm
+msgid "Create Lead"
+msgstr "Créer une piste"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,help:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__lead_partner_id
+msgid ""
+"Drives the picker's default filter, so the conversations of the lead's own "
+"contact come up first."
+msgstr ""
+"Pilote le filtre par défaut du sélecteur, pour que les conversations du "
+"contact de la piste apparaissent en premier."
+
+#. module: ewin_omnichannel_crm
+#. odoo-python
+#: code:addons/ewin_omnichannel_crm/models/omnichannel_conversation.py:0
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__lead_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__lead_id
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_search_crm
+msgid "Lead"
+msgstr "Piste"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__lead_partner_id
+msgid "Lead Contact"
+msgstr "Contact de la piste"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model,name:ewin_omnichannel_crm.model_crm_lead
+msgid "Lead/Opportunity"
+msgstr "Piste/Opportunité"
+
+#. module: ewin_omnichannel_crm
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_link_wizard_form
+msgid "Link"
+msgstr "Lier"
+
+#. module: ewin_omnichannel_crm
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.crm_lead_view_form_omni
+msgid "Link Conversation"
+msgstr "Lier la conversation"
+
+#. module: ewin_omnichannel_crm
+#. odoo-python
+#: code:addons/ewin_omnichannel_crm/models/crm_lead.py:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_link_wizard_form
+msgid "Link Conversations"
+msgstr "Lier les conversations"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model,name:ewin_omnichannel_crm.model_omnichannel_conversation_link_wizard
+msgid "Link Conversations to a Customer Record"
+msgstr "Lier des conversations à une fiche client"
+
+#. module: ewin_omnichannel_crm
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_search_crm
+msgid "No lead"
+msgstr "Aucune piste"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_crm_lead__omni_conversation_count
+msgid "Omni Conversation Count"
+msgstr "Nombre de conversations omnicanal"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model,name:ewin_omnichannel_crm.model_omnichannel_conversation
+msgid "Omnichannel Conversation"
+msgstr "Conversation omnicanal"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,help:ewin_omnichannel_crm.field_omnichannel_conversation__lead_id
+msgid ""
+"The CRM lead this conversation belongs to. One lead carries as many "
+"conversations as the customer starts; a conversation belongs to at most one "
+"lead."
+msgstr ""
+"La piste CRM à laquelle appartient cette conversation. Une piste porte "
+"autant de conversations que le client en ouvre ; une conversation appartient"
+" à une seule piste au plus."
+
+#. module: ewin_omnichannel_crm
+#. odoo-python
+#: code:addons/ewin_omnichannel_crm/models/omnichannel_conversation.py:0
+msgid ""
+"This conversation is already linked to the lead \"%s\". Change the Lead "
+"field to point it somewhere else."
+msgstr ""
+"Cette conversation est déjà liée à la piste \"%s\". Modifiez le champ Piste "
+"pour la rattacher ailleurs."

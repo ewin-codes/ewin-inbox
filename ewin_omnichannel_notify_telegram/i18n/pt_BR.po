@@ -1,0 +1,739 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ewin_omnichannel_notify_telegram
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:01+0000\n"
+"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/omnichannel_telegram_notifier.py:0
+msgid ""
+"%(company)s already notifies through %(name)s. One company, one notification"
+" bot — archive that one first."
+msgstr ""
+"%(company)s já envia notificações por %(name)s. Uma empresa, um bot de "
+"notificações: arquive esse primeiro."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_link_form
+msgid ""
+"<b>Click the link below.</b> It opens the bot in Telegram -\n"
+"                    press <b>Start</b> there, and this Odoo user starts\n"
+"                    receiving its notifications in that chat. The link carries\n"
+"                    a one-time key: it works once and expires in 24 hours, so\n"
+"                    treat it like a password and do not forward it."
+msgstr ""
+"<b>Clique no link abaixo.</b> Ele abre o bot no Telegram: toque em "
+"<b>Start</b> lá e este usuário do Odoo passa a receber suas notificações "
+"nesse chat. O link contém uma chave de uso único: funciona uma vez e expira "
+"em 24 horas, então trate-o como uma senha e não o encaminhe."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid ""
+"<b>Set up.</b> A customer message notifies the\n"
+"                        assigned operator personally, or"
+msgstr ""
+"<b>Como funciona.</b> Uma mensagem de cliente notifica pessoalmente o "
+"operador responsável, ou"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "<b>Step 1 of 4 — the bot.</b>"
+msgstr "<b>Passo 1 de 4: o bot.</b>"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "<b>Step 2 of 4 — the webhook.</b>"
+msgstr "<b>Passo 2 de 4: o webhook.</b>"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "<b>Step 3 of 4 — your own notifications.</b>"
+msgstr "<b>Passo 3 de 4: suas próprias notificações.</b>"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "<b>Step 4 of 4 — the team's chat.</b>"
+msgstr "<b>Passo 4 de 4: o chat da equipe.</b>"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid ""
+"<b>You are not connected yourself.</b>\n"
+"                        The group chat is set, so nothing is lost — but your\n"
+"                        own conversations notify the group instead of you.\n"
+"                        Connect your Telegram under\n"
+"                        <i>Preferences → EWIN Inbox Notifications</i>. Every\n"
+"                        operator does it once, for themselves."
+msgstr ""
+"<b>Você mesmo não está conectado.</b> O chat em grupo está definido, então "
+"nada se perde, mas suas próprias conversas notificam o grupo em vez de você."
+" Conecte seu Telegram em <i>Preferências → Notificações do EWIN Inbox</i>. "
+"Cada operador faz isso uma vez, por conta própria."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "@BotFather"
+msgstr "@BotFather"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,help:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__throttle_minutes
+msgid ""
+"A conversation notifies at most once per this many minutes. The first "
+"message of a conversation always notifies."
+msgstr ""
+"Uma conversa notifica no máximo uma vez a cada tantos minutos. A primeira "
+"mensagem de uma conversa sempre notifica."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__active
+msgid "Active"
+msgstr "Ativo"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid ""
+"Add the bot to the chat your team shares and make\n"
+"                            it an <b>administrator</b> there. Then send\n"
+"                            <b>/register</b> in that chat. The bot answers in\n"
+"                            the chat and fills in <b>Group Chat ID</b> itself —\n"
+"                            that number is not something to look up, Telegram\n"
+"                            shows it nowhere."
+msgstr ""
+"Adicione o bot ao chat que sua equipe compartilha e torne-o "
+"<b>administrador</b> lá. Depois envie <b>/register</b> nesse chat. O bot "
+"responde no chat e preenche sozinho o <b>ID do chat em grupo</b>: esse "
+"número não é algo que se procura, o Telegram não o mostra em lugar nenhum."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__api_base_url
+msgid "Api Base Url"
+msgstr "URL base da API"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "Archived"
+msgstr "Arquivado"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "Bot"
+msgstr "Bot"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__bot_external_id
+msgid "Bot ID"
+msgstr "ID do bot"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__bot_token
+msgid "Bot Token"
+msgstr "Token do bot"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__bot_username
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__bot_username
+msgid "Bot Username"
+msgstr "Nome de usuário do bot"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "Check Connection"
+msgstr "Verificar conexão"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_link_form
+msgid "Close"
+msgstr "Fechar"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/res_users.py:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_link_form
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_users_form_notify
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_users_form_simple_modif_notify
+msgid "Connect Telegram"
+msgstr "Conectar o Telegram"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields.selection,name:ewin_omnichannel_notify_telegram.selection__omnichannel_telegram_notifier__state__connected
+msgid "Connected"
+msgstr "Conectado"
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/omnichannel_telegram_notifier.py:0
+msgid "Connected as @%s"
+msgstr "Conectado como @%s"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_users_form_simple_modif_notify
+msgid ""
+"Connected. Notifications for your conversations\n"
+"                            arrive in that Telegram chat."
+msgstr ""
+"Conectado. As notificações das suas conversas chegam nesse chat do Telegram."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_notify_telegram.action_telegram_notifier
+msgid ""
+"Create a bot with @BotFather, paste its token here, press Check\n"
+"                Connection, then Register Webhook. This bot notifies your team;\n"
+"                it is not the bot customers write to."
+msgstr ""
+"Crie um bot com o @BotFather, cole o token dele aqui, clique em Verificar "
+"conexão e depois em Registrar webhook. Este bot notifica sua equipe; não é o"
+" bot com quem os clientes conversam."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "Delivery"
+msgstr "Entrega"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_users_form_notify
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_users_form_simple_modif_notify
+msgid "Disconnect Telegram"
+msgstr "Desconectar o Telegram"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__display_name
+msgid "Display Name"
+msgstr "Nome exibido"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid ""
+"Do it before step 4: <b>/register</b> is accepted\n"
+"                            only from someone who has already connected their\n"
+"                            own Telegram."
+msgstr ""
+"Faça isso antes do passo 4: o <b>/register</b> só é aceito de quem já "
+"conectou o próprio Telegram."
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/controllers/notify_webhook.py:0
+msgid "Done — %s will get EWIN Inbox notifications here."
+msgstr "Pronto: %s receberá aqui as notificações do EWIN Inbox."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields.selection,name:ewin_omnichannel_notify_telegram.selection__omnichannel_telegram_notifier__state__draft
+msgid "Draft"
+msgstr "Rascunho"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_users_form_simple_modif_notify
+msgid "EWIN Inbox Notifications"
+msgstr "Notificações do EWIN Inbox"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields.selection,name:ewin_omnichannel_notify_telegram.selection__omnichannel_telegram_notifier__state__error
+msgid "Error"
+msgstr "Erro"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,help:ewin_omnichannel_notify_telegram.field_res_users__omni_tg_chat_id
+msgid ""
+"Filled in when this user opens the notification bot's personal link and "
+"presses Start."
+msgstr ""
+"Preenchido quando este usuário abre o link pessoal do bot de notificações e "
+"toca em Start."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid ""
+"From then on you get a personal message for every\n"
+"                            customer message in a conversation assigned to\n"
+"                            you. Every operator does this once, for\n"
+"                            themselves."
+msgstr ""
+"A partir daí, você recebe uma mensagem pessoal a cada mensagem de cliente em"
+" uma conversa atribuída a você. Cada operador faz isso uma vez, por conta "
+"própria."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_users_form_simple_modif_notify
+msgid ""
+"Get a personal Telegram message whenever a customer\n"
+"                            writes to a conversation assigned to you. Press the\n"
+"                            button, then open the link it shows and press\n"
+"                            <b>Start</b> in Telegram."
+msgstr ""
+"Receba uma mensagem pessoal no Telegram sempre que um cliente escrever em "
+"uma conversa atribuída a você. Clique no botão, abra o link que ele mostra e"
+" toque em <b>Start</b> no Telegram."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__group_chat_id
+msgid "Group Chat ID"
+msgstr "ID do chat em grupo"
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/controllers/notify_webhook.py:0
+msgid "Hello!"
+msgstr "Olá!"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_users_form_notify
+msgid "Inbox Notifications"
+msgstr "Notificações do Inbox"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid ""
+"It has to be a bot of its own. The bot a Telegram\n"
+"                            <i>channel</i> uses to talk to customers cannot\n"
+"                            also do this job: every colleague who pressed\n"
+"                            Start there would turn into a customer in the\n"
+"                            Inbox, with a contact and a conversation of their\n"
+"                            own."
+msgstr ""
+"Precisa ser um bot só para isso. O bot que um <i>canal</i> do Telegram usa "
+"para conversar com os clientes não pode fazer também este trabalho: cada "
+"colega que tocasse em Start lá viraria cliente no Inbox, com um contato e "
+"uma conversa próprios."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__last_error
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "Last Error"
+msgstr "Último erro"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_conversation__tg_last_notified_at
+msgid "Last Telegram Notification"
+msgstr "Última notificação do Telegram"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/res_users.py:0
+msgid "No Telegram notifier is configured for %s."
+msgstr "Nenhum notificador do Telegram está configurado para %s."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model,name:ewin_omnichannel_notify_telegram.model_omnichannel_conversation
+msgid "Omnichannel Conversation"
+msgstr "Conversa omnichannel"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model,name:ewin_omnichannel_notify_telegram.model_omnichannel_message
+msgid "Omnichannel Message"
+msgstr "Mensagem omnichannel"
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/controllers/notify_webhook.py:0
+msgid ""
+"Only an EWIN Inbox administrator who has connected their own Telegram can "
+"register a group. Connect it in Odoo under Preferences and send /register "
+"again."
+msgstr ""
+"Somente um administrador do EWIN Inbox que conectou o próprio Telegram pode "
+"registrar um grupo. Conecte-o no Odoo, em Preferências, e envie /register de"
+" novo."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "Open"
+msgstr "Aberto"
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/services/notification_service.py:0
+msgid "Open conversation"
+msgstr "Abrir conversa"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid ""
+"Open your own preferences — your name in the top\n"
+"                            right, then <b>Preferences</b> — and find\n"
+"                            <b>EWIN Inbox Notifications</b>. Press\n"
+"                            <b>Connect Telegram</b>: a link appears, click it,\n"
+"                            Telegram opens on the bot, press <b>Start</b>\n"
+"                            there. That is the whole binding. Nobody types a\n"
+"                            username or a chat id anywhere, here or in\n"
+"                            Telegram."
+msgstr ""
+"Abra suas próprias preferências (seu nome no canto superior direito, depois "
+"<b>Preferências</b>) e encontre <b>Notificações do EWIN Inbox</b>. Clique em"
+" <b>Conectar o Telegram</b>: aparece um link; clique nele, o Telegram abre "
+"no bot, toque em <b>Start</b> lá. Esse é todo o vínculo. Ninguém digita nome"
+" de usuário nem ID de chat em lugar nenhum, nem aqui nem no Telegram."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid ""
+"Press <b>Register Webhook</b>. That is how Telegram\n"
+"                            learns where to deliver this bot's messages.\n"
+"                            Nothing below works until it does: every command\n"
+"                            you type in Telegram reaches Odoo through it."
+msgstr ""
+"Clique em <b>Registrar webhook</b>. É assim que o Telegram descobre para "
+"onde entregar as mensagens deste bot. Nada abaixo funciona até isso ser "
+"feito: todo comando que você digita no Telegram chega ao Odoo por ele."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "Register Webhook"
+msgstr "Registrar webhook"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "Remove Webhook"
+msgstr "Remover webhook"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_notify_telegram.action_telegram_notifier
+msgid "Set up the notification bot"
+msgstr "Configurar o bot de notificações"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__state
+msgid "State"
+msgstr "Estado"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_res_users__omni_tg_chat_id
+msgid "Telegram Chat"
+msgstr "Chat do Telegram"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_res_users__omni_tg_link_expires_at
+msgid "Telegram Link Expiry"
+msgstr "Validade do link do Telegram"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_res_users__omni_tg_link_token
+msgid "Telegram Link Token"
+msgstr "Token do link do Telegram"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model,name:ewin_omnichannel_notify_telegram.model_omnichannel_telegram_link
+msgid "Telegram Linking Link"
+msgstr "Link de vínculo do Telegram"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model,name:ewin_omnichannel_notify_telegram.model_omnichannel_telegram_notification_service
+msgid "Telegram Notification Service"
+msgstr "Serviço de notificações do Telegram"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.actions.act_window,name:ewin_omnichannel_notify_telegram.action_telegram_notifier
+#: model:ir.ui.menu,name:ewin_omnichannel_notify_telegram.menu_omni_tg_notifier
+msgid "Telegram Notifications"
+msgstr "Notificações do Telegram"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model,name:ewin_omnichannel_notify_telegram.model_omnichannel_telegram_notifier
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid "Telegram Notifier"
+msgstr "Notificador do Telegram"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_list
+msgid "Telegram Notifiers"
+msgstr "Notificadores do Telegram"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_res_users__omni_tg_username
+msgid "Telegram Username"
+msgstr "Nome de usuário do Telegram"
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/omnichannel_telegram_notifier.py:0
+msgid ""
+"Telegram does not know that chat. Add the bot to the group and send "
+"/register there."
+msgstr ""
+"O Telegram não conhece esse chat. Adicione o bot ao grupo e envie /register "
+"lá."
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/omnichannel_telegram_notifier.py:0
+msgid "Telegram error: %s"
+msgstr "Erro do Telegram: %s"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,help:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__group_chat_id
+msgid ""
+"Telegram's own numeric id for the team's shared chat - the fallback used "
+"when a conversation has no operator, or the operator has not connected their"
+" Telegram. There is nothing to type here: Telegram shows this number nowhere"
+" in its interface, and the bot writes it itself when an administrator sends "
+"/register in the group."
+msgstr ""
+"ID numérico do Telegram para o chat compartilhado da equipe, usado como "
+"alternativa quando uma conversa não tem operador ou o operador não conectou "
+"o Telegram. Não há nada para digitar aqui: o Telegram não mostra esse número"
+" em lugar nenhum da interface, e o bot o escreve sozinho quando um "
+"administrador envia /register no grupo."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid ""
+"That chat is the floor under the notifications:\n"
+"                            everything with nobody to notify personally lands\n"
+"                            there — a conversation no operator has taken yet,\n"
+"                            and one whose operator has not done step 3."
+msgstr ""
+"Esse chat é a rede de segurança das notificações: tudo o que não tem ninguém"
+" para notificar pessoalmente cai ali, como uma conversa que nenhum operador "
+"assumiu ainda e a de um operador que não fez o passo 3."
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/omnichannel_telegram_notifier.py:0
+msgid "The Telegram bot token is invalid or was revoked."
+msgstr "O token do bot do Telegram é inválido ou foi revogado."
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/omnichannel_telegram_notifier.py:0
+msgid "The bot may not post in that chat."
+msgstr "O bot não pode publicar nesse chat."
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/omnichannel_telegram_notifier.py:0
+msgid "The notification bot token is not set."
+msgstr "O token do bot de notificações não está definido."
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/res_users.py:0
+msgid ""
+"The notifier does not know its bot yet. Open it and press Check Connection "
+"first."
+msgstr ""
+"O notificador ainda não conhece o seu bot. Abra-o e clique em Verificar "
+"conexão primeiro."
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/omnichannel_telegram_notifier.py:0
+msgid "The recipient has blocked the notification bot."
+msgstr "O destinatário bloqueou o bot de notificações."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.constraint,message:ewin_omnichannel_notify_telegram.constraint_omnichannel_telegram_notifier_throttle_not_negative
+msgid "The throttle window cannot be negative."
+msgstr "A janela de limite não pode ser negativa."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,help:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__bot_token
+msgid ""
+"The token @BotFather issued for the notification bot. This is not the "
+"customer-facing bot of the Telegram connector."
+msgstr ""
+"O token que o @BotFather emitiu para o bot de notificações. Não é o bot do "
+"conector do Telegram que atende os clientes."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_account_form_notify_hint
+msgid ""
+"This account is the bot <b>customers</b> write to: what\n"
+"                    arrives here opens a conversation in the Inbox. Notifying\n"
+"                    your own team in Telegram is a separate bot with its own\n"
+"                    token, configured under\n"
+"                    <i>Configuration → Telegram Notifications</i>. One bot\n"
+"                    cannot do both - every colleague who pressed Start would\n"
+"                    become a customer here."
+msgstr ""
+"Esta conta é o bot com quem os <b>clientes</b> conversam: o que chega aqui "
+"abre uma conversa no Inbox. Notificar sua própria equipe no Telegram é outro"
+" bot, com token próprio, configurado em <i>Configuração → Notificações do "
+"Telegram</i>. Um bot não pode fazer as duas coisas: cada colega que tocasse "
+"em Start viraria cliente aqui."
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/controllers/notify_webhook.py:0
+msgid "This group will receive EWIN Inbox notifications."
+msgstr "Este grupo receberá as notificações do EWIN Inbox."
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/controllers/notify_webhook.py:0
+msgid "This link is no longer valid."
+msgstr "Este link não é mais válido."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__throttle_minutes
+msgid "Throttle Minutes"
+msgstr "Minutos de limite"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__bot_token_masked
+msgid "Token"
+msgstr "Token"
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/services/notification_service.py:0
+msgid "Unknown sender"
+msgstr "Remetente desconhecido"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model,name:ewin_omnichannel_notify_telegram.model_res_users
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__user_id
+msgid "User"
+msgstr "Usuário"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__webhook_secret
+msgid "Webhook Secret"
+msgstr "Segredo do webhook"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__webhook_status
+msgid "Webhook Status"
+msgstr "Status do webhook"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.constraint,message:ewin_omnichannel_notify_telegram.constraint_omnichannel_telegram_notifier_webhook_uuid_uniq
+msgid "Webhook UUID must be unique."
+msgstr "O UUID do webhook deve ser único."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__webhook_uuid
+msgid "Webhook Uuid"
+msgstr "UUID do webhook"
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/omnichannel_telegram_notifier.py:0
+msgid "Webhook registered."
+msgstr "Webhook registrado."
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/omnichannel_telegram_notifier.py:0
+msgid "Webhook removed."
+msgstr "Webhook removido."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,help:ewin_omnichannel_notify_telegram.field_omnichannel_conversation__tg_last_notified_at
+msgid ""
+"When this conversation last produced a Telegram notification. Empty on a new"
+" conversation, which is why the first message always notifies."
+msgstr ""
+"Quando esta conversa gerou a última notificação do Telegram. Vazio em uma "
+"conversa nova, e por isso a primeira mensagem sempre notifica."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,help:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__my_telegram_connected
+msgid ""
+"Whether the person reading this form has connected their own Telegram. "
+"Personal, so the setup panel can show the step they are on rather than the "
+"whole procedure every time."
+msgstr ""
+"Se quem lê este formulário conectou o próprio Telegram. É pessoal, para que "
+"o painel de configuração mostre o passo em que a pessoa está, e não o "
+"procedimento inteiro toda vez."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__my_telegram_connected
+msgid "You are connected"
+msgstr "Você está conectado"
+
+#. module: ewin_omnichannel_notify_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_notify_telegram/models/res_users.py:0
+msgid "You can only connect your own Telegram."
+msgstr "Você só pode conectar o seu próprio Telegram."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__url
+msgid "Your personal link"
+msgstr "Seu link pessoal"
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid ""
+"in Telegram, send <b>/newbot</b>, answer its two\n"
+"                            questions and copy the token it gives you. Paste\n"
+"                            that token into <b>Bot Token</b> above, save, and\n"
+"                            press <b>Check Connection</b>."
+msgstr ""
+"no Telegram, envie <b>/newbot</b>, responda às duas perguntas e copie o "
+"token que ele fornece. Cole esse token em <b>Token do bot</b> acima, salve e"
+" clique em <b>Verificar conexão</b>."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid ""
+"minutes; its first\n"
+"                        message always does. Delivery goes through the job\n"
+"                        queue, so allow up to a minute."
+msgstr ""
+"minutos; a primeira mensagem sempre notifica. A entrega passa pela fila de "
+"tarefas, então considere até um minuto."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_notify_telegram.view_telegram_notifier_form
+msgid ""
+"when there is nobody to notify.\n"
+"                        A conversation notifies at most once every"
+msgstr ""
+"quando não há ninguém para notificar. Uma conversa notifica no máximo uma "
+"vez a cada"
