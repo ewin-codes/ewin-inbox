@@ -875,9 +875,6 @@ class OmnichannelConversation(models.Model):
         # The badges move on every one of these events, and on the unassigned
         # ones there is no operator below to carry the signal.
         self._notify_menu_counters()
-        partner = self.operator_id.partner_id
-        if not partner:
-            return True
         data = {
             "event": event_name,
             "conversation_id": self.id,
@@ -886,6 +883,13 @@ class OmnichannelConversation(models.Model):
         }
         if payload:
             data.update(payload)
+        partner = self.operator_id.partner_id
+        if not partner:
+            # nobody owns it, anyone may have it open: what its form shows changed, say so to the floor
+            floor = self.env.ref("ewin_omnichannel_core.group_omni_operator", raise_if_not_found=False)
+            if data.get("refresh_form") and floor:
+                self.env["bus.bus"]._sendone(floor, "omni.inbox", data)
+            return True
         self.env["bus.bus"]._sendone(partner, "omni.inbox", data)
         return True
 
