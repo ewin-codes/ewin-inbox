@@ -167,6 +167,24 @@ class TestWaiting(OmnichannelCase):
             "send_outbound", {"message_id": message.id}, "gone")
         self.assertEqual(conv.state, "new", "nobody has it: back to the queue anyone picks from")
 
+    def test_the_upgrade_parks_what_is_already_answered(self):
+        """Answered before replies waited for the customer, they would sit in the lists until the next reply."""
+        keep_open = self.service.with_context(omni_after_reply="open")
+        answered = self._inbound(uid="701")
+        with self._with_connector(self._fake_connector()):
+            keep_open.create_outbound(answered, "Respuesta")
+        unanswered = self._inbound(uid="702")
+        with self._with_connector(self._fake_connector()):
+            keep_open.create_outbound(unanswered, "Respuesta")
+        self._inbound("¿Y?", uid="702")
+        noted = self._inbound(uid="703")
+        keep_open.create_outbound(noted, "nota", is_internal=True)
+        empty = self.Conv.create({"account_id": self.account.id, "identity_id": answered.identity_id.id})
+        parked = self.Conv._omni_park_answered()
+        self.assertEqual(parked, answered)
+        self.assertEqual(answered.state, "pending")
+        self.assertEqual((unanswered.state, noted.state, empty.state), ("open", "new", "new"))
+
     def test_the_customer_brings_it_back_unread(self):
         conv = self._inbound()
         self._compose(conv)
