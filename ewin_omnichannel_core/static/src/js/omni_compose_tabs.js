@@ -3,6 +3,7 @@
 import { Component } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
+import { _t } from "@web/core/l10n/translation";
 
 /**
  * The two tabs on top of the reply card: a reply that goes out through the
@@ -35,11 +36,11 @@ export class OmniComposeTabsField extends Component {
 
     /** A phone has room for one word per tab. */
     get replyLabel() {
-        return this.channelName && !this.env.isSmall ? `Reply in ${this.channelName}` : "Reply";
+        return this.channelName && !this.env.isSmall ? _t("Reply in %s", this.channelName) : _t("Reply");
     }
 
     get noteLabel() {
-        return this.env.isSmall ? "Note" : "Internal note";
+        return this.env.isSmall ? _t("Note") : _t("Internal note");
     }
 
     select(note) {

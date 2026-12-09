@@ -35,7 +35,7 @@ class OmnichannelTest(models.AbstractModel):
                                  limit=1)
         if not account:
             # contacts come from the bot's actions (tagged Test), never from the anonymous test customer
-            account = Account.create({"name": "Test chat", "channel_id": channel.id, "state": "connected",
+            account = Account.create({"name": _("Test chat"), "channel_id": channel.id, "state": "connected",
                                       "company_id": self.env.company.id,
                                       "connector_config": {"create_contacts": False}})
         return account

@@ -8,6 +8,7 @@ import { FormController } from "@web/views/form/form_controller";
 import { FormCompiler } from "@web/views/form/form_compiler";
 import { View } from "@web/views/view";
 import { CallbackRecorder, useSetupAction } from "@web/search/action_hook";
+import { _t } from "@web/core/l10n/translation";
 import { OmniConversationListController } from "./omni_conversation_list";
 
 const { DateTime } = luxon;
@@ -243,6 +244,11 @@ export class OmniSplitListController extends OmniConversationListController {
 
     get className() {
         return `${super.className} o_omni_split_view`;
+    }
+
+    /** What the panel button does when pressed. */
+    get toggleTitle() {
+        return this.split.open ? _t("Show as a table") : _t("Show the conversation beside the list");
     }
 
     get showCards() {
