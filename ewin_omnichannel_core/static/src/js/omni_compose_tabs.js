@@ -33,8 +33,13 @@ export class OmniComposeTabsField extends Component {
         return (channel && (channel.display_name || channel[1])) || "";
     }
 
+    /** A phone has room for one word per tab. */
     get replyLabel() {
-        return this.channelName ? `Reply in ${this.channelName}` : "Reply";
+        return this.channelName && !this.env.isSmall ? `Reply in ${this.channelName}` : "Reply";
+    }
+
+    get noteLabel() {
+        return this.env.isSmall ? "Note" : "Internal note";
     }
 
     select(note) {

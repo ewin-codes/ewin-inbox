@@ -115,9 +115,12 @@ export class OmniSplitPanel extends Component {
         reloadList: Function,
         isSmall: { type: Boolean, optional: true },
         onBack: Function,
+        // a phone's header line: who, and through which channel
+        title: { type: Object, optional: true },
     };
 
     setup() {
+        this.state = useState({ menuOpen: false });
         const config = this.env.config;
         useSubEnv({
             // the form must not rename the page or step back in the breadcrumbs: the page is the list
@@ -126,6 +129,34 @@ export class OmniSplitPanel extends Component {
             // a phone keeps the form's buttons in the form's own control panel, which the panel has not
             omniSplitPanel: true,
         });
+    }
+
+    /** A phone keeps the form's buttons and status behind the header's menu. */
+    toggleMenu() {
+        this.state.menuOpen = !this.state.menuOpen;
+    }
+
+    /**
+     * A tap on one of the form's buttons runs it and folds the menu; a tap
+     * anywhere else in the conversation just folds it. The status keeps it
+     * open: its own list of states is still to choose from.
+     */
+    onPanelClick(ev) {
+        if (!this.state.menuOpen || ev.target.closest(".o_omni_phone_menu")) {
+            return;
+        }
+        if (ev.target.closest(".o_statusbar_status")) {
+            return;
+        }
+        this.state.menuOpen = false;
+    }
+
+    /** On a phone the name in the header opens the customer and routing block. */
+    toggleInfo(ev) {
+        const info = ev.currentTarget.closest(".o_omni_split_panel_inner")?.querySelector("details.o_omni_info");
+        if (info) {
+            info.open = !info.open;
+        }
     }
 
     get viewProps() {
@@ -183,6 +214,25 @@ export class OmniSplitListController extends OmniConversationListController {
             },
             () => [this.split.resId, this.model.root.records]
         );
+    }
+
+    /**
+     * Who the open conversation is with, from its card. A conversation that has
+     * left the list (taken, answered) keeps the title it had.
+     */
+    get splitTitle() {
+        const record = this.model.root.records.find((r) => r.resId === this.split.resId);
+        if (record) {
+            const data = record.data;
+            const channel = data.channel_id;
+            this._splitTitle = {
+                resId: record.resId,
+                name: data.customer_name || "",
+                channel: (channel && (channel.display_name || channel[1])) || "",
+                icon: data.channel_icon || "",
+            };
+        }
+        return this._splitTitle?.resId === this.split.resId ? this._splitTitle : undefined;
     }
 
     /** Save what the open conversation holds unsaved; false when it could not be saved. */

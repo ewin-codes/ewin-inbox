@@ -314,3 +314,146 @@ $omni-brand: #714B67;
         }
     }
 }
+
+// ---- a conversation on a phone ----
+// One header line (back, who, the channel, a menu), the thread, the reply card:
+// nothing else takes a line. The form's buttons and status wait behind the menu,
+// the customer block opens from the name.
+
+.o_omni_phone_head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 48px;
+    padding: 0 4px;
+    border-bottom: 1px solid $border-color;
+    background: $o-view-background-color;
+
+    .o_omni_phone_title {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 4px;
+        border: 0;
+        background: none;
+        text-align: left;
+    }
+
+    .o_omni_phone_name {
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-weight: 700;
+        font-size: 15px;
+    }
+
+    .o_omni_chip {
+        flex: 0 0 auto;
+        max-width: 45%;
+        overflow: hidden;
+        white-space: nowrap;
+
+        img {
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    .o_omni_chip_logo {
+        display: inline-flex;
+    }
+}
+
+@include media-breakpoint-down(md) {
+    // the list's own bar (New, settings, pager, search) is for the list, not for a conversation;
+    // !important against Bootstrap's d-flex on it
+    .o_omni_split_view:has(.o_omni_split_detail) > .o_control_panel {
+        display: none !important;
+    }
+
+    .o_omni_split_panel_inner {
+        position: relative;
+
+        .o_form_sheet.o_omni_chat_sheet {
+            padding: 6px 8px 8px;
+        }
+
+        // the form's buttons and status: a menu under the header's ⋮ (!important against
+        // Bootstrap's d-flex on the bar)
+        .o_form_statusbar {
+            display: none !important;
+        }
+
+        &.o_omni_phone_menu_open .o_form_statusbar {
+            display: flex !important;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+            // !important against Bootstrap's position-relative on the bar
+            position: absolute !important;
+            top: 46px;
+            right: 6px;
+            z-index: 20;
+            width: calc(100% - 12px);
+            max-width: 260px;
+            padding: 8px;
+            border: 1px solid $border-color;
+            border-radius: 8px;
+            background: $o-view-background-color;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+
+            .o_statusbar_buttons {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+
+                .btn {
+                    width: 100%;
+                    margin: 0;
+                    text-align: left;
+                }
+            }
+
+            .o_statusbar_status {
+                justify-content: flex-start;
+            }
+        }
+
+        // who the customer is opens from the name in the header
+        .o_omni_info_summary {
+            display: none;
+        }
+
+        details.o_omni_info:not([open]) {
+            display: none;
+        }
+
+        details.o_omni_info[open] {
+            max-height: 45vh;
+            overflow-y: auto;
+            margin-bottom: 6px;
+        }
+
+        // the reply card: Send is an icon, there is no keyboard to hint at
+        .o_omni_composer {
+            margin-top: 6px;
+        }
+
+        .o_omni_send_hint {
+            display: none;
+        }
+
+        .o_omni_send_plain span {
+            display: none;
+        }
+
+        .o_omni_composer_card textarea {
+            min-height: 36px;
+        }
+    }
+}

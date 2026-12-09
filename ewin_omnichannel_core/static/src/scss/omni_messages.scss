@@ -643,7 +643,10 @@
     flex: 1 1 auto;
 }
 
-.o_omni_icon_btn {
+// .btn twice: a touch screen gives every .btn wide padding, which squeezed the
+// icon in this square button to a few pixels
+.o_omni_icon_btn.btn {
+    flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -654,6 +657,10 @@
     border-radius: 8px;
     background: transparent;
     color: #4b5563;
+
+    svg {
+        flex: 0 0 auto;
+    }
 
     &:hover,
     &:focus {
@@ -737,4 +744,12 @@
     display: flex;
     align-items: center;
     gap: 8px;
+}
+
+// Odoo's chat bubbles stand in the bottom right corner of the screen, which is
+// where Send is. A conversation's own channel never makes a bubble
+// (omni_chat_windows.js), but a chat with a colleague still does: while one is
+// there, the composer keeps that corner free.
+body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .o_omni_composer {
+    padding-right: 72px;
 }
