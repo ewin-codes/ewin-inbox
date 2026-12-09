@@ -144,7 +144,10 @@
                         <div class="o_omni_editing o_omni_vrow justify-content-between mb-1"
                              invisible="not composer_editing_message_id">
                             <span class="fw-bold">
-                                <i class="oi me-1" data-icon="edit"/>Editing a scheduled reply
+                                <!-- Lucide pencil -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                     stroke-linejoin="round" class="me-1 align-text-bottom" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Editing a scheduled reply
                             </span>
                             <button name="action_cancel_edit" type="object"
                                     string="Cancel" class="btn-link btn-sm"/>

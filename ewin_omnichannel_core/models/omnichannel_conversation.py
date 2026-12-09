@@ -253,23 +253,36 @@ class OmnichannelConversation(models.Model):
         """, [tuple(self.ids)])
         last = dict(self.env.cr.fetchall())
         Seen = self.env["omnichannel.conversation.seen"].sudo()
-        marks = {m.conversation_id.id: m for m in Seen.search(
+        marks = {m.conversation_id.id: m.seen_message_id for m in Seen.search(
             [("user_id", "=", self.env.uid), ("conversation_id", "in", self.ids)])}
+        baseline = self._omni_seen_baseline()
         moved = False
         for conv in self:
             top = last.get(conv.id)
             if not top:
                 continue
             mark = marks.get(conv.id)
-            if mark and mark.seen_message_id >= top:
+            if mark is not None and mark >= top:
                 continue
-            if not mark and top <= self._omni_seen_baseline():
+            if mark is None and top <= baseline:
                 continue
-            if mark:
-                mark.seen_message_id = top
-            else:
-                Seen.create({"user_id": self.env.uid, "conversation_id": conv.id, "seen_message_id": top})
+            # One statement, never lower: a reading from another tab or the
+            # reply itself may write the same row at the same moment, and a
+            # read-then-create would clash on the unique pair.
+            self.env.cr.execute("""
+                INSERT INTO omnichannel_conversation_seen
+                       (user_id, conversation_id, seen_message_id,
+                        create_uid, write_uid, create_date, write_date)
+                VALUES (%(uid)s, %(conv)s, %(top)s, %(uid)s, %(uid)s,
+                        now() at time zone 'UTC', now() at time zone 'UTC')
+                ON CONFLICT (user_id, conversation_id) DO UPDATE
+                   SET seen_message_id = GREATEST(omnichannel_conversation_seen.seen_message_id,
+                                                  EXCLUDED.seen_message_id),
+                       write_uid = EXCLUDED.write_uid, write_date = EXCLUDED.write_date
+            """, {"uid": self.env.uid, "conv": conv.id, "top": top})
             moved = True
+        if moved:
+            Seen.invalidate_model(["seen_message_id"])
         if moved:
             self.invalidate_recordset(["unread_count", "unanswered_count"])
         return moved
@@ -886,6 +899,10 @@ class OmnichannelConversation(models.Model):
         attachments = self.composer_attachment_ids
         if not body and not attachments:
             return
+        # Whoever answers has read what they answer. Marked before the reply
+        # leaves: the thread marks the same row on every live message, and a
+        # clash after delivery would retry the whole call and send it twice.
+        self.env["omnichannel.conversation"].action_seen(self.ids)
         editing = self.composer_editing_message_id
         if editing:
             self._apply_scheduled_edit(editing, body, attachments, scheduled_at)
@@ -894,8 +911,6 @@ class OmnichannelConversation(models.Model):
                 self, body, is_internal=self.composer_is_internal,
                 attachments=attachments, scheduled_at=scheduled_at,
                 quote=self._composer_quote())
-        # whoever answers has read what they answered
-        self.env["omnichannel.conversation"].action_seen(self.ids)
         self.write({
             "composer_body": False,
             "composer_scheduled_at": False,
