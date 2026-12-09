@@ -62,6 +62,7 @@
             "ewin_omnichannel_core/static/src/js/omni_scheduled_pane.js",
             "ewin_omnichannel_core/static/src/xml/omni_scheduled_pane.xml",
             "ewin_omnichannel_core/static/src/js/omni_menu_counters.js",
+            "ewin_omnichannel_core/static/src/js/omni_chat_windows.js",
             "ewin_omnichannel_core/static/src/js/omni_navbar.js",
             "ewin_omnichannel_core/static/src/xml/omni_navbar.xml",
             "ewin_omnichannel_core/static/src/js/omni_test_chat.js",

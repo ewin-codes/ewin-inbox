@@ -12,6 +12,13 @@ class DiscussChannel(models.Model):
         "omnichannel.conversation", string="Omnichannel Conversation",
         index=True, ondelete="set null")
 
+    def _channel_basic_info(self):
+        """The web client learns which channels mirror an Inbox conversation:
+        those open in Inbox, never as an Odoo chat window."""
+        data = super()._channel_basic_info()
+        data["omniConversationId"] = self.omni_conversation_id.id or False
+        return data
+
     def message_post(self, *, message_type="notification", **kwargs):
         message = super().message_post(message_type=message_type, **kwargs)
         self._omni_forward_operator_reply(message)

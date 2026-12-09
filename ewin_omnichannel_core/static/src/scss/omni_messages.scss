@@ -502,14 +502,6 @@
         line-height: 1.2;
     }
 }
-
-// Odoo's chat bubbles stand in the bottom right corner of the screen, which is
-// where the send button and the attachments are: while there are bubbles, the
-// composer keeps that corner free.
-body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .o_omni_composer {
-    padding-right: 72px;
-}
-
 // The composer at the bottom of the conversation: a card with a frame and a
 // shadow, as in a helpdesk. Tabs on top, the text, the tools and Send below.
 .o_omni_composer {
