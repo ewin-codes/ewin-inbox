@@ -1093,18 +1093,9 @@ class OmnichannelConversation(models.Model):
             "attachment_count": len(message.attachment_ids),
         } for message in messages]
 
-    def action_send_reply(self, after="wait"):
-        """Send the composed reply; ``after`` says what becomes of the conversation.
-
-        "wait" (Send) waits for the customer, "open" (Send and keep open) keeps
-        it open, "close" (Send and close) closes it, through the close reason
-        wizard when the setting wants one, whose action is returned.
-        """
-        conv = self.with_context(omni_after_reply="open") if after == "open" else self
-        sent = conv._post_composer()
-        # a reply that did not reach the customer keeps the conversation in sight
-        if sent and after == "close" and sent.state != "failed":
-            return conv.action_close()
+    def action_send_reply(self):
+        """Send the composed reply; the conversation waits for the customer."""
+        self._post_composer()
         return True
 
     def action_schedule_reply(self):
