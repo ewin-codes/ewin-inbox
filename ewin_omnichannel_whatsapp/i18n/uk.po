@@ -24,7 +24,7 @@ msgstr "Шаблон із такою назвою й мовою вже існу�
 #. module: ewin_omnichannel_whatsapp
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
 msgid "Access Token"
-msgstr "Access Token"
+msgstr "Токен доступу"
 
 #. module: ewin_omnichannel_whatsapp
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__account_id
@@ -317,7 +317,7 @@ msgstr "Вікно WhatsApp закрито"
 #. module: ewin_omnichannel_whatsapp
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
 msgid "Webhook Verify Token"
-msgstr "Verify Token вебхука"
+msgstr "Токен перевірки вебхука"
 
 #. module: ewin_omnichannel_whatsapp
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp

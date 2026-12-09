@@ -77,7 +77,7 @@ msgstr "Лид/Возможность"
 #. module: ewin_omnichannel_crm
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_link_wizard_form
 msgid "Link"
-msgstr "Связь"
+msgstr "Связать"
 
 #. module: ewin_omnichannel_crm
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.crm_lead_view_form_omni
