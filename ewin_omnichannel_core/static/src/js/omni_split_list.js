@@ -9,6 +9,7 @@ import { FormCompiler } from "@web/views/form/form_compiler";
 import { View } from "@web/views/view";
 import { CallbackRecorder, useSetupAction } from "@web/search/action_hook";
 import { _t } from "@web/core/l10n/translation";
+import { useService } from "@web/core/utils/hooks";
 import { OmniConversationListController } from "./omni_conversation_list";
 
 const { DateTime } = luxon;
@@ -160,16 +161,26 @@ export class OmniSplitPanel extends Component {
         }
     }
 
+    /**
+     * The same object while the same conversation is open. Fresh props make Odoo's form
+     * reload its record, and the list reloads on every message: what the operator was
+     * typing would be gone each time a customer wrote.
+     */
     get viewProps() {
-        return {
-            type: "form",
-            resModel: this.props.resModel,
-            resId: this.props.resId,
-            context: this.props.context || {},
-            display: { controlPanel: false },
-            mode: "edit",
-            __beforeLeave__: this.props.recorder,
-        };
+        const key = JSON.stringify([this.props.resModel, this.props.resId, this.props.context || {}]);
+        if (this._viewPropsKey !== key) {
+            this._viewPropsKey = key;
+            this._viewProps = {
+                type: "form",
+                resModel: this.props.resModel,
+                resId: this.props.resId,
+                context: this.props.context || {},
+                display: { controlPanel: false },
+                mode: "edit",
+                __beforeLeave__: this.props.recorder,
+            };
+        }
+        return this._viewProps;
     }
 }
 
@@ -350,8 +361,57 @@ registry.category("views").add("omni_split_list", {
     Controller: OmniSplitListController,
 });
 
-/** The conversation form; inside the list's panel, its buttons (Take, Close...) refresh the cards. */
+/**
+ * The conversation form; inside the list's panel, its buttons (Take, Close...) refresh the cards.
+ * A signal with ``refresh_form`` for the open conversation (a module wrote something the form
+ * shows) reloads it, keeping what the operator is typing.
+ */
 export class OmniConversationFormController extends FormController {
+    setup() {
+        super.setup();
+        const bus = useService("bus_service");
+        let timer = null;
+        const later = () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => this.omniRefresh(), 400);
+        };
+        this._omniOnEvent = (payload) => {
+            if (payload?.refresh_form && payload.conversation_id === this.model.root.resId) {
+                later();
+            }
+        };
+        // a conversation nobody has taken has no operator to receive the signal above
+        this._omniOnFloor = () => {
+            if (this.model.root.resId && !this.model.root.data.operator_id) {
+                later();
+            }
+        };
+        bus.subscribe("omni.inbox", this._omniOnEvent);
+        bus.subscribe("omni.menu.counters", this._omniOnFloor);
+        onWillUnmount(() => {
+            clearTimeout(timer);
+            bus.unsubscribe("omni.inbox", this._omniOnEvent);
+            bus.unsubscribe("omni.menu.counters", this._omniOnFloor);
+        });
+    }
+
+    async omniRefresh() {
+        const record = this.model.root;
+        if (!record.resId || this._omniRefreshing) {
+            return;
+        }
+        this._omniRefreshing = true;
+        try {
+            // the half-written reply is saved first, so the reload brings it back as it was
+            if ((await record.isDirty()) && !(await record.save())) {
+                return;
+            }
+            await record.load();
+        } finally {
+            this._omniRefreshing = false;
+        }
+    }
+
     async afterExecuteActionButton(clickParams) {
         const result = await super.afterExecuteActionButton(...arguments);
         await this.env.omniSplitReload?.();

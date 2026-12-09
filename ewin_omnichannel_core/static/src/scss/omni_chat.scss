@@ -69,6 +69,14 @@ $omni-chat-brand: #714B67;
         }
     }
 
+    .o_omni_bot_label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.2rem;
+        margin-left: 0.35rem;
+        color: #714B67;
+    }
+
     .o_omni_side_bot,
     .o_omni_side_staff {
         .o-mail-Message-header {
