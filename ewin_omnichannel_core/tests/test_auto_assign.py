@@ -66,6 +66,17 @@ class TestAutoAssign(OmnichannelCase):
             "nobody owns this conversation, so the only thing to say is that "
             "the unclaimed queue has grown")
 
+    def test_refresh_form_without_operator_reaches_the_floor(self):
+        """Whoever has an unassigned conversation open learns that its form changed, and nobody else reloads."""
+        with patch.object(type(self.env["bus.bus"]), "_sendone") as send:
+            self.conv._notify_omni_event("x", {"refresh_form": True})
+        sent = [(call[0][0], call[0][1], call[0][2]) for call in send.call_args_list]
+        floor = self.env.ref("ewin_omnichannel_core.group_omni_operator")
+        inbox = [(target, message) for target, ntype, message in sent if ntype == "omni.inbox"]
+        self.assertEqual(len(inbox), 1)
+        self.assertEqual(inbox[0][0], floor)
+        self.assertEqual((inbox[0][1]["conversation_id"], inbox[0][1]["refresh_form"]), (self.conv.id, True))
+
     def test_member_sync_announces_the_join(self):
         """Membership must be granted with discuss.channel._add_members.
 
