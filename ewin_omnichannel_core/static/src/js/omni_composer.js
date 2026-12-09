@@ -215,7 +215,12 @@ export class OmniComposerField extends Component {
  * key never does something the button on screen does not say. A hidden second
  * meaning for the same key is how a deferred reply goes out hours early.
  */
-export async function omniSend(record, orm, env) {
+/**
+ * Send what the card holds. `after` is what becomes of the conversation once
+ * an immediate reply leaves: "wait" for the customer (Send), keep it "open" or
+ * "close" it; closing may answer with the close reason dialog.
+ */
+export async function omniSend(record, orm, env, after = "wait") {
     const resId = record.resId;
     if (!resId) {
         return;
@@ -223,11 +228,20 @@ export async function omniSend(record, orm, env) {
     const deferred =
         !record.data.composer_is_internal &&
         (record.data.composer_editing_message_id || record.data.composer_scheduled_at);
-    const method = deferred ? "action_schedule_reply" : "action_send_reply";
     await record.save();
-    await orm.call("omnichannel.conversation", method, [[resId]]);
+    const result = deferred
+        ? await orm.call("omnichannel.conversation", "action_schedule_reply", [[resId]])
+        : await orm.call("omnichannel.conversation", "action_send_reply", [[resId]], { after });
     await record.load();
     await env.omniSplitReload?.();
+    if (result && typeof result === "object" && result.type) {
+        await env.services.action.doAction(result, {
+            onClose: async () => {
+                await record.load();
+                await env.omniSplitReload?.();
+            },
+        });
+    }
 }
 
 export const omniComposerField = {
