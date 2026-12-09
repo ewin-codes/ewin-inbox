@@ -4,7 +4,7 @@
         <field name="name">omnichannel.conversation.list</field>
         <field name="model">omnichannel.conversation</field>
         <field name="arch" type="xml">
-            <list decoration-bf="unread_count &gt; 0" js_class="omni_split_list">
+            <list decoration-bf="unread_count &gt; 0" js_class="omni_split_list" create="0">
                 <field name="unread_count" column_invisible="1"/>
                 <field name="unanswered_count" column_invisible="1"/>
                 <field name="partner_id" column_invisible="1"/>
@@ -36,7 +36,7 @@
         <field name="name">omnichannel.conversation.form</field>
         <field name="model">omnichannel.conversation</field>
         <field name="arch" type="xml">
-            <form class="o_omni_conversation_form" js_class="omni_conversation_form">
+            <form class="o_omni_conversation_form" js_class="omni_conversation_form" create="0">
                 <header>
                     <button name="action_take" string="Take" type="object"
                             class="btn-primary" invisible="operator_id == uid"/>
