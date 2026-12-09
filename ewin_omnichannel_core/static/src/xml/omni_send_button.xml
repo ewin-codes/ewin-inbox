@@ -18,6 +18,14 @@
                             <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'send'"/></t>
                             <span>Send now</span>
                         </DropdownItem>
+                        <DropdownItem t-if="hasAfterChoice" class="'o_omni_send_menu_item o_omni_send_close'" onSelected.bind="sendAndClose">
+                            <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'circle-check'"/></t>
+                            <span>Send and close</span>
+                        </DropdownItem>
+                        <DropdownItem t-if="hasAfterChoice" class="'o_omni_send_menu_item o_omni_send_open'" onSelected.bind="sendKeepOpen">
+                            <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'message-circle'"/></t>
+                            <span>Send and keep open</span>
+                        </DropdownItem>
                         <DropdownItem class="'o_omni_send_menu_item o_omni_send_later'" onSelected.bind="sendLater">
                             <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'clock'"/></t>
                             <span>Send later...</span>
