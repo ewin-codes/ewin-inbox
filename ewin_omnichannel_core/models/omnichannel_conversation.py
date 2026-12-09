@@ -704,6 +704,33 @@ class OmnichannelConversation(models.Model):
             waiting.write({"state": "pending"})
             waiting._notify_menu_counters()
 
+    @api.model
+    def _omni_park_answered(self):
+        """Once, on the upgrade that made a reply wait for the customer: the new
+        and open conversations already answered (a reply the customer got after
+        everything they wrote, by the same rule as the unanswered count) wait
+        for the customer too. Returns them."""
+        self.env.flush_all()
+        self.env.cr.execute("""
+            SELECT c.id FROM omnichannel_conversation c
+             WHERE c.state IN %s AND c.omni_is_test IS NOT TRUE
+               AND EXISTS (
+                   SELECT 1 FROM omnichannel_message m
+                    WHERE m.conversation_id = c.id AND m.direction = 'inbound')
+               AND NOT EXISTS (
+                   SELECT 1 FROM omnichannel_message m
+                    WHERE m.conversation_id = c.id AND m.direction = 'inbound'
+                      AND NOT EXISTS (
+                          SELECT 1 FROM omnichannel_message o
+                           WHERE o.conversation_id = c.id
+                             AND o.direction = 'outbound' AND o.is_internal IS NOT TRUE
+                             AND o.state IN ('sent', 'delivered', 'read')
+                             AND (o.id > m.id OR (o.scheduled_at IS NOT NULL AND o.sent_at > m.create_date))))
+        """, [ACTIVE_STATES])
+        answered = self.browse([row[0] for row in self.env.cr.fetchall()])
+        answered.write({"state": "pending"})
+        return answered
+
     def _omni_back_to_queue(self):
         """The reply did not reach the customer: nobody may wait for an answer to it.
 
