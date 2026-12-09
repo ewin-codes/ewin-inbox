@@ -15,7 +15,7 @@ MESSAGE_TYPES = [
 ]
 
 MESSAGE_STATES = [
-    ("received", "Received"), ("scheduled", "Scheduled"),
+    ("received", "Received"), ("scheduled", "Scheduled to send"),
     ("queued", "Queued"), ("processing", "Processing"),
     ("sent", "Sent"), ("delivered", "Delivered"), ("read", "Read"),
     ("failed", "Failed"), ("cancelled", "Cancelled"),

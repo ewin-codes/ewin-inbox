@@ -39,7 +39,7 @@ msgstr "EWIN Inbox: пульс присутності мосту Live Chat"
 #. module: ewin_omnichannel_livechat
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_livechat.view_account_form_livechat
 msgid "Live Chat"
-msgstr "Живий чат"
+msgstr "Live Chat"
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_account__livechat_channel_id

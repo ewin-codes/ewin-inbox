@@ -97,7 +97,7 @@ msgstr "Токен доступа обновлён."
 #. module: ewin_omnichannel_instagram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
 msgid "App Secret"
-msgstr "App Secret"
+msgstr "Секрет приложения"
 
 #. module: ewin_omnichannel_instagram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
@@ -195,7 +195,7 @@ msgstr "ID аккаунта Instagram"
 #. module: ewin_omnichannel_instagram
 #: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_app_secret
 msgid "Instagram App Secret"
-msgstr "App Secret Instagram"
+msgstr "Секрет приложения Instagram"
 
 #. module: ewin_omnichannel_instagram
 #: model:ir.model,name:ewin_omnichannel_instagram.model_omnichannel_instagram_attachment_service
@@ -336,7 +336,7 @@ msgstr "Омниканальный разговор"
 #. module: ewin_omnichannel_instagram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
 msgid "Options"
-msgstr "Параметры"
+msgstr "Варианты"
 
 #. module: ewin_omnichannel_instagram
 #: model:ir.model.fields,help:ewin_omnichannel_instagram.field_omnichannel_account__ig_webhook_url
@@ -427,12 +427,12 @@ msgstr "Вебхук"
 #. module: ewin_omnichannel_instagram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
 msgid "Webhook Callback URL"
-msgstr "Webhook Callback URL"
+msgstr "URL обратного вызова вебхука"
 
 #. module: ewin_omnichannel_instagram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
 msgid "Webhook Verify Token"
-msgstr "Webhook Verify Token"
+msgstr "Токен проверки вебхука"
 
 #. module: ewin_omnichannel_instagram
 #: model:ir.model.fields,help:ewin_omnichannel_instagram.field_omnichannel_account__ig_human_agent

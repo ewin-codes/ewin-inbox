@@ -300,17 +300,17 @@ msgstr "Омніканальна розмова"
 #. module: ewin_omnichannel_messenger
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Options"
-msgstr "Параметри"
+msgstr "Варіанти"
 
 #. module: ewin_omnichannel_messenger
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_access_token
 msgid "Page Access Token"
-msgstr "Page Access Token"
+msgstr "Токен доступу сторінки"
 
 #. module: ewin_omnichannel_messenger
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_id
 msgid "Page ID"
-msgstr "Page ID"
+msgstr "ID сторінки"
 
 #. module: ewin_omnichannel_messenger
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_name
@@ -391,4 +391,4 @@ msgstr "URL зворотного виклику вебхука"
 #. module: ewin_omnichannel_messenger
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Webhook Verify Token"
-msgstr "Verify Token вебхука"
+msgstr "Токен перевірки вебхука"

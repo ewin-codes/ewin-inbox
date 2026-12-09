@@ -86,7 +86,7 @@ msgstr ""
 #. module: ewin_omnichannel_instagram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
 msgid "Access Token"
-msgstr "Access Token"
+msgstr "Токен доступу"
 
 #. module: ewin_omnichannel_instagram
 #. odoo-python
@@ -336,7 +336,7 @@ msgstr "Омніканальна розмова"
 #. module: ewin_omnichannel_instagram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
 msgid "Options"
-msgstr "Параметри"
+msgstr "Варіанти"
 
 #. module: ewin_omnichannel_instagram
 #: model:ir.model.fields,help:ewin_omnichannel_instagram.field_omnichannel_account__ig_webhook_url
@@ -431,7 +431,7 @@ msgstr "URL зворотного виклику вебхука"
 #. module: ewin_omnichannel_instagram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
 msgid "Webhook Verify Token"
-msgstr "Verify Token вебхука"
+msgstr "Токен перевірки вебхука"
 
 #. module: ewin_omnichannel_instagram
 #: model:ir.model.fields,help:ewin_omnichannel_instagram.field_omnichannel_account__ig_human_agent

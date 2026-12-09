@@ -39,7 +39,7 @@ msgstr "Токен бота"
 #. module: ewin_omnichannel_telegram
 #: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_bot_username
 msgid "Bot Username"
-msgstr "Ім'я бота"
+msgstr "Ім'я користувача бота"
 
 #. module: ewin_omnichannel_telegram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram

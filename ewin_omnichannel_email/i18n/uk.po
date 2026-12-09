@@ -298,7 +298,7 @@ msgstr ""
 #. module: ewin_omnichannel_email
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
 msgid "e.g. YourBrand Support"
-msgstr "наприклад, YourBrand Support"
+msgstr "наприклад, Підтримка ВашБренд"
 
 #. module: ewin_omnichannel_email
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email

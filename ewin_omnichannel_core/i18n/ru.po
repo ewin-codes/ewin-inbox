@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 14:00+0000\n"
-"PO-Revision-Date: 2026-12-09 14:00+0000\n"
+"POT-Creation-Date: 2026-12-09 14:40+0000\n"
+"PO-Revision-Date: 2026-12-09 14:40+0000\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
 "Language: ru\n"
@@ -942,7 +942,7 @@ msgstr "Внешний идентификатор"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_identity_ids
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_users__omni_identity_ids
 msgid "External Identities"
-msgstr "Внешние идентификации"
+msgstr "Профили в каналах"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__external_message_id
@@ -1026,7 +1026,7 @@ msgstr "Группировать по"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__identity_handle
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__handle
 msgid "Handle"
-msgstr "Обработчик"
+msgstr "Адрес в канале"
 
 #. module: ewin_omnichannel_core
 #: model:omnichannel.close.reason,name:ewin_omnichannel_core.close_reason_elsewhere
@@ -1092,7 +1092,7 @@ msgstr "Значок"
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__identity_id
 msgid "Identity"
-msgstr "Идентификация"
+msgstr "Профиль в канале"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__message_needaction
@@ -1284,7 +1284,7 @@ msgstr "Оставьте пустым, чтобы предлагать этот 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_link_wizard_form
 msgid "Link"
-msgstr "Связь"
+msgstr "Связать"
 
 #. module: ewin_omnichannel_core
 #. odoo-python
@@ -1323,6 +1323,7 @@ msgstr "Максимум попыток"
 #. module: ewin_omnichannel_core
 #: model:ir.model,name:ewin_omnichannel_core.model_mail_message
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__message_id
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_scheduled_list
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_template_form
 msgid "Message"
 msgstr "Сообщение"
@@ -1558,7 +1559,7 @@ msgstr "Журнал ошибок омниканала"
 #. module: ewin_omnichannel_core
 #: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_identity
 msgid "Omnichannel External Identity"
-msgstr "Внешняя идентификация омниканала"
+msgstr "Внешний профиль омниканала"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_history_service
@@ -1926,7 +1927,6 @@ msgstr "Ответы, ожидающие отправки"
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_compose_tabs.js:0
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_scheduled_list
 msgid "Reply"
 msgstr "Ответ"
 
@@ -2014,7 +2014,6 @@ msgstr "Сохранить заметку"
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_scheduled_pane.xml:0
 #: model:ir.actions.act_window,name:ewin_omnichannel_core.action_message_scheduled
-#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__scheduled
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_scheduled
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
 msgid "Scheduled"
@@ -2033,7 +2032,7 @@ msgstr "Количество запланированных"
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__scheduled_by
 msgid "Scheduled by"
-msgstr "Запланировано"
+msgstr "Запланировал"
 
 #. module: ewin_omnichannel_core
 #. odoo-python
@@ -2047,6 +2046,11 @@ msgstr "%(user)s отменил(а) ответ, запланированный �
 msgid "Scheduled reply sent now by %(user)s, ahead of %(when)s."
 msgstr ""
 "%(user)s отправил(а) запланированный ответ сейчас, раньше срока %(when)s."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__scheduled
+msgid "Scheduled to send"
+msgstr "Запланировано"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__first_response_seconds
