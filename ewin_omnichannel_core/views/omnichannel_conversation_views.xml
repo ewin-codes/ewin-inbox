@@ -6,6 +6,7 @@
         <field name="arch" type="xml">
             <list decoration-bf="unread_count &gt; 0" js_class="omni_split_list">
                 <field name="unread_count" column_invisible="1"/>
+                <field name="unanswered_count" column_invisible="1"/>
                 <field name="partner_id" column_invisible="1"/>
                 <!-- Read by the cards (omni_split_list), not shown as columns. -->
                 <field name="customer_name" column_invisible="1"/>

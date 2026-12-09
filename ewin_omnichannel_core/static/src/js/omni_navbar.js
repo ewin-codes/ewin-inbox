@@ -8,19 +8,18 @@ import { useEffect, useState } from "@odoo/owl";
 
 const APP_XMLID = "ewin_omnichannel_core.menu_omnichannel_root";
 
-// Which menu wears which number, and what its colour says. Grey is the queue
-// nobody has taken — work for whoever is free. Red is addressed to the reader
-// personally, which is the one worth leaving another app for.
+// Which menu wears which counts. Red: conversations with something the reader
+// has not read yet. Once all is read, white: conversations nobody has answered.
 const BADGES = {
     "ewin_omnichannel_core.menu_omni_inbox": {
-        key: "unassigned",
-        className: "text-bg-secondary",
-        title: _t("New messages in conversations nobody has taken"),
+        key: "inbox",
+        unread: _t("Conversations nobody has taken, with messages you have not read"),
+        unanswered: _t("Conversations nobody has taken, still waiting for an answer"),
     },
     "ewin_omnichannel_core.menu_omni_my": {
         key: "mine",
-        className: "text-bg-danger",
-        title: _t("Unread messages in the conversations assigned to you"),
+        unread: _t("Your conversations with messages you have not read"),
+        unanswered: _t("Your conversations still waiting for an answer"),
     },
 };
 
@@ -42,7 +41,12 @@ patch(NavBar.prototype, {
             () => {
                 this.adapt();
             },
-            () => [this.omniCounters.unassigned, this.omniCounters.mine]
+            () => [
+                this.omniCounters.inbox.unread,
+                this.omniCounters.inbox.unanswered,
+                this.omniCounters.mine.unread,
+                this.omniCounters.mine.unanswered,
+            ]
         );
     },
 
@@ -56,7 +60,13 @@ patch(NavBar.prototype, {
         if (!badge) {
             return null;
         }
-        const count = this.omniCounters[badge.key];
-        return count ? { ...badge, count } : null;
+        const { unread, unanswered } = this.omniCounters[badge.key];
+        if (unread) {
+            return { className: "text-bg-danger", title: badge.unread, count: unread };
+        }
+        if (unanswered) {
+            return { className: "text-bg-secondary", title: badge.unanswered, count: unanswered };
+        }
+        return null;
     },
 });

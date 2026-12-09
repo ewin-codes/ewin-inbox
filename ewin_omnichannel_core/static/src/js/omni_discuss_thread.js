@@ -54,10 +54,33 @@ export class OmniDiscussThreadField extends Component {
             }
         };
         this.busService.subscribe("omni.menu.counters", this._onFloorEvent);
+        // Coming back to the browser tab reads what arrived while it was away.
+        this._onVisibility = () => this._markSeen();
+        document.addEventListener("visibilitychange", this._onVisibility);
         onWillUnmount(() => {
             this.busService.unsubscribe("omni.inbox", this._onOmniEvent);
             this.busService.unsubscribe("omni.menu.counters", this._onFloorEvent);
+            document.removeEventListener("visibilitychange", this._onVisibility);
         });
+    }
+
+    /**
+     * What is on screen is read, for this operator alone. A hidden tab reads
+     * nothing: a message arriving there stays red until the operator is back.
+     */
+    async _markSeen() {
+        const resId = this.props.record.resId;
+        if (!resId || document.visibilityState !== "visible") {
+            return;
+        }
+        try {
+            const moved = await this.orm.call("omnichannel.conversation", "action_seen", [[resId]]);
+            if (moved) {
+                await this.env.omniSplitReload?.();
+            }
+        } catch {
+            // the counts catch up on the next reading
+        }
     }
 
     async _refreshMessages() {
@@ -70,7 +93,9 @@ export class OmniDiscussThreadField extends Component {
             this.state.jumpPresent++;
         } catch {
             // transient/access errors: keep the current view as-is
+            return;
         }
+        this._markSeen();
     }
 
     _channelId(props) {
@@ -106,13 +131,8 @@ export class OmniDiscussThreadField extends Component {
         // bump jumpPresent so the Thread scrolls to the latest message on open
         // (order "asc" -> newest at the bottom)
         this.state.jumpPresent++;
-        // Opening the conversation counts as reading it: clear the list badge.
-        const resId = props.record.resId;
-        if (resId) {
-            this.orm
-                .call("omnichannel.conversation", "action_seen", [[resId]])
-                .catch(() => {});
-        }
+        // Opening the conversation counts as reading it.
+        this._markSeen();
     }
 }
 
