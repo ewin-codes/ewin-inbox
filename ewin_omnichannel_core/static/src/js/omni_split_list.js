@@ -375,38 +375,46 @@ export class OmniConversationFormController extends FormController {
             clearTimeout(timer);
             timer = setTimeout(() => this.omniRefresh(), 400);
         };
+        // the server says it to the operator, or to the whole floor when nobody has taken the conversation
         this._omniOnEvent = (payload) => {
             if (payload?.refresh_form && payload.conversation_id === this.model.root.resId) {
                 later();
             }
         };
-        // a conversation nobody has taken has no operator to receive the signal above
-        this._omniOnFloor = () => {
-            if (this.model.root.resId && !this.model.root.data.operator_id) {
-                later();
-            }
-        };
         bus.subscribe("omni.inbox", this._omniOnEvent);
-        bus.subscribe("omni.menu.counters", this._omniOnFloor);
         onWillUnmount(() => {
             clearTimeout(timer);
             bus.unsubscribe("omni.inbox", this._omniOnEvent);
-            bus.unsubscribe("omni.menu.counters", this._omniOnFloor);
         });
     }
 
+    /**
+     * Reload the open conversation without saving it: the reply being typed is the operator's
+     * alone until they send it (another operator may have the same conversation open). What the
+     * reply box holds goes back over what the server had, keystrokes made meanwhile included.
+     */
     async omniRefresh() {
         const record = this.model.root;
-        if (!record.resId || this._omniRefreshing) {
+        if (!record.resId) {
+            return;
+        }
+        if (this._omniRefreshing) {
+            this._omniAgain = true; // a signal during a reload: one more once it is done
             return;
         }
         this._omniRefreshing = true;
         try {
-            // the half-written reply is saved first, so the reload brings it back as it was
-            if ((await record.isDirty()) && !(await record.save())) {
-                return;
-            }
-            await record.load();
+            do {
+                this._omniAgain = false;
+                const typing = Boolean(record.data.composer_body);
+                await record.load();
+                const box = this.rootRef.el?.querySelector("textarea.o_omni_composer_input");
+                // keystrokes made during the load wait for it and land after it by themselves; what was
+                // typed before it is put back from the box (an empty reply shows the signature: left alone)
+                if (typing && box && box.value !== (record.data.composer_body || "")) {
+                    await record.update({ composer_body: box.value });
+                }
+            } while (this._omniAgain);
         } finally {
             this._omniRefreshing = false;
         }
