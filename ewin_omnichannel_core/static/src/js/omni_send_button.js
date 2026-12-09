@@ -17,8 +17,8 @@ const { DateTime } = luxon;
  * It says what it will do: Send, Send <when> once a moment is picked,
  * Reschedule while a waiting reply is being edited, Save note for a note. A
  * reply sent with it waits for the customer. The arrow beside it offers Send
- * now, Send and close, Send and keep open, and Send later, which opens the
- * date and time picker. A picked moment has a cross that takes it back.
+ * later, which opens the date and time picker, and Send now once a moment is
+ * picked. A picked moment has a cross that takes it back.
  */
 export class OmniSendButtonField extends Component {
     static template = "ewin_omnichannel_core.OmniSendButtonField";
@@ -116,21 +116,8 @@ export class OmniSendButtonField extends Component {
         return this.when || DateTime.local().plus({ hours: 1 }).startOf("hour");
     }
 
-    /** Send and close, Send and keep open: for a reply leaving now, not a planned one. */
-    get hasAfterChoice() {
-        return !this.when && !this.editing;
-    }
-
     async send() {
         await omniSend(this.props.record, this.orm, this.env);
-    }
-
-    async sendAndClose() {
-        await omniSend(this.props.record, this.orm, this.env, "close");
-    }
-
-    async sendKeepOpen() {
-        await omniSend(this.props.record, this.orm, this.env, "open");
     }
 
     async sendNow() {

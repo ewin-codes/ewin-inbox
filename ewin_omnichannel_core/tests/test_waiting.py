@@ -44,9 +44,9 @@ class TestWaiting(OmnichannelCase):
     def _compose(self, conv, body="Respuesta"):
         conv.write({"composer_body": body})
 
-    def _send(self, conv, after=None):
+    def _send(self, conv):
         with self._with_connector(self._fake_connector()):
-            return conv.action_send_reply(**({"after": after} if after else {}))
+            return conv.action_send_reply()
 
     def test_an_operator_reply_waits_for_the_customer(self):
         conv = self._inbound()
@@ -60,29 +60,6 @@ class TestWaiting(OmnichannelCase):
         conv.action_take()
         self._reply(conv, "nota", is_internal=True)
         self.assertEqual(conv.state, "open")
-
-    def test_send_and_keep_open_stays_open(self):
-        conv = self._inbound()
-        self._compose(conv)
-        self._send(conv, after="open")
-        self.assertEqual(conv.state, "open")
-        self.assertTrue(conv.omni_message_ids.filtered(lambda m: m.direction == "outbound"))
-
-    def test_send_and_close_closes(self):
-        conv = self._inbound()
-        self._compose(conv)
-        self._send(conv, after="close")
-        self.assertEqual(conv.state, "closed")
-        self.assertTrue(conv.omni_message_ids.filtered(lambda m: m.direction == "outbound"))
-
-    def test_send_and_close_asks_for_the_reason_when_one_is_wanted(self):
-        self.env["ir.config_parameter"].sudo().set_param(
-            "ewin_omnichannel.close_reason_policy", "required")
-        conv = self._inbound()
-        self._compose(conv)
-        action = self._send(conv, after="close")
-        self.assertEqual(action["res_model"], "omnichannel.close.wizard")
-        self.assertNotEqual(conv.state, "closed")
 
     def test_a_scheduled_reply_waits_at_once(self):
         conv = self._inbound()
@@ -108,23 +85,6 @@ class TestWaiting(OmnichannelCase):
                     "composer_scheduled_at": fields.Datetime.now() + timedelta(hours=3)})
         conv.action_schedule_reply()
         self.assertEqual(conv.state, "pending")
-
-    def test_send_and_close_keeps_a_failed_reply_in_sight(self):
-        conv = self._inbound()
-        self._compose(conv)
-        connector = MagicMock()
-        connector.send_message.side_effect = NonRetriableError("blocked by the user")
-        with self._with_connector(connector):
-            conv.action_send_reply(after="close")
-        self.assertEqual(conv.state, "open")
-
-    def test_send_and_keep_open_opens_a_waiting_conversation(self):
-        conv = self._inbound()
-        self._reply(conv)
-        self.assertEqual(conv.state, "pending")
-        self._compose(conv, "Una cosa más")
-        self._send(conv, after="open")
-        self.assertEqual(conv.state, "open")
 
     def test_a_reply_released_into_a_closed_conversation_waits(self):
         conv = self._inbound()
