@@ -1,0 +1,311 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ewin_omnichannel_email
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:01+0000\n"
+"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/services/email_reply.py:0
+msgid "Attachments: %s"
+msgstr "Adjuntos: %s"
+
+#. module: ewin_omnichannel_email
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
+msgid "Auto-create Contacts"
+msgstr "Crear contactos automáticamente"
+
+#. module: ewin_omnichannel_email
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
+msgid "Check Connection"
+msgstr "Comprobar conexión"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/models/email_connector.py:0
+msgid "Connection OK — IMAP and SMTP both work."
+msgstr "Conexión correcta: IMAP y SMTP funcionan."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/models/email_connector.py:0
+msgid "Connection check failed — %s"
+msgstr "Falló la comprobación de la conexión: %s"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,help:ewin_omnichannel_email.field_omnichannel_account__email_from_name
+msgid ""
+"Display name the customer sees as the email sender (e.g. 'BenidormHomes "
+"Support'). Defaults to the account name."
+msgstr ""
+"Nombre que ve el cliente como remitente del correo (por ejemplo, 'Soporte "
+"BenidormHomes'). Por defecto, el nombre de la cuenta."
+
+#. module: ewin_omnichannel_email
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
+msgid "Download Files"
+msgstr "Descargar archivos"
+
+#. module: ewin_omnichannel_email
+#: model:ir.actions.server,name:ewin_omnichannel_email.cron_email_poll_ir_actions_server
+msgid "EWIN Email Poll"
+msgstr "EWIN Email Poll"
+
+#. module: ewin_omnichannel_email
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_address
+msgid "Email Address"
+msgstr "Dirección de correo electrónico"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/models/omnichannel_account.py:0
+msgid ""
+"Email Address is required for an email account (it is the mailbox login and "
+"the From address)."
+msgstr ""
+"La dirección de correo electrónico es obligatoria en una cuenta de correo "
+"(es el usuario del buzón y la dirección del remitente)."
+
+#. module: ewin_omnichannel_email
+#: model:ir.model,name:ewin_omnichannel_email.model_omnichannel_email_attachment_service
+msgid "Email Attachment Service"
+msgstr "Servicio de adjuntos de correo"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_create_contacts
+msgid "Email Auto-create Contacts"
+msgstr "Crear contactos automáticamente (correo)"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model,name:ewin_omnichannel_email.model_omnichannel_connector_email
+msgid "Email Connector"
+msgstr "Conector de correo electrónico"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_download_files
+msgid "Email Download Files"
+msgstr "Descargar archivos (correo)"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_max_file_size
+msgid "Email Max File Size (MB)"
+msgstr "Tamaño máximo de archivo en MB (correo)"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model,name:ewin_omnichannel_email.model_omnichannel_email_normalizer
+msgid "Email Message Normalizer"
+msgstr "Normalizador de mensajes de correo"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model,name:ewin_omnichannel_email.model_omnichannel_email_reply
+msgid "Email Reply Composer"
+msgstr "Redacción de respuestas por correo"
+
+#. module: ewin_omnichannel_email
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
+msgid "Fetch Now"
+msgstr "Obtener ahora"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/models/email_connector.py:0
+msgid "IMAP (incoming): %s"
+msgstr "IMAP (entrante): %s"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_imap_host
+msgid "IMAP Host"
+msgstr "Servidor IMAP"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_imap_port
+msgid "IMAP Port"
+msgstr "Puerto IMAP"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_imap_ssl
+msgid "IMAP SSL"
+msgstr "IMAP SSL"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_folder
+msgid "Mailbox Folder"
+msgstr "Carpeta del buzón"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/models/email_connector.py:0
+msgid "Mailbox poll failed - %s"
+msgstr "Falló la consulta del buzón: %s"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/models/email_connector.py:0
+msgid "Mailbox polled."
+msgstr "Buzón consultado."
+
+#. module: ewin_omnichannel_email
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
+msgid "Max File Size (MB)"
+msgstr "Tamaño máximo de archivo (MB)"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields.selection,name:ewin_omnichannel_email.selection__omnichannel_account__email_smtp_security__none
+msgid "None"
+msgstr "Ninguna"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model,name:ewin_omnichannel_email.model_omnichannel_account
+msgid "Omnichannel Channel Account"
+msgstr "Cuenta de canal omnicanal"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/services/email_reply.py:0
+msgid "On %(date)s, %(author)s wrote:"
+msgstr "El %(date)s, %(author)s escribió:"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_signature_operator
+msgid "Operator's Signature"
+msgstr "Firma del operador"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_password
+msgid "Password"
+msgstr "Contraseña"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_password_masked
+msgid "Password (masked)"
+msgstr "Contraseña (oculta)"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,help:ewin_omnichannel_email.field_omnichannel_account__email_quote_history
+msgid ""
+"Put the conversation so far under every reply, quoted the way mail clients "
+"do, so the customer sees what is being answered. The thread in Odoo still "
+"shows each message once."
+msgstr ""
+"Pone la conversación hasta ese momento bajo cada respuesta, citada como lo "
+"hacen los clientes de correo, para que el cliente vea a qué se responde. El "
+"hilo en Odoo sigue mostrando cada mensaje una sola vez."
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,help:ewin_omnichannel_email.field_omnichannel_account__email_signature
+msgid ""
+"Put under every reply written to this mailbox's customers, after the "
+"operator's own signature when that is on — the place for the company's name,"
+" address and links. It is inserted into the reply as plain text, where the "
+"operator can still change it."
+msgstr ""
+"Se pone bajo cada respuesta escrita a los clientes de este buzón, después de"
+" la firma del propio operador si está activada: el lugar para el nombre, la "
+"dirección y los enlaces de la empresa. Se inserta en la respuesta como texto"
+" plano, donde el operador aún puede cambiarlo."
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_quote_history
+msgid "Quote the Conversation"
+msgstr "Citar la conversación"
+
+#. module: ewin_omnichannel_email
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
+msgid "Replies"
+msgstr "Respuestas"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/models/email_connector.py:0
+msgid "SMTP (outgoing): %s"
+msgstr "SMTP (saliente): %s"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_smtp_host
+msgid "SMTP Host"
+msgstr "Servidor SMTP"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_smtp_port
+msgid "SMTP Port"
+msgstr "Puerto SMTP"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_smtp_security
+msgid "SMTP Security"
+msgstr "Seguridad SMTP"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/models/omnichannel_account.py:0
+msgid "SMTP must use STARTTLS or SSL/TLS — plaintext auth is not allowed."
+msgstr ""
+"SMTP debe usar STARTTLS o SSL/TLS: no se permite la autenticación en texto "
+"plano."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/models/email_connector.py:0
+msgid "SMTP must use STARTTLS or SSL/TLS."
+msgstr "SMTP debe usar STARTTLS o SSL/TLS."
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields.selection,name:ewin_omnichannel_email.selection__omnichannel_account__email_smtp_security__ssl
+msgid "SSL/TLS"
+msgstr "SSL/TLS"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields.selection,name:ewin_omnichannel_email.selection__omnichannel_account__email_smtp_security__starttls
+msgid "STARTTLS"
+msgstr "STARTTLS"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_from_name
+msgid "Sender Name"
+msgstr "Nombre del remitente"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_signature
+msgid "Signature"
+msgstr "Firma"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,help:ewin_omnichannel_email.field_omnichannel_account__email_signature_operator
+msgid ""
+"Start each reply with the writer's own signature — the one in their user "
+"preferences — below the line they type on."
+msgstr ""
+"Empezar cada respuesta con la firma de quien la escribe, la de sus "
+"preferencias de usuario, bajo la línea en la que escribe."
+
+#. module: ewin_omnichannel_email
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
+msgid "e.g. YourBrand Support"
+msgstr "p. ej. Soporte de TuMarca"
+
+#. module: ewin_omnichannel_email
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
+msgid "e.g. company name, address, website"
+msgstr "p. ej. nombre de la empresa, dirección, sitio web"
+
+#. module: ewin_omnichannel_email
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
+msgid "e.g. support@yourdomain.com"
+msgstr "p. ej. soporte@sudominio.com"
