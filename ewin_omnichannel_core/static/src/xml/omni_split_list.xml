@@ -107,7 +107,8 @@
                         </span>
                         <t t-esc="data.last_message_preview or ''"/>
                     </span>
-                    <span t-if="data.unread_count" class="o_omni_card_unread" t-esc="unread"/>
+                    <span t-if="unread" class="o_omni_card_unread" t-esc="unread" title="Unread messages"/>
+                    <span t-elif="unanswered" class="o_omni_card_unanswered" t-esc="unanswered" title="Messages nobody has answered yet"/>
                 </div>
             </div>
         </div>

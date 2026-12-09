@@ -200,3 +200,9 @@ class TestMenuCounters(OmnichannelCase):
         conv = self._inbound().conversation_id
         self._seen(conv)
         self.assertFalse(self._pings(lambda: self._seen(conv)))
+
+    def test_reading_says_whether_anything_moved(self):
+        """The widget reloads the cards only when the reading changed a number."""
+        conv = self._inbound().conversation_id
+        self.assertTrue(self.env["omnichannel.conversation"].action_seen([conv.id]))
+        self.assertFalse(self.env["omnichannel.conversation"].action_seen([conv.id]))
