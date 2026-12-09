@@ -41,7 +41,7 @@ msgid ""
 "                            </span>"
 msgstr ""
 "<span class=\"o_omni_info_hint text-muted\"> | cliquez pour afficher le "
-"client &amp; le routage </span>"
+"client et le routage </span>"
 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_partner_form_omni

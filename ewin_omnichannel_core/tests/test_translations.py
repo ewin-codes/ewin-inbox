@@ -9,8 +9,10 @@ from odoo.tests import TransactionCase, tagged
 from odoo.tools.translate import trans_export
 
 LANGS = ("es", "fr", "de", "pt_BR", "ru", "uk")
-# placeholders, tags and entities a translation must keep (their order may change)
-MARKS = re.compile(r"%\([A-Za-z_][A-Za-z0-9_]*\)[sdfr]|%[sdfr]|%%|\{[A-Za-z0-9_]*\}|</?[A-Za-z][^>]*?/?>|&[a-z]+;|&#\d+;")
+# placeholders and tags a translation must keep (their order may change)
+MARKS = re.compile(r"%\([A-Za-z_][A-Za-z0-9_]*\)[sdfr]|%[sdfr]|%%|\{[A-Za-z0-9_]*\}|</?[A-Za-z][^>]*?/?>")
+# in markup a "&" must open an entity, or the view stops parsing
+BARE_AMP = re.compile(r"&(?![a-z]+;|#\d+;)")
 
 
 def marks(text):
@@ -63,3 +65,6 @@ class TestTranslations(TransactionCase):
                     self.assertTrue(msgstr, f"{module} {lang}: not translated: {msgid[:60]!r}")
                     self.assertEqual(marks(msgstr), marks(msgid),
                                      f"{module} {lang}: placeholders differ in {msgid[:60]!r}")
+                    if "<" in msgid:
+                        self.assertFalse(BARE_AMP.search(msgstr),
+                                         f"{module} {lang}: a bare & in markup {msgid[:60]!r}")
