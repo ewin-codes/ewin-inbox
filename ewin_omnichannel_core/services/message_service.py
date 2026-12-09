@@ -4,9 +4,11 @@ from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import format_datetime
 
-INTERNAL_BADGE = Markup(
-    '<span class="o_omni_internal_marker">'
-    '<i class="fa fa-lock"></i> Internal note</span>')
+def internal_badge(env):
+    """The marker that opens an internal note mirrored into Discuss."""
+    return Markup(
+        '<span class="o_omni_internal_marker">'
+        '<i class="fa fa-lock"></i> %s</span>') % env._("Internal note")
 
 
 class MessageService(models.AbstractModel):
@@ -140,7 +142,7 @@ class MessageService(models.AbstractModel):
         # customer). See discuss.channel override which skips forwarding them.
         body = Markup(message.body or "")
         if message.is_internal:
-            body = INTERNAL_BADGE + body
+            body = internal_badge(self.env) + body
         # omni_mirror flags this as our own mirror so the discuss.channel
         # override does not treat it as an operator reply to forward.
         # The bus sends the new message to the thread while it is being posted,

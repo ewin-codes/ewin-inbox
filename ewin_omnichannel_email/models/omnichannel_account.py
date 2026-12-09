@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -83,17 +83,17 @@ class OmnichannelAccount(models.Model):
     def _check_email_smtp_tls(self):
         for acc in self:
             if acc.channel_code == "email" and acc.email_smtp_security == "none":
-                raise ValidationError(
+                raise ValidationError(_(
                     "SMTP must use STARTTLS or SSL/TLS — plaintext auth is not "
-                    "allowed.")
+                    "allowed."))
 
     @api.constrains("email_address", "channel_code")
     def _check_email_address(self):
         for acc in self:
             if acc.channel_code == "email" and not acc.email_address:
-                raise ValidationError(
+                raise ValidationError(_(
                     "Email Address is required for an email account (it is the "
-                    "mailbox login and the From address).")
+                    "mailbox login and the From address)."))
 
     def _email_sender(self):
         """(display name, address) the customer sees in the From line."""

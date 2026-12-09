@@ -4,6 +4,7 @@ import { Component, markup, useRef, useEffect, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
+import { _t } from "@web/core/l10n/translation";
 import { replyEnd, signatureBlock } from "./omni_signature";
 
 /**
@@ -198,7 +199,7 @@ export class OmniComposerField extends Component {
     /** A note is for colleagues: the empty box says so. */
     get placeholder() {
         return this.data.composer_is_internal
-            ? "Only your colleagues see this note..."
+            ? _t("Only your colleagues see this note...")
             : this.props.placeholder;
     }
 }

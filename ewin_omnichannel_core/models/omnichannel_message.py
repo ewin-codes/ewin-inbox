@@ -122,7 +122,7 @@ class OmnichannelMessage(models.Model):
         for message in self:
             parts = []
             for att in message.attachment_ids:
-                name = escape(att.name or "file")
+                name = escape(att.name or _("file"))
                 mimetype = att.mimetype or ""
                 if mimetype.startswith("image/"):
                     parts.append(Markup(

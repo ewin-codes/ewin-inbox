@@ -32,7 +32,7 @@
                         <div class="o_omni_sched_body">
                             <div class="o_omni_sched_head o_omni_vrow">
                                 <span class="fw-bold" t-esc="message.author"/>
-                                <span class="text-muted">sends at <t t-esc="message.time"/></span>
+                                <span class="text-muted" t-esc="message.sendsAt"/>
                             </div>
                             <div class="o_omni_vrow">
                                 <div class="o_omni_sched_bubble"
@@ -42,7 +42,7 @@
                                     <div t-if="message.attachment_count"
                                          class="o_omni_sched_files text-muted">
                                         <i class="fa fa-paperclip"/>
-                                        <t t-esc="message.attachment_count"/> attached
+                                        <t t-esc="message.filesLabel"/>
                                     </div>
                                 </div>
                                 <div class="o_omni_sched_actions o_omni_vrow">

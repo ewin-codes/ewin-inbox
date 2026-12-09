@@ -1,8 +1,8 @@
 from markupsafe import Markup, escape
 
-from odoo import api, models
+from odoo import _, api, models
 
-from .message_service import INTERNAL_BADGE
+from .message_service import internal_badge
 
 
 class HistoryService(models.AbstractModel):
@@ -94,10 +94,10 @@ class HistoryService(models.AbstractModel):
         conversation = message.conversation_id
         channel = conversation.channel_id
         badge = conversation._channel_badge(
-            channel.code or "", escape(channel.name or "Channel"), 14)
+            channel.code or "", escape(channel.name or _("Channel")), 14)
         body = Markup(message.body or "")
         if message.is_internal:
-            body = INTERNAL_BADGE + body
+            body = internal_badge(self.env) + body
         return Markup(
             '<div class="o_omni_history_entry">%s %s</div>') % (badge, body)
 

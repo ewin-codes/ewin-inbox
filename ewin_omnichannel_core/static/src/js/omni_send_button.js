@@ -7,6 +7,7 @@ import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { useDateTimePicker } from "@web/core/datetime/datetime_hook";
+import { _t } from "@web/core/l10n/translation";
 import { omniSend } from "./omni_composer";
 
 const { DateTime } = luxon;
@@ -63,7 +64,7 @@ export class OmniSendButtonField extends Component {
     }
 
     get hint() {
-        return this.data.send_shortcut === "enter" ? "Enter" : "Ctrl+Enter";
+        return this.data.send_shortcut === "enter" ? _t("Enter") : _t("Ctrl+Enter");
     }
 
     /** "today 15:00", "tomorrow 9:00", "Dec 12, 9:00" */
@@ -76,22 +77,27 @@ export class OmniSendButtonField extends Component {
         const today = DateTime.local().startOf("day");
         const day = when.startOf("day");
         if (+day === +today) {
-            return `today ${time}`;
+            return _t("today %s", time);
         }
         if (+day === +today.plus({ days: 1 })) {
-            return `tomorrow ${time}`;
+            return _t("tomorrow %s", time);
         }
         return `${when.toLocaleString({ month: "short", day: "numeric" })}, ${time}`;
     }
 
     get label() {
         if (this.isNote) {
-            return "Save note";
+            return _t("Save note");
         }
         if (this.editing) {
-            return "Reschedule";
+            return _t("Reschedule");
         }
-        return this.when ? `Send ${this.whenLabel}` : "Send";
+        return this.when ? _t("Send %s", this.whenLabel) : _t("Send");
+    }
+
+    /** A plain Send: no note, no reply being edited, no moment picked. */
+    get isPlain() {
+        return !this.isNote && !this.editing && !this.when;
     }
 
     /** Which Lucide icon leads the button: send, clock or lock. */
