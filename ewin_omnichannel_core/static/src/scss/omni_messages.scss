@@ -213,64 +213,6 @@
     flex: 1 1 auto;
 }
 
-// Composer sitting at the bottom of the sheet, compact.
-.o_omni_composer {
-    // Air between what is being written and the buttons that act on it. Named
-    // by widget so it lands on the textarea alone: the attachment field and
-    // the send-later picker are fields too, and they live inside the button
-    // row this margin is meant to keep clear of.
-    > .o_omni_compose_row {
-        margin-bottom: 8px;
-    }
-
-    // Not sticky: the sheet no longer scrolls, so the composer is already at
-    // the bottom of it — and sticky on a scrolling page was what opened a
-    // shifting gap above it.
-    background: var(--o-view-background-color, #fff);
-    margin-top: 8px;
-
-    // The textarea grows with its text (omni_composer.js); the box around it
-    // stops growing where it would crowd out the thread above, and scrolls —
-    // reply, signature and unfolded quote together, as one piece of text.
-    textarea {
-        min-height: 38px;
-    }
-}
-
-// "Send later" sits beside Send, one clear gap away (the row's own 6px would
-// read as one control group and invite a misclick).
-.o_omni_later {
-    gap: 4px; // the clock, the time and its cross are one control, not three
-
-    // An input with no width of its own is sized by its `size` attribute — 20
-    // characters, some 30px wider than the stamp it holds. That slack sat
-    // between the time and the cross that clears it, which read as two
-    // unrelated controls rather than one and its undo.
-    input {
-        width: 10em;
-        // Odoo underlines its inputs: a border on the bottom edge and none on
-        // the top. The box therefore has a pixel more below the text than
-        // above it, and centring the box leaves the text itself sitting high
-        // next to the icons either side. An invisible top border squares it.
-        border-top: 1px solid transparent;
-
-        // "Send later" is the name of the control, not a hint about what to
-        // type into it, so it is read at full strength like the buttons it
-        // sits beside. `opacity: 1` because Firefox dims a placeholder to 54%
-        // on its own, and the colour alone would not survive that.
-        &::placeholder {
-            color: #000;
-            opacity: 1;
-        }
-    }
-
-    // Bootstrap's button padding is sized for a button with a word in it, not
-    // for a cross that belongs against the value it clears.
-    .o_omni_later_clear {
-        padding: 2px 4px;
-    }
-}
-
 // Tab strip above the chat, and the swap it drives. The strip and the pane it
 // opens are both drawn by omni_scheduled_pane.js, inside this one field
 // wrapper, and only while replies are waiting.
@@ -420,41 +362,6 @@
     font-size: 12px;
 }
 
-// Toggle + its label centred on one line (see omni-vrow: the boolean_toggle
-// field wrapper otherwise adds vertical margin that pushes them out of line).
-.o_omni_internal_switch {
-    @include omni-vrow(8px);
-
-    // The toggle is three boxes deep — field wrapper, Bootstrap's form-check,
-    // the input — and each one re-introduces the stacked-form spacing the row
-    // is trying to undo. Centre them all; there is nothing else inside this
-    // widget for the rule to disturb.
-    .o_field_widget :is(input, span, a, div) {
-        display: flex;
-        align-items: center;
-    }
-
-    // The label's line box is taller than the words in it, so centring the box
-    // still leaves the text half a pixel off the toggle. Let it hug them.
-    label {
-        line-height: 1;
-    }
-}
-
-// Internal-note mode: tint the whole composer amber so the operator always
-// knows the next message will NOT reach the customer. Visibility of the hint
-// vs. the "internal note" banner is driven by the field's `invisible` modifier
-// in the view; this only handles the amber wash. Flat top border, no rounding.
-.o_omni_composer:has(.o_omni_internal_toggle input:checked) {
-    background: #fff8e1;
-    border-top: 2px solid #ffca28;
-
-    .o_omni_composer_box {
-        background: #fffdf5;
-        border-color: #ffca28;
-    }
-}
-
 // Internal notes in the mirrored Discuss thread: colour the WHOLE message
 // bubble amber (not just a badge) so an internal note stands out at a glance.
 // The marker span is injected into the note body by the mirror; :has() lifts
@@ -480,17 +387,12 @@
     width: 100%;
 }
 
-// The box draws the frame (it is the form-control); the textarea inside is
-// bare, so the reply, the signature and the quote read as one text.
+// The card draws the frame; the box inside is bare, so the reply, the
+// signature and the quote read as one text under the tabs.
 .o_omni_composer_box {
     max-height: 260px;
     overflow-y: auto;
     cursor: text;
-
-    &:focus-within {
-        border-color: $input-focus-border-color;
-        box-shadow: $input-focus-box-shadow;
-    }
 }
 
 .o_omni_composer_input {
@@ -526,14 +428,6 @@
     width: 100%;
 }
 
-// Quick replies sits in the composer's header, at the far right. btn-light
-// draws no edge of its own, which left it looking like floating text next to
-// the switch beside it.
-.o_omni_qr_toggle {
-    @include omni-vrow(4px);
-    border: 1px solid #e9ecef;
-}
-
 .o_omni_qr_dropdown {
     position: relative;
     display: inline-block;
@@ -542,9 +436,9 @@
 .o_omni_qr_menu {
     position: absolute;
     bottom: 100%;
-    // Hangs from the right edge of its button, which now sits at the right
-    // edge of the composer — anchored left it would run off the form.
-    right: 0;
+    // Hangs from the left edge of its button, at the left of the card's
+    // bottom row: anchored right it would run off the form.
+    left: 0;
     z-index: 10;
     min-width: 240px;
     max-height: 260px;
@@ -584,59 +478,6 @@
     }
 }
 
-// The reply box and its send button, one row as in a messenger: a rounded box
-// and a round brand button with Lucide's send arrow (an Odoo button cannot
-// hold an <svg>, so the icon is the same path as a mask).
-.o_omni_compose_row {
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
-
-    > .o_field_omni_composer {
-        flex: 1 1 auto;
-        min-width: 0;
-    }
-
-    .o_omni_composer_box {
-        border-radius: 20px;
-        padding: 6px 14px;
-    }
-
-    .o_omni_send {
-        flex: 0 0 40px;
-        width: 40px;
-        height: 40px;
-        padding: 0;
-        border-radius: 50%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #714B67;
-        border-color: #714B67;
-
-        &:hover,
-        &:focus {
-            background-color: #5f3e56;
-            border-color: #5f3e56;
-        }
-    }
-
-    .o_omni_send_word {
-        flex: 0 0 auto;
-        height: 40px;
-        border-radius: 20px;
-        padding: 0 16px;
-    }
-}
-
-.o_omni_send_icon {
-    width: 18px;
-    height: 18px;
-    background-color: #fff;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'/%3E%3Cpath d='m21.854 2.147-10.94 10.939'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'/%3E%3Cpath d='m21.854 2.147-10.94 10.939'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-
 // The header of the conversation: the customer's name and a chip with the
 // channel's logo and name.
 .o_omni_chat_head .o_omni_chat_head_name {
@@ -667,4 +508,241 @@
 // composer keeps that corner free.
 body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .o_omni_composer {
     padding-right: 72px;
+}
+
+// The composer at the bottom of the conversation: a card with a frame and a
+// shadow, as in a helpdesk. Tabs on top, the text, the tools and Send below.
+.o_omni_composer {
+    margin-top: 8px;
+}
+
+.o_omni_composer_card {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+    &:focus-within {
+        border-color: #714B67;
+    }
+
+    // a note is not sent: the whole card turns yellow, so it is never mistaken
+    // for a reply
+    &:has(.o_omni_compose_tab_note.active) {
+        border-color: #fbbf24;
+        background: #fffbeb;
+
+        .o_omni_composer_input {
+            color: #92400e;
+        }
+    }
+
+    // the tabs' line and the text run the card's full width
+    .o_field_omni_compose_tabs,
+    .o_field_omni_composer {
+        display: block;
+        width: 100%;
+    }
+
+    .o_omni_composer_box {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        padding: 10px 14px;
+
+        &:focus,
+        &:focus-within {
+            box-shadow: none;
+        }
+    }
+
+    textarea {
+        min-height: 44px;
+    }
+}
+
+.o_omni_compose_tabs {
+    display: flex;
+    gap: 2px;
+    padding: 6px 8px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.o_omni_compose_tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    margin-bottom: -1px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #6b7280;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &:hover {
+        color: #374151;
+    }
+
+    &.active {
+        color: #714B67;
+        border-bottom-color: #714B67;
+    }
+
+    &.o_omni_compose_tab_note.active {
+        color: #92400e;
+        border-bottom-color: #f59e0b;
+    }
+
+    svg {
+        flex: 0 0 auto;
+    }
+
+    span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+// The bottom row: paperclip and templates on the left, Send on the right. The
+// attachments field lends its parts to the row (display: contents), so the
+// files picked can take a row of their own above the buttons.
+.o_omni_composer_foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 8px;
+    border-top: 1px solid #f3f4f6;
+
+    .o_omni_attach_field,
+    .o_omni_attach_field > .oe_fileupload,
+    .o_omni_attach_field .oe_add,
+    .o_omni_attach_field .o_file_input {
+        display: contents;
+    }
+
+    .o_omni_attach_field .o_attachments {
+        order: -1;
+        flex: 1 0 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+
+        &:empty {
+            display: none;
+        }
+
+        // a file is a small chip, not Odoo's wide attachment card
+        .o_attachment {
+            width: auto;
+            max-width: 260px;
+            margin: 0;
+            padding: 0;
+        }
+    }
+}
+
+.o_omni_composer_gap {
+    flex: 1 1 auto;
+}
+
+.o_omni_icon_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #4b5563;
+
+    &:hover,
+    &:focus {
+        background: #f3f4f6;
+        color: #1f2937;
+    }
+}
+
+// Send, and the arrow beside it for Send now and Send later: one button cut
+// in two.
+.o_omni_send_group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.o_omni_send_hint {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.o_omni_send_split {
+    display: inline-flex;
+    min-width: 0;
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 34px;
+        border-radius: 8px;
+        background-color: #714B67;
+        border-color: #714B67;
+        font-weight: 600;
+
+        &:hover,
+        &:focus {
+            background-color: #5f3e56;
+            border-color: #5f3e56;
+        }
+    }
+
+    .o_omni_send {
+        padding: 0 14px;
+        min-width: 0;
+
+        span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    // the two halves meet in a thin light line
+    &:has(.o_omni_send_more) .o_omni_send {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .o_omni_send_more {
+        padding: 0 8px;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-left: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    &.o_omni_send_note .btn {
+        background-color: #b45309;
+        border-color: #b45309;
+
+        &:hover,
+        &:focus {
+            background-color: #92400e;
+            border-color: #92400e;
+        }
+    }
+}
+
+.o_omni_send_menu .o_omni_send_menu_item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }

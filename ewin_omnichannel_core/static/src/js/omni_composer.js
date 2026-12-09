@@ -198,24 +198,36 @@ export class OmniComposerField extends Component {
     }
 
     async send() {
-        const record = this.props.record;
-        const resId = record.resId;
-        if (!resId) {
-            return;
-        }
-        // The shortcut does what the primary button says it does — Send,
-        // Schedule or Reschedule, whichever is on screen. A hidden second
-        // meaning for the same key is how a deferred reply goes out hours
-        // early.
-        const deferred =
-            record.data.composer_editing_message_id ||
-            record.data.composer_scheduled_at;
-        const method = deferred ? "action_schedule_reply" : "action_send_reply";
-        await record.save();
-        await this.orm.call("omnichannel.conversation", method, [[resId]]);
-        await record.load();
-        await this.env.omniSplitReload?.();
+        await omniSend(this.props.record, this.orm, this.env);
     }
+
+    /** A note is for colleagues: the empty box says so. */
+    get placeholder() {
+        return this.data.composer_is_internal
+            ? "Only your colleagues see this note..."
+            : this.props.placeholder;
+    }
+}
+
+/**
+ * Send what the composer holds, the way its button says: Send, Schedule or
+ * Reschedule, a note saved. The shortcut and the button share this, so the
+ * key never does something the button on screen does not say. A hidden second
+ * meaning for the same key is how a deferred reply goes out hours early.
+ */
+export async function omniSend(record, orm, env) {
+    const resId = record.resId;
+    if (!resId) {
+        return;
+    }
+    const deferred =
+        !record.data.composer_is_internal &&
+        (record.data.composer_editing_message_id || record.data.composer_scheduled_at);
+    const method = deferred ? "action_schedule_reply" : "action_send_reply";
+    await record.save();
+    await orm.call("omnichannel.conversation", method, [[resId]]);
+    await record.load();
+    await env.omniSplitReload?.();
 }
 
 export const omniComposerField = {
