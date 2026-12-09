@@ -32,7 +32,7 @@ class TestMenuCounters(OmnichannelCase):
         return (model.with_user(user) if user else model).omni_menu_counters()
 
     def _moved(self, user=None, before=None):
-        """How far this test moved each number: {"inbox": {"unread": n, "unanswered": n}, "mine": {...}}."""
+        """How far this test moved each number: {"inbox": {"unread": n, "total": n}, "mine": {...}}."""
         now = self._counters(user)
         before = before or self.before
         return {menu: {key: now[menu][key] - before[menu][key] for key in now[menu]} for menu in now}
@@ -71,12 +71,12 @@ class TestMenuCounters(OmnichannelCase):
     def test_inbox_counts_conversations_not_messages(self):
         self._inbound(ext="1", text="first")
         self._inbound(ext="2", text="second")
-        self.assertEqual(self._moved()["inbox"], {"unread": 1, "unanswered": 1})
+        self.assertEqual(self._moved()["inbox"], {"unread": 1, "total": 1})
 
     def test_reading_moves_a_conversation_from_red_to_white(self):
         conv = self._inbound().conversation_id
         self._seen(conv)
-        self.assertEqual(self._moved()["inbox"], {"unread": 0, "unanswered": 1})
+        self.assertEqual(self._moved()["inbox"], {"unread": 0, "total": 1})
 
     def test_reading_is_the_readers_own(self):
         conv = self._inbound().conversation_id
@@ -93,20 +93,20 @@ class TestMenuCounters(OmnichannelCase):
         self._seen(conv)
         self._reply(conv, "Soy el bot", sender_type="bot")
         conv.operator_id = False
-        self.assertEqual(self._moved()["inbox"], {"unread": 0, "unanswered": 0})
+        self.assertEqual(self._moved()["inbox"], {"unread": 0, "total": 0})
 
     def test_taking_a_conversation_moves_it_out_of_the_inbox(self):
         conv = self._inbound().conversation_id
         conv.action_take()
-        self.assertEqual(self._moved()["inbox"], {"unread": 0, "unanswered": 0})
-        self.assertEqual(self._moved()["mine"], {"unread": 1, "unanswered": 1})
+        self.assertEqual(self._moved()["inbox"], {"unread": 0, "total": 0})
+        self.assertEqual(self._moved()["mine"], {"unread": 1, "total": 1})
 
     def test_a_set_aside_conversation_is_in_no_badge(self):
         conv = self._inbound().conversation_id
         conv.action_set_pending()
         other = self._inbound(uid="124").conversation_id
         other.write({"state": "closed"})
-        self.assertEqual(self._moved()["inbox"], {"unread": 0, "unanswered": 0})
+        self.assertEqual(self._moved()["inbox"], {"unread": 0, "total": 0})
 
     def test_an_operator_is_told_only_what_their_rules_let_them_see(self):
         """The counts are read with the caller's own rights: a conversation a colleague has taken is
@@ -119,23 +119,32 @@ class TestMenuCounters(OmnichannelCase):
         theirs.operator_id = colleague
         self.env.invalidate_all()
         self.assertEqual(self._moved(operator, before),
-                         {"inbox": {"unread": 0, "unanswered": 0}, "mine": {"unread": 0, "unanswered": 0}})
+                         {"inbox": {"unread": 0, "total": 0}, "mine": {"unread": 0, "total": 0}})
 
     # -- My Conversations: mine ---------------------------------------------
 
     def test_mine_counts_my_conversations_by_the_same_rules(self):
         conv = self._inbound().conversation_id
         conv.operator_id = self.env.user
-        self.assertEqual(self._moved()["mine"], {"unread": 1, "unanswered": 1})
+        self.assertEqual(self._moved()["mine"], {"unread": 1, "total": 1})
         self._seen(conv)
-        self.assertEqual(self._moved()["mine"], {"unread": 0, "unanswered": 1})
+        self.assertEqual(self._moved()["mine"], {"unread": 0, "total": 1})
         self._reply(conv)
-        self.assertEqual(self._moved()["mine"], {"unread": 0, "unanswered": 0})
+        self.assertEqual(self._moved()["mine"], {"unread": 0, "total": 0})
+
+    def test_a_kept_open_answered_conversation_counts_white(self):
+        """The badge counts the list: an answered conversation kept open is still work."""
+        conv = self._inbound().conversation_id
+        conv.operator_id = self.env.user
+        self._seen(conv)
+        self._reply(conv)
+        conv.state = "open"
+        self.assertEqual(self._moved()["mine"], {"unread": 0, "total": 1})
 
     def test_a_colleagues_conversation_is_not_mine(self):
         conv = self._inbound().conversation_id
         conv.operator_id = self._operator("counter_other")
-        self.assertEqual(self._moved()["mine"], {"unread": 0, "unanswered": 0})
+        self.assertEqual(self._moved()["mine"], {"unread": 0, "total": 0})
 
     def test_the_customers_answer_brings_it_back(self):
         conv = self._inbound().conversation_id
@@ -145,7 +154,7 @@ class TestMenuCounters(OmnichannelCase):
         conv.action_set_pending()
         self._inbound(ext="3", text="here is the photo")
         self.assertEqual(conv.state, "open")
-        self.assertEqual(self._moved()["mine"], {"unread": 1, "unanswered": 1})
+        self.assertEqual(self._moved()["mine"], {"unread": 1, "total": 1})
 
     def test_the_inbox_list_is_the_queue_the_badge_counts(self):
         action = self.env.ref("ewin_omnichannel_core.action_conversation_inbox")

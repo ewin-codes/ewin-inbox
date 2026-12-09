@@ -22,7 +22,9 @@ class TestUnread(OmnichannelCase):
         self.account = self.env["omnichannel.account"].create(
             {"name": "Bot", "channel_id": self.channel.id})
         self.Conv = self.env["omnichannel.conversation"]
-        self.service = self.env["omnichannel.message.service"]
+        # kept open: an answered conversation would wait for the customer and
+        # count nothing, and these tests are about what the counts say
+        self.service = self.env["omnichannel.message.service"].with_context(omni_after_reply="open")
         self.anna = self._operator("unread_anna")
         self.boris = self._operator("unread_boris")
         self.n = 0

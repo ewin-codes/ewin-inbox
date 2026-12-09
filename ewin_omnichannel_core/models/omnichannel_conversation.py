@@ -692,6 +692,28 @@ class OmnichannelConversation(models.Model):
         # included, which no personal ping above can reach.
         self._notify_menu_counters()
 
+    def _omni_await_customer(self):
+        """A reply went out: the new and open ones wait for the customer.
+
+        Inbox and My Conversations list what waits for someone here, so an
+        answer (anyone's, the bot's too) takes the conversation off them; the
+        customer's next message brings it back (``_state_after_customer_message``).
+        """
+        waiting = self.filtered(lambda conv: conv.state in ACTIVE_STATES)
+        if waiting:
+            waiting.write({"state": "pending"})
+            waiting._notify_menu_counters()
+
+    def _omni_back_to_queue(self):
+        """The reply did not reach the customer: nobody may wait for an answer to it.
+
+        A waiting conversation goes back to its operator's open work, or to the
+        queue anyone free picks from when nobody has it.
+        """
+        for conv in self.filtered(lambda conv: conv.state == "pending"):
+            conv.state = "open" if conv.operator_id else "new"
+        self._notify_menu_counters()
+
     def action_close(self):
         """Close the conversations — asking why first when the setting
         says so.
@@ -852,7 +874,9 @@ class OmnichannelConversation(models.Model):
     def omni_menu_counters(self):
         """What the Inbox and My Conversations menus wear: for each, the number
         of conversations with something the caller has not read (red) and the
-        number still waiting for a reply (white, shown when nothing is unread).
+        length of the list (white, shown when nothing is unread): an answered
+        conversation waits for the customer and leaves the list, so whatever
+        stays in it (kept open, handed over) is still work.
 
         Inbox is the queue the Inbox list shows (nobody has taken it, new or
         open); My Conversations is the caller's own new and open ones. Test
@@ -865,7 +889,7 @@ class OmnichannelConversation(models.Model):
                 ("state", "in", ACTIVE_STATES), ("omni_is_test", "=", False)])
             return {
                 "unread": len(conversations.filtered("unread_count")),
-                "unanswered": len(conversations.filtered("unanswered_count")),
+                "total": len(conversations),
             }
         return {
             "inbox": count([("operator_id", "=", False)]),
@@ -913,7 +937,7 @@ class OmnichannelConversation(models.Model):
         body = self._composer_html()
         attachments = self.composer_attachment_ids
         if not body and not attachments:
-            return
+            return False
         # Whoever answers has read what they answer. Marked before the reply
         # leaves: the thread marks the same row on every live message, and a
         # clash after delivery would retry the whole call and send it twice.
@@ -934,6 +958,7 @@ class OmnichannelConversation(models.Model):
             "composer_quote_edited": False,
             "composer_quote_body": False,
         })
+        return True
 
     def _apply_scheduled_edit(self, message, body, attachments, scheduled_at):
         """Write the composer back onto the reply it was loaded from.
@@ -1048,8 +1073,17 @@ class OmnichannelConversation(models.Model):
             "attachment_count": len(message.attachment_ids),
         } for message in messages]
 
-    def action_send_reply(self):
-        self._post_composer()
+    def action_send_reply(self, after="wait"):
+        """Send the composed reply; ``after`` says what becomes of the conversation.
+
+        "wait" (Send) waits for the customer, "open" (Send and keep open) keeps
+        it open, "close" (Send and close) closes it, through the close reason
+        wizard when the setting wants one, whose action is returned.
+        """
+        conv = self.with_context(omni_after_reply="open") if after == "open" else self
+        if conv._post_composer() and after == "close":
+            return conv.action_close()
+        return True
 
     def action_schedule_reply(self):
         """Park the composed reply until ``composer_scheduled_at``.

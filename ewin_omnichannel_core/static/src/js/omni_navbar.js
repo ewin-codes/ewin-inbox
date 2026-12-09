@@ -14,12 +14,12 @@ const BADGES = {
     "ewin_omnichannel_core.menu_omni_inbox": {
         key: "inbox",
         unread: _t("Conversations nobody has taken, with messages you have not read"),
-        unanswered: _t("Conversations nobody has taken, still waiting for an answer"),
+        total: _t("Conversations nobody has taken, waiting for someone here"),
     },
     "ewin_omnichannel_core.menu_omni_my": {
         key: "mine",
         unread: _t("Your conversations with messages you have not read"),
-        unanswered: _t("Your conversations still waiting for an answer"),
+        total: _t("Your conversations waiting for you"),
     },
 };
 
@@ -43,9 +43,9 @@ patch(NavBar.prototype, {
             },
             () => [
                 this.omniCounters.inbox.unread,
-                this.omniCounters.inbox.unanswered,
+                this.omniCounters.inbox.total,
                 this.omniCounters.mine.unread,
-                this.omniCounters.mine.unanswered,
+                this.omniCounters.mine.total,
             ]
         );
     },
@@ -60,12 +60,12 @@ patch(NavBar.prototype, {
         if (!badge) {
             return null;
         }
-        const { unread, unanswered } = this.omniCounters[badge.key];
+        const { unread, total } = this.omniCounters[badge.key];
         if (unread) {
             return { className: "text-bg-danger", title: badge.unread, count: unread };
         }
-        if (unanswered) {
-            return { className: "text-bg-secondary", title: badge.unanswered, count: unanswered };
+        if (total) {
+            return { className: "text-bg-secondary", title: badge.total, count: total };
         }
         return null;
     },
