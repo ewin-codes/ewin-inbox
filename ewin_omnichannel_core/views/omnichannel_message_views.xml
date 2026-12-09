@@ -82,7 +82,7 @@
                 <field name="scheduled_at" string="Sends at"/>
                 <field name="conversation_id" readonly="1"/>
                 <field name="account_id" readonly="1" optional="show"/>
-                <field name="body" widget="html" string="Reply" readonly="1"/>
+                <field name="body" widget="html" string="Message" readonly="1"/>
                 <field name="scheduled_by" readonly="1"/>
                 <field name="company_id" readonly="1"
                        groups="base.group_multi_company"/>

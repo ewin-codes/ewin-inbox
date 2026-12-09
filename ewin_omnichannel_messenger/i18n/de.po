@@ -312,7 +312,7 @@ msgstr "Page Access Token"
 #. module: ewin_omnichannel_messenger
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_id
 msgid "Page ID"
-msgstr "Page ID"
+msgstr "Seiten-ID"
 
 #. module: ewin_omnichannel_messenger
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_name

@@ -40,7 +40,7 @@ msgstr "Активно"
 #. module: ewin_omnichannel_whatsapp
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
 msgid "App Secret"
-msgstr "App Secret"
+msgstr "Секрет приложения"
 
 #. module: ewin_omnichannel_whatsapp
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
@@ -317,7 +317,7 @@ msgstr "Окно WhatsApp закрыто"
 #. module: ewin_omnichannel_whatsapp
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
 msgid "Webhook Verify Token"
-msgstr "Webhook Verify Token"
+msgstr "Токен проверки вебхука"
 
 #. module: ewin_omnichannel_whatsapp
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
