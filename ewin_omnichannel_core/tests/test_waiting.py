@@ -89,14 +89,42 @@ class TestWaiting(OmnichannelCase):
         self._reply(conv, scheduled_at=fields.Datetime.now() + timedelta(hours=2))
         self.assertEqual(conv.state, "pending")
 
-    def test_a_released_reply_after_a_new_customer_message_waits(self):
+    def test_a_reply_planned_before_a_new_customer_message_leaves_it_in_sight(self):
+        """Written before the customer's new message, the reply cannot answer it: nobody here has seen it."""
         conv = self._inbound()
         scheduled = self._reply(conv, scheduled_at=fields.Datetime.now() + timedelta(hours=2))
         self._inbound("¿Y bien?")
         self.assertEqual(conv.state, "open")
         with self._with_connector(self._fake_connector()):
             self.service.release_scheduled(scheduled)
+        self.assertEqual(conv.state, "open")
+
+    def test_rescheduling_after_a_new_customer_message_waits(self):
+        conv = self._inbound()
+        scheduled = self._reply(conv, scheduled_at=fields.Datetime.now() + timedelta(hours=2))
+        self._inbound("¿Y bien?")
+        conv.action_edit_scheduled(scheduled.id)
+        conv.write({"composer_body": "Mañana a las diez",
+                    "composer_scheduled_at": fields.Datetime.now() + timedelta(hours=3)})
+        conv.action_schedule_reply()
         self.assertEqual(conv.state, "pending")
+
+    def test_send_and_close_keeps_a_failed_reply_in_sight(self):
+        conv = self._inbound()
+        self._compose(conv)
+        connector = MagicMock()
+        connector.send_message.side_effect = NonRetriableError("blocked by the user")
+        with self._with_connector(connector):
+            conv.action_send_reply(after="close")
+        self.assertEqual(conv.state, "open")
+
+    def test_send_and_keep_open_opens_a_waiting_conversation(self):
+        conv = self._inbound()
+        self._reply(conv)
+        self.assertEqual(conv.state, "pending")
+        self._compose(conv, "Una cosa más")
+        self._send(conv, after="open")
+        self.assertEqual(conv.state, "open")
 
     def test_a_reply_released_into_a_closed_conversation_waits(self):
         conv = self._inbound()
