@@ -8,7 +8,7 @@
                 <textarea class="o_omni_composer_input"
                           t-ref="textarea"
                           rows="2"
-                          t-att-placeholder="props.placeholder"
+                          t-att-placeholder="placeholder"
                           t-on-input="onInput"
                           t-on-keydown="onKeydown"
                           t-on-focus="placeCaret"

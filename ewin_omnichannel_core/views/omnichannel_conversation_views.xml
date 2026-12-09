@@ -146,41 +146,6 @@
                             <button name="action_cancel_edit" type="object"
                                     string="Cancel" class="btn-link btn-sm"/>
                         </div>
-                        <!-- One line above the textarea: what this composer
-                             writes to on the left, the two controls that
-                             change what it writes on the right. -->
-                        <div class="o_omni_composer_head o_omni_vrow justify-content-between mb-1">
-                            <span class="fw-bold o_omni_compose_hint"
-                                  invisible="composer_is_internal">
-                                <field name="compose_hint" nolabel="1" readonly="1"
-                                       class="d-inline"/>
-                            </span>
-                            <span class="fw-bold text-warning o_omni_internal_banner"
-                                  invisible="not composer_is_internal">
-                                <i class="fa fa-lock me-1"></i>Internal note — not sent to the customer
-                            </span>
-                            <div class="o_omni_vrow gap-3">
-                                <!-- Hidden while editing: a scheduled reply
-                                     cannot become an internal note, so the
-                                     toggle would only offer a choice that has
-                                     no effect. -->
-                                <div class="o_omni_internal_switch d-flex align-items-center gap-2"
-                                     invisible="composer_editing_message_id">
-                                    <field name="composer_is_internal"
-                                           widget="boolean_toggle"
-                                           class="o_omni_internal_toggle"/>
-                                    <label for="composer_is_internal"
-                                           string="Internal note" class="mb-0"
-                                           help="Kept in Odoo, not sent to the customer."/>
-                                </div>
-                                <!-- The channel decides which templates apply,
-                                     which is why the button hangs off that
-                                     field; what it renders goes into the
-                                     composer below. -->
-                                <field name="channel_id" nolabel="1" readonly="1"
-                                       widget="omni_quick_replies"/>
-                            </div>
-                        </div>
                         <!-- Read by the composer: the signature it opens
                              every reply with, and the quote folded under it
                              (the channel's, or the operator's edited copy). -->
@@ -188,63 +153,29 @@
                         <field name="composer_quote" invisible="1"/>
                         <field name="composer_quote_edited" invisible="1"/>
                         <field name="composer_quote_body" invisible="1"/>
-                        <!-- The reply and the button that sends it on one row,
-                             as in a messenger: a round Send, or the word for
-                             what it does instead (Schedule, Reschedule). -->
-                        <div class="o_omni_compose_row">
+                        <!-- One card, as in a helpdesk: what it writes on top
+                             (a reply through the channel, or a note that
+                             stays in Odoo), the text, and below it the tools
+                             and the button that says what it will do. -->
+                        <div class="o_omni_composer_card">
+                            <field name="composer_is_internal" nolabel="1"
+                                   widget="omni_compose_tabs"/>
                             <field name="composer_body" nolabel="1"
                                    widget="omni_composer"
                                    placeholder="Type a reply to the customer..."/>
-                            <button name="action_send_reply" type="object"
-                                    class="btn-primary o_omni_send" title="Send"
-                                    aria-label="Send"
-                                    invisible="composer_scheduled_at or composer_editing_message_id">
-                                <span class="o_omni_send_icon"/>
-                            </button>
-                            <button name="action_schedule_reply" type="object"
-                                    string="Schedule" class="btn-primary o_omni_send_word"
-                                    invisible="not composer_scheduled_at or composer_editing_message_id"/>
-                            <!-- Editing: the primary button applies the edit,
-                                 and Send is not offered at all. The reply
-                                 already exists, so "send it now" belongs on the
-                                 reply itself, in the pane above. Shown even with
-                                 no time picked, so the way out of edit mode
-                                 never disappears: the action then asks for a
-                                 time. -->
-                            <button name="action_schedule_reply"
-                                    type="object" string="Reschedule"
-                                    class="btn-primary o_omni_send_word"
-                                    invisible="not composer_editing_message_id"/>
-                        </div>
-                        <!-- o_omni_vrow, not d-flex align-items-center: this row
-                             mixes a datetime field widget with buttons and the
-                             attachment widget, and baseline alignment puts the
-                             field's text a few pixels below its neighbours. -->
-                        <!-- No mt-1: the gap above this row is the textarea's
-                             own bottom margin, in one place. -->
-                        <div class="o_omni_vrow justify-content-between">
-                            <div class="o_omni_vrow">
-                                <!-- Send later: picking a moment turns Send
-                                     into Schedule beside the reply. -->
-                                <span class="o_omni_later o_omni_vrow">
-                                    <i class="fa fa-clock-o text-muted"
-                                       title="Send later"/>
-                                    <field name="composer_scheduled_at" nolabel="1"
-                                           placeholder="Send later"/>
-                                    <!-- The way back to Send. Not offered while
-                                         editing: a reply that already exists
-                                         has to keep a send time, and the way
-                                         out of edit mode is the banner's own
-                                         Cancel. -->
-                                    <button name="action_clear_schedule_time"
-                                            type="object" icon="fa-times"
-                                            title="Clear the send time"
-                                            class="o_omni_later_clear"
-                                            invisible="not composer_scheduled_at or composer_editing_message_id"/>
-                                </span>
+                            <div class="o_omni_composer_foot">
+                                <field name="composer_attachment_ids" nolabel="1"
+                                       widget="omni_attach" class="o_omni_attach_field"/>
+                                <!-- The channel decides which templates apply,
+                                     which is why the button hangs off that
+                                     field; what it renders goes into the
+                                     reply above. -->
+                                <field name="channel_id" nolabel="1" readonly="1"
+                                       widget="omni_quick_replies"/>
+                                <span class="o_omni_composer_gap"/>
+                                <field name="composer_scheduled_at" nolabel="1"
+                                       widget="omni_send_button"/>
                             </div>
-                            <field name="composer_attachment_ids" nolabel="1"
-                                   widget="many2many_binary"/>
                         </div>
                     </div>
                 </sheet>
