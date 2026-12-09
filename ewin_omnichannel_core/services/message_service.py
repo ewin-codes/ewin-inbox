@@ -200,8 +200,9 @@ class MessageService(models.AbstractModel):
     def _await_customer(self, conversation, message=None):
         """A reply went out: the conversation waits for the customer.
 
-        Send and keep open (``omni_after_reply="open"``) keeps it open, and
-        opens it if it was waiting already. A ``message`` written before the
+        ``omni_after_reply="open"`` in the context keeps it open, and opens it
+        if it was waiting already: for a caller that answers without handing
+        the conversation over. A ``message`` written before the
         customer's latest message cannot answer it (a reply planned earlier,
         released now): nobody here has seen that message, so it stays in sight.
         """
