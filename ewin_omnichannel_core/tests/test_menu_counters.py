@@ -165,6 +165,15 @@ class TestMenuCounters(OmnichannelCase):
             {"search_default_unassigned", "search_default_new",
              "search_default_open"})
 
+    def test_my_list_is_what_the_mine_badge_counts(self):
+        action = self.env.ref("ewin_omnichannel_core.action_conversation_my")
+        defaults = {key for key, value in safe_eval(action.context).items()
+                    if key.startswith("search_default_") and value}
+        self.assertEqual(
+            defaults,
+            {"search_default_my", "search_default_new", "search_default_open",
+             "search_default_not_test"})
+
     # -- keeping the badges honest over the bus ---------------------------
 
     def _pings(self, func):
