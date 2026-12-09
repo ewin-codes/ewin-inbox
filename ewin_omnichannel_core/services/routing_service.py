@@ -78,8 +78,7 @@ class RoutingService(models.AbstractModel):
         try:
             connector.send_message(account, message)
         except NonRetriableError:
-            message.write({"state": "failed"})
-            message.conversation_id._notify_omni_event("message_failed")
+            self._message_failed(message)
         except Exception:  # noqa: BLE001 - transient: retry via the queue
             message.write({"state": "queued"})
             self.enqueue_outbound(message)
@@ -97,8 +96,7 @@ class RoutingService(models.AbstractModel):
             connector.send_message(account, message)
         except NonRetriableError:
             # terminal: mark the message failed, notify, do not retry
-            message.write({"state": "failed"})
-            message.conversation_id._notify_omni_event("message_failed")
+            self._message_failed(message)
             raise
         except Exception:
             # retriable transient error: leave the message queued for the queue
@@ -120,5 +118,12 @@ class RoutingService(models.AbstractModel):
         message = self.env["omnichannel.message"].browse(args.get("message_id")).exists()
         if not message:
             return
+        self._message_failed(message)
+
+    @api.model
+    def _message_failed(self, message):
+        """A reply will never reach the customer: mark it, bring the
+        conversation back from waiting for an answer to it, and tell the panel."""
         message.write({"state": "failed"})
+        message.conversation_id._omni_back_to_queue()
         message.conversation_id._notify_omni_event("message_failed")

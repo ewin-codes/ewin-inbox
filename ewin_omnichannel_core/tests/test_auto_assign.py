@@ -38,7 +38,7 @@ class TestAutoAssign(OmnichannelCase):
             self.env["omnichannel.message.service"].create_outbound(
                 self.conv, "hi there")
         self.assertEqual(self.conv.operator_id, self.env.user)
-        self.assertEqual(self.conv.state, "open")
+        self.assertEqual(self.conv.state, "pending", "answered: it waits for the customer")
 
     def test_internal_note_does_not_take(self):
         with patch(_DELIVER):

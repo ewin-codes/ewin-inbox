@@ -190,9 +190,18 @@ class MessageService(models.AbstractModel):
         self.env["omnichannel.history.service"].mirror(message)
         conversation._notify_omni_event("message_sent")
         if not is_internal:
+            # Before the delivery: a delivery that fails at once brings it back.
+            self._await_customer(conversation)
             # The first attempt is immediate (synchronous). Only retries go
             # through the ir.cron queue.
             self.env["omnichannel.routing.service"].deliver_outbound(message)
+
+    @api.model
+    def _await_customer(self, conversation):
+        """A reply went out: the conversation waits for the customer, unless
+        the operator chose Send and keep open (``omni_after_reply="open"``)."""
+        if self.env.context.get("omni_after_reply") != "open":
+            conversation._omni_await_customer()
 
     @api.model
     def create_outbound(self, conversation, body, is_internal=False,
@@ -301,6 +310,8 @@ class MessageService(models.AbstractModel):
         # conversation list; the panel itself is reloaded by the object button
         # the operator just pressed. See the spec's "Realtime, honestly".
         conversation._notify_omni_event("message_scheduled")
+        # committing to a reply is answering: the conversation waits for the customer
+        self._await_customer(conversation)
         return message
 
     @api.model
@@ -406,5 +417,6 @@ class MessageService(models.AbstractModel):
         conversation.write(conv_vals)
         self.env["omnichannel.history.service"].mirror(message)
         conversation._notify_omni_event("message_sent")
+        self._await_customer(conversation)
         self.env["omnichannel.routing.service"].deliver_outbound(message)
         return message

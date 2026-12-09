@@ -4,7 +4,7 @@ import { registry } from "@web/core/registry";
 import { debounce } from "@web/core/utils/timing";
 import { reactive } from "@odoo/owl";
 
-const EMPTY = () => ({ unread: 0, unanswered: 0 });
+const EMPTY = () => ({ unread: 0, total: 0 });
 
 /**
  * Holds what the EWIN Inbox menu badges wear: for the queue ("inbox") and for
