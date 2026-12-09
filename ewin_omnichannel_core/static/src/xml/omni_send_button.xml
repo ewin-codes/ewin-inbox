@@ -5,7 +5,7 @@
         <div class="o_omni_send_group" t-ref="anchor">
             <span class="o_omni_send_hint text-muted" t-esc="hint"/>
             <div class="o_omni_send_split" t-att-class="{'o_omni_send_note': isNote}">
-                <button type="button" class="btn btn-primary o_omni_send" t-on-click="send">
+                <button type="button" class="btn btn-primary o_omni_send" t-att-class="{'o_omni_send_plain': label === 'Send'}" t-att-title="label" t-on-click="send">
                     <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="icon"/></t>
                     <span t-esc="label"/>
                 </button>

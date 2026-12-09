@@ -31,7 +31,7 @@
                     title="Kept in Odoo, not sent to the customer"
                     t-on-click="() => this.select(true)">
                 <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'lock'"/></t>
-                <span>Internal note</span>
+                <span t-esc="noteLabel"/>
             </button>
         </div>
     </t>
