@@ -187,7 +187,7 @@ class TestScheduledSend(OmnichannelCase):
         self.assertEqual(self.conv.state, "closed")
         with self._with_connector(self._fake_connector()):
             self.env["omnichannel.message.service"].release_scheduled(message)
-        self.assertEqual(self.conv.state, "open")
+        self.assertEqual(self.conv.state, "pending", "reopened, and answered: it waits for the customer")
         self.assertEqual(message.state, "sent")
 
     def test_response_time_is_measured_at_delivery(self):

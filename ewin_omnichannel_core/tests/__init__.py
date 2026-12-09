@@ -28,3 +28,4 @@ from . import test_outbound_sender
 from . import test_test_chat
 from . import test_chat_split
 from . import test_unread
+from . import test_waiting
