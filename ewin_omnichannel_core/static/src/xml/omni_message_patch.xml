@@ -7,5 +7,16 @@
             <span t-if="env.omniThread and !message.is_transient" class="o_omni_msg_time"
                   t-att-title="message.datetimeShort" t-esc="message.dateSimple"/>
         </xpath>
+        <!-- a bot's message says so next to the name: by colour alone it is easy to take for a person's -->
+        <xpath expr="//span[hasclass('o-mail-Message-author')]" position="after">
+            <span t-if="omniSide === 'bot'" class="o_omni_bot_label small">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/>
+                    <path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
+                </svg>
+                <span>Bot</span>
+            </span>
+        </xpath>
     </t>
 </templates>
