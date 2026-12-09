@@ -1,49 +1,53 @@
-import { onMounted, onPatched, usePlugin } from "@odoo/owl";
+/** @odoo-module **/
+
 import { _t } from "@web/core/l10n/translation";
-import { patch } from "@web/core/utils/patch";
 import { NavBar } from "@web/webclient/navbar/navbar";
-import { OmniMenuCountersPlugin } from "./omni_menu_counters";
+import { patch } from "@web/core/utils/patch";
+import { useService } from "@web/core/utils/hooks";
+import { useEffect, useState } from "@odoo/owl";
 
 const APP_XMLID = "ewin_omnichannel_core.menu_omnichannel_root";
 
-// Which menu wears which number, and what its colour says. Grey is the queue
-// nobody has taken — work for whoever is free. Red is addressed to the reader
-// personally, which is the one worth leaving another app for.
+// Which menu wears which counts. Red: conversations with something the reader
+// has not read yet. Once all is read, white: conversations nobody has answered.
 const BADGES = {
     "ewin_omnichannel_core.menu_omni_inbox": {
-        key: "unassigned",
-        className: "text-bg-secondary",
-        title: _t("New messages in conversations nobody has taken"),
+        key: "inbox",
+        unread: _t("Conversations nobody has taken, with messages you have not read"),
+        unanswered: _t("Conversations nobody has taken, still waiting for an answer"),
     },
     "ewin_omnichannel_core.menu_omni_my": {
         key: "mine",
-        className: "text-bg-danger",
-        title: _t("Unread messages in the conversations assigned to you"),
+        unread: _t("Your conversations with messages you have not read"),
+        unanswered: _t("Your conversations still waiting for an answer"),
     },
 };
 
 patch(NavBar.prototype, {
     setup() {
         super.setup();
-        this.omniMenuCounters = usePlugin(OmniMenuCountersPlugin);
-        // The app on screen changes with a render of the navbar, never
-        // without one, so every mount and patch is where it is checked.
+        this.omniMenuCounters = useService("omni_menu_counters");
+        this.omniCounters = useState(this.omniMenuCounters.counters);
+        useEffect(
+            () => {
+                this.omniMenuCounters.setActive(this.currentApp?.xmlid === APP_XMLID);
+            },
+            () => [this.currentApp?.xmlid]
+        );
         // A badge widens its section, and the navbar decides what falls into
         // the "More" dropdown by measuring those widths — once per menu or
-        // systray change, which a count arriving over the bus is not. A patch
-        // that moved a count is therefore measured again.
-        let measured = null;
-        const sync = () => {
-            this.omniMenuCounters.setActive(this.currentApp?.xmlid === APP_XMLID);
-            const { unassigned, mine } = this.omniMenuCounters.counters;
-            const counts = `${unassigned}/${mine}`;
-            if (measured !== null && counts !== measured) {
+        // systray change, which a count arriving over the bus is not.
+        useEffect(
+            () => {
                 this.adapt();
-            }
-            measured = counts;
-        };
-        onMounted(sync);
-        onPatched(sync);
+            },
+            () => [
+                this.omniCounters.inbox.unread,
+                this.omniCounters.inbox.unanswered,
+                this.omniCounters.mine.unread,
+                this.omniCounters.mine.unanswered,
+            ]
+        );
     },
 
     /**
@@ -56,7 +60,13 @@ patch(NavBar.prototype, {
         if (!badge) {
             return null;
         }
-        const count = this.omniMenuCounters.counters[badge.key];
-        return count ? { ...badge, count } : null;
+        const { unread, unanswered } = this.omniCounters[badge.key];
+        if (unread) {
+            return { className: "text-bg-danger", title: badge.unread, count: unread };
+        }
+        if (unanswered) {
+            return { className: "text-bg-secondary", title: badge.unanswered, count: unanswered };
+        }
+        return null;
     },
 });

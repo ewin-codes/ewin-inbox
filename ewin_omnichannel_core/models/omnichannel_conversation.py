@@ -598,14 +598,15 @@ class OmnichannelConversation(models.Model):
     def action_seen(self, conversation_ids):
         """The conversation is on the reader's screen: what is in it is read,
         for this reader alone. Called by the thread widget on opening, on each
-        live message and on coming back to the browser tab."""
+        live message and on coming back to the browser tab. True when a count
+        moved, so the widget reloads the cards only then."""
         conversations = self.browse(conversation_ids).exists()
         moved = conversations._omni_mark_seen()
         # one ping for the reader, here, whether or not Discuss moved too
         conversations.with_context(omni_no_counters_ping=True)._mark_read()
         if moved:
             self._notify_menu_counters(self.env.user.partner_id)
-        return True
+        return bool(moved)
 
     def action_take(self):
         for conv in self:

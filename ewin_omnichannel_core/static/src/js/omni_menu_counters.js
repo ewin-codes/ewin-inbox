@@ -1,11 +1,15 @@
-import { Plugin, proxy, usePlugin } from "@odoo/owl";
-import { BusPlugin } from "@bus/services/bus_plugin";
-import { ORM } from "@web/core/orm_plugin";
-import { services } from "@web/core/services";
+/** @odoo-module **/
+
+import { registry } from "@web/core/registry";
 import { debounce } from "@web/core/utils/timing";
+import { reactive } from "@odoo/owl";
+
+const EMPTY = () => ({ unread: 0, unanswered: 0 });
 
 /**
- * Holds the two numbers the EWIN Inbox menu badges wear.
+ * Holds what the EWIN Inbox menu badges wear: for the queue ("inbox") and for
+ * the reader's own conversations ("mine"), how many conversations have
+ * something unread and how many nobody has answered.
  *
  * It asks the server for nothing until the navbar says the app is on screen:
  * the badges live on that app's own menus, so a user working in Sales pays
@@ -13,44 +17,44 @@ import { debounce } from "@web/core/utils/timing";
  * "omni.menu.counters" whenever anything in the inbox moves, and that is what
  * keeps the numbers honest without a poll.
  */
-export class OmniMenuCountersPlugin extends Plugin {
-    orm = usePlugin(ORM);
-    bus = usePlugin(BusPlugin);
+export const omniMenuCountersService = {
+    dependencies: ["orm", "bus_service"],
+    start(env, { orm, bus_service }) {
+        const counters = reactive({ inbox: EMPTY(), mine: EMPTY() });
+        let active = false;
 
-    counters = proxy({ unassigned: 0, mine: 0 });
-    active = false;
-
-    setup() {
+        const fetch = async () => {
+            if (!active) {
+                return;
+            }
+            const result = await orm.call("omnichannel.conversation", "omni_menu_counters", []);
+            counters.inbox = { ...EMPTY(), ...result.inbox };
+            counters.mine = { ...EMPTY(), ...result.mine };
+        };
         // A burst of inbound messages is one refresh, not one per message.
-        this.bus.subscribe("omni.menu.counters", debounce(() => this.fetch(), 300));
-    }
+        const refresh = debounce(fetch, 300);
+        bus_service.subscribe("omni.menu.counters", refresh);
 
-    async fetch() {
-        if (!this.active) {
-            return;
-        }
-        Object.assign(
-            this.counters,
-            await this.orm.call("omnichannel.conversation", "omni_menu_counters", [])
-        );
-    }
+        return {
+            counters,
+            /** Called by the navbar: true while EWIN Inbox is the open app. */
+            setActive(value) {
+                if (value === active) {
+                    return;
+                }
+                active = value;
+                if (active) {
+                    fetch();
+                } else {
+                    // Nothing is watching. Dropping the numbers keeps a stale
+                    // badge from being the first thing seen on the way back in,
+                    // before the fresh count lands.
+                    counters.inbox = EMPTY();
+                    counters.mine = EMPTY();
+                }
+            },
+        };
+    },
+};
 
-    /** Called by the navbar: true while EWIN Inbox is the open app. */
-    setActive(value) {
-        if (value === this.active) {
-            return;
-        }
-        this.active = value;
-        if (value) {
-            this.fetch();
-        } else {
-            // Nothing is watching. Dropping the numbers keeps a stale badge
-            // from being the first thing seen on the way back in, before the
-            // fresh count lands.
-            this.counters.unassigned = 0;
-            this.counters.mine = 0;
-        }
-    }
-}
-
-services.add(OmniMenuCountersPlugin);
+registry.category("services").add("omni_menu_counters", omniMenuCountersService);

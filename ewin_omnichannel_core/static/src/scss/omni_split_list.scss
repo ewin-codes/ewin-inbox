@@ -221,6 +221,12 @@ $omni-brand: #714B67;
     text-align: center;
 }
 
+// read, but nobody has answered yet: the same pill in grey, the card stays plain
+.o_omni_card_unanswered {
+    @extend .o_omni_card_unread;
+    background: #c1c5cc;
+}
+
 // an unread conversation stands out as a whole: a tinted card, bold, a red count
 .o_omni_split_card.o_omni_card_is_unread:not(.o_omni_split_selected) {
     background-color: rgba(#e5484d, 0.08);

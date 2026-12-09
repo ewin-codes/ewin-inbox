@@ -37,6 +37,11 @@ export function cardTime(when, now = DateTime.local()) {
 }
 
 /** One conversation in the list: who, where from, when, and the start of the last message. */
+function badgeCount(value) {
+    const count = value || 0;
+    return count > 99 ? "99+" : count;
+}
+
 export class OmniConversationCard extends Component {
     static template = "ewin_omnichannel_core.ConversationCard";
     static props = { record: Object };
@@ -69,8 +74,12 @@ export class OmniConversationCard extends Component {
     }
 
     get unread() {
-        const count = this.data.unread_count || 0;
-        return count > 99 ? "99+" : count;
+        return badgeCount(this.data.unread_count);
+    }
+
+    /** Read, but nobody has answered yet: the grey count. */
+    get unanswered() {
+        return this.data.unread_count ? 0 : badgeCount(this.data.unanswered_count);
     }
 
     get hasScheduled() {
@@ -153,7 +162,10 @@ export class OmniSplitListController extends OmniConversationListController {
             window.removeEventListener("keydown", this.onKeydown, true);
             this.splitRef.el?.removeEventListener("scroll", this.onScroll, true);
         });
-        // another filter or grouping is another list: its first conversation opens
+        // Nothing opens by itself: an open conversation is a read one, and the newest
+        // would never stay red. One that is open stays open when it leaves the list
+        // (taken, answered, set to wait): only a click changes it.
+        // Another filter or grouping is another list: the panel waits for a click.
         onWillUpdateProps(async (next) => {
             const key = (props) => JSON.stringify([props.domain, props.groupBy]);
             // a draft that could not be saved keeps its conversation open
@@ -171,22 +183,6 @@ export class OmniSplitListController extends OmniConversationListController {
             },
             () => [this.split.resId, this.model.root.records]
         );
-        useEffect(
-            () => this.selectFirst(),
-            () => [this.split.open, this.model.root.records, this.model.root.records.length, this.env.isSmall]
-        );
-    }
-
-    /**
-     * A computer opens the first conversation when nothing is open. One that is open stays
-     * open when it leaves the list (taken, answered, set to wait): only a click changes it.
-     */
-    selectFirst() {
-        const root = this.model.root;
-        if (!this.split.open || this.env.isSmall || root.isGrouped || this.split.resId) {
-            return;
-        }
-        this.split.resId = root.records[0]?.resId ?? null;
     }
 
     /** Save what the open conversation holds unsaved; false when it could not be saved. */
