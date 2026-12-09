@@ -43,7 +43,7 @@
     <t t-name="ewin_omnichannel_core.SplitListView" t-inherit="web.ListView" t-inherit-mode="primary">
         <xpath expr="//t[@t-set-slot='layout-buttons']" position="inside">
             <button type="button" class="btn btn-secondary o_omni_split_toggle" t-on-click="togglePanel"
-                    t-att-title="split.open ? 'Show as a table' : 'Show the conversation beside the list'">
+                    t-att-title="toggleTitle">
                 <t t-if="split.open" t-call="ewin_omnichannel_core.IconPanelClose"/>
                 <t t-else="" t-call="ewin_omnichannel_core.IconPanelOpen"/>
             </button>

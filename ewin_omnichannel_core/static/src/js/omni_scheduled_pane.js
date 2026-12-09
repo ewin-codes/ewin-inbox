@@ -89,7 +89,13 @@ export class OmniScheduledPaneField extends Component {
         for (const message of this.state.messages) {
             const when = deserializeDateTime(message.scheduled_at);
             const day = formatDate(when);
-            const bubble = { ...message, time: when.toFormat("HH:mm") };
+            const time = when.toFormat("HH:mm");
+            const bubble = {
+                ...message,
+                time,
+                sendsAt: _t("sends at %s", time),
+                filesLabel: _t("%s attached", message.attachment_count),
+            };
             const current = days[days.length - 1];
             if (current && current.day === day) {
                 current.messages.push(bubble);

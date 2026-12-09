@@ -1,6 +1,6 @@
 import datetime
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 _WA_WINDOW = datetime.timedelta(hours=24)
 
@@ -25,7 +25,7 @@ class OmnichannelConversation(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": "Send WhatsApp Template",
+            "name": _("Send WhatsApp Template"),
             "res_model": "omnichannel.whatsapp.send_template.wizard",
             "view_mode": "form",
             "target": "new",

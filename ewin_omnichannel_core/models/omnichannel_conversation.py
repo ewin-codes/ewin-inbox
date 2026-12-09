@@ -1,16 +1,18 @@
 
 from markupsafe import Markup, escape
 
-from odoo import _, api, fields, models
+from odoo import _, _lt, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import BinaryBytes, file_open, plaintext2html
 from odoo.tools.mail import html_to_inner_content
 
 PREVIEW_SIZE = 120
-# what a card says for a message that has no text of its own
+# what a card says for a message that has no text of its own; lazy, so each
+# entry is translated where it is read, in that environment's language
 PREVIEW_KINDS = {
-    "image": "Photo", "video": "Video", "voice": "Voice message", "audio": "Audio",
-    "document": "File", "sticker": "Sticker", "location": "Location", "contact": "Contact",
+    "image": _lt("Photo"), "video": _lt("Video"), "voice": _lt("Voice message"),
+    "audio": _lt("Audio"), "document": _lt("File"), "sticker": _lt("Sticker"),
+    "location": _lt("Location"), "contact": _lt("Contact"),
 }
 
 # Channel codes that ship a brand PNG under static/src/img. It is the marker
@@ -450,10 +452,10 @@ class OmnichannelConversation(models.Model):
     def _compute_customer_label(self):
         for conv in self:
             code = conv.channel_id.code or ""
-            chan = escape(conv.channel_id.name or code or "Channel")
+            chan = escape(conv.channel_id.name or code or _("Channel"))
             name = escape(
                 conv.partner_id.display_name
-                or conv.identity_id.name or conv.name or "Unknown")
+                or conv.identity_id.name or conv.name or _("Unknown"))
             parts = [
                 self._channel_badge(code, chan, 15),
                 Markup('<span>%s</span>') % name,
@@ -470,7 +472,7 @@ class OmnichannelConversation(models.Model):
     def _compute_channel_icon(self):
         for conv in self:
             code = conv.channel_id.code or ""
-            label = escape(conv.channel_id.name or code or "Channel")
+            label = escape(conv.channel_id.name or code or _("Channel"))
             conv.channel_icon = self._channel_badge(code, label, 16)
 
     @api.model
@@ -819,7 +821,11 @@ class OmnichannelConversation(models.Model):
         """The start of ``message`` as one line of plain text."""
         text = " ".join(html_to_inner_content(message.body or "").split()) if message.body else ""
         if not text:
-            text = PREVIEW_KINDS.get(message.message_type) or ("File" if message.attachment_ids else "")
+            kind = PREVIEW_KINDS.get(message.message_type)
+            if kind:
+                text = self.env._(kind)
+            elif message.attachment_ids:
+                text = _("File")
         if len(text) > PREVIEW_SIZE:
             text = text[:PREVIEW_SIZE - 1].rstrip() + "…"
         return text
