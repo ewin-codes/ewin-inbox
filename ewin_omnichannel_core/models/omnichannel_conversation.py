@@ -124,9 +124,12 @@ class OmnichannelConversation(models.Model):
              "first reply. 0 until the operator has responded.")
     unread_count = fields.Integer(
         compute="_compute_unread_count", string="Unread",
-        help="Messages the current user has not yet read in the linked Discuss "
-             "channel. Single source of truth so reading anywhere (Discuss app, "
-             "chat window, embedded thread) clears the list badge.")
+        help="Customer messages the current user has not had on screen yet "
+             "(their own reading mark). New and open conversations only.")
+    unanswered_count = fields.Integer(
+        compute="_compute_unread_count", string="Unanswered",
+        help="Customer messages nobody has replied to yet: no reply (the bot's "
+             "included) left after them. New and open conversations only.")
     discuss_channel_id = fields.Many2one("discuss.channel", copy=False)
     closed_at = fields.Datetime(readonly=True)
     closed_by = fields.Many2one("res.users", readonly=True)
@@ -194,35 +197,94 @@ class OmnichannelConversation(models.Model):
             conv.composer_quote = connector.composer_quote(conv)
 
     @api.depends_context("uid")
-    @api.depends("discuss_channel_id.channel_member_ids.message_unread_counter",
-                 "operator_id", "state", "omni_message_ids")
+    @api.depends("state", "omni_message_ids", "omni_message_ids.state")
     def _compute_unread_count(self):
-        """What the current user has not read yet.
+        """Unread: the reader's own; unanswered: the conversation's. Two
+        queries for the whole list, whatever its length.
 
-        A conversation nobody has taken has nobody in its channel, so nobody's
-        unread counter moves: it counts what the customer wrote, the same
-        messages the Inbox menu badge counts (omni_menu_counters), so the queue
-        and its badge agree. One query for the whole list.
+        A customer message is answered by any reply that left after it: a
+        later reply, or a scheduled reply written before the message and
+        delivered after it.
         """
-        partner = self.env.user.partner_id
-        untaken = self.filtered(
-            lambda c: c.id and not c.operator_id and c.state in ACTIVE_STATES
-            and not c.omni_is_test)
-        inbound = {}
-        if untaken:
-            inbound = {
-                conversation.id: count
-                for conversation, count in self.env["omnichannel.message"]._read_group(
-                    [("conversation_id", "in", untaken.ids), ("direction", "=", "inbound")],
-                    ["conversation_id"], ["__count"])
-            }
+        active = self.filtered(lambda c: c.id and c.state in ACTIVE_STATES)
+        unread, unanswered = {}, {}
+        if active:
+            ids = tuple(active.ids)
+            self.env.flush_all()
+            self.env.cr.execute("""
+                SELECT m.conversation_id, count(*)
+                  FROM omnichannel_message m
+             LEFT JOIN omnichannel_conversation_seen s
+                    ON s.conversation_id = m.conversation_id AND s.user_id = %s
+                 WHERE m.conversation_id IN %s AND m.direction = 'inbound'
+                   AND m.id > COALESCE(s.seen_message_id, %s)
+              GROUP BY m.conversation_id
+            """, [self.env.uid, ids, self._omni_seen_baseline()])
+            unread = dict(self.env.cr.fetchall())
+            self.env.cr.execute("""
+                SELECT m.conversation_id, count(*)
+                  FROM omnichannel_message m
+                 WHERE m.conversation_id IN %s AND m.direction = 'inbound'
+                   AND NOT EXISTS (
+                       SELECT 1 FROM omnichannel_message o
+                        WHERE o.conversation_id = m.conversation_id
+                          AND o.direction = 'outbound' AND o.is_internal IS NOT TRUE
+                          AND o.state IN ('sent', 'delivered', 'read')
+                          AND (o.id > m.id OR (o.scheduled_at IS NOT NULL AND o.sent_at > m.create_date)))
+              GROUP BY m.conversation_id
+            """, [ids])
+            unanswered = dict(self.env.cr.fetchall())
         for conv in self:
-            if conv in untaken:
-                conv.unread_count = inbound.get(conv.id, 0)
+            conv.unread_count = unread.get(conv.id, 0)
+            conv.unanswered_count = unanswered.get(conv.id, 0)
+
+    @api.model
+    def _omni_seen_baseline(self):
+        """Messages up to this id count as read for an operator with no mark."""
+        value = self.env["ir.config_parameter"].sudo().get_param("ewin_omnichannel.seen_baseline")
+        return int(value or 0)
+
+    @api.model
+    def _omni_seen_baseline_init(self):
+        """Everything that exists now is read, for everyone (the module's first
+        day of reading marks must not light every conversation up)."""
+        self.env.cr.execute("SELECT COALESCE(max(id), 0) FROM omnichannel_message")
+        self.env["ir.config_parameter"].sudo().set_param(
+            "ewin_omnichannel.seen_baseline", str(self.env.cr.fetchone()[0]))
+        self.invalidate_model(["unread_count", "unanswered_count"])
+
+    def _omni_mark_seen(self):
+        """Move the current user's reading mark to each conversation's last
+        message; True when any mark moved."""
+        if not self:
+            return False
+        self.env.flush_all()
+        self.env.cr.execute("""
+            SELECT conversation_id, max(id) FROM omnichannel_message
+             WHERE conversation_id IN %s GROUP BY conversation_id
+        """, [tuple(self.ids)])
+        last = dict(self.env.cr.fetchall())
+        Seen = self.env["omnichannel.conversation.seen"].sudo()
+        marks = {m.conversation_id.id: m for m in Seen.search(
+            [("user_id", "=", self.env.uid), ("conversation_id", "in", self.ids)])}
+        moved = False
+        for conv in self:
+            top = last.get(conv.id)
+            if not top:
                 continue
-            member = conv.discuss_channel_id.channel_member_ids.filtered(
-                lambda m: m.partner_id == partner)[:1]
-            conv.unread_count = member.message_unread_counter if member else 0
+            mark = marks.get(conv.id)
+            if mark and mark.seen_message_id >= top:
+                continue
+            if not mark and top <= self._omni_seen_baseline():
+                continue
+            if mark:
+                mark.seen_message_id = top
+            else:
+                Seen.create({"user_id": self.env.uid, "conversation_id": conv.id, "seen_message_id": top})
+            moved = True
+        if moved:
+            self.invalidate_recordset(["unread_count", "unanswered_count"])
+        return moved
 
     @api.depends("omni_message_ids.state")
     def _compute_scheduled(self):
@@ -540,15 +602,23 @@ class OmnichannelConversation(models.Model):
                 member._mark_as_read(last_id, sync=sync)
                 moved |= member.partner_id
         # Reading is what makes the "My Conversations" badge fall, and the
-        # number is each reader's own — aim the refresh at them alone.
-        for partner in moved:
-            self._notify_menu_counters(partner)
+        # number is each reader's own — aim the refresh at them alone (unless
+        # the caller pings the reader itself, as action_seen does).
+        if not self.env.context.get("omni_no_counters_ping"):
+            for partner in moved:
+                self._notify_menu_counters(partner)
 
     @api.model
     def action_seen(self, conversation_ids):
-        """Called by the thread widget when a conversation is opened: opening it
-        counts as reading, so the unread badge in the list is cleared."""
-        self.browse(conversation_ids).exists()._mark_read()
+        """The conversation is on the reader's screen: what is in it is read,
+        for this reader alone. Called by the thread widget on opening, on each
+        live message and on coming back to the browser tab."""
+        conversations = self.browse(conversation_ids).exists()
+        moved = conversations._omni_mark_seen()
+        # one ping for the reader, here, whether or not Discuss moved too
+        conversations.with_context(omni_no_counters_ping=True)._mark_read()
+        if moved:
+            self._notify_menu_counters(self.env.user.partner_id)
         return True
 
     def action_take(self):
@@ -766,35 +836,27 @@ class OmnichannelConversation(models.Model):
 
     @api.model
     def omni_menu_counters(self):
-        """The two numbers the Inbox and My Conversations menus wear.
+        """What the Inbox and My Conversations menus wear: for each, the number
+        of conversations with something the caller has not read (red) and the
+        number still waiting for a reply (white, shown when nothing is unread).
 
-        Both count messages rather than conversations, and both are read with
-        the caller's own rights — the record rules decide what an operator is
-        allowed to be told about.
-
-        Only conversations that are new or open count: one waiting for the
-        customer or closed holds nothing to do until the customer writes again,
-        and that message brings it back to one of those two states anyway.
-
-        Unassigned is the whole inbound side of every such conversation nobody
-        has taken — exactly what the Inbox list shows. There is no read state
-        to subtract there: reading is a Discuss channel membership, and an
-        unassigned conversation has no member, so nothing in it has been read
-        by anyone. Taking it, parking it or closing it is what empties the
-        number.
+        Inbox is the queue the Inbox list shows (nobody has taken it, new or
+        open); My Conversations is the caller's own new and open ones. Test
+        conversations count in neither. Read with the caller's own rights, so
+        the record rules decide what an operator is told about, and counted by
+        the same rules as the cards, so a badge and its list agree.
         """
-        unassigned = self.env["omnichannel.message"].search_count([
-            ("direction", "=", "inbound"),
-            ("conversation_id.operator_id", "=", False),
-            ("conversation_id.state", "in", ACTIVE_STATES),
-            ("conversation_id.omni_is_test", "=", False),
-        ])
-        mine = sum(self.search([
-            ("operator_id", "=", self.env.uid),
-            ("state", "in", ACTIVE_STATES),
-            ("omni_is_test", "=", False),
-        ]).mapped("unread_count"))
-        return {"unassigned": unassigned, "mine": mine}
+        def count(domain):
+            conversations = self.search(domain + [
+                ("state", "in", ACTIVE_STATES), ("omni_is_test", "=", False)])
+            return {
+                "unread": len(conversations.filtered("unread_count")),
+                "unanswered": len(conversations.filtered("unanswered_count")),
+            }
+        return {
+            "inbox": count([("operator_id", "=", False)]),
+            "mine": count([("operator_id", "=", self.env.uid)]),
+        }
 
     def _composer_html(self):
         """The composer's plain text as the HTML a message body holds.
@@ -846,7 +908,8 @@ class OmnichannelConversation(models.Model):
                 self, body, is_internal=self.composer_is_internal,
                 attachments=attachments, scheduled_at=scheduled_at,
                 quote=self._composer_quote())
-        self._mark_read()
+        # whoever answers has read what they answered
+        self.env["omnichannel.conversation"].action_seen(self.ids)
         self.write({
             "composer_body": False,
             "composer_scheduled_at": False,
