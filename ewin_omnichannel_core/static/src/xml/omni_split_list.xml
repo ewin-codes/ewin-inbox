@@ -41,7 +41,8 @@
     </t>
 
     <t t-name="ewin_omnichannel_core.SplitListView" t-inherit="web.ListView" t-inherit-mode="primary">
-        <xpath expr="//t[@t-set-slot='layout-buttons']" position="inside">
+        <!-- before New: the list's own control comes first -->
+        <xpath expr="//t[@t-set-slot='control-panel-create-button']/t[1]" position="before">
             <button type="button" class="btn btn-secondary o_omni_split_toggle" t-on-click="togglePanel"
                     t-att-title="toggleTitle">
                 <t t-if="split.open" t-call="ewin_omnichannel_core.IconPanelClose"/>

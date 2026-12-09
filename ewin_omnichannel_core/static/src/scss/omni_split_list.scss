@@ -1,6 +1,13 @@
 // Conversations in two panels: the cards on the left, the open conversation on the right; each scrolls by itself.
 $omni-brand: #714B67;
 
+// the icon in the middle of the button: an inline svg sits on the text baseline, a few pixels low
+.o_omni_split_toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .o_omni_split_view > .o_content {
     overflow: hidden;
 }
