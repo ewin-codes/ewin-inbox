@@ -32,8 +32,15 @@ class TestChatSplit(OmnichannelCase):
     def _inbound(self, **kw):
         return self.env["omnichannel.routing.service"].process_event(self.account, self._event(**kw))
 
+    @staticmethod
+    def _rows(data, model):
+        if isinstance(data, Store):
+            data = data.as_dict()
+        rows = data.get(model, [])
+        return [rows] if isinstance(rows, dict) else rows
+
     def _side(self, mail_message):
-        rows = Store().add(mail_message).get_result().get("mail.message", [])
+        rows = self._rows(Store().add(mail_message, "_store_message_fields"), "mail.message")
         row = next(r for r in rows if r["id"] == mail_message.id)
         return row.get("omniSide")
 
@@ -78,7 +85,7 @@ class TestChatSplit(OmnichannelCase):
         with patch.object(bus, "_sendone", record):
             msg = self._inbound(text="en vivo")
         sides = [row.get("omniSide") for kind, payload in sent if kind == "discuss.channel/new_message"
-                 for row in (payload.get("data") or payload).get("mail.message", [])
+                 for row in self._rows(payload.get("store_data") or payload, "mail.message")
                  if row.get("id") == msg.mail_message_id.id]
         self.assertTrue(sides)
         self.assertEqual(set(sides), {"customer"})
@@ -168,12 +175,12 @@ class TestChatSplit(OmnichannelCase):
         conv = self._inbound().conversation_id
         channel = conv.discuss_channel_id
         self.assertTrue(channel)
-        rows = Store().add(channel).get_result().get("discuss.channel", [])
+        rows = self._rows(Store().add(channel, "_store_channel_fields"), "discuss.channel")
         row = next(r for r in rows if r["id"] == channel.id)
         self.assertEqual(row.get("omniConversationId"), conv.id)
 
     def test_ordinary_channel_has_no_conversation(self):
         channel = self.env["discuss.channel"].create({"name": "Team", "channel_type": "channel"})
-        rows = Store().add(channel).get_result().get("discuss.channel", [])
+        rows = self._rows(Store().add(channel, "_store_channel_fields"), "discuss.channel")
         row = next(r for r in rows if r["id"] == channel.id)
         self.assertFalse(row.get("omniConversationId"))

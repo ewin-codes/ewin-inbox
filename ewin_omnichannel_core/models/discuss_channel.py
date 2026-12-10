@@ -13,12 +13,11 @@ class DiscussChannel(models.Model):
         "omnichannel.conversation", string="Omnichannel Conversation",
         index=True, ondelete="set null")
 
-    def _to_store_defaults(self, target):
+    def _store_channel_fields(self, res: Store.FieldList):
         """The web client learns which channels mirror an Inbox conversation:
         those open in Inbox, never as an Odoo chat window."""
-        return super()._to_store_defaults(target) + [
-            Store.Attr("omniConversationId", lambda channel: channel.omni_conversation_id.id or False),
-        ]
+        super()._store_channel_fields(res)
+        res.attr("omniConversationId", lambda channel: channel.omni_conversation_id.id or False)
 
     def message_post(self, *, message_type="notification", **kwargs):
         message = super().message_post(message_type=message_type, **kwargs)

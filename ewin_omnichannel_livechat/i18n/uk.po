@@ -41,6 +41,11 @@ msgid "Display Name"
 msgstr "Назва для відображення"
 
 #. module: ewin_omnichannel_livechat
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_livechat
+msgid "EWIN Inbox: Live Chat"
+msgstr "EWIN Inbox: Live Chat"
+
+#. module: ewin_omnichannel_livechat
 #: model:ir.actions.server,name:ewin_omnichannel_livechat.cron_livechat_bridge_presence_ir_actions_server
 msgid "EWIN Inbox: Live Chat bridge presence heartbeat"
 msgstr "EWIN Inbox: пульс присутності мосту Live Chat"
@@ -84,6 +89,11 @@ msgstr "Сесія Live Chat"
 #: code:addons/ewin_omnichannel_livechat/models/livechat_connector.py:0
 msgid "Live Chat bridge connected."
 msgstr "Міст Live Chat підключено."
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_livechat
+msgid "Odoo website Live Chat connector for EWIN Inbox"
+msgstr "Конектор Live Chat сайту Odoo для EWIN Inbox"
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.model,name:ewin_omnichannel_livechat.model_omnichannel_account

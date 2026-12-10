@@ -73,9 +73,19 @@ msgid "EWIN Email Poll"
 msgstr "EWIN: consulta del correo"
 
 #. module: ewin_omnichannel_email
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_email
+msgid "EWIN Inbox: Email"
+msgstr "EWIN Inbox: correo"
+
+#. module: ewin_omnichannel_email
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
 msgid "Email"
 msgstr "Correo electrónico"
+
+#. module: ewin_omnichannel_email
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_email
+msgid "Email (IMAP/SMTP) connector for EWIN Inbox"
+msgstr "Conector de correo (IMAP/SMTP) para EWIN Inbox"
 
 #. module: ewin_omnichannel_email
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_address

@@ -1,4 +1,5 @@
 from odoo import fields, models
+from odoo.addons.mail.tools.discuss import Store
 
 
 class MailMessage(models.Model):
@@ -15,13 +16,14 @@ class MailMessage(models.Model):
         copy=False,
         help="The conversation messages this chatter entry is a copy of.")
 
-    def _extras_to_store(self, store, format_reply):
+    def _store_extra_fields(self, res: Store.FieldList, *, format_reply):
         """A message of a conversation's thread says whose side it is on
         (``omniSide``: customer, bot or staff), so the Inbox draws the
         customer on the left and the company on the right. Only messages of a
         channel linked to a conversation carry it."""
-        super()._extras_to_store(store, format_reply=format_reply)
-        in_channels = self.filtered(lambda m: m.model == "discuss.channel" and m.res_id)
+        super()._store_extra_fields(res, format_reply=format_reply)
+        messages = res.records if res.records is not None else self
+        in_channels = messages.filtered(lambda m: m.model == "discuss.channel" and m.res_id)
         if not in_channels:
             return
         # sudo: the side is drawn for whoever sees the thread; it names no
@@ -34,6 +36,9 @@ class MailMessage(models.Model):
         omni = self.env["omnichannel.message"].sudo().search([("mail_message_id", "in", mine.ids)])
         sides = {m.mail_message_id.id: m._omni_side() for m in omni}
         posting = self.env.context.get("omni_mirror_side")
-        for message in mine:
-            side = sides.get(message.id) or posting or "staff"
-            store.add(message, {"omniSide": side})
+        mine_ids = set(mine.ids)
+        res.attr(
+            "omniSide",
+            lambda message: sides.get(message.id) or posting or "staff",
+            predicate=lambda message: message.id in mine_ids,
+        )

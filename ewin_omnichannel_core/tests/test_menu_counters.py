@@ -211,7 +211,7 @@ class TestMenuCounters(OmnichannelCase):
         conv = self._inbound().conversation_id
         pings = self._pings(lambda: self._seen(conv))
         self.assertEqual(len(pings), 1)
-        self.assertEqual(pings[0][0], self.env.user.partner_id)
+        self.assertEqual(pings[0][0], self.env.user)
 
     def test_reading_again_pings_nobody(self):
         """Nothing new since the last reading: no number moved, nobody is pinged."""

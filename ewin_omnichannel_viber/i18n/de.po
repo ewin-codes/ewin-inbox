@@ -71,6 +71,11 @@ msgid "Download Files"
 msgstr "Dateien herunterladen"
 
 #. module: ewin_omnichannel_viber
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_viber
+msgid "EWIN Inbox: Viber"
+msgstr "EWIN Inbox: Viber"
+
+#. module: ewin_omnichannel_viber
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_connector_viber__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_attachment_service__id
@@ -220,6 +225,11 @@ msgstr "Viber-Webhook-Status"
 #: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
 msgid "Viber auth token is not set."
 msgstr "Das Viber-Auth-Token ist nicht gesetzt."
+
+#. module: ewin_omnichannel_viber
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_viber
+msgid "Viber bot connector for EWIN Inbox"
+msgstr "Viber-Bot-Connector für EWIN Inbox"
 
 #. module: ewin_omnichannel_viber
 #. odoo-python

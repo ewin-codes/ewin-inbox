@@ -231,16 +231,15 @@ class OmnichannelConversation(models.Model):
     @api.model
     def _omni_seen_baseline(self):
         """Messages up to this id count as read for an operator with no mark."""
-        value = self.env["ir.config_parameter"].sudo().get_param("ewin_omnichannel.seen_baseline")
-        return int(value or 0)
+        return self.env["ir.config_parameter"].sudo().get_int("ewin_omnichannel.seen_baseline")
 
     @api.model
     def _omni_seen_baseline_init(self):
         """Everything that exists now is read, for everyone (the module's first
         day of reading marks must not light every conversation up)."""
         self.env.cr.execute("SELECT COALESCE(max(id), 0) FROM omnichannel_message")
-        self.env["ir.config_parameter"].sudo().set_param(
-            "ewin_omnichannel.seen_baseline", str(self.env.cr.fetchone()[0]))
+        self.env["ir.config_parameter"].sudo().set_int(
+            "ewin_omnichannel.seen_baseline", self.env.cr.fetchone()[0])
         self.invalidate_model(["unread_count", "unanswered_count"])
 
     def _omni_mark_seen(self):
@@ -620,7 +619,7 @@ class OmnichannelConversation(models.Model):
         # one ping for the reader, here, whether or not Discuss moved too
         conversations.with_context(omni_no_counters_ping=True)._mark_read()
         if moved:
-            self._notify_menu_counters(self.env.user.partner_id)
+            self._notify_menu_counters(self.env.user)
         return bool(moved)
 
     def action_take(self):

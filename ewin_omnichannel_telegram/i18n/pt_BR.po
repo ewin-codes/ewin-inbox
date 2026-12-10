@@ -72,6 +72,11 @@ msgid "Download Files"
 msgstr "Baixar arquivos"
 
 #. module: ewin_omnichannel_telegram
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_telegram
+msgid "EWIN Inbox: Telegram"
+msgstr "EWIN Inbox: Telegram"
+
+#. module: ewin_omnichannel_telegram
 #: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_connector_telegram__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_attachment_service__id
@@ -137,6 +142,11 @@ msgstr "Criar contatos automaticamente (Telegram)"
 #: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_bot_external_id
 msgid "Telegram Bot ID"
 msgstr "ID do bot do Telegram"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_telegram
+msgid "Telegram Bot connector for EWIN Inbox"
+msgstr "Conector de bot do Telegram para o EWIN Inbox"
 
 #. module: ewin_omnichannel_telegram
 #: model:ir.model,name:ewin_omnichannel_telegram.model_omnichannel_connector_telegram

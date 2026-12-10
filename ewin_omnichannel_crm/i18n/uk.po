@@ -68,6 +68,11 @@ msgstr ""
 "першими."
 
 #. module: ewin_omnichannel_crm
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_crm
+msgid "EWIN Inbox: CRM"
+msgstr "EWIN Inbox: CRM"
+
+#. module: ewin_omnichannel_crm
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_crm_lead__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__id
@@ -110,6 +115,11 @@ msgstr "Прив'язати розмови"
 #: model:ir.model,name:ewin_omnichannel_crm.model_omnichannel_conversation_link_wizard
 msgid "Link Conversations to a Customer Record"
 msgstr "Прив'язати розмови до запису клієнта"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_crm
+msgid "Link EWIN Inbox conversations to CRM leads"
+msgstr "Пов'язує розмови EWIN Inbox з лідами CRM"
 
 #. module: ewin_omnichannel_crm
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_search_crm

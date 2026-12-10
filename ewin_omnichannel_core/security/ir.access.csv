@@ -24,6 +24,8 @@ access_close_reason_operator,Close reason: operator,omnichannel.close.reason,ewi
 access_close_reason_manager,Close reason: manager,omnichannel.close.reason,ewin_omnichannel_core.group_omni_manager,crud,
 access_close_wizard_operator,Close wizard: operator,omnichannel.close.wizard,ewin_omnichannel_core.group_omni_operator,crud,
 access_conversation_link_wizard_operator,Link wizard: operator,omnichannel.conversation.link.wizard,ewin_omnichannel_core.group_omni_operator,crud,
+access_conversation_seen_operator,Reading mark: operator,omnichannel.conversation.seen,ewin_omnichannel_core.group_omni_operator,r,
+access_conversation_seen_admin,Reading mark: administrator,omnichannel.conversation.seen,ewin_omnichannel_core.group_omni_admin,crud,
 rule_account_company,Account: company,omnichannel.account,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 rule_conversation_company,Conversation: company,omnichannel.conversation,,crud,"[('company_id', 'in', company_ids)]"
 rule_message_company,Message: company,omnichannel.message,,crud,"[('company_id', 'in', company_ids)]"

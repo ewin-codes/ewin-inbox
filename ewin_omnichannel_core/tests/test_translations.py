@@ -15,6 +15,13 @@ MARKS = re.compile(r"%\([A-Za-z_][A-Za-z0-9_]*\)[sdfr]|%[sdfr]|%%|\{[A-Za-z0-9_]
 BARE_AMP = re.compile(r"&(?![a-z]+;|#\d+;)")
 
 
+def is_module_description(entry):
+    """Odoo 20 exports the description of a module too: that is the long
+    README-like text of the Apps page, kept in English on purpose."""
+    return bool(entry.occurrences) and all(
+        name.startswith("model:ir.module.module,description:") for name, _line in entry.occurrences)
+
+
 def marks(text):
     return sorted(re.sub(r"\s+", " ", m) for m in MARKS.findall(text))
 
@@ -51,7 +58,8 @@ class TestTranslations(TransactionCase):
         for module in self.modules:
             buffer = io.BytesIO()
             trans_export(False, [module], buffer, "po", self.env)
-            exported = {entry.msgid for entry in polib.pofile(buffer.getvalue().decode()) if entry.msgid}
+            exported = {entry.msgid for entry in polib.pofile(buffer.getvalue().decode())
+                        if entry.msgid and not is_module_description(entry)}
             listed = {entry.msgid for entry in self._template(module) if entry.msgid}
             self.assertFalse(exported - listed, f"{module}: strings missing from {module}.pot, export it again")
 

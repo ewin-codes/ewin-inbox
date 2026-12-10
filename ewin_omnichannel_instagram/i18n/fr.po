@@ -142,6 +142,11 @@ msgid "Download Files"
 msgstr "Télécharger les fichiers"
 
 #. module: ewin_omnichannel_instagram
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_instagram
+msgid "EWIN Inbox: Instagram"
+msgstr "EWIN Inbox: Instagram"
+
+#. module: ewin_omnichannel_instagram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
 msgid "Fetch User Profiles"
 msgstr "Récupérer les profils des utilisateurs"
@@ -232,6 +237,12 @@ msgstr "Création automatique des contacts Instagram"
 #: model:ir.model,name:ewin_omnichannel_instagram.model_omnichannel_connector_instagram
 msgid "Instagram Connector"
 msgstr "Connecteur Instagram"
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_instagram
+msgid "Instagram Direct (business login) connector for EWIN Inbox"
+msgstr ""
+"Connecteur Instagram Direct (connexion professionnelle) pour EWIN Inbox"
 
 #. module: ewin_omnichannel_instagram
 #: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_download_files

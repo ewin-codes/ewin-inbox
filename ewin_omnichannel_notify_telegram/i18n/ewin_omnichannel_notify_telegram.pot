@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 12:23+0000\n"
-"PO-Revision-Date: 2026-12-10 12:23+0000\n"
+"POT-Creation-Date: 2026-12-10 12:44+0000\n"
+"PO-Revision-Date: 2026-12-10 12:44+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -238,6 +238,11 @@ msgid "EWIN Inbox Notifications"
 msgstr ""
 
 #. module: ewin_omnichannel_notify_telegram
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_notify_telegram
+msgid "EWIN Inbox: Alerts"
+msgstr ""
+
+#. module: ewin_omnichannel_notify_telegram
 #: model:ir.model.fields.selection,name:ewin_omnichannel_notify_telegram.selection__omnichannel_telegram_notifier__state__error
 msgid "Error"
 msgstr ""
@@ -336,6 +341,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_notify_telegram/models/res_users.py:0
 msgid "No Telegram notifier is configured for %s."
+msgstr ""
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_notify_telegram
+msgid "Notify operators in Telegram when a customer writes"
 msgstr ""
 
 #. module: ewin_omnichannel_notify_telegram

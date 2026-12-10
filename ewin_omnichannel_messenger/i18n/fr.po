@@ -145,6 +145,16 @@ msgid "Download Files"
 msgstr "Télécharger les fichiers"
 
 #. module: ewin_omnichannel_messenger
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_messenger
+msgid "EWIN Inbox: Messenger"
+msgstr "EWIN Inbox: Messenger"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_messenger
+msgid "Facebook Messenger (Pages) connector for EWIN Inbox"
+msgstr "Connecteur Facebook Messenger (pages) pour EWIN Inbox"
+
+#. module: ewin_omnichannel_messenger
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Fetch User Profiles"
 msgstr "Récupérer les profils des utilisateurs"

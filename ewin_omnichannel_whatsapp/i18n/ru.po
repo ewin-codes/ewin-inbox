@@ -126,6 +126,11 @@ msgid "Download Files"
 msgstr "Скачивать файлы"
 
 #. module: ewin_omnichannel_whatsapp
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_whatsapp
+msgid "EWIN Inbox: WhatsApp"
+msgstr "EWIN Inbox: WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
 msgid "Graph API Version"
 msgstr "Версия Graph API"
@@ -353,6 +358,11 @@ msgstr "Сервис вложений WhatsApp"
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_create_contacts
 msgid "WhatsApp Auto-create Contacts"
 msgstr "Автоматически создавать контакты из WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_whatsapp
+msgid "WhatsApp Business (Meta Cloud API) connector for EWIN Inbox"
+msgstr "Коннектор WhatsApp Business (Meta Cloud API) для EWIN Inbox"
 
 #. module: ewin_omnichannel_whatsapp
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_waba_id

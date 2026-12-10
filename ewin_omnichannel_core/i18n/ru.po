@@ -25,11 +25,11 @@ msgstr "Вложений: %s"
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_wizard_form
 msgid ""
-"<i class=\"fa fa-info-circle me-1\"/>\n"
+"<i class=\"oi me-1\" data-icon=\"info\"/>\n"
 "                    Pick a reason or write a comment — the conversation stays\n"
 "                    open until one of the two is filled in."
 msgstr ""
-"<i class=\"fa fa-info-circle me-1\"/> Выберите причину или напишите "
+"<i class=\"oi me-1\" data-icon=\"info\"/> Выберите причину или напишите "
 "комментарий: разговор останется открытым, пока не заполнено одно из двух."
 
 #. module: ewin_omnichannel_core
@@ -868,6 +868,7 @@ msgid "Duplicate"
 msgstr "Дубликат"
 
 #. module: ewin_omnichannel_core
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_core
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omnichannel_root
 #: model:res.groups.privilege,name:ewin_omnichannel_core.privilege_omnichannel
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
@@ -1487,6 +1488,11 @@ msgid "Next Run At"
 msgstr "Следующий запуск"
 
 #. module: ewin_omnichannel_core
+#: model:res.groups.privilege,placeholder:ewin_omnichannel_core.privilege_omnichannel
+msgid "No"
+msgstr "Нет"
+
+#. module: ewin_omnichannel_core
 #: model:omnichannel.close.reason,name:ewin_omnichannel_core.close_reason_no_answer
 msgid "No answer from customer"
 msgstr "Клиент не ответил"
@@ -1657,6 +1663,11 @@ msgstr "Омниканальный источник"
 #: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_tag
 msgid "Omnichannel Tag"
 msgstr "Тег омниканала"
+
+#. module: ewin_omnichannel_core
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_core
+msgid "Omnichannel customer inbox for Odoo"
+msgstr "Омниканальный входящий ящик клиентов для Odoo"
 
 #. module: ewin_omnichannel_core
 #: model:ir.actions.server,name:ewin_omnichannel_core.cron_cleanup_events_ir_actions_server
@@ -1871,11 +1882,6 @@ msgstr "Цитата изменена"
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__rate_limit
 msgid "Rate Limit"
 msgstr "Лимит запросов"
-
-#. module: ewin_omnichannel_core
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__rating_ids
-msgid "Ratings"
-msgstr "Оценки"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__raw_metadata

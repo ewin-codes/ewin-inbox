@@ -265,6 +265,11 @@ msgid "EWIN Inbox Notifications"
 msgstr "Notificaciones de EWIN Inbox"
 
 #. module: ewin_omnichannel_notify_telegram
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_notify_telegram
+msgid "EWIN Inbox: Alerts"
+msgstr "EWIN Inbox: avisos"
+
+#. module: ewin_omnichannel_notify_telegram
 #: model:ir.model.fields.selection,name:ewin_omnichannel_notify_telegram.selection__omnichannel_telegram_notifier__state__error
 msgid "Error"
 msgstr "Error"
@@ -376,6 +381,11 @@ msgstr "Nombre"
 #: code:addons/ewin_omnichannel_notify_telegram/models/res_users.py:0
 msgid "No Telegram notifier is configured for %s."
 msgstr "No hay ningún notificador de Telegram configurado para %s."
+
+#. module: ewin_omnichannel_notify_telegram
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_notify_telegram
+msgid "Notify operators in Telegram when a customer writes"
+msgstr "Avisa a los operadores en Telegram cuando un cliente escribe"
 
 #. module: ewin_omnichannel_notify_telegram
 #: model:ir.model,name:ewin_omnichannel_notify_telegram.model_omnichannel_conversation

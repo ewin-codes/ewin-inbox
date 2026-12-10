@@ -144,7 +144,7 @@ class TestUnread(OmnichannelCase):
         """What existed when the module learned about reading is read for everyone."""
         conv = self._inbound()
         last = max(conv.omni_message_ids.ids)
-        self.env["ir.config_parameter"].sudo().set_param("ewin_omnichannel.seen_baseline", str(last))
+        self.env["ir.config_parameter"].sudo().set_int("ewin_omnichannel.seen_baseline", last)
         self.assertEqual(self._counts(conv, self.boris), (0, 1))
         self._inbound("Nuevo")
         self.assertEqual(self._counts(conv, self.boris), (1, 2))

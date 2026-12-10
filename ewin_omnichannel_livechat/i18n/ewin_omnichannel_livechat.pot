@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 12:23+0000\n"
-"PO-Revision-Date: 2026-12-10 12:23+0000\n"
+"POT-Creation-Date: 2026-12-10 12:44+0000\n"
+"PO-Revision-Date: 2026-12-10 12:44+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -37,6 +37,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_livechat_normalizer__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_livechat
+msgid "EWIN Inbox: Live Chat"
 msgstr ""
 
 #. module: ewin_omnichannel_livechat
@@ -82,6 +87,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_livechat/models/livechat_connector.py:0
 msgid "Live Chat bridge connected."
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_livechat
+msgid "Odoo website Live Chat connector for EWIN Inbox"
 msgstr ""
 
 #. module: ewin_omnichannel_livechat

@@ -80,7 +80,7 @@ class LivechatConnector(models.AbstractModel):
 
     @api.model
     def _operator_partner(self, account, channel):
-        return channel.livechat_operator_id \
+        return channel.livechat_agent_partner_ids[:1] \
             or account.livechat_bridge_user_id.partner_id
 
     @api.model

@@ -25,13 +25,13 @@ msgstr "%s angehängt"
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_wizard_form
 msgid ""
-"<i class=\"fa fa-info-circle me-1\"/>\n"
+"<i class=\"oi me-1\" data-icon=\"info\"/>\n"
 "                    Pick a reason or write a comment — the conversation stays\n"
 "                    open until one of the two is filled in."
 msgstr ""
-"<i class=\"fa fa-info-circle me-1\"/> Wählen Sie einen Grund oder schreiben "
-"Sie einen Kommentar. Die Unterhaltung bleibt offen, bis eines von beiden "
-"ausgefüllt ist."
+"<i class=\"oi me-1\" data-icon=\"info\"/> Wählen Sie einen Grund oder "
+"schreiben Sie einen Kommentar. Die Unterhaltung bleibt offen, bis eines von "
+"beiden ausgefüllt ist."
 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_partner_form_omni
@@ -877,6 +877,7 @@ msgid "Duplicate"
 msgstr "Duplikat"
 
 #. module: ewin_omnichannel_core
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_core
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omnichannel_root
 #: model:res.groups.privilege,name:ewin_omnichannel_core.privilege_omnichannel
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
@@ -1501,6 +1502,11 @@ msgid "Next Run At"
 msgstr "Nächste Ausführung am"
 
 #. module: ewin_omnichannel_core
+#: model:res.groups.privilege,placeholder:ewin_omnichannel_core.privilege_omnichannel
+msgid "No"
+msgstr "Nein"
+
+#. module: ewin_omnichannel_core
 #: model:omnichannel.close.reason,name:ewin_omnichannel_core.close_reason_no_answer
 msgid "No answer from customer"
 msgstr "Keine Antwort vom Kunden"
@@ -1671,6 +1677,11 @@ msgstr "Omnichannel-Quelle"
 #: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_tag
 msgid "Omnichannel Tag"
 msgstr "Omnichannel-Tag"
+
+#. module: ewin_omnichannel_core
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_core
+msgid "Omnichannel customer inbox for Odoo"
+msgstr "Omnichannel-Kundenposteingang für Odoo"
 
 #. module: ewin_omnichannel_core
 #: model:ir.actions.server,name:ewin_omnichannel_core.cron_cleanup_events_ir_actions_server
@@ -1888,11 +1899,6 @@ msgstr "Zitat bearbeitet"
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__rate_limit
 msgid "Rate Limit"
 msgstr "Ratenlimit"
-
-#. module: ewin_omnichannel_core
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__rating_ids
-msgid "Ratings"
-msgstr "Bewertungen"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__raw_metadata
