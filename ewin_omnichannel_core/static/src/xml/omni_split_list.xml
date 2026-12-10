@@ -1,19 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
 
-    <!-- Lucide icons (lucide.dev): panel-right-close, panel-right-open, arrow-left, mouse-pointer-click, ellipsis-vertical, clock -->
-    <t t-name="ewin_omnichannel_core.IconPanelClose">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/>
-        </svg>
-    </t>
-    <t t-name="ewin_omnichannel_core.IconPanelOpen">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m10 15-3-3 3-3"/>
-        </svg>
-    </t>
+    <!-- Lucide icons (lucide.dev): arrow-left, mouse-pointer-click, ellipsis-vertical, clock -->
     <t t-name="ewin_omnichannel_core.IconArrowLeft">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -41,24 +29,12 @@
     </t>
 
     <t t-name="ewin_omnichannel_core.SplitListView" t-inherit="web.ListView" t-inherit-mode="primary">
-        <!-- before New: the list's own control comes first -->
-        <xpath expr="//t[@t-set-slot='control-panel-create-button']/t[1]" position="before">
-            <button type="button" class="btn btn-secondary o_omni_split_toggle" t-on-click="togglePanel"
-                    t-att-title="toggleTitle">
-                <t t-if="split.open" t-call="ewin_omnichannel_core.IconPanelClose"/>
-                <t t-else="" t-call="ewin_omnichannel_core.IconPanelOpen"/>
-            </button>
-        </xpath>
         <xpath expr="//t[@t-component='props.Renderer']" position="replace">
             <div class="o_omni_split" t-ref="split"
                  t-att-class="{'o_omni_split_closed': !showPanel, 'o_omni_split_detail': env.isSmall and split.resId and showPanel}">
                 <div class="o_omni_split_list" t-att-class="{'o_omni_split_list_cards': showCards, 'o_omni_split_list_bar': ownBar}">
                     <div t-if="ownBar" class="o_omni_split_bar">
-                        <button type="button" class="btn btn-secondary o_omni_split_toggle" t-on-click="togglePanel"
-                                t-att-title="toggleTitle">
-                            <t t-call="ewin_omnichannel_core.IconPanelClose"/>
-                        </button>
-                        <SearchBar autofocus="false"/>
+                        <OmniListSearch/>
                     </div>
                     <OmniSplitCards t-if="showCards" list="model.root" split="split" onOpen.bind="openRecord"/>
                     <t t-else="" t-component="props.Renderer"
@@ -87,6 +63,24 @@
                 </div>
             </div>
         </xpath>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.OmniListSearch">
+        <div class="o_omni_list_search" role="search">
+            <!-- Odoo's menu of filters and groupings: its own button lies, unseen, over the icon -->
+            <span class="o_omni_list_filter" t-att-class="{'o_omni_list_filter_on': filterCount}" title="Filters">
+                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'list-filter'"/></t>
+                <span t-if="filterCount" class="o_omni_list_filter_count" t-esc="filterCount"/>
+                <SearchBarMenu dropdownState="dropdownState"/>
+            </span>
+            <input type="text" class="o_omni_list_search_input" placeholder="Search conversations"
+                   aria-label="Search conversations" t-model="state.text"
+                   t-on-input="applyLater" t-on-keydown="onKeydown"/>
+            <button t-if="state.text" type="button" class="btn o_omni_list_search_clear" title="Clear"
+                    aria-label="Clear" t-on-click="clear">
+                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'x'"/><t t-set="lucideSize" t-value="14"/></t>
+            </button>
+        </div>
     </t>
 
     <t t-name="ewin_omnichannel_core.SplitCards">

@@ -109,6 +109,9 @@
         flex: 1 1 auto;
         min-height: 0;
         overflow: hidden;
+        // on its own page too the conversation takes the whole width: no chatter
+        // waits beside it, for which a wide screen keeps Odoo's sheet narrower
+        max-width: none;
     }
 
     // auto, not hidden: on a window too short for even the floors below, the
