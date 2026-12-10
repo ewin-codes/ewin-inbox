@@ -215,9 +215,13 @@
     // omni_chat.scss.
     background: #e3efe8 url("/ewin_omnichannel_core/static/src/img/chat_pattern.svg") 0 0 / 240px 240px;
 
+    // Odoo 18 kept the messages off the panel's edges (px-3); later versions
+    // dropped it outside Discuss, and a bubble then touches the border.
     .o-mail-Thread {
         flex: 1 1 auto;
         min-height: 0;
+        padding-left: $spacer;
+        padding-right: $spacer;
     }
 }
 

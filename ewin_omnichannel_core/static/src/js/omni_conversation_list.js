@@ -29,12 +29,16 @@ export class OmniConversationListController extends ListController {
         bus.subscribe("omni.inbox", this._omniOnEvent);
         // A conversation nobody has taken has no operator to carry either signal
         // above; what reaches the whole floor then is the menu badges' own.
-        bus.subscribe("omni.menu.counters", this._omniOnEvent);
+        // A function of its own: the bus keeps a subscription by its function,
+        // so a shared one would leave "omni.inbox" behind when the list goes,
+        // reloading a list no longer there.
+        this._omniOnCounters = () => reload();
+        bus.subscribe("omni.menu.counters", this._omniOnCounters);
         onWillUnmount(() => {
             clearTimeout(timer);
             bus.unsubscribe("discuss.channel/new_message", this._omniOnNewMessage);
             bus.unsubscribe("omni.inbox", this._omniOnEvent);
-            bus.unsubscribe("omni.menu.counters", this._omniOnEvent);
+            bus.unsubscribe("omni.menu.counters", this._omniOnCounters);
         });
     }
 }

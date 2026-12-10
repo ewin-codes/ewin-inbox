@@ -223,6 +223,9 @@ export async function omniSend(record, orm, env) {
     await record.save();
     await orm.call("omnichannel.conversation", method, [[resId]]);
     await record.load();
+    // The thread below shows what was sent: a note, or a reply in a
+    // conversation nobody has taken, reaches no one over the bus.
+    env.bus.trigger("OMNI:SENT", { resId });
     await env.omniSplitReload?.();
 }
 
