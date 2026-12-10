@@ -5,7 +5,7 @@ import { registry } from "@web/core/registry";
 import { useBus, useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { Thread } from "@mail/core/common/thread";
-import { useMessageHighlight } from "@mail/utils/common/hooks";
+import { useMessageScrolling } from "@mail/utils/common/hooks";
 import { OmniThreadSearch } from "./omni_thread_search";
 
 /**
@@ -22,7 +22,7 @@ export class OmniDiscussThreadField extends Component {
     setup() {
         // the messages below are drawn as chat bubbles (omni_message_patch.js); a found
         // message is scrolled to and marked through messageHighlight, as in Discuss
-        this.messageHighlight = useMessageHighlight();
+        this.messageHighlight = useMessageScrolling();
         useSubEnv({ omniThread: true, messageHighlight: this.messageHighlight });
         this.store = useState(useService("mail.store"));
         this.orm = useService("orm");
