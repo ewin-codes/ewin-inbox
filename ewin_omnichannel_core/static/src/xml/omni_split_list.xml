@@ -52,7 +52,14 @@
         <xpath expr="//t[@t-component='props.Renderer']" position="replace">
             <div class="o_omni_split" t-ref="split"
                  t-att-class="{'o_omni_split_closed': !showPanel, 'o_omni_split_detail': env.isSmall and split.resId and showPanel}">
-                <div class="o_omni_split_list" t-att-class="{'o_omni_split_list_cards': showCards}">
+                <div class="o_omni_split_list" t-att-class="{'o_omni_split_list_cards': showCards, 'o_omni_split_list_bar': ownBar}">
+                    <div t-if="ownBar" class="o_omni_split_bar">
+                        <button type="button" class="btn btn-secondary o_omni_split_toggle" t-on-click="togglePanel"
+                                t-att-title="toggleTitle">
+                            <t t-call="ewin_omnichannel_core.IconPanelClose"/>
+                        </button>
+                        <SearchBar autofocus="false"/>
+                    </div>
                     <OmniSplitCards t-if="showCards" list="model.root" split="split" onOpen.bind="openRecord"/>
                     <t t-else="" t-component="props.Renderer"
                         list="model.root"

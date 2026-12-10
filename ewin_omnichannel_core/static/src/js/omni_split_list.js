@@ -8,6 +8,7 @@ import { FormController } from "@web/views/form/form_controller";
 import { FormCompiler } from "@web/views/form/form_compiler";
 import { View } from "@web/views/view";
 import { CallbackRecorder, useSetupAction } from "@web/search/action_hook";
+import { SearchBar } from "@web/search/search_bar/search_bar";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
 import { OmniConversationListController } from "./omni_conversation_list";
@@ -186,7 +187,7 @@ export class OmniSplitPanel extends Component {
 
 export class OmniSplitListController extends OmniConversationListController {
     static template = "ewin_omnichannel_core.SplitListView";
-    static components = { ...OmniConversationListController.components, OmniSplitCards, OmniSplitPanel };
+    static components = { ...OmniConversationListController.components, OmniSplitCards, OmniSplitPanel, SearchBar };
 
     setup() {
         super.setup();
@@ -255,6 +256,20 @@ export class OmniSplitListController extends OmniConversationListController {
 
     get className() {
         return `${super.className} o_omni_split_view`;
+    }
+
+    /**
+     * Beside a conversation the list keeps its own line (the panel button and the search)
+     * and gives Odoo's line above it (title, pager) to the conversation, as Odoo's Discuss
+     * does. Opened from another page, the list keeps Odoo's line: its breadcrumbs lead back.
+     */
+    get ownBar() {
+        return Boolean(this.split.open && (this.env.config.breadcrumbs?.length || 0) <= 1);
+    }
+
+    get display() {
+        const display = super.display;
+        return this.ownBar ? { ...display, controlPanel: false } : display;
     }
 
     /** What the panel button does when pressed. */
