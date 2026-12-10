@@ -7,7 +7,9 @@
     </t>
 
     <t t-name="ewin_omnichannel_core.OmniDiscussThreadField">
-        <div class="o_omni_thread_panel d-flex flex-column border rounded">
+        <div class="o_omni_thread_panel d-flex flex-column border rounded" t-att-class="{'o_omni_thread_searching': this.searchOpen()}">
+            <OmniThreadSearch t-if="this.searchOpen() and this.thread()" t-key="this.thread().localId"
+                              thread="this.thread()" onClose="() => this.closeSearch()"/>
             <Thread t-if="this.thread()" thread="this.thread()"
                     jumpPresent="this.jumpPresent()"/>
             <div t-else="" class="o_omni_thread_empty d-flex align-items-center justify-content-center text-muted p-4">

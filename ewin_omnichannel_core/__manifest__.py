@@ -40,6 +40,8 @@
     "assets": {
         "web.assets_backend": [
             "ewin_omnichannel_core/static/src/scss/omni_messages.scss",
+            "ewin_omnichannel_core/static/src/js/omni_thread_search.js",
+            "ewin_omnichannel_core/static/src/xml/omni_thread_search.xml",
             "ewin_omnichannel_core/static/src/js/omni_discuss_thread.js",
             "ewin_omnichannel_core/static/src/xml/omni_discuss_thread.xml",
             "ewin_omnichannel_core/static/src/js/omni_message_patch.js",

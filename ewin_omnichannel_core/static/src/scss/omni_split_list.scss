@@ -38,6 +38,32 @@ $omni-brand: #714B67;
     }
 
     // the cards scroll themselves: Odoo keeps this element's scroll as the list's
+    // the list's own line: the panel button and Odoo's search, filters and groupings
+    .o_omni_split_list.o_omni_split_list_bar {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        > .o_list_renderer {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+        }
+    }
+
+    .o_omni_split_bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 0 0 auto;
+        padding: 8px 6px 2px;
+
+        .o_cp_searchview {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+    }
+
     .o_omni_split_cards {
         flex: 1 1 auto;
         min-height: 0;

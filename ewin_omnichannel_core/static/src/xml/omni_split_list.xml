@@ -53,7 +53,15 @@
         <xpath expr="//t[@t-component='this.props.Renderer']" position="replace">
             <div t-if="this.model.isReady()" class="o_omni_split" t-ref="this.splitRef"
                  t-att-class="{'o_omni_split_closed': !this.showPanel, 'o_omni_split_detail': this.uiService.isSmall and this.split.resId and this.showPanel}">
-                <div class="o_omni_split_list" t-att-class="{'o_omni_split_list_cards': this.showCards}">
+                <div class="o_omni_split_list" t-att-class="{'o_omni_split_list_cards': this.showCards, 'o_omni_split_list_bar': this.ownBar}">
+                    <div t-if="this.ownBar" class="o_omni_split_bar">
+                        <button type="button" class="btn btn-secondary o_omni_split_toggle" t-on-click="this.togglePanel"
+                                t-att-title="this.toggleTitle">
+                            <t t-call="ewin_omnichannel_core.IconPanelClose"/>
+                        </button>
+                        <SearchBar t-if="!this.offlinePlugin.isOffline()" autofocus="false"/>
+                        <OfflineSearchBar t-else="" autofocus="false"/>
+                    </div>
                     <OmniSplitCards t-if="this.showCards" list="this.model.root" split="this.split" onOpen.bind="this.openRecord"/>
                     <t t-else="" t-component="this.props.Renderer"
                         list="this.model.root"
@@ -148,6 +156,10 @@
                         <span class="o_omni_chip_logo" t-out="this.props.title.icon"/>
                         <span t-out="this.props.title.channel"/>
                     </span>
+                </button>
+                <button type="button" class="btn o_omni_icon_btn o_omni_phone_search" title="Search messages"
+                        aria-label="Search messages" t-on-click="this.toggleSearch">
+                    <t t-call="ewin_omnichannel_core.Lucide" lucide="'search'"/>
                 </button>
                 <button type="button" class="btn o_omni_icon_btn o_omni_phone_menu" title="Actions" aria-label="Actions"
                         t-att-aria-expanded="this.state.menuOpen ? 'true' : 'false'" t-on-click="this.toggleMenu">

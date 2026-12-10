@@ -85,6 +85,8 @@
                                 <span class="text-muted">·</span>
                                 <field name="subject" nolabel="1" readonly="1"/>
                             </span>
+                            <!-- the search over this conversation's messages -->
+                            <widget name="omni_thread_search"/>
                             <!-- what opens below, at the row's right end; the chevron
                                  turns when the block is open (Lucide chevron-down) -->
                             <span class="o_omni_info_hint text-muted">

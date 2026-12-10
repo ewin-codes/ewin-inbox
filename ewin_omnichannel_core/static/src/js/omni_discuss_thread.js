@@ -4,6 +4,8 @@ import { useBus, useService } from "@web/core/utils/hooks";
 import { useSubEnv } from "@web/owl2/utils";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { Thread } from "@mail/core/common/thread";
+import { useMessageScrolling } from "@mail/utils/common/hooks";
+import { OmniThreadSearch } from "./omni_thread_search";
 
 /**
  * Odoo's Thread with the per-message actions off. Replying, reacting and
@@ -21,16 +23,20 @@ export class OmniThread extends Thread {
  */
 export class OmniDiscussThreadField extends Component {
     static template = "ewin_omnichannel_core.OmniDiscussThreadField";
-    static components = { Thread: OmniThread };
+    static components = { Thread: OmniThread, OmniThreadSearch };
 
     props = useProps(standardFieldProps);
     thread = signal(undefined);
     /** Bumped to send the Thread to the newest message. */
     jumpPresent = signal(0);
+    /** The search over the messages, opened by the magnifier of the header line. */
+    searchOpen = signal(false);
 
     setup() {
-        // the messages below are drawn as chat bubbles (omni_message_patch.js)
-        useSubEnv({ omniThread: true });
+        // the messages below are drawn as chat bubbles (omni_message_patch.js); a found
+        // message is scrolled to and marked through messageHighlight, as in Discuss
+        this.messageHighlight = useMessageScrolling({ thread: () => this.thread() });
+        useSubEnv({ omniThread: true, messageHighlight: this.messageHighlight });
         this.store = useService("mail.store");
         this.orm = useService("orm");
         this.busService = useService("bus_service");
@@ -44,6 +50,12 @@ export class OmniDiscussThreadField extends Component {
         useBus(this.env.bus, "OMNI:SENT", (ev) => {
             if (ev.detail?.resId === this.props.record.resId) {
                 this._refreshMessages();
+            }
+        });
+        // The magnifier in the header line (or a phone's) opens and closes the search.
+        useBus(this.env.bus, "OMNI:SEARCH", (ev) => {
+            if (ev.detail?.resId === this.props.record.resId) {
+                this.searchOpen.set(!this.searchOpen());
             }
         });
         // Coming back to the browser tab reads what arrived while it was away.
@@ -151,6 +163,10 @@ export class OmniDiscussThreadField extends Component {
         if (fresh.length) {
             thread.messages.push(...fresh.sort((a, b) => a.id - b.id));
         }
+    }
+
+    closeSearch() {
+        this.searchOpen.set(false);
     }
 
     async _loadThread(channelId) {

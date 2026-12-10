@@ -9,6 +9,7 @@ import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
 import { useSubEnv } from "@web/owl2/utils";
 import { OmniConversationListController } from "./omni_conversation_list";
+import { toggleThreadSearch } from "./omni_thread_search";
 
 const { DateTime } = luxon;
 
@@ -132,6 +133,11 @@ export class OmniSplitPanel extends Component {
             // a phone keeps the form's buttons in the form's own control panel, which the panel has not
             omniSplitPanel: true,
         });
+    }
+
+    /** The magnifier of a phone's header line: the search over the conversation's messages. */
+    toggleSearch() {
+        toggleThreadSearch(this.env, this.props.resId);
     }
 
     /** A phone keeps the form's buttons and status behind the header's menu. */
@@ -263,6 +269,20 @@ export class OmniSplitListController extends OmniConversationListController {
 
     get className() {
         return `${super.className} o_omni_split_view`;
+    }
+
+    /**
+     * Beside a conversation the list keeps its own line (the panel button and the search)
+     * and gives Odoo's line above it (title, pager) to the conversation, as Odoo's Discuss
+     * does. Opened from another page, the list keeps Odoo's line: its breadcrumbs lead back.
+     */
+    get ownBar() {
+        return Boolean(this.split.open && (this.env.config.breadcrumbs?.length || 0) <= 1);
+    }
+
+    get display() {
+        const display = super.display;
+        return this.ownBar ? { ...display, controlPanel: false } : display;
     }
 
     /** What the panel button does when pressed. */
