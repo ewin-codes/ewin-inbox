@@ -16,15 +16,6 @@
     <menuitem id="menu_omni_all" name="All Conversations"
               parent="menu_omnichannel_root"
               action="action_conversation_all" sequence="40"/>
-    <record id="action_test_chat" model="ir.actions.client">
-        <field name="name">Test chat</field>
-        <field name="tag">ewin_omnichannel_core.test_chat</field>
-        <field name="target">new</field>
-    </record>
-    <menuitem id="menu_omni_test_chat" name="Test chat"
-              parent="menu_omnichannel_root"
-              action="action_test_chat" sequence="45"
-              groups="ewin_omnichannel_core.group_omni_manager"/>
     <menuitem id="menu_omni_contacts" name="Contacts"
               parent="menu_omnichannel_root"
               action="contacts.action_contacts" sequence="50"/>
