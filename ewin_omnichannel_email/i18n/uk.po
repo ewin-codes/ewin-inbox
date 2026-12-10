@@ -45,6 +45,15 @@ msgid "Connection check failed — %s"
 msgstr "Не вдалося перевірити підключення: %s"
 
 #. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_connector_email__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_attachment_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_normalizer__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_reply__display_name
+msgid "Display Name"
+msgstr "Назва для відображення"
+
+#. module: ewin_omnichannel_email
 #: model:ir.model.fields,help:ewin_omnichannel_email.field_omnichannel_account__email_from_name
 msgid ""
 "Display name the customer sees as the email sender (e.g. 'BenidormHomes "
@@ -122,6 +131,15 @@ msgstr "Поле відповіді email"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
 msgid "Fetch Now"
 msgstr "Отримати зараз"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_connector_email__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_attachment_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_normalizer__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_reply__id
+msgid "ID"
+msgstr "ID"
 
 #. module: ewin_omnichannel_email
 #. odoo-python

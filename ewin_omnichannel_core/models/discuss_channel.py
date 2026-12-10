@@ -1,6 +1,7 @@
 import logging
 
 from odoo import fields, models
+from odoo.addons.mail.tools.discuss import Store
 
 _logger = logging.getLogger(__name__)
 
@@ -12,12 +13,12 @@ class DiscussChannel(models.Model):
         "omnichannel.conversation", string="Omnichannel Conversation",
         index=True, ondelete="set null")
 
-    def _channel_basic_info(self):
+    def _to_store_defaults(self, target):
         """The web client learns which channels mirror an Inbox conversation:
         those open in Inbox, never as an Odoo chat window."""
-        data = super()._channel_basic_info()
-        data["omniConversationId"] = self.omni_conversation_id.id or False
-        return data
+        return super()._to_store_defaults(target) + [
+            Store.Attr("omniConversationId", lambda channel: channel.omni_conversation_id.id or False),
+        ]
 
     def message_post(self, *, message_type="notification", **kwargs):
         message = super().message_post(message_type=message_type, **kwargs)

@@ -80,4 +80,4 @@ class TestTestChatWindow(OmnichannelCase):
         action = self.env.ref("ewin_omnichannel_core.action_test_chat")
         self.assertEqual((action.tag, action.target), ("ewin_omnichannel_core.test_chat", "new"))
         menu = self.env.ref("ewin_omnichannel_core.menu_omni_test_chat")
-        self.assertEqual(menu.groups_id, self.env.ref("ewin_omnichannel_core.group_omni_manager"))
+        self.assertEqual(menu.group_ids, self.env.ref("ewin_omnichannel_core.group_omni_manager"))

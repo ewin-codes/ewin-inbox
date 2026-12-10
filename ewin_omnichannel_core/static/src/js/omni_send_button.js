@@ -6,7 +6,7 @@ import { useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
-import { useDateTimePicker } from "@web/core/datetime/datetime_hook";
+import { useDateTimePicker } from "@web/core/datetime/datetime_picker_hook";
 import { _t } from "@web/core/l10n/translation";
 import { omniSend } from "./omni_composer";
 

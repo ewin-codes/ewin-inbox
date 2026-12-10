@@ -59,9 +59,25 @@ msgid "Could not show typing in Telegram"
 msgstr "Не вдалося показати набір тексту в Telegram"
 
 #. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_connector_telegram__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_attachment_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_normalizer__display_name
+msgid "Display Name"
+msgstr "Назва для відображення"
+
+#. module: ewin_omnichannel_telegram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
 msgid "Download Files"
 msgstr "Завантажувати файли"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_connector_telegram__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_attachment_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_normalizer__id
+msgid "ID"
+msgstr "ID"
 
 #. module: ewin_omnichannel_telegram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram

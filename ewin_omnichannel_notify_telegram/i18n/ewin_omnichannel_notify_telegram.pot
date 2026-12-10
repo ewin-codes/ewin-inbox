@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 14:01+0000\n"
-"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"POT-Creation-Date: 2026-12-10 12:23+0000\n"
+"PO-Revision-Date: 2026-12-10 12:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -204,8 +204,12 @@ msgid "Disconnect Telegram"
 msgstr ""
 
 #. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_conversation__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_message__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notification_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_res_users__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -275,8 +279,12 @@ msgid "Hello!"
 msgstr ""
 
 #. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_conversation__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_message__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notification_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_res_users__id
 msgid "ID"
 msgstr ""
 

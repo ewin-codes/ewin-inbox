@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 11:33+0000\n"
-"PO-Revision-Date: 2026-12-10 11:33+0000\n"
+"POT-Creation-Date: 2026-12-10 12:22+0000\n"
+"PO-Revision-Date: 2026-12-10 12:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -139,6 +139,11 @@ msgid "Add a comment..."
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:res.groups,name:ewin_omnichannel_core.group_omni_admin
+msgid "Administrator"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model:ir.actions.act_window,name:ewin_omnichannel_core.action_conversation_all
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_all
 msgid "All Conversations"
@@ -155,6 +160,13 @@ msgstr ""
 msgid ""
 "An internal note is never delivered to the customer, so there is nothing to "
 "schedule."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:res.groups,comment:ewin_omnichannel_core.group_omni_operator
+msgid ""
+"Answers the conversations of their own, of their teams and the unassigned "
+"queue."
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -551,6 +563,12 @@ msgid "Connector Module"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:res.groups,comment:ewin_omnichannel_core.group_omni_admin
+msgid ""
+"Connects channel accounts, holds their credentials and configures the Inbox."
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
 #: model:ir.model,name:ewin_omnichannel_core.model_res_partner
@@ -764,21 +782,33 @@ msgid "Discussion Channel"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_mail_message__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_connector__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_connector_test_chat__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_history_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_routing_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_test__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -808,8 +838,8 @@ msgid "Duplicate"
 msgstr ""
 
 #. module: ewin_omnichannel_core
-#: model:ir.module.category,name:ewin_omnichannel_core.module_category_omnichannel
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omnichannel_root
+#: model:res.groups.privilege,name:ewin_omnichannel_core.privilege_omnichannel
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
 msgid "EWIN Inbox"
 msgstr ""
@@ -985,13 +1015,6 @@ msgid "Followers (Partners)"
 msgstr ""
 
 #. module: ewin_omnichannel_core
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
-msgid "Group By"
-msgstr ""
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__identity_handle
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__handle
 msgid "Handle"
@@ -1032,21 +1055,33 @@ msgid ""
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_discuss_channel__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_mail_message__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_connector__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_connector_test_chat__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_history_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_routing_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_test__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_config_settings__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__id
 msgid "ID"
 msgstr ""
 
@@ -1274,6 +1309,7 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__manager_id
+#: model:res.groups,name:ewin_omnichannel_core.group_omni_manager
 msgid "Manager"
 msgstr ""
 
@@ -1376,6 +1412,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__name
@@ -1582,23 +1619,8 @@ msgid "Omnichannel Tag"
 msgstr ""
 
 #. module: ewin_omnichannel_core
-#: model:res.groups,name:ewin_omnichannel_core.group_omni_admin
-msgid "Omnichannel: Administrator"
-msgstr ""
-
-#. module: ewin_omnichannel_core
 #: model:ir.actions.server,name:ewin_omnichannel_core.cron_cleanup_events_ir_actions_server
 msgid "Omnichannel: Cleanup old events and logs"
-msgstr ""
-
-#. module: ewin_omnichannel_core
-#: model:res.groups,name:ewin_omnichannel_core.group_omni_manager
-msgid "Omnichannel: Manager"
-msgstr ""
-
-#. module: ewin_omnichannel_core
-#: model:res.groups,name:ewin_omnichannel_core.group_omni_operator
-msgid "Omnichannel: Operator"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -1652,6 +1674,7 @@ msgstr ""
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__operator_id
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__operator
+#: model:res.groups,name:ewin_omnichannel_core.group_omni_operator
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 msgid "Operator"
 msgstr ""
@@ -2014,6 +2037,11 @@ msgid "Seen Message"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:res.groups,comment:ewin_omnichannel_core.group_omni_manager
+msgid "Sees every conversation of the company and reads the reports."
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 msgid "Select a conversation"
@@ -2310,6 +2338,11 @@ msgid "The message was not sent."
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_identity__name
+msgid "The name the channel reports for this person."
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__quote_edited
 msgid ""
 "The operator opened the quote under the reply in the composer and changed "
@@ -2593,6 +2626,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
 msgid "file"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/res_partner.py:0
+msgid "partner_id"
 msgstr ""
 
 #. module: ewin_omnichannel_core

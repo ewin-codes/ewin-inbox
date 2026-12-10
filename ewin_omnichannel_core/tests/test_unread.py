@@ -32,7 +32,7 @@ class TestUnread(OmnichannelCase):
     def _operator(self, login):
         return self.env["res.users"].create({
             "name": login, "login": login,
-            "groups_id": [(4, self.env.ref(OPERATOR_GROUP).id)]})
+            "group_ids": [(4, self.env.ref(OPERATOR_GROUP).id)]})
 
     def _inbound(self, text="Hola", uid="777"):
         self.n += 1

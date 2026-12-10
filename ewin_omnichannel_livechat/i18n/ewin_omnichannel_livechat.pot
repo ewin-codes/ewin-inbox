@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 14:01+0000\n"
-"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"POT-Creation-Date: 2026-12-10 12:23+0000\n"
+"PO-Revision-Date: 2026-12-10 12:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -31,8 +31,26 @@ msgid "Discussion Channel"
 msgstr ""
 
 #. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_account__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_connector_livechat__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_livechat_normalizer__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
 #: model:ir.actions.server,name:ewin_omnichannel_livechat.cron_livechat_bridge_presence_ir_actions_server
 msgid "EWIN Inbox: Live Chat bridge presence heartbeat"
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_discuss_channel__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_account__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_connector_livechat__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_livechat_normalizer__id
+msgid "ID"
 msgstr ""
 
 #. module: ewin_omnichannel_livechat

@@ -33,7 +33,7 @@ class TestChatSplit(OmnichannelCase):
         return self.env["omnichannel.routing.service"].process_event(self.account, self._event(**kw))
 
     def _side(self, mail_message):
-        rows = Store(mail_message).get_result().get("mail.message", [])
+        rows = Store().add(mail_message).get_result().get("mail.message", [])
         row = next(r for r in rows if r["id"] == mail_message.id)
         return row.get("omniSide")
 
@@ -168,12 +168,12 @@ class TestChatSplit(OmnichannelCase):
         conv = self._inbound().conversation_id
         channel = conv.discuss_channel_id
         self.assertTrue(channel)
-        rows = Store(channel).get_result().get("discuss.channel", [])
+        rows = Store().add(channel).get_result().get("discuss.channel", [])
         row = next(r for r in rows if r["id"] == channel.id)
         self.assertEqual(row.get("omniConversationId"), conv.id)
 
     def test_ordinary_channel_has_no_conversation(self):
         channel = self.env["discuss.channel"].create({"name": "Team", "channel_type": "channel"})
-        rows = Store(channel).get_result().get("discuss.channel", [])
+        rows = Store().add(channel).get_result().get("discuss.channel", [])
         row = next(r for r in rows if r["id"] == channel.id)
         self.assertFalse(row.get("omniConversationId"))

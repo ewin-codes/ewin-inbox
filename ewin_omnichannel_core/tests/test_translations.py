@@ -50,7 +50,7 @@ class TestTranslations(TransactionCase):
     def test_the_template_lists_every_string_of_the_code(self):
         for module in self.modules:
             buffer = io.BytesIO()
-            trans_export(False, [module], buffer, "po", self.env.cr)
+            trans_export(False, [module], buffer, "po", self.env)
             exported = {entry.msgid for entry in polib.pofile(buffer.getvalue().decode()) if entry.msgid}
             listed = {entry.msgid for entry in self._template(module) if entry.msgid}
             self.assertFalse(exported - listed, f"{module}: strings missing from {module}.pot, export it again")

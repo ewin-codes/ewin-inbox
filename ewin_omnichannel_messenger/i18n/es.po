@@ -131,6 +131,15 @@ msgid "Credentials"
 msgstr "Credenciales"
 
 #. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_connector_messenger__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_conversation__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_messenger_attachment_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_messenger_normalizer__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: ewin_omnichannel_messenger
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Download Files"
 msgstr "Descargar archivos"
@@ -153,6 +162,15 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Graph API Version"
 msgstr "Versión de Graph API"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_connector_messenger__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_conversation__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_messenger_attachment_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_messenger_normalizer__id
+msgid "ID"
+msgstr "ID"
 
 #. module: ewin_omnichannel_messenger
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger

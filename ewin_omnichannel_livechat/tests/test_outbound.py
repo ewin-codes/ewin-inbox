@@ -64,7 +64,7 @@ class TestLivechatOutbound(LivechatCase):
 
     def test_reply_parent_from_other_channel_ignored(self):
         conv, channel = self._open_conversation()
-        other = self._make_session(anonymous_name="Visitor #2")
+        other = self._make_session(guest=self.env["mail.guest"].create({"name": "Visitor #2"}))
         foreign = self._visitor_post(other, body="elsewhere")
         question = conv.omni_message_ids.filtered(lambda m: m.direction == "inbound")
         question.external_message_id = str(foreign.id)
