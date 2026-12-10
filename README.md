@@ -12,56 +12,83 @@ Developed and maintained by [EWIN.codes](https://ewin.codes).
 
 ![Odoo](https://img.shields.io/badge/Odoo-19.0-714B67) ![License](https://img.shields.io/badge/license-LGPL--3-blue) ![Status](https://img.shields.io/badge/status-active%20development-orange) [![Odoo Apps](https://img.shields.io/badge/Odoo%20Apps-EWIN%20Inbox-714B67)](https://apps.odoo.com/apps/modules/19.0/ewin_omnichannel_core)
 
-![EWIN Inbox](screenshots/inbox.png)
+![EWIN Inbox: the queue as cards, the open conversation beside it](screenshots/inbox.png)
 
 ## Features
 
-- Unified inbox for all connected channels
-- Two-way text and media messaging
-- Odoo Discuss integration
-- Contact matching with `res.partner`
-- Agent and team assignment — replying takes an unassigned conversation
-- Realtime thread and list updates, no manual reload
-- Unread counters on the menu — a grey badge on **Inbox** for the queue
-  nobody has taken, a red one on **My Conversations** for what is addressed
-  to you; both move over the bus, and a conversation waiting for the customer
-  or closed counts in neither
-- Delivery and read statuses where supported
-- Canned replies
-- Email replies that read like email — the conversation so far quoted under
+- One inbox for Telegram, Email, Live Chat, WhatsApp, Messenger, Instagram and
+  Viber, with the same tools whatever the channel
+- Conversations as cards beside the open one, like a messenger: the
+  customer's avatar with the channel's logo, the start of the last message and
+  its time; a click opens the conversation on the right, the arrow keys move
+  through the list, and one button folds the panel back into the full table
+- The thread reads like a chat: the customer on the left, your team on the
+  right, internal notes in amber
+- One reply card: a reply tab named after the customer's channel (**Reply in
+  Telegram**) and an **Internal note** tab, attachments and quick replies at
+  hand, Send on Enter or Ctrl+Enter as set in the settings
+- Unread like a messenger, for each operator: a red count on the card until
+  you have read the new messages, a grey one while they wait for an answer;
+  the menu badges count conversations the same way
+- **Inbox** holds only what waits for an operator: new and open conversations
+  nobody has taken. A reply moves a conversation to **Pending Customer** by
+  itself, and the customer's next message brings it back
+- Replying to an unassigned conversation takes it; **Take** claims one without
+  writing
+- Scheduled replies: the arrow beside Send picks a moment, the reply waits in
+  a counted **Scheduled** tab above the chat and can be rewritten, rescheduled,
+  sent early or cancelled until it leaves
+- Email replies that read like email: the conversation so far quoted under
   each reply, and the operator's and the company's signatures
-- Scheduled replies — defer an answer to a chosen date and time; a counted tab
-  above the chat holds the waiting replies as their own thread, and each can be
-  rewritten in the composer, rescheduled, sent early or cancelled until it
-  leaves
-- Close reasons — optional or mandatory, from a configurable list
-- Telegram alerts — the assigned operator, or the team chat, gets a message in
+- Realtime list and thread, no manual reload
+- Every conversation mirrored into Odoo Discuss; a reply typed there reaches
+  the customer too
+- Customer history: every message copied into the chatter of the linked
+  contact, and of the linked CRM lead with `ewin_omnichannel_crm`
+- Telegram alerts: the assigned operator, or the team chat, gets a message in
   Telegram the moment a customer writes, with a link back into the
   conversation (`ewin_omnichannel_notify_telegram`)
-- Customer history — every message copied into the chatter of the linked
-  contact, and of the linked CRM lead with `ewin_omnichannel_crm`
-- Retry queue
-- Reporting
+- Close reasons: optional or mandatory, from a list you edit
+- A phone layout: the list first, a tap opens the conversation full screen,
+  its buttons behind one menu
+- **Test chat**: write as a customer from inside Odoo and follow the message
+  along the real Inbox path, before any channel goes live
+- Delivery and read statuses where the channel reports them, a retry queue
+  and an error log
+- Reporting: conversations by channel, operator, state and close reason,
+  first response time, message volume
+- Interface in English, Spanish, French, German, Brazilian Portuguese,
+  Russian and Ukrainian
 
 ## Screenshots
 
 The data below is fictional, a furniture store with four operators.
 
-**A conversation.** The customer's thread from Telegram, the operator's reply
-and an internal note that never leaves Odoo. The composer answers in the
-customer's own channel.
+**A conversation.** Noah writes from Telegram: his messages on the left, the
+operator's reply and an internal note on the right, the next answer being
+typed in the reply card.
 
 ![A conversation](screenshots/conversation.png)
 
-**Scheduled replies.** A reply waiting for its time, in a tab of its own above
-the chat. It can be edited, sent now or cancelled.
+**Scheduled replies.** A reply waiting for tomorrow morning, in a tab of its
+own above the chat. It can be edited, sent now or cancelled.
 
 ![Scheduled replies](screenshots/scheduled-replies.png)
+
+**Email.** The subject sits in the header; a reply goes out as an email, the
+conversation so far quoted below it.
+
+![An email conversation](screenshots/email.png)
 
 **Discuss.** Every conversation is mirrored into a Discuss channel that carries
 the channel's own avatar. A reply typed there goes to the customer too.
 
 ![Discuss mirror](screenshots/discuss.png)
+
+**On a phone.** The conversation takes the whole screen, the reply card fits
+its width.
+
+<img src="screenshots/phone.png" alt="A conversation on a phone" width="320">
 
 **Reporting.** Message volume per channel, inbound against outbound.
 
@@ -84,8 +111,8 @@ and a test send, run from the form.
 | Instagram | Unverified |
 | Viber | Unverified |
 
-- **Tested** — manually verified using a real provider account.
-- **Unverified** — implementation is complete but has not yet been tested
+- **Tested**: manually verified using a real provider account.
+- **Unverified**: implementation is complete but has not yet been tested
   against a live provider account.
 
 ## Installation
@@ -103,7 +130,7 @@ free, where each one can be downloaded on its own. From this repository:
 6. Grant your operators their EWIN Inbox role. The `admin` user gets the
    Administrator role on install.
 
-Or install from the command line — the core plus the channels you need:
+Or install from the command line, the core plus the channels you need:
 
 ```bash
 odoo -d <db> -i ewin_omnichannel_core,ewin_omnichannel_telegram --stop-after-init
@@ -148,7 +175,7 @@ Copyright © 2026 EWIN.codes
 
 EWIN Inbox is a shared, channel-agnostic core plus one thin connector addon per
 channel. Adding a channel means writing an API client, a payload normalizer and a
-webhook/poll entry point — not re-implementing the inbox.
+webhook/poll entry point, not re-implementing the inbox.
 
 ```mermaid
 flowchart LR
@@ -171,8 +198,8 @@ flowchart LR
   conversations, messages, the routing service, the retry job queue, the Discuss
   mirror, reporting and canned templates. It knows nothing about any specific
   provider.
-- **Customer history.** A conversation can be linked to a contact and — with
-  `ewin_omnichannel_crm` — to a CRM lead. Every message is then copied into that
+- **Customer history.** A conversation can be linked to a contact and, with
+  `ewin_omnichannel_crm`, to a CRM lead. Every message is then copied into that
   record's chatter as an internal note, live, so the customer's own history holds
   what was said on any channel. One lead carries as many conversations as the
   customer starts; unlinking removes exactly the copies linking created.
@@ -181,12 +208,12 @@ flowchart LR
   message. Inbound always flows through `routing_service.process_event`; outbound
   always flows through `connector.send_message`.
 
-Each module documents its own setup, security model and limits — follow the
+Each module documents its own setup, security model and limits; follow the
 links below.
 
 | Channel | Module | Transport |
 |---|---|---|
-| — | [`ewin_omnichannel_core`](ewin_omnichannel_core/README.md) | Shared domain, required by every connector |
+| | [`ewin_omnichannel_core`](ewin_omnichannel_core/README.md) | Shared domain, required by every connector |
 | Telegram | [`ewin_omnichannel_telegram`](ewin_omnichannel_telegram/README.md) | Bot webhook |
 | Email | [`ewin_omnichannel_email`](ewin_omnichannel_email/README.md) | IMAP poll + SMTP |
 | Live Chat | [`ewin_omnichannel_livechat`](ewin_omnichannel_livechat/README.md) | In-process (no webhook) |
@@ -200,7 +227,7 @@ Two modules are not channels:
 | Module | What it adds |
 |---|---|
 | [`ewin_omnichannel_crm`](ewin_omnichannel_crm/README.md) | Links conversations to CRM leads and mirrors their texts into the lead's history |
-| [`ewin_omnichannel_notify_telegram`](ewin_omnichannel_notify_telegram/README.md) | Notifies operators in Telegram when a customer writes — a second bot, not the connector's |
+| [`ewin_omnichannel_notify_telegram`](ewin_omnichannel_notify_telegram/README.md) | Notifies operators in Telegram when a customer writes: a second bot, not the connector's |
 
 All modules use Odoo model names in the `omnichannel.*` namespace (e.g.
 `omnichannel.conversation`); only the Odoo *module* names carry the `ewin_` prefix.
@@ -228,8 +255,8 @@ ewin_omnichannel_notify_telegram/  # Telegram notifications for operators (optio
   `X-Hub-Signature-256` HMAC over the raw body with the Meta App Secret, constant-time),
   and every connector fails closed: no secret configured means the request is rejected,
   not waved through.
-- Mail transports verify the server's certificate — IMAP and SMTP, implicit TLS and
-  STARTTLS alike — before the mailbox password is sent.
+- Mail transports verify the server's certificate (IMAP and SMTP, implicit TLS and
+  STARTTLS alike) before the mailbox password is sent.
 - The retry queue calls only methods a model has published for it, and the cron that
   drains it runs as superuser, so that list is the whole of what it can be asked to do.
 - The Discuss mirror of a conversation is authorized to the inbox operator group, and a
@@ -239,5 +266,5 @@ ewin_omnichannel_notify_telegram/  # Telegram notifications for operators (optio
 
 ## Contributing
 
-Bug reports and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 For security reports, see [SECURITY.md](SECURITY.md).
