@@ -443,6 +443,12 @@ msgid "Close reason must be unique per company."
 msgstr "Причина закриття має бути унікальною в межах компанії."
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_thread_search.xml:0
+msgid "Close search"
+msgstr "Закрити пошук"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__state__closed
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 msgid "Closed"
@@ -2056,6 +2062,13 @@ msgid ""
 msgstr ""
 "Секунди між першим повідомленням клієнта й першою відповіддю оператора. 0, "
 "доки оператор не відповів."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_thread_search.xml:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "Search messages"
+msgstr "Пошук у повідомленнях"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__seen_message_id

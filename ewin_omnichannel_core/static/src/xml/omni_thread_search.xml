@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ewin_omnichannel_core.OmniThreadSearchButton">
+        <!-- inside the header's summary: the click must not fold or unfold the block -->
+        <button type="button" class="btn o_omni_icon_btn o_omni_thread_search_btn"
+                title="Search messages" aria-label="Search messages" t-on-click.prevent.stop="onClick">
+            <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'search'"/></t>
+        </button>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.OmniThreadSearch">
+        <div class="o_omni_thread_search">
+            <div class="o_omni_thread_search_bar" t-on-keydown="onInputKeydown" t-on-click="onInputClick">
+                <SearchMessageInput messageSearch="messageSearch" thread="props.thread" closeSearch="props.onClose"/>
+                <button type="button" class="btn o_omni_icon_btn o_omni_thread_search_close"
+                        title="Close search" aria-label="Close search" t-on-click.stop="props.onClose">
+                    <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'x'"/></t>
+                </button>
+            </div>
+            <div t-if="showResults" class="o_omni_thread_search_results" t-on-click="onResultsClick">
+                <SearchMessageResult thread="props.thread" messageSearch="messageSearch" onClickJump.bind="onJump"/>
+            </div>
+        </div>
+    </t>
+</templates>
