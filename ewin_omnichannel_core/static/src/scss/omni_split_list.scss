@@ -310,8 +310,9 @@ $omni-brand: #714B67;
     }
 }
 
+// in the phone's header line, on the same middle as the name and the other buttons
 .o_omni_split_back {
-    align-self: flex-start;
+    align-self: center;
     padding: 6px 12px;
     display: inline-flex;
     align-items: center;
