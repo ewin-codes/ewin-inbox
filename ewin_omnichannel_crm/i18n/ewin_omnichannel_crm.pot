@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 14:01+0000\n"
-"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"POT-Creation-Date: 2026-12-10 12:23+0000\n"
+"PO-Revision-Date: 2026-12-10 12:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -46,6 +46,18 @@ msgid "Create Lead"
 msgstr ""
 
 #. module: ewin_omnichannel_crm
+#: model:ir.model,website_form_label:ewin_omnichannel_crm.model_crm_lead
+msgid "Create an Opportunity"
+msgstr ""
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ewin_omnichannel_crm
 #: model:ir.model.fields,help:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__lead_partner_id
 msgid ""
 "Drives the picker's default filter, so the conversations of the lead's own "
@@ -53,8 +65,16 @@ msgid ""
 msgstr ""
 
 #. module: ewin_omnichannel_crm
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_crm_lead__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: ewin_omnichannel_crm
 #. odoo-python
 #: code:addons/ewin_omnichannel_crm/models/omnichannel_conversation.py:0
+#: model:ir.model,name:ewin_omnichannel_crm.model_crm_lead
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__lead_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__lead_id
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_search_crm
@@ -64,11 +84,6 @@ msgstr ""
 #. module: ewin_omnichannel_crm
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__lead_partner_id
 msgid "Lead Contact"
-msgstr ""
-
-#. module: ewin_omnichannel_crm
-#: model:ir.model,name:ewin_omnichannel_crm.model_crm_lead
-msgid "Lead/Opportunity"
 msgstr ""
 
 #. module: ewin_omnichannel_crm
@@ -122,4 +137,10 @@ msgstr ""
 msgid ""
 "This conversation is already linked to the lead \"%s\". Change the Lead "
 "field to point it somewhere else."
+msgstr ""
+
+#. module: ewin_omnichannel_crm
+#. odoo-python
+#: code:addons/ewin_omnichannel_crm/models/crm_lead.py:0
+msgid "lead_id"
 msgstr ""

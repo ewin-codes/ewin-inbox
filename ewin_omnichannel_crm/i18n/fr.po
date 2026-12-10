@@ -47,6 +47,18 @@ msgid "Create Lead"
 msgstr "Créer une piste"
 
 #. module: ewin_omnichannel_crm
+#: model:ir.model,website_form_label:ewin_omnichannel_crm.model_crm_lead
+msgid "Create an Opportunity"
+msgstr "Créer une opportunité"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: ewin_omnichannel_crm
 #: model:ir.model.fields,help:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__lead_partner_id
 msgid ""
 "Drives the picker's default filter, so the conversations of the lead's own "
@@ -56,8 +68,16 @@ msgstr ""
 "contact de la piste apparaissent en premier."
 
 #. module: ewin_omnichannel_crm
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_crm_lead__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ewin_omnichannel_crm
 #. odoo-python
 #: code:addons/ewin_omnichannel_crm/models/omnichannel_conversation.py:0
+#: model:ir.model,name:ewin_omnichannel_crm.model_crm_lead
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__lead_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__lead_id
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_search_crm
@@ -68,11 +88,6 @@ msgstr "Piste"
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__lead_partner_id
 msgid "Lead Contact"
 msgstr "Contact de la piste"
-
-#. module: ewin_omnichannel_crm
-#: model:ir.model,name:ewin_omnichannel_crm.model_crm_lead
-msgid "Lead/Opportunity"
-msgstr "Piste/Opportunité"
 
 #. module: ewin_omnichannel_crm
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_link_wizard_form
@@ -131,3 +146,9 @@ msgid ""
 msgstr ""
 "Cette conversation est déjà liée à la piste \"%s\". Modifiez le champ Piste "
 "pour la rattacher ailleurs."
+
+#. module: ewin_omnichannel_crm
+#. odoo-python
+#: code:addons/ewin_omnichannel_crm/models/crm_lead.py:0
+msgid "lead_id"
+msgstr "lead_id"

@@ -233,8 +233,12 @@ msgid "Disconnect Telegram"
 msgstr "Отключить Telegram"
 
 #. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_conversation__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_message__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notification_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_res_users__display_name
 msgid "Display Name"
 msgstr "Отображаемое имя"
 
@@ -317,8 +321,12 @@ msgid "Hello!"
 msgstr "Здравствуйте!"
 
 #. module: ewin_omnichannel_notify_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_conversation__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_message__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_link__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notification_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_omnichannel_telegram_notifier__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_notify_telegram.field_res_users__id
 msgid "ID"
 msgstr "ID"
 

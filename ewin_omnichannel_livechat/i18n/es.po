@@ -32,9 +32,27 @@ msgid "Discussion Channel"
 msgstr "Canal de conversaciones"
 
 #. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_account__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_connector_livechat__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_livechat_normalizer__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: ewin_omnichannel_livechat
 #: model:ir.actions.server,name:ewin_omnichannel_livechat.cron_livechat_bridge_presence_ir_actions_server
 msgid "EWIN Inbox: Live Chat bridge presence heartbeat"
 msgstr "EWIN Inbox: señal de presencia del puente de Live Chat"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_discuss_channel__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_account__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_connector_livechat__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_livechat_normalizer__id
+msgid "ID"
+msgstr "ID"
 
 #. module: ewin_omnichannel_livechat
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_livechat.view_account_form_livechat

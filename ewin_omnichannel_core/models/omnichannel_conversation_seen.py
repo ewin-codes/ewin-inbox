@@ -19,7 +19,7 @@ class OmnichannelConversationSeen(models.Model):
     # the last omnichannel.message of the conversation that was on the reader's screen
     seen_message_id = fields.Integer(required=True)
 
-    _sql_constraints = [
-        ("user_conversation_unique", "UNIQUE(user_id, conversation_id)",
-         "One reading mark per operator and conversation."),
-    ]
+    _user_conversation_unique = models.Constraint(
+        "UNIQUE(user_id, conversation_id)",
+        "One reading mark per operator and conversation.",
+    )

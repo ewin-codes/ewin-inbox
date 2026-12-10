@@ -109,6 +109,11 @@ msgid "Delivery failed."
 msgstr "Échec de la livraison."
 
 #. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_connector_whatsapp__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_conversation__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_attachment_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_normalizer__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__display_name
@@ -126,6 +131,11 @@ msgid "Graph API Version"
 msgstr "Version de l'API Graph"
 
 #. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_connector_whatsapp__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_conversation__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_attachment_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_normalizer__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__id

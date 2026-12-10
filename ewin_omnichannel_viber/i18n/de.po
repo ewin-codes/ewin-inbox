@@ -58,9 +58,25 @@ msgid "Connected as %s"
 msgstr "Verbunden als %s"
 
 #. module: ewin_omnichannel_viber
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_connector_viber__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_attachment_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_normalizer__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: ewin_omnichannel_viber
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
 msgid "Download Files"
 msgstr "Dateien herunterladen"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_connector_viber__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_attachment_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_normalizer__id
+msgid "ID"
+msgstr "ID"
 
 #. module: ewin_omnichannel_viber
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber

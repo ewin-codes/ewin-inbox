@@ -126,6 +126,15 @@ msgid "Credentials"
 msgstr "Credenciais"
 
 #. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_connector_instagram__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_conversation__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_instagram_attachment_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_instagram_normalizer__display_name
+msgid "Display Name"
+msgstr "Nome exibido"
+
+#. module: ewin_omnichannel_instagram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_instagram.view_account_form_instagram
 msgid "Download Files"
 msgstr "Baixar arquivos"
@@ -153,6 +162,15 @@ msgstr "Versão da Graph API"
 #: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__ig_human_agent
 msgid "Human Agent Tag"
 msgstr "Tag Human Agent"
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_account__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_connector_instagram__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_conversation__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_instagram_attachment_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_instagram_normalizer__id
+msgid "ID"
+msgstr "ID"
 
 #. module: ewin_omnichannel_instagram
 #: model:ir.model.fields,field_description:ewin_omnichannel_instagram.field_omnichannel_conversation__ig_is_instagram
