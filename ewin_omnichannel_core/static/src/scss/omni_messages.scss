@@ -169,8 +169,20 @@
         content: "";
     }
 
-    &[open] .o_omni_info_hint {
-        display: none;
+    // what the block holds, at the right end; the chevron turns once it is open
+    .o_omni_info_hint {
+        @include omni-vrow(4px);
+        margin-left: auto;
+        font-size: 12px;
+        white-space: nowrap;
+
+        svg {
+            transition: transform 0.15s;
+        }
+    }
+
+    &[open] .o_omni_info_hint svg {
+        transform: rotate(180deg);
     }
 }
 
@@ -243,12 +255,56 @@
     display: none;
 }
 
-// Each tab packs an icon, a word and (on one of them) a count badge. A button
-// is a block box laying its content out inline, so those three land on a
-// shared text baseline and the badge — smaller and vertically-aligned to the
-// top — rides above it. Centre them as a row instead.
-.o_omni_tabbar .btn {
-    @include omni-vrow(4px);
+// Chat and Scheduled are tabs drawn like the reply card's own: a word with its
+// Lucide icon, the open one underlined, Scheduled in amber like the replies it
+// shows; the count sits in a small amber pill.
+.o_omni_tabbar {
+    display: flex;
+    gap: 2px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.o_omni_tabbar_tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    margin-bottom: -1px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #6b7280;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &:hover {
+        color: #374151;
+    }
+
+    &.active {
+        color: #714B67;
+        border-bottom-color: #714B67;
+    }
+
+    &.o_omni_tabbar_scheduled.active {
+        color: #92400e;
+        border-bottom-color: #f59e0b;
+    }
+
+    svg {
+        flex: 0 0 auto;
+    }
+}
+
+.o_omni_tabbar_count {
+    min-width: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
 }
 
 // The pane is drawn inside the strip's own field wrapper, so hiding the thread
@@ -336,6 +392,9 @@
 }
 
 .o_omni_sched_files {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     font-size: 12px;
     margin-top: 4px;
 }
@@ -344,6 +403,8 @@
 // reply that goes out in ten minutes is not a thing to make someone do — but
 // they stay quiet until the pointer is on the reply they belong to.
 .o_omni_sched_actions .btn {
+    display: inline-flex;
+    align-items: center;
     color: var(--gray-600, #6c757d);
     opacity: 0.45;
 }

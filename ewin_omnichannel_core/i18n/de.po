@@ -34,16 +34,6 @@ msgstr ""
 "ausgefüllt ist."
 
 #. module: ewin_omnichannel_core
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
-msgid ""
-"<span class=\"o_omni_info_hint text-muted\">\n"
-"                                | click to expand customer &amp; routing\n"
-"                            </span>"
-msgstr ""
-"<span class=\"o_omni_info_hint text-muted\"> | zum Aufklappen von Kunde und "
-"Weiterleitung klicken </span>"
-
-#. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_partner_form_omni
 msgid ""
 "<span class=\"o_stat_text\">Link</span>\n"
@@ -2737,3 +2727,8 @@ msgstr "morgen %s"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_list
 msgid "⏰ Scheduled"
 msgstr "⏰ Geplant"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "<span>Customer and routing</span>"
+msgstr "<span>Kunde und Zuweisung</span>"

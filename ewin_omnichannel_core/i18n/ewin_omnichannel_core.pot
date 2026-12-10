@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 17:46+0000\n"
-"PO-Revision-Date: 2026-12-09 17:46+0000\n"
+"POT-Creation-Date: 2026-12-10 11:33+0000\n"
+"PO-Revision-Date: 2026-12-10 11:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -30,14 +30,6 @@ msgid ""
 msgstr ""
 
 #. module: ewin_omnichannel_core
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
-msgid ""
-"<span class=\"o_omni_info_hint text-muted\">\n"
-"                                | click to expand customer &amp; routing\n"
-"                            </span>"
-msgstr ""
-
-#. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_partner_form_omni
 msgid ""
 "<span class=\"o_stat_text\">Link</span>\n"
@@ -47,6 +39,11 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
 msgid "<span class=\"text-muted\">·</span>"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "<span>Customer and routing</span>"
 msgstr ""
 
 #. module: ewin_omnichannel_core
