@@ -410,6 +410,12 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "Clear"
+msgstr "Leeren"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_send_button.xml:0
 msgid "Clear the send time"
 msgstr "Sendezeitpunkt löschen"
@@ -1024,6 +1030,12 @@ msgid "File"
 msgstr "Datei"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "Filters"
+msgstr "Filter"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_first_contact
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_users__omni_first_contact
 msgid "First Contact"
@@ -1477,6 +1489,11 @@ msgstr "Meine Unterhaltungen"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__name
 msgid "Name"
 msgstr "Name"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Name or message"
+msgstr "Name oder Nachricht"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__network
@@ -2106,6 +2123,12 @@ msgid ""
 msgstr ""
 "Sekunden zwischen der ersten Nachricht des Kunden und der ersten Antwort des"
 " Mitarbeiters. 0, solange der Mitarbeiter nicht geantwortet hat."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "Search conversations"
+msgstr "Unterhaltungen durchsuchen"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
