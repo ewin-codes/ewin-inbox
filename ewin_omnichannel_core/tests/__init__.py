@@ -25,7 +25,7 @@ from . import test_menu_badge_assets
 from . import test_tag
 from . import test_admin_role
 from . import test_outbound_sender
-from . import test_test_chat
+from . import test_no_test_chat
 from . import test_chat_split
 from . import test_unread
 from . import test_waiting

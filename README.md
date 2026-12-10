@@ -55,8 +55,6 @@ Developed and maintained by [EWIN.codes](https://ewin.codes).
 - Close reasons: optional or mandatory, from a list you edit
 - A phone layout: the list first, a tap opens the conversation full screen,
   its buttons behind one menu
-- **Test chat**: write as a customer from inside Odoo and follow the message
-  along the real Inbox path, before any channel goes live
 - Delivery and read statuses where the channel reports them, a retry queue
   and an error log
 - Reporting: conversations by channel, operator, state and close reason,

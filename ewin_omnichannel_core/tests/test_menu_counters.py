@@ -171,8 +171,7 @@ class TestMenuCounters(OmnichannelCase):
                     if key.startswith("search_default_") and value}
         self.assertEqual(
             defaults,
-            {"search_default_my", "search_default_new", "search_default_open",
-             "search_default_not_test"})
+            {"search_default_my", "search_default_new", "search_default_open"})
 
     # -- keeping the badges honest over the bus ---------------------------
 
