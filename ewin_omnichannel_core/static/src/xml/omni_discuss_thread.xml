@@ -5,7 +5,7 @@
             <Thread t-if="state.thread" thread="state.thread"
                     messageActions="false" jumpPresent="state.jumpPresent"/>
             <div t-else="" class="o_omni_thread_empty d-flex align-items-center justify-content-center text-muted p-4">
-                <i class="fa fa-comments-o me-2"/> No messages in this conversation yet.
+                <span class="me-2 d-inline-flex"><t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'message-circle'"/></t></span>No messages in this conversation yet.
             </div>
         </div>
     </t>

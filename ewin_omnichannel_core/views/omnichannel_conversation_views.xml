@@ -85,8 +85,16 @@
                                 <span class="text-muted">·</span>
                                 <field name="subject" nolabel="1" readonly="1"/>
                             </span>
+                            <!-- what opens below, at the row's right end; the chevron
+                                 turns when the block is open (Lucide chevron-down) -->
                             <span class="o_omni_info_hint text-muted">
-                                | click to expand customer &amp; routing
+                                <span>Customer and routing</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="2" stroke-linecap="round"
+                                     stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m6 9 6 6 6-6"/>
+                                </svg>
                             </span>
                         </summary>
                         <group class="mt-2">
