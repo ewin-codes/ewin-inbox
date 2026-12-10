@@ -2,7 +2,7 @@
 
 import { Component, useState, useSubEnv, onWillStart, onWillUpdateProps, onWillUnmount } from "@odoo/owl";
 import { registry } from "@web/core/registry";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { Thread } from "@mail/core/common/thread";
 
@@ -54,6 +54,12 @@ export class OmniDiscussThreadField extends Component {
             }
         };
         this.busService.subscribe("omni.menu.counters", this._onFloorEvent);
+        // What this operator just sent or noted, from the reply card below.
+        useBus(this.env.bus, "OMNI:SENT", (ev) => {
+            if (ev.detail?.resId === this.props.record.resId) {
+                this._refreshMessages();
+            }
+        });
         // Coming back to the browser tab reads what arrived while it was away.
         this._onVisibility = () => this._markSeen();
         document.addEventListener("visibilitychange", this._onVisibility);
@@ -89,13 +95,33 @@ export class OmniDiscussThreadField extends Component {
             return;
         }
         try {
-            await thread.fetchNewMessages();
+            await this._fetchNewer(thread);
             this.state.jumpPresent++;
         } catch {
             // transient/access errors: keep the current view as-is
             return;
         }
         this._markSeen();
+    }
+
+    /**
+     * Odoo fetches nothing more for a channel already loaded: what comes next
+     * is left to the bus, which reaches the channel's members only. The reader
+     * of a conversation nobody has taken is usually not one, so the newer
+     * messages are asked for here.
+     */
+    async _fetchNewer(thread) {
+        if (!thread.isLoaded) {
+            await thread.fetchNewMessages();
+            return;
+        }
+        const after = thread.newestPersistentMessage?.id;
+        const fetched = await thread.fetchMessages({ after });
+        const known = new Set(thread.messages.map((message) => message.id));
+        const fresh = fetched.filter((message) => !known.has(message.id));
+        if (fresh.length) {
+            thread.messages.push(...fresh.sort((a, b) => a.id - b.id));
+        }
     }
 
     _channelId(props) {
