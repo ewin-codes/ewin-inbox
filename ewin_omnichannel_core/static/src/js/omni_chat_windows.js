@@ -18,10 +18,7 @@ patch(Thread.prototype, {
         return this.model === "discuss.channel" && Boolean(this.omniConversationId);
     },
 
-    openChatWindow(options) {
-        if (!this.isOmniMirror) {
-            return super.openChatWindow(...arguments);
-        }
+    openOmniConversation() {
         this.store.ChatWindow.get({ thread: this })?.close();
         this.store.env.services.action.doAction({
             type: "ir.actions.act_window",
@@ -30,6 +27,23 @@ patch(Thread.prototype, {
             views: [[false, "form"]],
             target: "current",
         });
+    },
+
+    // Odoo 19 opens a channel from the messaging menu in Discuss, before any
+    // chat window is asked for, so the mirror is caught here as well.
+    open(options) {
+        if (!this.isOmniMirror) {
+            return super.open(...arguments);
+        }
+        this.openOmniConversation();
+        return true;
+    },
+
+    openChatWindow(options) {
+        if (!this.isOmniMirror) {
+            return super.openChatWindow(...arguments);
+        }
+        this.openOmniConversation();
     },
 
     get inChathubOnNewMessage() {
