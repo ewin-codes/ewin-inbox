@@ -1094,16 +1094,8 @@ msgstr "Cópias do histórico"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_identity__handle
-msgid ""
-"How this person is addressed on their channel: the email address, the "
-"@username, the phone number, or the raw external id — whichever the channel "
-"gives us. Shown next to the customer so an operator can tell two same-named "
-"people apart."
-msgstr ""
-"Como esta pessoa é identificada no canal dela: o endereço de e-mail, o "
-"@usuário, o número de telefone ou o ID externo bruto, conforme o que o canal"
-" fornecer. Aparece ao lado do cliente para que o operador distinga duas "
-"pessoas com o mesmo nome."
+msgid "How this person is addressed on their channel: the email address, the @username or the phone number. Empty when the channel gives none of them. Shown next to the customer so an operator can tell two same-named people apart."
+msgstr "Como esta pessoa é identificada no canal dela: o endereço de e-mail, o @usuário ou o número de telefone. Vazio quando o canal não fornece nenhum deles. Aparece ao lado do cliente para que o operador distinga duas pessoas com o mesmo nome."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_discuss_channel__id

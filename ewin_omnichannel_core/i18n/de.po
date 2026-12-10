@@ -1104,16 +1104,8 @@ msgstr "Verlaufskopien"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_identity__handle
-msgid ""
-"How this person is addressed on their channel: the email address, the "
-"@username, the phone number, or the raw external id — whichever the channel "
-"gives us. Shown next to the customer so an operator can tell two same-named "
-"people apart."
-msgstr ""
-"So wird diese Person auf ihrem Kanal angesprochen: E-Mail-Adresse, "
-"@Benutzername, Telefonnummer oder die rohe externe ID, je nachdem, was der "
-"Kanal liefert. Wird neben dem Kunden angezeigt, damit ein Mitarbeiter zwei "
-"gleichnamige Personen unterscheiden kann."
+msgid "How this person is addressed on their channel: the email address, the @username or the phone number. Empty when the channel gives none of them. Shown next to the customer so an operator can tell two same-named people apart."
+msgstr "So wird diese Person auf ihrem Kanal angesprochen: E-Mail-Adresse, @Benutzername oder Telefonnummer. Leer, wenn der Kanal nichts davon liefert. Wird neben dem Kunden angezeigt, damit ein Mitarbeiter zwei gleichnamige Personen unterscheiden kann."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_discuss_channel__id

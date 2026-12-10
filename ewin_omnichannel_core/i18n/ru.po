@@ -1095,15 +1095,8 @@ msgstr "Копии в истории"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_identity__handle
-msgid ""
-"How this person is addressed on their channel: the email address, the "
-"@username, the phone number, or the raw external id — whichever the channel "
-"gives us. Shown next to the customer so an operator can tell two same-named "
-"people apart."
-msgstr ""
-"Как к этому человеку обращаются в его канале: адрес email, @username, номер "
-"телефона или исходный внешний ID, в зависимости от того, что даёт канал. "
-"Показывается рядом с клиентом, чтобы оператор мог отличить двух тёзок."
+msgid "How this person is addressed on their channel: the email address, the @username or the phone number. Empty when the channel gives none of them. Shown next to the customer so an operator can tell two same-named people apart."
+msgstr "Как к этому человеку обращаются в его канале: адрес email, @username или номер телефона. Пусто, если канал не даёт ничего из этого. Показывается рядом с клиентом, чтобы оператор мог отличить двух тёзок."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_discuss_channel__id
