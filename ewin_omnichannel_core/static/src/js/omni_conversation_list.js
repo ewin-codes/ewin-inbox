@@ -19,16 +19,19 @@ export class OmniConversationListController extends ListController {
             // small debounce: a burst of messages triggers a single reload
             timer = setTimeout(() => this.model.load(), 400);
         };
+        // One function per subscription: the bus keeps a subscription by its
+        // function, so one function on several types would leave all but the
+        // last behind when the list goes, reloading a list no longer there.
         const unsubscribe = [
-            bus.subscribe("discuss.channel/new_message", reload),
+            bus.subscribe("discuss.channel/new_message", () => reload()),
             // Also reload on our own realtime signal, which reaches the
             // operator even when a just-assigned mirror channel is not yet
             // live on the bus.
-            bus.subscribe("omni.inbox", reload),
+            bus.subscribe("omni.inbox", () => reload()),
             // A conversation nobody has taken has no operator to carry either
             // signal above; what reaches the whole floor then is the menu
             // badges' own.
-            bus.subscribe("omni.menu.counters", reload),
+            bus.subscribe("omni.menu.counters", () => reload()),
         ];
         onWillDestroy(() => {
             clearTimeout(timer);
