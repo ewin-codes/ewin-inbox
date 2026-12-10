@@ -2,12 +2,6 @@
 $omni-brand: #714B67;
 
 // the icon in the middle of the button: an inline svg sits on the text baseline, a few pixels low
-.o_omni_split_toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
 .o_omni_split_view > .o_content {
     overflow: hidden;
 }
@@ -52,16 +46,8 @@ $omni-brand: #714B67;
     }
 
     .o_omni_split_bar {
-        display: flex;
-        align-items: center;
-        gap: 6px;
         flex: 0 0 auto;
-        padding: 8px 6px 2px;
-
-        .o_cp_searchview {
-            flex: 1 1 auto;
-            min-width: 0;
-        }
+        padding: 10px 8px 4px;
     }
 
     .o_omni_split_cards {
@@ -489,6 +475,92 @@ $omni-brand: #714B67;
 
         .o_omni_composer_card textarea {
             min-height: 36px;
+        }
+    }
+}
+
+// The search over the cards, as Discuss's: one round field, the filters behind the icon at its start.
+.o_omni_list_search {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 36px;
+    padding: 0 4px;
+    border: 1px solid $border-color;
+    border-radius: 18px;
+    background: $o-view-background-color;
+
+    &:focus-within {
+        border-color: $primary;
+    }
+
+    .o_omni_list_filter {
+        position: relative;
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        height: 28px;
+        padding: 0 8px;
+        border-radius: 14px;
+        color: $text-muted;
+
+        &:hover {
+            background: $gray-200;
+        }
+
+        &.o_omni_list_filter_on {
+            color: $primary;
+        }
+
+        // Odoo's own button stays, unseen, over the icon: its menu opens under it
+        .o_searchview_dropdown_toggler {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            opacity: 0;
+        }
+    }
+
+    .o_omni_list_filter_count {
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 8px;
+        background: $primary;
+        color: $white;
+        font-size: 11px;
+        line-height: 16px;
+        text-align: center;
+    }
+
+    .o_omni_list_search_input {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 100%;
+        padding: 0 4px;
+        border: 0;
+        outline: 0;
+        background: transparent;
+    }
+
+    .o_omni_list_search_clear {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border: 0;
+        border-radius: 13px;
+        color: $text-muted;
+
+        &:hover {
+            background: $gray-200;
         }
     }
 }

@@ -5,8 +5,11 @@ import { formView } from "@web/views/form/form_view";
 import { FormController } from "@web/views/form/form_controller";
 import { View } from "@web/views/view";
 import { CallbackRecorder, useSetupAction } from "@web/search/action_hook";
-import { _t } from "@web/core/l10n/translation";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
+import { useDebounced } from "@web/core/utils/timing";
+import { useDropdownState } from "@web/core/dropdown/dropdown_hooks";
+import { SearchBarMenu } from "@web/search/search_bar_menu/search_bar_menu";
+import { render } from "@web/owl2/utils";
 import { useSubEnv } from "@web/owl2/utils";
 import { OmniConversationListController } from "./omni_conversation_list";
 import { toggleThreadSearch } from "./omni_thread_search";
@@ -102,6 +105,82 @@ export class OmniSplitCards extends Component {
     }
 }
 
+/** Odoo's menu of filters and groupings, opening under its button rather than mid-screen. */
+export class OmniSearchBarMenu extends SearchBarMenu {
+    static template = "ewin_omnichannel_core.SearchBarMenu";
+}
+
+/**
+ * The search over the cards, as Discuss's: one round field. What is typed finds a customer
+ * or a word of the conversation; the filters and groupings of Odoo's search wait behind the
+ * icon at its start, which counts the ones on.
+ */
+export class OmniListSearch extends Component {
+    static template = "ewin_omnichannel_core.OmniListSearch";
+    static components = { SearchBarMenu: OmniSearchBarMenu };
+
+    text = signal("");
+
+    setup() {
+        this.dropdownState = useDropdownState();
+        this.text.set(this.textFacet?.values?.join(" ") || "");
+        this.applyLater = useDebounced(() => this.apply(), 350);
+        useBus(this.env.searchModel, "update", () => render(this));
+    }
+
+    /** The search view's "Name or message" field. */
+    get textItem() {
+        return this.env.searchModel.getSearchItems((item) => item.type === "field" && item.fieldName === "name")[0];
+    }
+
+    get textFacet() {
+        const item = this.textItem;
+        return item && this.env.searchModel.facets.find((facet) => facet.groupId === item.groupId);
+    }
+
+    get filterCount() {
+        const groupId = this.textItem?.groupId;
+        return this.env.searchModel.facets.filter((facet) => facet.groupId !== groupId).length;
+    }
+
+    /** One search for the text typed: the previous one goes first, without a load of its own. */
+    apply() {
+        const model = this.env.searchModel;
+        const item = this.textItem;
+        const text = this.text().trim();
+        if (!item || text === (this.textFacet?.values?.join(" ") || "")) {
+            return;
+        }
+        if (this.textFacet) {
+            model.blockNotification = true;
+            try {
+                model.deactivateGroup(item.groupId);
+            } finally {
+                model.blockNotification = false;
+            }
+        }
+        if (text) {
+            model.addAutoCompletionValues(item.id, { label: text, operator: "ilike", value: text });
+        } else {
+            model.deactivateGroup(item.groupId);
+        }
+    }
+
+    onKeydown(ev) {
+        if (ev.key === "Enter") {
+            this.apply();
+        } else if (ev.key === "Escape" && this.text()) {
+            ev.stopPropagation();
+            this.clear();
+        }
+    }
+
+    clear() {
+        this.text.set("");
+        this.apply();
+    }
+}
+
 /**
  * The open conversation: its whole form, as on its own page. The form is a fresh view per
  * conversation; whatever it holds unsaved (a half-written reply) is saved through `recorder`
@@ -193,7 +272,7 @@ export class OmniSplitPanel extends Component {
 
 export class OmniSplitListController extends OmniConversationListController {
     static template = "ewin_omnichannel_core.SplitListView";
-    static components = { ...OmniConversationListController.components, OmniSplitCards, OmniSplitPanel };
+    static components = { ...OmniConversationListController.components, OmniSplitCards, OmniSplitPanel, OmniListSearch };
 
     setup() {
         super.setup();
@@ -285,11 +364,6 @@ export class OmniSplitListController extends OmniConversationListController {
         return this.ownBar ? { ...display, controlPanel: false } : display;
     }
 
-    /** What the panel button does when pressed. */
-    get toggleTitle() {
-        return this.split.open ? _t("Show as a table") : _t("Show the conversation beside the list");
-    }
-
     get showCards() {
         const root = this.model.root;
         return Boolean(this.split.open && !root.isGrouped && root.records.length);
@@ -315,13 +389,6 @@ export class OmniSplitListController extends OmniConversationListController {
         if (await this.saveDraft()) {
             this.split.resId = null;
         }
-    }
-
-    async togglePanel() {
-        if (this.split.open && !(await this.saveDraft())) {
-            return;
-        }
-        this.split.open = !this.split.open;
     }
 
     onPageChange() {

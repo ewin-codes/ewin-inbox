@@ -1,19 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
 
-    <!-- Lucide icons (lucide.dev): panel-right-close, panel-right-open, arrow-left, mouse-pointer-click, ellipsis-vertical, clock -->
-    <t t-name="ewin_omnichannel_core.IconPanelClose">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/>
-        </svg>
-    </t>
-    <t t-name="ewin_omnichannel_core.IconPanelOpen">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m10 15-3-3 3-3"/>
-        </svg>
-    </t>
+    <!-- Lucide icons (lucide.dev): arrow-left, mouse-pointer-click, ellipsis-vertical, clock -->
     <t t-name="ewin_omnichannel_core.IconArrowLeft">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -41,25 +29,13 @@
     </t>
 
     <t t-name="ewin_omnichannel_core.SplitListView" t-inherit="web.ListView" t-inherit-mode="primary">
-        <!-- before New: the list's own control comes first -->
-        <xpath expr="//t[@t-set-slot='control-panel-buttons']/t[1]" position="before">
-            <button type="button" class="btn btn-secondary o_omni_split_toggle" t-on-click="this.togglePanel"
-                    t-att-title="this.toggleTitle">
-                <t t-if="this.split.open" t-call="ewin_omnichannel_core.IconPanelClose"/>
-                <t t-else="" t-call="ewin_omnichannel_core.IconPanelOpen"/>
-            </button>
-        </xpath>
         <!-- the t-if stays on the replacement: Odoo's offline helper is its t-elif -->
         <xpath expr="//t[@t-component='this.props.Renderer']" position="replace">
             <div t-if="this.model.isReady()" class="o_omni_split" t-ref="this.splitRef"
                  t-att-class="{'o_omni_split_closed': !this.showPanel, 'o_omni_split_detail': this.uiService.isSmall and this.split.resId and this.showPanel}">
                 <div class="o_omni_split_list" t-att-class="{'o_omni_split_list_cards': this.showCards, 'o_omni_split_list_bar': this.ownBar}">
                     <div t-if="this.ownBar" class="o_omni_split_bar">
-                        <button type="button" class="btn btn-secondary o_omni_split_toggle" t-on-click="this.togglePanel"
-                                t-att-title="this.toggleTitle">
-                            <t t-call="ewin_omnichannel_core.IconPanelClose"/>
-                        </button>
-                        <SearchBar t-if="!this.offlinePlugin.isOffline()" autofocus="false"/>
+                        <OmniListSearch t-if="!this.offlinePlugin.isOffline()"/>
                         <OfflineSearchBar t-else="" autofocus="false"/>
                     </div>
                     <OmniSplitCards t-if="this.showCards" list="this.model.root" split="this.split" onOpen.bind="this.openRecord"/>
@@ -98,6 +74,31 @@
         <xpath expr="//t[@t-if='this.uiService.isSmall']" position="attributes">
             <attribute name="t-if">this.uiService.isSmall and !this.env.omniSplitPanel</attribute>
         </xpath>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.SearchBarMenu" t-inherit="web.SearchBarMenu" t-inherit-mode="primary">
+        <xpath expr="//SearchBarDropdown" position="attributes">
+            <attribute name="menuClass">'o_search_bar_menu d-flex flex-wrap flex-lg-nowrap align-items-stretch w-100 w-md-auto mt-2 p-0'</attribute>
+            <attribute name="position">'bottom-start'</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.OmniListSearch">
+        <div class="o_omni_list_search" role="search">
+            <!-- Odoo's menu of filters and groupings: its own button lies, unseen, over the icon -->
+            <span class="o_omni_list_filter" t-att-class="{'o_omni_list_filter_on': this.filterCount}" title="Filters">
+                <t t-call="ewin_omnichannel_core.Lucide" lucide="'list-filter'"/>
+                <span t-if="this.filterCount" class="o_omni_list_filter_count" t-out="this.filterCount"/>
+                <SearchBarMenu dropdownState="this.dropdownState"/>
+            </span>
+            <input type="text" class="o_omni_list_search_input" placeholder="Search conversations"
+                   aria-label="Search conversations" t-model="this.text"
+                   t-on-input="this.applyLater" t-on-keydown="this.onKeydown"/>
+            <button t-if="this.text()" type="button" class="btn o_omni_list_search_clear" title="Clear"
+                    aria-label="Clear" t-on-click="() => this.clear()">
+                <t t-call="ewin_omnichannel_core.Lucide" lucide="'x'" lucideSize="14"/>
+            </button>
+        </div>
     </t>
 
     <t t-name="ewin_omnichannel_core.SplitCards">

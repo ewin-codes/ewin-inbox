@@ -204,6 +204,9 @@
         <field name="model">omnichannel.conversation</field>
         <field name="arch" type="xml">
             <search>
+                <!-- what is typed over the cards: who, or a word of the conversation -->
+                <field name="name" string="Name or message"
+                       filter_domain="['|', '|', ('partner_id', 'ilike', self), ('identity_id', 'ilike', self), ('omni_message_ids.body', 'ilike', self)]"/>
                 <field name="partner_id"/>
                 <!-- any message of the conversation, notes included -->
                 <field name="omni_message_ids" string="Message"
