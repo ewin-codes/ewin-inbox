@@ -441,6 +441,12 @@ msgid "Close reason must be unique per company."
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_thread_search.xml:0
+msgid "Close search"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__state__closed
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 msgid "Closed"
@@ -2030,6 +2036,13 @@ msgstr ""
 msgid ""
 "Seconds between the customer's first message and the operator's first reply."
 " 0 until the operator has responded."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_thread_search.xml:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "Search messages"
 msgstr ""
 
 #. module: ewin_omnichannel_core

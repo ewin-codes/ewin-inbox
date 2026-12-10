@@ -12,6 +12,7 @@ import { SearchBar } from "@web/search/search_bar/search_bar";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
 import { OmniConversationListController } from "./omni_conversation_list";
+import { toggleThreadSearch } from "./omni_thread_search";
 
 const { DateTime } = luxon;
 
@@ -152,6 +153,11 @@ export class OmniSplitPanel extends Component {
             return;
         }
         this.state.menuOpen = false;
+    }
+
+    /** The magnifier of a phone's header line: the search over the conversation's messages. */
+    toggleSearch() {
+        toggleThreadSearch(this.env, this.props.resId);
     }
 
     /** On a phone the name in the header opens the customer and routing block. */

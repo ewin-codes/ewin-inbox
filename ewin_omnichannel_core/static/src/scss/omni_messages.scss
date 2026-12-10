@@ -184,6 +184,52 @@
     &[open] .o_omni_info_hint svg {
         transform: rotate(180deg);
     }
+
+    // the magnifier sits at the right end, before what the block holds
+    .o_widget_omni_thread_search {
+        margin-left: auto;
+
+        + .o_omni_info_hint {
+            margin-left: 4px;
+        }
+    }
+}
+
+// The search over the conversation's messages: a line over the thread; what it
+// finds covers the thread until one is chosen.
+.o_omni_thread_panel {
+    position: relative;
+}
+
+.o_omni_thread_search_bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 50px;
+    padding: 0 6px 0 8px;
+    border-bottom: 1px solid $border-color;
+    background: $o-view-background-color;
+
+    .o-mail-SearchMessageInput {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+.o_omni_thread_search_results {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    overflow-y: auto;
+    padding: 8px;
+    background: $o-view-background-color;
+
+    .o-mail-MessageCardList > .card {
+        cursor: pointer;
+    }
 }
 
 // The native Discuss thread field fills the width and grows.

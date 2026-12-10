@@ -5,6 +5,8 @@ import { registry } from "@web/core/registry";
 import { useBus, useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { Thread } from "@mail/core/common/thread";
+import { useMessageHighlight } from "@mail/utils/common/hooks";
+import { OmniThreadSearch } from "./omni_thread_search";
 
 /**
  * Read-only chat view of a conversation's mirror discuss.channel, rendered with
@@ -14,16 +16,18 @@ import { Thread } from "@mail/core/common/thread";
  */
 export class OmniDiscussThreadField extends Component {
     static template = "ewin_omnichannel_core.OmniDiscussThreadField";
-    static components = { Thread };
+    static components = { Thread, OmniThreadSearch };
     static props = { ...standardFieldProps };
 
     setup() {
-        // the messages below are drawn as chat bubbles (omni_message_patch.js)
-        useSubEnv({ omniThread: true });
+        // the messages below are drawn as chat bubbles (omni_message_patch.js); a found
+        // message is scrolled to and marked through messageHighlight, as in Discuss
+        this.messageHighlight = useMessageHighlight();
+        useSubEnv({ omniThread: true, messageHighlight: this.messageHighlight });
         this.store = useState(useService("mail.store"));
         this.orm = useService("orm");
         this.busService = useService("bus_service");
-        this.state = useState({ thread: undefined, jumpPresent: 0 });
+        this.state = useState({ thread: undefined, jumpPresent: 0, searchOpen: false });
         onWillStart(() => this._loadThread(this.props));
         onWillUpdateProps((nextProps) => this._loadThread(nextProps));
         // Realtime: the server pushes "omni.inbox" to the operator's own bus
@@ -60,6 +64,12 @@ export class OmniDiscussThreadField extends Component {
                 this._refreshMessages();
             }
         });
+        // The magnifier in the header line (or a phone's) opens and closes the search.
+        useBus(this.env.bus, "OMNI:SEARCH", (ev) => {
+            if (ev.detail?.resId === this.props.record.resId) {
+                this.state.searchOpen = !this.state.searchOpen;
+            }
+        });
         // Coming back to the browser tab reads what arrived while it was away.
         this._onVisibility = () => this._markSeen();
         document.addEventListener("visibilitychange", this._onVisibility);
@@ -74,6 +84,10 @@ export class OmniDiscussThreadField extends Component {
      * What is on screen is read, for this operator alone. A hidden tab reads
      * nothing: a message arriving there stays red until the operator is back.
      */
+    closeSearch() {
+        this.state.searchOpen = false;
+    }
+
     async _markSeen() {
         const resId = this.props.record.resId;
         if (!resId || document.visibilityState !== "visible") {

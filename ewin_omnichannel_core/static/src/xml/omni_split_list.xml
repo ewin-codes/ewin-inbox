@@ -146,6 +146,10 @@
                         <span t-esc="props.title.channel"/>
                     </span>
                 </button>
+                <button type="button" class="btn o_omni_icon_btn o_omni_phone_search" title="Search messages"
+                        aria-label="Search messages" t-on-click="toggleSearch">
+                    <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'search'"/></t>
+                </button>
                 <button type="button" class="btn o_omni_icon_btn o_omni_phone_menu" title="Actions" aria-label="Actions"
                         t-att-aria-expanded="state.menuOpen ? 'true' : 'false'" t-on-click="toggleMenu">
                     <t t-call="ewin_omnichannel_core.IconMore"/>

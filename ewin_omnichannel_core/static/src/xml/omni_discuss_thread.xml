@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="ewin_omnichannel_core.OmniDiscussThreadField">
-        <div class="o_omni_thread_panel d-flex flex-column border rounded">
+        <div class="o_omni_thread_panel d-flex flex-column border rounded" t-att-class="{'o_omni_thread_searching': state.searchOpen}">
+            <OmniThreadSearch t-if="state.searchOpen and state.thread" t-key="state.thread.localId"
+                              thread="state.thread" onClose.bind="closeSearch"/>
             <Thread t-if="state.thread" thread="state.thread"
                     messageActions="false" jumpPresent="state.jumpPresent"/>
             <div t-else="" class="o_omni_thread_empty d-flex align-items-center justify-content-center text-muted p-4">
