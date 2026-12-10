@@ -21,7 +21,11 @@ Developed and maintained by [EWIN.codes](https://ewin.codes).
 - Conversations as cards beside the open one, like a messenger: the
   customer's avatar with the channel's logo, the start of the last message and
   its time; a click opens the conversation on the right, the arrow keys move
-  through the list, and one button folds the panel back into the full table
+  through the list
+- One round search field over the cards finds a customer by name or a
+  conversation by any word of its messages, notes included; Odoo's filters and
+  groupings wait behind its icon, which counts the ones on. A magnifier in the
+  conversation's header searches its own messages and scrolls to the one you pick
 - The thread reads like a chat: the customer on the left, your team on the
   right, internal notes in amber
 - One reply card: a reply tab named after the customer's channel (**Reply in
