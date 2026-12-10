@@ -3,67 +3,67 @@
     <t t-name="ewin_omnichannel_core.OmniScheduledPaneField">
         <!-- Nothing waiting: no strip and no pane, so an ordinary conversation
              looks exactly as it did before the feature existed. -->
-        <t t-if="state.count">
+        <t t-if="this.state.count">
             <div class="o_omni_tabbar" role="tablist">
                 <button type="button" role="tab" class="o_omni_tabbar_tab"
-                        t-att-class="{ active: !state.scheduledTab }"
-                        t-att-aria-selected="!state.scheduledTab ? 'true' : 'false'"
+                        t-att-class="{ active: !this.state.scheduledTab }"
+                        t-att-aria-selected="!this.state.scheduledTab ? 'true' : 'false'"
                         t-on-click="() => this.showScheduled(false)">
-                    <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'message-circle'"/></t>
+                    <t t-call="ewin_omnichannel_core.Lucide" lucide="'message-circle'"/>
                     <span>Chat</span>
                 </button>
                 <!-- o-scheduled-on is what the stylesheet reads to hide the
                      thread below; keep the two in step. -->
                 <button type="button" role="tab" class="o_omni_tabbar_tab o_omni_tabbar_scheduled"
-                        t-att-class="{ active: state.scheduledTab, 'o-scheduled-on': state.scheduledTab }"
-                        t-att-aria-selected="state.scheduledTab ? 'true' : 'false'"
+                        t-att-class="{ active: this.state.scheduledTab, 'o-scheduled-on': this.state.scheduledTab }"
+                        t-att-aria-selected="this.state.scheduledTab ? 'true' : 'false'"
                         t-on-click="() => this.showScheduled(true)">
-                    <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'clock'"/></t>
+                    <t t-call="ewin_omnichannel_core.Lucide" lucide="'clock'"/>
                     <span>Scheduled</span>
-                    <span class="o_omni_tabbar_count" t-esc="state.count"/>
+                    <span class="o_omni_tabbar_count" t-out="this.state.count"/>
                 </button>
             </div>
 
-            <div t-if="state.scheduledTab" class="o_omni_scheduled">
-                <t t-foreach="days" t-as="day" t-key="day.day">
+            <div t-if="this.state.scheduledTab" class="o_omni_scheduled">
+                <t t-foreach="this.days" t-as="day" t-key="day.day">
                     <div class="o_omni_sched_day">
-                        <span t-esc="day.day"/>
+                        <span t-out="day.day"/>
                     </div>
                     <div t-foreach="day.messages" t-as="message"
                          t-key="message.id" class="o_omni_sched_row">
                         <img class="o_omni_sched_avatar" alt=""
-                             t-att-src="avatarUrl(message)"/>
+                             t-att-src="this.avatarUrl(message)"/>
                         <div class="o_omni_sched_body">
                             <div class="o_omni_sched_head o_omni_vrow">
-                                <span class="fw-bold" t-esc="message.author"/>
-                                <span class="text-muted" t-esc="message.sendsAt"/>
+                                <span class="fw-bold" t-out="message.author"/>
+                                <span class="text-muted" t-out="message.sendsAt"/>
                             </div>
                             <div class="o_omni_vrow">
                                 <div class="o_omni_sched_bubble"
                                      title="Click to edit this reply"
                                      t-on-click="() => this.editReply(message)">
-                                    <span t-esc="message.body"/>
+                                    <span t-out="message.body"/>
                                     <div t-if="message.attachment_count"
                                          class="o_omni_sched_files text-muted">
-                                        <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'paperclip'"/><t t-set="lucideSize" t-value="12"/></t>
-                                        <t t-esc="message.filesLabel"/>
+                                        <t t-call="ewin_omnichannel_core.Lucide" lucide="'paperclip'" lucideSize="12"/>
+                                        <t t-out="message.filesLabel"/>
                                     </div>
                                 </div>
                                 <div class="o_omni_sched_actions o_omni_vrow">
                                     <button type="button" class="btn btn-link btn-sm"
                                             title="Edit"
                                             t-on-click="() => this.editReply(message)">
-                                        <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'pencil'"/><t t-set="lucideSize" t-value="14"/></t>
+                                        <t t-call="ewin_omnichannel_core.Lucide" lucide="'pencil'" lucideSize="14"/>
                                     </button>
                                     <button type="button" class="btn btn-link btn-sm"
                                             title="Send now"
                                             t-on-click="() => this.sendNow(message)">
-                                        <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'send'"/><t t-set="lucideSize" t-value="14"/></t>
+                                        <t t-call="ewin_omnichannel_core.Lucide" lucide="'send'" lucideSize="14"/>
                                     </button>
                                     <button type="button" class="btn btn-link btn-sm text-danger"
                                             title="Cancel this reply"
                                             t-on-click="() => this.cancelReply(message)">
-                                        <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'x'"/><t t-set="lucideSize" t-value="14"/></t>
+                                        <t t-call="ewin_omnichannel_core.Lucide" lucide="'x'" lucideSize="14"/>
                                     </button>
                                 </div>
                             </div>

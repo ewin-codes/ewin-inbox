@@ -1,6 +1,4 @@
-/** @odoo-module **/
-
-import { Record } from "@mail/core/common/record";
+import { DiscussChannel } from "@mail/discuss/core/common/discuss_channel_model";
 import { Thread } from "@mail/core/common/thread_model";
 import { patch } from "@web/core/utils/patch";
 
@@ -13,13 +11,27 @@ import { patch } from "@web/core/utils/patch";
  * window kept from an earlier visit is closed as soon as the channel loads.
  * Every other channel opens as Odoo always did.
  */
-patch(Thread.prototype, {
+patch(DiscussChannel.prototype, {
+    setup() {
+        super.setup(...arguments);
+        // A window saved open or folded on the server comes back with the
+        // channel; the server learns it is closed, so it stays closed.
+        this.onChange(
+            () => [this.chatWindow, this.omniConversationId],
+            function onChangeOmniChatWindow(chatWindow, omniConversationId) {
+                if (chatWindow && omniConversationId) {
+                    Promise.resolve().then(() => this.chatWindow?.close());
+                }
+            }
+        );
+    },
+
     get isOmniMirror() {
-        return this.model === "discuss.channel" && Boolean(this.omniConversationId);
+        return Boolean(this.omniConversationId);
     },
 
     openOmniConversation() {
-        this.store.ChatWindow.get({ thread: this })?.close();
+        this.chatWindow?.close();
         this.store.env.services.action.doAction({
             type: "ir.actions.act_window",
             res_model: "omnichannel.conversation",
@@ -29,21 +41,14 @@ patch(Thread.prototype, {
         });
     },
 
-    // Odoo 19 opens a channel from the messaging menu in Discuss, before any
+    // Odoo opens a channel from the messaging menu in Discuss, before any
     // chat window is asked for, so the mirror is caught here as well.
-    open(options) {
+    openChannel() {
         if (!this.isOmniMirror) {
-            return super.open(...arguments);
+            return super.openChannel(...arguments);
         }
         this.openOmniConversation();
         return true;
-    },
-
-    openChatWindow(options) {
-        if (!this.isOmniMirror) {
-            return super.openChatWindow(...arguments);
-        }
-        this.openOmniConversation();
     },
 
     get inChathubOnNewMessage() {
@@ -51,16 +56,11 @@ patch(Thread.prototype, {
     },
 });
 
-patch(Thread, {
-    new() {
-        const thread = super.new(...arguments);
-        // A window saved open or folded on the server comes back with the
-        // channel; the server learns it is closed, so it stays closed.
-        Record.onChange(thread, ["state", "omniConversationId"], () => {
-            if (thread.isOmniMirror && ["open", "folded"].includes(thread.state)) {
-                Promise.resolve().then(() => thread.store.ChatWindow.get({ thread })?.close());
-            }
-        });
-        return thread;
+patch(Thread.prototype, {
+    async openChatWindow() {
+        if (!this.channel?.isOmniMirror) {
+            return super.openChatWindow(...arguments);
+        }
+        this.channel.openOmniConversation();
     },
 });

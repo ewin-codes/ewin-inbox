@@ -1,6 +1,4 @@
-/** @odoo-module **/
-
-import { Component } from "@odoo/owl";
+import { Component, signal, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
@@ -24,14 +22,16 @@ const { DateTime } = luxon;
 export class OmniSendButtonField extends Component {
     static template = "ewin_omnichannel_core.OmniSendButtonField";
     static components = { Dropdown, DropdownItem };
-    static props = { ...standardFieldProps };
+
+    props = useProps(standardFieldProps);
+    anchorRef = signal.ref();
 
     setup() {
         this.orm = useService("orm");
         const component = this;
         // the hook reads these on every render, so they follow the record
         this.picker = useDateTimePicker({
-            target: "anchor",
+            target: this.anchorRef,
             get pickerProps() {
                 return {
                     type: "datetime",

@@ -1,5 +1,3 @@
-/** @odoo-module **/
-
 import { Message } from "@mail/core/common/message";
 import { Thread } from "@mail/core/common/thread";
 import { patch } from "@web/core/utils/patch";
@@ -34,7 +32,7 @@ patch(Message.prototype, {
 });
 
 /**
- * Odoo 19 opens a channel's thread with a "Welcome to #channel" heading. In a
+ * Odoo opens a channel's thread with a "Welcome to #channel" heading. In a
  * conversation's chat the header above already names the customer, so the
  * thread starts with the messages, as a messenger does.
  */

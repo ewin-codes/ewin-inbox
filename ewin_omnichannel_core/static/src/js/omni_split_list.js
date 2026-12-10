@@ -1,15 +1,13 @@
-/** @odoo-module **/
-
-import { Component, onMounted, onWillUnmount, onWillUpdateProps, useEffect, useRef, useState, useSubEnv } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillDestroy, proxy, signal, t, useOnChange, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { listView } from "@web/views/list/list_view";
 import { formView } from "@web/views/form/form_view";
 import { FormController } from "@web/views/form/form_controller";
-import { FormCompiler } from "@web/views/form/form_compiler";
 import { View } from "@web/views/view";
 import { CallbackRecorder, useSetupAction } from "@web/search/action_hook";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
+import { useSubEnv } from "@web/owl2/utils";
 import { OmniConversationListController } from "./omni_conversation_list";
 
 const { DateTime } = luxon;
@@ -46,7 +44,8 @@ function badgeCount(value) {
 
 export class OmniConversationCard extends Component {
     static template = "ewin_omnichannel_core.ConversationCard";
-    static props = { record: Object };
+
+    props = useProps({ record: t.object() });
 
     get data() {
         return this.props.record.data;
@@ -93,11 +92,12 @@ export class OmniConversationCard extends Component {
 export class OmniSplitCards extends Component {
     static template = "ewin_omnichannel_core.SplitCards";
     static components = { OmniConversationCard };
-    static props = { list: Object, split: Object, onOpen: Function };
 
-    setup() {
-        // a new selection re-renders the cards at once
-        this.split = useState(this.props.split);
+    props = useProps({ list: t.object(), split: t.object(), onOpen: t.function() });
+
+    /** The controller's proxy: a new selection re-renders the cards at once. */
+    get split() {
+        return this.props.split;
     }
 }
 
@@ -109,20 +109,21 @@ export class OmniSplitCards extends Component {
 export class OmniSplitPanel extends Component {
     static template = "ewin_omnichannel_core.SplitPanel";
     static components = { View };
-    static props = {
-        resModel: String,
-        resId: { type: [Number, { value: null }], optional: true },
-        context: { type: Object, optional: true },
-        recorder: Object,
-        reloadList: Function,
-        isSmall: { type: Boolean, optional: true },
-        onBack: Function,
+
+    props = useProps({
+        resModel: t.string(),
+        resId: t.or([t.number(), t.literal(null)]).optional(),
+        context: t.object().optional(),
+        recorder: t.object(),
+        reloadList: t.function(),
+        isSmall: t.boolean().optional(),
+        onBack: t.function(),
         // a phone's header line: who, and through which channel
-        title: { type: Object, optional: true },
-    };
+        title: t.object().optional(),
+    });
 
     setup() {
-        this.state = useState({ menuOpen: false });
+        this.state = proxy({ menuOpen: false });
         const config = this.env.config;
         useSubEnv({
             // the form must not rename the page or step back in the breadcrumbs: the page is the list
@@ -190,42 +191,49 @@ export class OmniSplitListController extends OmniConversationListController {
 
     setup() {
         super.setup();
-        this.split = useState({ resId: null, open: true });
-        this.splitRef = useRef("split");
+        this.split = proxy({ resId: null, open: true });
+        this.splitRef = signal.ref();
         this.recorder = new CallbackRecorder();
         this.onKeydown = this.onKeydown.bind(this);
         this.onScroll = this.onScroll.bind(this);
         // leaving the list for another menu saves the open conversation's draft too
         useSetupAction({ beforeLeave: () => this.saveDraft() });
+        // the scroll listener goes on the element itself: the split block
+        // stays the same element for as long as the list is on screen
+        let scrolled = null;
         onMounted(() => {
             window.addEventListener("keydown", this.onKeydown, true);
-            this.splitRef.el?.addEventListener("scroll", this.onScroll, true);
+            scrolled = this.splitRef();
+            scrolled?.addEventListener("scroll", this.onScroll, true);
         });
-        onWillUnmount(() => {
+        onWillDestroy(() => {
             window.removeEventListener("keydown", this.onKeydown, true);
-            this.splitRef.el?.removeEventListener("scroll", this.onScroll, true);
+            scrolled?.removeEventListener("scroll", this.onScroll, true);
         });
         // Nothing opens by itself: an open conversation is a read one, and the newest
         // would never stay red. One that is open stays open when it leaves the list
         // (taken, answered, set to wait): only a click changes it.
         // Another filter or grouping is another list: the panel waits for a click.
-        onWillUpdateProps(async (next) => {
-            const key = (props) => JSON.stringify([props.domain, props.groupBy]);
-            // a draft that could not be saved keeps its conversation open
-            if (key(next) !== key(this.props) && (await this.saveDraft())) {
-                this.split.resId = null;
-            }
-        });
-        // rows of a grouped list mark the open conversation themselves
-        useEffect(
-            () => {
-                for (const row of this.splitRef.el?.querySelectorAll(".o_data_row") || []) {
-                    const record = this.model.root.records.find((r) => r.id === row.dataset.id);
-                    row.classList.toggle("o_omni_split_selected", !!record && record.resId === this.split.resId);
+        useOnChange(
+            () => [JSON.stringify([this.props.domain, this.props.groupBy])],
+            async () => {
+                // a draft that could not be saved keeps its conversation open
+                if (await this.saveDraft()) {
+                    this.split.resId = null;
                 }
             },
-            () => [this.split.resId, this.model.root.records]
+            { initialRun: false }
         );
+        // rows of a grouped list mark the open conversation themselves
+        onMounted(() => this.markRows());
+        onPatched(() => this.markRows());
+    }
+
+    markRows() {
+        for (const row of this.splitRef()?.querySelectorAll(".o_data_row") || []) {
+            const record = this.model.root.records.find((r) => r.id === row.dataset.id);
+            row.classList.toggle("o_omni_split_selected", !!record && record.resId === this.split.resId);
+        }
     }
 
     /**
@@ -270,7 +278,7 @@ export class OmniSplitListController extends OmniConversationListController {
     get showPanel() {
         // an empty list keeps Odoo's own help across the whole width, unless a conversation is open
         const root = this.model.root;
-        return Boolean(this.split.open && (root.count || this.split.resId) && (!this.env.isSmall || this.split.resId));
+        return Boolean(this.split.open && (root.count || this.split.resId) && (!this.uiService.isSmall || this.split.resId));
     }
 
     async openRecord(record) {
@@ -296,9 +304,9 @@ export class OmniSplitListController extends OmniConversationListController {
         this.split.open = !this.split.open;
     }
 
-    onPageChangeScroll() {
+    onPageChange() {
         // the pager starts the new page at its top, whichever of cards or table is on screen
-        const el = this.splitRef.el?.querySelector(".o_list_renderer");
+        const el = this.splitRef()?.querySelector(".o_list_renderer");
         if (el) {
             el.scrollTop = 0;
         }
@@ -316,14 +324,14 @@ export class OmniSplitListController extends OmniConversationListController {
         const index = records.findIndex((r) => r.resId === this.split.resId);
         const next = index === -1 ? records[0] : records[Math.min(Math.max(index + delta, 0), records.length - 1)];
         this.openRecord(next);
-        this.splitRef.el?.querySelector(`.o_omni_split_card[data-res-id="${next.resId}"], .o_data_row[data-id="${next.id}"]`)
+        this.splitRef()?.querySelector(`.o_omni_split_card[data-res-id="${next.resId}"], .o_data_row[data-id="${next.id}"]`)
             ?.scrollIntoView({ block: "nearest" });
     }
 
     onKeydown(ev) {
         // arrows move through the list only while nothing else has the keyboard
         const target = ev.target;
-        const root = this.splitRef.el;
+        const root = this.splitRef();
         if (!this.split.open || !root?.isConnected || ev.altKey || ev.ctrlKey || ev.metaKey
             || TYPING.has(target.tagName) || target.isContentEditable
             || document.querySelector(".modal, .o_dialog")
@@ -376,15 +384,14 @@ export class OmniConversationFormController extends FormController {
             timer = setTimeout(() => this.omniRefresh(), 400);
         };
         // the server says it to the operator, or to the whole floor when nobody has taken the conversation
-        this._omniOnEvent = (payload) => {
+        const unsubscribe = bus.subscribe("omni.inbox", (payload) => {
             if (payload?.refresh_form && payload.conversation_id === this.model.root.resId) {
                 later();
             }
-        };
-        bus.subscribe("omni.inbox", this._omniOnEvent);
-        onWillUnmount(() => {
+        });
+        onWillDestroy(() => {
             clearTimeout(timer);
-            bus.unsubscribe("omni.inbox", this._omniOnEvent);
+            unsubscribe();
         });
     }
 
@@ -408,7 +415,7 @@ export class OmniConversationFormController extends FormController {
                 this._omniAgain = false;
                 const typing = Boolean(record.data.composer_body);
                 await record.load();
-                const box = this.rootRef.el?.querySelector("textarea.o_omni_composer_input");
+                const box = this.rootRef()?.querySelector("textarea.o_omni_composer_input");
                 // keystrokes made during the load wait for it and land after it by themselves; what was
                 // typed before it is put back from the box (an empty reply shows the signature: left alone)
                 if (typing && box && box.value !== (record.data.composer_body || "")) {
@@ -427,20 +434,7 @@ export class OmniConversationFormController extends FormController {
     }
 }
 
-/** Inside the list's panel a phone shows the form's buttons (Take, Close...) on the status bar. */
-export class OmniConversationFormCompiler extends FormCompiler {
-    compileHeader(el, params) {
-        const compiled = super.compileHeader(el, params);
-        if (!params.asDropdownItems) {
-            const buttons = [...compiled.children].find((child) => child.tagName === "StatusBarButtons");
-            buttons?.setAttribute("t-if", "!__comp__.env.isSmall or __comp__.env.inDialog or __comp__.env.omniSplitPanel");
-        }
-        return compiled;
-    }
-}
-
 registry.category("views").add("omni_conversation_form", {
     ...formView,
     Controller: OmniConversationFormController,
-    Compiler: OmniConversationFormCompiler,
 });

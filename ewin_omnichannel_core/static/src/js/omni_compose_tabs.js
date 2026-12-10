@@ -1,7 +1,6 @@
-/** @odoo-module **/
-
-import { Component } from "@odoo/owl";
+import { Component, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
+import { useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { _t } from "@web/core/l10n/translation";
 
@@ -15,7 +14,12 @@ import { _t } from "@web/core/l10n/translation";
  */
 export class OmniComposeTabsField extends Component {
     static template = "ewin_omnichannel_core.OmniComposeTabsField";
-    static props = { ...standardFieldProps };
+
+    props = useProps(standardFieldProps);
+
+    setup() {
+        this.uiService = useService("ui");
+    }
 
     get data() {
         return this.props.record.data;
@@ -36,11 +40,11 @@ export class OmniComposeTabsField extends Component {
 
     /** A phone has room for one word per tab. */
     get replyLabel() {
-        return this.channelName && !this.env.isSmall ? _t("Reply in %s", this.channelName) : _t("Reply");
+        return this.channelName && !this.uiService.isSmall ? _t("Reply in %s", this.channelName) : _t("Reply");
     }
 
     get noteLabel() {
-        return this.env.isSmall ? _t("Note") : _t("Internal note");
+        return this.uiService.isSmall ? _t("Note") : _t("Internal note");
     }
 
     select(note) {

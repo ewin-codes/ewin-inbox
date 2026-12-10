@@ -3,20 +3,20 @@
     <t t-name="ewin_omnichannel_core.OmniQuickRepliesField">
         <!-- No templates configured for this channel: no button, rather than a
              button that opens an empty list. -->
-        <div class="o_omni_qr_dropdown" t-if="state.templates.length">
+        <div class="o_omni_qr_dropdown" t-if="this.state.templates.length">
             <button type="button"
                     class="btn o_omni_icon_btn o_omni_qr_toggle"
                     title="Templates" aria-label="Templates"
-                    t-on-click="toggleMenu">
-                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'message-square-text'"/><t t-set="lucideSize" t-value="18"/></t>
+                    t-on-click="this.toggleMenu">
+                <t t-call="ewin_omnichannel_core.Lucide" lucide="'message-square-text'" lucideSize="18"/>
             </button>
-            <div class="o_omni_qr_menu" t-if="state.open">
-                <t t-foreach="state.templates" t-as="tpl" t-key="tpl.id">
+            <div class="o_omni_qr_menu" t-if="this.state.open">
+                <t t-foreach="this.state.templates" t-as="tpl" t-key="tpl.id">
                     <button type="button" class="o_omni_qr_item"
                             t-on-click="() => this.insertTemplate(tpl)">
-                        <span class="fw-bold" t-esc="tpl.name"/>
+                        <span class="fw-bold" t-out="tpl.name"/>
                         <span class="text-muted small" t-if="tpl.shortcut"
-                              t-esc="' /' + tpl.shortcut"/>
+                              t-out="' /' + tpl.shortcut"/>
                     </button>
                 </t>
             </div>

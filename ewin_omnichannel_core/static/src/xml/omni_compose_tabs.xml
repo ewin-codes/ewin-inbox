@@ -22,25 +22,25 @@
     <t t-name="ewin_omnichannel_core.OmniComposeTabsField">
         <div class="o_omni_compose_tabs" role="tablist">
             <button type="button" role="tab" class="o_omni_compose_tab o_omni_compose_tab_reply"
-                    t-att-class="{'active': !isNote}" t-att-aria-selected="!isNote ? 'true' : 'false'"
+                    t-att-class="{'active': !this.isNote}" t-att-aria-selected="!this.isNote ? 'true' : 'false'"
                     t-on-click="() => this.select(false)">
-                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'message-circle'"/></t>
-                <span t-esc="replyLabel"/>
+                <t t-call="ewin_omnichannel_core.Lucide" lucide="'message-circle'"/>
+                <span t-out="this.replyLabel"/>
             </button>
-            <button t-if="!editing" type="button" role="tab" class="o_omni_compose_tab o_omni_compose_tab_note"
-                    t-att-class="{'active': isNote}" t-att-aria-selected="isNote ? 'true' : 'false'"
+            <button t-if="!this.editing" type="button" role="tab" class="o_omni_compose_tab o_omni_compose_tab_note"
+                    t-att-class="{'active': this.isNote}" t-att-aria-selected="this.isNote ? 'true' : 'false'"
                     title="Kept in Odoo, not sent to the customer"
                     t-on-click="() => this.select(true)">
-                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'lock'"/></t>
-                <span t-esc="noteLabel"/>
+                <t t-call="ewin_omnichannel_core.Lucide" lucide="'lock'"/>
+                <span t-out="this.noteLabel"/>
             </button>
         </div>
     </t>
 
-    <t t-name="ewin_omnichannel_core.OmniAttachField" t-inherit="web.Many2ManyBinaryField" t-inherit-mode="primary">
+    <t t-name="ewin_omnichannel_core.OmniMany2XBinary" t-inherit="web.Many2XBinary" t-inherit-mode="primary">
         <xpath expr="//button[hasclass('o_attach')]" position="replace">
             <button type="button" class="btn o_omni_icon_btn o_omni_attach" title="Attach files" aria-label="Attach files">
-                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'paperclip'"/><t t-set="lucideSize" t-value="18"/></t>
+                <t t-call="ewin_omnichannel_core.Lucide" lucide="'paperclip'" lucideSize="18"/>
             </button>
         </xpath>
     </t>

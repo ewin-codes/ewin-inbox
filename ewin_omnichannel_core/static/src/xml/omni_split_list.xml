@@ -42,43 +42,53 @@
 
     <t t-name="ewin_omnichannel_core.SplitListView" t-inherit="web.ListView" t-inherit-mode="primary">
         <!-- before New: the list's own control comes first -->
-        <xpath expr="//t[@t-set-slot='control-panel-create-button']/t[1]" position="before">
-            <button type="button" class="btn btn-secondary o_omni_split_toggle" t-on-click="togglePanel"
-                    t-att-title="toggleTitle">
-                <t t-if="split.open" t-call="ewin_omnichannel_core.IconPanelClose"/>
+        <xpath expr="//t[@t-set-slot='control-panel-buttons']/t[1]" position="before">
+            <button type="button" class="btn btn-secondary o_omni_split_toggle" t-on-click="this.togglePanel"
+                    t-att-title="this.toggleTitle">
+                <t t-if="this.split.open" t-call="ewin_omnichannel_core.IconPanelClose"/>
                 <t t-else="" t-call="ewin_omnichannel_core.IconPanelOpen"/>
             </button>
         </xpath>
-        <xpath expr="//t[@t-component='props.Renderer']" position="replace">
-            <div class="o_omni_split" t-ref="split"
-                 t-att-class="{'o_omni_split_closed': !showPanel, 'o_omni_split_detail': env.isSmall and split.resId and showPanel}">
-                <div class="o_omni_split_list" t-att-class="{'o_omni_split_list_cards': showCards}">
-                    <OmniSplitCards t-if="showCards" list="model.root" split="split" onOpen.bind="openRecord"/>
-                    <t t-else="" t-component="props.Renderer"
-                        list="model.root"
-                        activeActions="activeActions"
-                        archInfo="archInfo"
-                        allowSelectors="props.allowSelectors"
-                        editable="editable"
-                        onOpenFormView="onOpenFormView"
-                        hasOpenFormViewButton="hasOpenFormViewButton"
-                        openRecord.bind="openRecord"
-                        noContentHelp="props.info.noContentHelp"
-                        onAdd.bind="createRecord"
-                        optionalActiveFields="optionalActiveFields"
+        <!-- the t-if stays on the replacement: Odoo's offline helper is its t-elif -->
+        <xpath expr="//t[@t-component='this.props.Renderer']" position="replace">
+            <div t-if="this.model.isReady()" class="o_omni_split" t-ref="this.splitRef"
+                 t-att-class="{'o_omni_split_closed': !this.showPanel, 'o_omni_split_detail': this.uiService.isSmall and this.split.resId and this.showPanel}">
+                <div class="o_omni_split_list" t-att-class="{'o_omni_split_list_cards': this.showCards}">
+                    <OmniSplitCards t-if="this.showCards" list="this.model.root" split="this.split" onOpen.bind="this.openRecord"/>
+                    <t t-else="" t-component="this.props.Renderer"
+                        list="this.model.root"
+                        activeActions="this.activeActions"
+                        archInfo="this.archInfo"
+                        allowSelectors="this.props.allowSelectors"
+                        editable="this.editable"
+                        onOpenFormView="this.onOpenFormView"
+                        hasOpenFormViewButton="this.hasOpenFormViewButton"
+                        openRecord.bind="this.openRecord"
+                        noContentHelp="this.props.info.noContentHelp"
+                        onAdd.bind="this.createRecord"
+                        optionalActiveFields="this.optionalActiveFields"
+                        readonly="this.props.readonly"
                     />
                 </div>
-                <div t-if="showPanel" class="o_omni_split_panel" t-att-data-res-id="split.resId or ''">
-                    <div t-if="!split.resId" class="o_omni_split_placeholder">
+                <div t-if="this.showPanel" class="o_omni_split_panel" t-att-data-res-id="this.split.resId or ''">
+                    <div t-if="!this.split.resId" class="o_omni_split_placeholder">
                         <t t-call="ewin_omnichannel_core.IconPointerClick"/>
                         <div class="o_omni_split_placeholder_title">Select a conversation</div>
                         <div>It opens here.</div>
                     </div>
-                    <OmniSplitPanel t-else="" resModel="props.resModel" resId="split.resId" context="props.context"
-                                    recorder="recorder" reloadList.bind="reloadList" isSmall="env.isSmall"
-                                    onBack.bind="onBack" title="splitTitle"/>
+                    <OmniSplitPanel t-else="" resModel="this.props.resModel" resId="this.split.resId" context="this.props.context"
+                                    recorder="this.recorder" reloadList.bind="this.reloadList" isSmall="this.uiService.isSmall"
+                                    onBack.bind="this.onBack" title="this.splitTitle"/>
                 </div>
             </div>
+        </xpath>
+    </t>
+
+    <!-- Inside the list's panel a phone lists the form's buttons (Take, Close...) one under
+         another in the header's menu, rather than the first one and the rest behind a caret. -->
+    <t t-inherit="web.StatusBarButtons" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='this.uiService.isSmall']" position="attributes">
+            <attribute name="t-if">this.uiService.isSmall and !this.env.omniSplitPanel</attribute>
         </xpath>
     </t>
 
@@ -86,10 +96,10 @@
         <!-- o_list_renderer: Odoo's list keeps and restores the scroll of the element by that name,
              and has nothing to read without it (leaving for another menu failed). -->
         <div class="o_omni_split_cards o_list_renderer" role="list">
-            <div t-foreach="props.list.records" t-as="record" t-key="record.id" role="listitem"
+            <div t-foreach="this.props.list.records" t-as="record" t-key="record.id" role="listitem"
                  class="o_omni_split_card"
-                 t-att-class="{'o_omni_split_selected': record.resId === split.resId, 'o_omni_card_is_unread': record.data.unread_count > 0}"
-                 t-att-data-id="record.id" t-att-data-res-id="record.resId" t-on-click="() => props.onOpen(record)">
+                 t-att-class="{'o_omni_split_selected': record.resId === this.split.resId, 'o_omni_card_is_unread': record.data.unread_count > 0}"
+                 t-att-data-id="record.id" t-att-data-res-id="record.resId" t-on-click="() => this.props.onOpen(record)">
                 <OmniConversationCard record="record"/>
             </div>
         </div>
@@ -98,53 +108,53 @@
     <t t-name="ewin_omnichannel_core.ConversationCard">
         <div class="o_omni_card">
             <div class="o_omni_card_avatar">
-                <img t-if="avatarUrl" t-att-src="avatarUrl" alt=""/>
-                <span t-else="" class="o_omni_card_initials" t-esc="initials"/>
-                <span class="o_omni_card_channel" t-out="data.channel_icon"/>
+                <img t-if="this.avatarUrl" t-att-src="this.avatarUrl" alt=""/>
+                <span t-else="" class="o_omni_card_initials" t-out="this.initials"/>
+                <span class="o_omni_card_channel" t-out="this.data.channel_icon"/>
             </div>
             <div class="o_omni_card_main">
                 <div class="o_omni_card_row">
-                    <span class="o_omni_card_name" t-esc="name"/>
-                    <span class="o_omni_card_time" t-esc="time"/>
+                    <span class="o_omni_card_name" t-out="this.name"/>
+                    <span class="o_omni_card_time" t-out="this.time"/>
                 </div>
                 <div class="o_omni_card_row">
                     <span class="o_omni_card_preview">
-                        <span t-if="hasScheduled" class="o_omni_card_scheduled" title="A reply is waiting to be sent">
+                        <span t-if="this.hasScheduled" class="o_omni_card_scheduled" title="A reply is waiting to be sent">
                             <t t-call="ewin_omnichannel_core.IconClock"/>
                         </span>
-                        <t t-esc="data.last_message_preview or ''"/>
+                        <t t-out="this.data.last_message_preview or ''"/>
                     </span>
-                    <span t-if="unread" class="o_omni_card_unread" t-esc="unread" title="Unread messages"/>
-                    <span t-elif="unanswered" class="o_omni_card_unanswered" t-esc="unanswered" title="Messages nobody has answered yet"/>
+                    <span t-if="this.unread" class="o_omni_card_unread" t-out="this.unread" title="Unread messages"/>
+                    <span t-elif="this.unanswered" class="o_omni_card_unanswered" t-out="this.unanswered" title="Messages nobody has answered yet"/>
                 </div>
             </div>
         </div>
     </t>
 
     <t t-name="ewin_omnichannel_core.SplitPanel">
-        <div class="o_omni_split_panel_inner" t-att-class="{'o_omni_phone_menu_open': state.menuOpen}"
-             t-on-click.capture="onPanelClick">
+        <div class="o_omni_split_panel_inner" t-att-class="{'o_omni_phone_menu_open': this.state.menuOpen}"
+             t-on-click.capture="this.onPanelClick">
             <!-- A phone: one line on top, as in a messenger: back, who, the channel, and a menu
                  with the conversation's buttons (Take, Close...) and its status. -->
-            <div t-if="props.isSmall" class="o_omni_phone_head">
+            <div t-if="this.props.isSmall" class="o_omni_phone_head">
                 <button type="button" class="btn o_omni_icon_btn o_omni_split_back" title="Back" aria-label="Back"
-                        t-on-click="props.onBack">
+                        t-on-click="this.props.onBack">
                     <t t-call="ewin_omnichannel_core.IconArrowLeft"/>
                 </button>
                 <button type="button" class="btn o_omni_phone_title" title="Customer and routing"
-                        t-on-click="toggleInfo">
-                    <span class="o_omni_phone_name" t-esc="props.title?.name or ''"/>
-                    <span t-if="props.title?.channel" class="o_omni_chip">
-                        <span class="o_omni_chip_logo" t-out="props.title.icon"/>
-                        <span t-esc="props.title.channel"/>
+                        t-on-click="this.toggleInfo">
+                    <span class="o_omni_phone_name" t-out="this.props.title?.name or ''"/>
+                    <span t-if="this.props.title?.channel" class="o_omni_chip">
+                        <span class="o_omni_chip_logo" t-out="this.props.title.icon"/>
+                        <span t-out="this.props.title.channel"/>
                     </span>
                 </button>
                 <button type="button" class="btn o_omni_icon_btn o_omni_phone_menu" title="Actions" aria-label="Actions"
-                        t-att-aria-expanded="state.menuOpen ? 'true' : 'false'" t-on-click="toggleMenu">
+                        t-att-aria-expanded="this.state.menuOpen ? 'true' : 'false'" t-on-click="this.toggleMenu">
                     <t t-call="ewin_omnichannel_core.IconMore"/>
                 </button>
             </div>
-            <View t-key="props.resId" t-props="viewProps"/>
+            <View t-key="this.props.resId" t-props="this.viewProps"/>
         </div>
     </t>
 </templates>

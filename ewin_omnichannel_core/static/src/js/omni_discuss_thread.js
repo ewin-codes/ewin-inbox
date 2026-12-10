@@ -1,67 +1,96 @@
-/** @odoo-module **/
-
-import { Component, useState, useSubEnv, onWillStart, onWillUpdateProps, onWillUnmount } from "@odoo/owl";
+import { Component, onWillDestroy, onWillStart, signal, useOnChange, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+import { useSubEnv } from "@web/owl2/utils";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { Thread } from "@mail/core/common/thread";
 
 /**
+ * Odoo's Thread with the per-message actions off. Replying, reacting and
+ * editing belong to the composer below and to the channel the reply goes out
+ * on; a reaction left on the mirror would reach nobody.
+ */
+export class OmniThread extends Thread {
+    static template = "ewin_omnichannel_core.Thread";
+}
+
+/**
  * Read-only chat view of a conversation's mirror discuss.channel, rendered with
  * Odoo's native Thread component: realtime updates over the bus, auto-scroll to
- * the latest message, native attachment previews and avatars. Replying happens
- * through the dedicated Telegram composer below, so per-message actions are off.
+ * the latest message, native attachment previews and avatars.
  */
 export class OmniDiscussThreadField extends Component {
     static template = "ewin_omnichannel_core.OmniDiscussThreadField";
-    static components = { Thread };
-    static props = { ...standardFieldProps };
+    static components = { Thread: OmniThread };
+
+    props = useProps(standardFieldProps);
+    thread = signal(undefined);
+    /** Bumped to send the Thread to the newest message. */
+    jumpPresent = signal(0);
 
     setup() {
         // the messages below are drawn as chat bubbles (omni_message_patch.js)
         useSubEnv({ omniThread: true });
-        this.store = useState(useService("mail.store"));
+        this.store = useService("mail.store");
         this.orm = useService("orm");
         this.busService = useService("bus_service");
-        this.state = useState({ thread: undefined, jumpPresent: 0 });
-        onWillStart(() => this._loadThread(this.props));
-        onWillUpdateProps((nextProps) => this._loadThread(nextProps));
-        // Realtime: the server pushes "omni.inbox" to the operator's own bus
-        // channel on every new message in their conversations. Refetch when the
-        // event is for the conversation currently shown, so replies and inbound
-        // messages appear without a manual reload (a freshly-assigned mirror
-        // channel is not yet live on the client's bus until the next reload).
-        this._onOmniEvent = (payload) => {
-            if (!payload || payload.conversation_id !== this.props.record.resId) {
-                return;
-            }
-            // A scheduled reply is deliberately NOT in the thread yet, so a
-            // refetch would find nothing and only jerk every open copy of this
-            // conversation down to the newest message.
-            if (payload.event === "message_scheduled") {
-                return;
-            }
-            this._refreshMessages();
-        };
-        this.busService.subscribe("omni.inbox", this._onOmniEvent);
-        // A conversation nobody has taken has no operator to receive the
-        // signal above, and whoever reads it from the queue is usually not a
-        // member of its channel; the menu badges' signal reaches the whole
-        // floor on every message of such a conversation.
-        this._onFloorEvent = () => {
-            if (!this.props.record.data.operator_id) {
-                this._refreshMessages();
-            }
-        };
-        this.busService.subscribe("omni.menu.counters", this._onFloorEvent);
+        onWillStart(() => this._loadThread(this.channelId));
+        useOnChange(
+            () => [this.channelId],
+            (channelId) => this._loadThread(channelId),
+            { initialRun: false }
+        );
         // Coming back to the browser tab reads what arrived while it was away.
-        this._onVisibility = () => this._markSeen();
-        document.addEventListener("visibilitychange", this._onVisibility);
-        onWillUnmount(() => {
-            this.busService.unsubscribe("omni.inbox", this._onOmniEvent);
-            this.busService.unsubscribe("omni.menu.counters", this._onFloorEvent);
-            document.removeEventListener("visibilitychange", this._onVisibility);
+        const onVisibility = () => this._markSeen();
+        document.addEventListener("visibilitychange", onVisibility);
+        const unsubscribe = [
+            // Realtime: the server pushes "omni.inbox" to the operator's own
+            // bus channel on every new message in their conversations. Refetch
+            // when the event is for the conversation currently shown, so
+            // replies and inbound messages appear without a manual reload (a
+            // freshly-assigned mirror channel is not yet live on the client's
+            // bus until the next reload).
+            this.busService.subscribe("omni.inbox", (payload) => {
+                if (payload?.conversation_id !== this.props.record.resId) {
+                    return;
+                }
+                // A scheduled reply is deliberately NOT in the thread yet, so
+                // a refetch would find nothing and only jerk every open copy
+                // of this conversation down to the newest message.
+                if (payload.event === "message_scheduled") {
+                    return;
+                }
+                this._refreshMessages();
+            }),
+            // A conversation nobody has taken has no operator to receive the
+            // signal above, and whoever reads it from the queue is usually not
+            // a member of its channel; the menu badges' signal reaches the
+            // whole floor on every message of such a conversation.
+            this.busService.subscribe("omni.menu.counters", () => {
+                if (!this.props.record.data.operator_id) {
+                    this._refreshMessages();
+                }
+            }),
+        ];
+        onWillDestroy(() => {
+            unsubscribe.forEach((off) => off());
+            document.removeEventListener("visibilitychange", onVisibility);
         });
+    }
+
+    get channelId() {
+        const value = this.props.record.data[this.props.name];
+        if (!value) {
+            return false;
+        }
+        if (Array.isArray(value)) {
+            return value[0] || false;
+        }
+        return value.id || false;
+    }
+
+    _jumpToPresent() {
+        this.jumpPresent.set(this.jumpPresent() + 1);
     }
 
     /**
@@ -84,13 +113,13 @@ export class OmniDiscussThreadField extends Component {
     }
 
     async _refreshMessages() {
-        const thread = this.state.thread;
+        const thread = this.thread();
         if (!thread) {
             return;
         }
         try {
             await thread.fetchNewMessages();
-            this.state.jumpPresent++;
+            this._jumpToPresent();
         } catch {
             // transient/access errors: keep the current view as-is
             return;
@@ -98,39 +127,26 @@ export class OmniDiscussThreadField extends Component {
         this._markSeen();
     }
 
-    _channelId(props) {
-        const value = props.record.data[props.name];
-        if (!value) {
-            return false;
-        }
-        if (Array.isArray(value)) {
-            return value[0] || false;
-        }
-        return value.id || false;
-    }
-
-    async _loadThread(props) {
-        const channelId = this._channelId(props);
+    async _loadThread(channelId) {
         if (!channelId) {
-            this.state.thread = undefined;
+            this.thread.set(undefined);
             return;
         }
-        if (this.state.thread && this.state.thread.id === channelId) {
+        if (this.thread()?.id === channelId) {
             return;
         }
-        const thread = this.store.Thread.insert({
+        const thread = this.store["mail.thread"].insert({
             model: "discuss.channel",
             id: channelId,
         });
-        this.state.thread = thread;
+        this.thread.set(thread);
         try {
             await thread.fetchNewMessages();
         } catch {
             // transient/access errors: the (possibly empty) thread still renders
         }
-        // bump jumpPresent so the Thread scrolls to the latest message on open
-        // (order "asc" -> newest at the bottom)
-        this.state.jumpPresent++;
+        // Open on the latest message (order "asc" -> newest at the bottom).
+        this._jumpToPresent();
         // Opening the conversation counts as reading it.
         this._markSeen();
     }

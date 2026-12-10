@@ -1,9 +1,8 @@
-/** @odoo-module **/
-
-import { Component, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onWillDestroy, onWillStart, proxy, signal, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 const { DateTime } = luxon;
 
@@ -13,17 +12,20 @@ const { DateTime } = luxon;
  */
 export class OmniTestChat extends Component {
     static template = "ewin_omnichannel_core.OmniTestChat";
-    static props = ["action", "actionId?", "updateActionState?", "className?"];
+
+    props = useProps(standardActionServiceProps);
+    feedRef = signal.ref();
+    /** What the tester is typing. */
+    text = signal("");
 
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
         this.notification = useService("notification");
         const bus = useService("bus_service");
-        this.feedRef = useRef("feed");
         const given = (this.props.action.params && this.props.action.params.options) || {};
-        this.state = useState({ options: [], values: { ...given }, conversationId: null, messages: [],
-                                text: "", sending: false });
+        this.state = proxy({ options: [], values: { ...given }, conversationId: null, messages: [],
+                             sending: false });
         onWillStart(async () => {
             this.state.options = await this.orm.call("omnichannel.test", "omni_test_options", []);
             for (const option of this.state.options) {
@@ -33,13 +35,13 @@ export class OmniTestChat extends Component {
             }
         });
         // the tester is the operator of the conversation: Inbox signals it on the tester's own bus channel
-        this.onEvent = (payload) => {
-            if (payload && payload.conversation_id === this.state.conversationId) {
-                this.load();
-            }
-        };
-        bus.subscribe("omni.inbox", this.onEvent);
-        onWillUnmount(() => bus.unsubscribe("omni.inbox", this.onEvent));
+        onWillDestroy(
+            bus.subscribe("omni.inbox", (payload) => {
+                if (payload && payload.conversation_id === this.state.conversationId) {
+                    this.load();
+                }
+            })
+        );
     }
 
     isSelected(option, choice) {
@@ -66,14 +68,14 @@ export class OmniTestChat extends Component {
         }
         this.state.messages = await this.orm.call("omnichannel.test", "omni_test_messages",
                                                   [this.state.conversationId]);
-        const feed = this.feedRef.el;
+        const feed = this.feedRef();
         if (feed) {
             setTimeout(() => (feed.scrollTop = feed.scrollHeight), 0);
         }
     }
 
     async send() {
-        const text = this.state.text.trim();
+        const text = this.text().trim();
         if (!text || this.state.sending) {
             return;
         }
@@ -83,7 +85,7 @@ export class OmniTestChat extends Component {
                 await this.start();
             }
             await this.orm.call("omnichannel.test", "omni_test_send", [this.state.conversationId, text]);
-            this.state.text = "";
+            this.text.set("");
             await this.load();
         } catch (error) {
             this.notification.add(_t("The message was not sent."), { type: "danger" });

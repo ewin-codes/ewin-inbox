@@ -2,32 +2,32 @@
 <templates xml:space="preserve">
 
     <t t-name="ewin_omnichannel_core.OmniSendButtonField">
-        <div class="o_omni_send_group" t-ref="anchor">
-            <span class="o_omni_send_hint text-muted" t-esc="hint"/>
-            <div class="o_omni_send_split" t-att-class="{'o_omni_send_note': isNote}">
-                <button type="button" class="btn btn-primary o_omni_send" t-att-class="{'o_omni_send_plain': isPlain}" t-att-title="label" t-on-click="send">
-                    <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="icon"/></t>
-                    <span t-esc="label"/>
+        <div class="o_omni_send_group" t-ref="this.anchorRef">
+            <span class="o_omni_send_hint text-muted" t-out="this.hint"/>
+            <div class="o_omni_send_split" t-att-class="{'o_omni_send_note': this.isNote}">
+                <button type="button" class="btn btn-primary o_omni_send" t-att-class="{'o_omni_send_plain': this.isPlain}" t-att-title="this.label" t-on-click="this.send">
+                    <t t-call="ewin_omnichannel_core.Lucide" lucide="this.icon"/>
+                    <span t-out="this.label"/>
                 </button>
-                <Dropdown t-if="hasMenu" position="'top-end'" menuClass="'o_omni_send_menu'">
+                <Dropdown t-if="this.hasMenu" position="'top-end'" menuClass="'o_omni_send_menu'">
                     <button type="button" class="btn btn-primary o_omni_send_more" title="More ways to send" aria-label="More ways to send">
-                        <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'chevron-down'"/></t>
+                        <t t-call="ewin_omnichannel_core.Lucide" lucide="'chevron-down'"/>
                     </button>
                     <t t-set-slot="content">
-                        <DropdownItem t-if="when and !editing" class="'o_omni_send_menu_item o_omni_send_now'" onSelected.bind="sendNow">
-                            <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'send'"/></t>
+                        <DropdownItem t-if="this.when and !this.editing" class="'o_omni_send_menu_item o_omni_send_now'" onSelected.bind="this.sendNow">
+                            <t t-call="ewin_omnichannel_core.Lucide" lucide="'send'"/>
                             <span>Send now</span>
                         </DropdownItem>
-                        <DropdownItem class="'o_omni_send_menu_item o_omni_send_later'" onSelected.bind="sendLater">
-                            <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'clock'"/></t>
+                        <DropdownItem class="'o_omni_send_menu_item o_omni_send_later'" onSelected.bind="this.sendLater">
+                            <t t-call="ewin_omnichannel_core.Lucide" lucide="'clock'"/>
                             <span>Send later...</span>
                         </DropdownItem>
                     </t>
                 </Dropdown>
             </div>
-            <button t-if="canClear" type="button" class="btn o_omni_icon_btn o_omni_send_clear"
-                    title="Clear the send time" aria-label="Clear the send time" t-on-click="clear">
-                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'x'"/></t>
+            <button t-if="this.canClear" type="button" class="btn o_omni_icon_btn o_omni_send_clear"
+                    title="Clear the send time" aria-label="Clear the send time" t-on-click="this.clear">
+                <t t-call="ewin_omnichannel_core.Lucide" lucide="'x'"/>
             </button>
         </div>
     </t>
