@@ -19,9 +19,9 @@ class OmnichannelIdentity(models.Model):
     handle = fields.Char(
         compute="_compute_handle",
         help="How this person is addressed on their channel: the email "
-             "address, the @username, the phone number, or the raw external "
-             "id — whichever the channel gives us. Shown next to the customer "
-             "so an operator can tell two same-named people apart.")
+             "address, the @username or the phone number. Empty when the "
+             "channel gives none of them. Shown next to the customer so an "
+             "operator can tell two same-named people apart.")
     avatar_attachment_id = fields.Many2one("ir.attachment")
     language_code = fields.Char()
     raw_metadata = fields.Json(default=dict)
@@ -36,14 +36,16 @@ class OmnichannelIdentity(models.Model):
 
     @api.depends("email", "username", "phone", "external_id")
     def _compute_handle(self):
-        """Pick the most recognisable identifier the channel gave us. The
-        external id is last because it is the only one always present, and on
-        chat channels it is an opaque number nobody recognises — on email it
-        happens to be the address itself, which is why identities imported
-        before the email field existed still read correctly."""
+        """Pick the most recognisable address the channel gave us: an email,
+        an @username or a phone. A chat channel's own id (visitor:12, a
+        Messenger number) is no address and leaves the handle empty; on email
+        the external id is the address itself, which is why identities
+        imported before the email field existed still read correctly."""
         for identity in self:
+            external = identity.external_id or ""
             identity.handle = (
                 identity.email
                 or (identity.username and f"@{identity.username}")
                 or identity.phone
-                or identity.external_id)
+                or ("@" in external.strip("@") and external)
+                or False)

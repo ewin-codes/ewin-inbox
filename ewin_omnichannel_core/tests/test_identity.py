@@ -40,8 +40,14 @@ class TestIdentity(OmnichannelCase):
         ident = self._identity(phone="+380671112233")
         self.assertEqual(ident.handle, "+380671112233")
 
-    def test_handle_falls_back_to_the_external_id(self):
-        self.assertEqual(self._identity().handle, "123")
+    def test_an_opaque_channel_id_is_no_handle(self):
+        """A chat channel's own number (visitor:12, a Messenger id) tells the operator nothing."""
+        self.assertFalse(self._identity().handle)
+        self.assertFalse(self._identity(external_id="visitor:4821").handle)
+
+    def test_an_address_kept_as_the_external_id_is_the_handle(self):
+        """Email identities made before the email field: their id is the address."""
+        self.assertEqual(self._identity(external_id="lena@example.com").handle, "lena@example.com")
 
     def test_identity_service_stores_the_email_from_the_profile(self):
         ident = self.env["omnichannel.identity.service"].find_or_create(
