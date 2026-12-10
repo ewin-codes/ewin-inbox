@@ -4,19 +4,23 @@
         <!-- Nothing waiting: no strip and no pane, so an ordinary conversation
              looks exactly as it did before the feature existed. -->
         <t t-if="state.count">
-            <div class="o_omni_tabbar btn-group btn-group-sm" role="tablist">
-                <button type="button" class="btn btn-outline-secondary"
+            <div class="o_omni_tabbar" role="tablist">
+                <button type="button" role="tab" class="o_omni_tabbar_tab"
                         t-att-class="{ active: !state.scheduledTab }"
+                        t-att-aria-selected="!state.scheduledTab ? 'true' : 'false'"
                         t-on-click="() => this.showScheduled(false)">
-                    <i class="fa fa-comments-o"/>Chat
+                    <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'message-circle'"/></t>
+                    <span>Chat</span>
                 </button>
                 <!-- o-scheduled-on is what the stylesheet reads to hide the
                      thread below; keep the two in step. -->
-                <button type="button" class="btn btn-outline-warning"
+                <button type="button" role="tab" class="o_omni_tabbar_tab o_omni_tabbar_scheduled"
                         t-att-class="{ active: state.scheduledTab, 'o-scheduled-on': state.scheduledTab }"
+                        t-att-aria-selected="state.scheduledTab ? 'true' : 'false'"
                         t-on-click="() => this.showScheduled(true)">
-                    <i class="fa fa-clock-o"/>Scheduled
-                    <span class="badge text-bg-warning" t-esc="state.count"/>
+                    <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'clock'"/></t>
+                    <span>Scheduled</span>
+                    <span class="o_omni_tabbar_count" t-esc="state.count"/>
                 </button>
             </div>
 
@@ -41,7 +45,7 @@
                                     <span t-esc="message.body"/>
                                     <div t-if="message.attachment_count"
                                          class="o_omni_sched_files text-muted">
-                                        <i class="fa fa-paperclip"/>
+                                        <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'paperclip'"/><t t-set="lucideSize" t-value="12"/></t>
                                         <t t-esc="message.filesLabel"/>
                                     </div>
                                 </div>
@@ -49,17 +53,17 @@
                                     <button type="button" class="btn btn-link btn-sm"
                                             title="Edit"
                                             t-on-click="() => this.editReply(message)">
-                                        <i class="fa fa-pencil"/>
+                                        <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'pencil'"/><t t-set="lucideSize" t-value="14"/></t>
                                     </button>
                                     <button type="button" class="btn btn-link btn-sm"
                                             title="Send now"
                                             t-on-click="() => this.sendNow(message)">
-                                        <i class="fa fa-paper-plane"/>
+                                        <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'send'"/><t t-set="lucideSize" t-value="14"/></t>
                                     </button>
                                     <button type="button" class="btn btn-link btn-sm text-danger"
                                             title="Cancel this reply"
                                             t-on-click="() => this.cancelReply(message)">
-                                        <i class="fa fa-times"/>
+                                        <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'x'"/><t t-set="lucideSize" t-value="14"/></t>
                                     </button>
                                 </div>
                             </div>
