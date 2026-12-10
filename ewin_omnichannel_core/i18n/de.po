@@ -85,15 +85,6 @@ msgid "A scheduled message must carry a send time."
 msgstr "Eine geplante Nachricht braucht einen Sendezeitpunkt."
 
 #. module: ewin_omnichannel_core
-#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__omni_is_test
-msgid ""
-"A test conversation of the Test chat channel: out of the operators' queue "
-"and counters."
-msgstr ""
-"Eine Testunterhaltung des Kanals Testchat: nicht in der Warteschlange und "
-"den Zählern der Mitarbeiter."
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__account_id
@@ -293,7 +284,6 @@ msgstr "Text"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__bot
 msgid "Bot"
@@ -840,7 +830,6 @@ msgstr "Diskussionskanal"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_connector__display_name
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_connector_test_chat__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__display_name
@@ -1116,7 +1105,6 @@ msgstr "So wird diese Person auf ihrem Kanal angesprochen: E-Mail-Adresse, @Benu
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_connector__id
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_connector_test_chat__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__id
@@ -1177,11 +1165,6 @@ msgstr "Eingehend"
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_inbox
 msgid "Inbox"
 msgstr "Posteingang"
-
-#. module: ewin_omnichannel_core
-#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_test
-msgid "Inbox test chat"
-msgstr "Inbox-Testchat"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__internal
@@ -1404,12 +1387,6 @@ msgid "Message Volume"
 msgstr "Nachrichtenvolumen"
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
-msgid "Message as a customer"
-msgstr "Als Kunde schreiben"
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_template__body
 msgid "Message text. Use {{name}} to insert the customer's name."
 msgstr "Nachrichtentext. Mit {{name}} fügen Sie den Namen des Kunden ein."
@@ -1500,12 +1477,6 @@ msgstr "Netzwerk"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
 msgid "New"
 msgstr "Neu"
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
-msgid "New conversation"
-msgstr "Neue Unterhaltung"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__next_retry_at
@@ -1721,12 +1692,6 @@ msgstr "Eine Lesemarkierung pro Mitarbeiter und Unterhaltung."
 
 #. module: ewin_omnichannel_core
 #. odoo-python
-#: code:addons/ewin_omnichannel_core/models/omnichannel_test.py:0
-msgid "Only Inbox managers use the test chat."
-msgstr "Nur Inbox-Manager nutzen den Testchat."
-
-#. module: ewin_omnichannel_core
-#. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
 msgid ""
 "Only a scheduled reply can be cancelled — this one is already %(state)s."
@@ -1747,14 +1712,6 @@ msgid "Open"
 msgstr "Offen"
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
-msgid "Open in Inbox"
-msgstr "In der Inbox öffnen"
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__operator_id
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__operator
 #: model:res.groups,name:ewin_omnichannel_core.group_omni_operator
@@ -2154,7 +2111,6 @@ msgstr "Unterhaltung auswählen"
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
 msgid "Send"
 msgstr "Senden"
 
@@ -2312,8 +2268,6 @@ msgid "Supported capabilities, e.g. {'text': true, 'image': true}."
 msgstr "Unterstützte Fähigkeiten, z. B. {'text': true, 'image': true}."
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__system
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__system
 msgid "System"
@@ -2377,36 +2331,6 @@ msgid "Templates"
 msgstr "Vorlagen"
 
 #. module: ewin_omnichannel_core
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__omni_is_test
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
-msgid "Test"
-msgstr "Test"
-
-#. module: ewin_omnichannel_core
-#. odoo-python
-#: code:addons/ewin_omnichannel_core/models/omnichannel_test.py:0
-#: model:ir.actions.client,name:ewin_omnichannel_core.action_test_chat
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_test_chat
-msgid "Test chat"
-msgstr "Testchat"
-
-#. module: ewin_omnichannel_core
-#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_connector_test_chat
-msgid "Test chat connector"
-msgstr "Testchat-Connector"
-
-#. module: ewin_omnichannel_core
-#. odoo-python
-#: code:addons/ewin_omnichannel_core/models/omnichannel_test.py:0
-msgid "Test customer"
-msgstr "Testkunde"
-
-#. module: ewin_omnichannel_core
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__omni_tester_id
-msgid "Tester"
-msgstr "Tester"
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__text
 msgid "Text"
 msgstr "Text"
@@ -2433,17 +2357,6 @@ msgid "The conversation messages this chatter entry is a copy of."
 msgstr ""
 "Die Unterhaltungsnachrichten, von denen dieser Chatter-Eintrag eine Kopie "
 "ist."
-
-#. module: ewin_omnichannel_core
-#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__omni_tester_id
-msgid "The manager who writes as the customer in this test conversation."
-msgstr "Der Manager, der in dieser Testunterhaltung als Kunde schreibt."
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
-msgid "The message was not sent."
-msgstr "Die Nachricht wurde nicht gesendet."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_identity__name
@@ -2514,12 +2427,6 @@ msgstr ""
 "Aus diesen Antworten wählt ein Mitarbeiter beim Schließen einer "
 "Unterhaltung. Ob sie überhaupt abgefragt werden und ob eine Antwort Pflicht "
 "ist, legen Sie unter Konfiguration → Einstellungen fest."
-
-#. module: ewin_omnichannel_core
-#. odoo-python
-#: code:addons/ewin_omnichannel_core/models/omnichannel_test.py:0
-msgid "This is not your test conversation."
-msgstr "Dies ist nicht Ihre Testunterhaltung."
 
 #. module: ewin_omnichannel_core
 #. odoo-python
@@ -2730,27 +2637,6 @@ msgstr "Bei Ctrl+Enter fügt Enter einen Zeilenumbruch ein."
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 msgid "With send errors"
 msgstr "Mit Sendefehlern"
-
-#. module: ewin_omnichannel_core
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
-msgid "Without tests"
-msgstr "Ohne Tests"
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
-msgid ""
-"Write as a customer: the message goes the Inbox way, the answer appears "
-"here."
-msgstr ""
-"Als Kunde schreiben: Die Nachricht geht den Weg wie in der Inbox, die "
-"Antwort erscheint hier."
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
-msgid "You (customer)"
-msgstr "Sie (Kunde)"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript

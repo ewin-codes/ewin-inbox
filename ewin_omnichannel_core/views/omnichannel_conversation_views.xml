@@ -227,9 +227,6 @@
                 <filter name="closed" string="Closed"
                         domain="[('state','=','closed')]"/>
                 <separator/>
-                <filter name="not_test" string="Without tests" domain="[('omni_is_test','=',False)]"/>
-                <filter name="test" string="Test" domain="[('omni_is_test','=',True)]"/>
-                <separator/>
                 <filter name="send_errors" string="With send errors"
                         domain="[('omni_message_ids.state','=','failed')]"/>
                 <group>
@@ -261,12 +258,12 @@
         <field name="name">My Conversations</field>
         <field name="res_model">omnichannel.conversation</field>
         <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_my': 1, 'search_default_new': 1, 'search_default_open': 1, 'search_default_not_test': 1}</field>
+        <field name="context">{'search_default_my': 1, 'search_default_new': 1, 'search_default_open': 1}</field>
     </record>
     <record id="action_conversation_all" model="ir.actions.act_window">
         <field name="name">All Conversations</field>
         <field name="res_model">omnichannel.conversation</field>
         <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_not_test': 1}</field>
+        <field name="context">{}</field>
     </record>
 </odoo>

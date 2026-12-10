@@ -83,15 +83,6 @@ msgid "A scheduled message must carry a send time."
 msgstr "У запланованого повідомлення має бути час надсилання."
 
 #. module: ewin_omnichannel_core
-#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__omni_is_test
-msgid ""
-"A test conversation of the Test chat channel: out of the operators' queue "
-"and counters."
-msgstr ""
-"Тестова розмова з каналу Тестовий чат: поза чергою й лічильниками "
-"операторів."
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__account_id
@@ -289,7 +280,6 @@ msgstr "Текст"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__bot
 msgid "Bot"
@@ -831,7 +821,6 @@ msgstr "Канал обговорення"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_connector__display_name
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_connector_test_chat__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__display_name
@@ -1107,7 +1096,6 @@ msgstr "Як до цієї людини звертаються в її кана�
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_connector__id
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_connector_test_chat__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__id
@@ -1166,11 +1154,6 @@ msgstr "Вхідне"
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_inbox
 msgid "Inbox"
 msgstr "Вхідні"
-
-#. module: ewin_omnichannel_core
-#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_test
-msgid "Inbox test chat"
-msgstr "Тестовий чат Inbox"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__internal
@@ -1393,12 +1376,6 @@ msgid "Message Volume"
 msgstr "Обсяг повідомлень"
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
-msgid "Message as a customer"
-msgstr "Повідомлення від імені клієнта"
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_template__body
 msgid "Message text. Use {{name}} to insert the customer's name."
 msgstr ""
@@ -1490,12 +1467,6 @@ msgstr "Мережа"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
 msgid "New"
 msgstr "Новий"
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
-msgid "New conversation"
-msgstr "Нова розмова"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__next_retry_at
@@ -1711,12 +1682,6 @@ msgstr "Одна позначка прочитаного на оператора
 
 #. module: ewin_omnichannel_core
 #. odoo-python
-#: code:addons/ewin_omnichannel_core/models/omnichannel_test.py:0
-msgid "Only Inbox managers use the test chat."
-msgstr "Тестовий чат доступний лише керівникам Inbox."
-
-#. module: ewin_omnichannel_core
-#. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
 msgid ""
 "Only a scheduled reply can be cancelled — this one is already %(state)s."
@@ -1736,14 +1701,6 @@ msgid "Open"
 msgstr "Відкрито"
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
-msgid "Open in Inbox"
-msgstr "Відкрити в Inbox"
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__operator_id
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__operator
 #: model:res.groups,name:ewin_omnichannel_core.group_omni_operator
@@ -2141,7 +2098,6 @@ msgstr "Виберіть розмову"
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
 msgid "Send"
 msgstr "Надіслати"
 
@@ -2299,8 +2255,6 @@ msgid "Supported capabilities, e.g. {'text': true, 'image': true}."
 msgstr "Підтримувані можливості, наприклад {'text': true, 'image': true}."
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__system
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__system
 msgid "System"
@@ -2364,36 +2318,6 @@ msgid "Templates"
 msgstr "Шаблони"
 
 #. module: ewin_omnichannel_core
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__omni_is_test
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
-msgid "Test"
-msgstr "Тест"
-
-#. module: ewin_omnichannel_core
-#. odoo-python
-#: code:addons/ewin_omnichannel_core/models/omnichannel_test.py:0
-#: model:ir.actions.client,name:ewin_omnichannel_core.action_test_chat
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_test_chat
-msgid "Test chat"
-msgstr "Тестовий чат"
-
-#. module: ewin_omnichannel_core
-#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_connector_test_chat
-msgid "Test chat connector"
-msgstr "Конектор тестового чату"
-
-#. module: ewin_omnichannel_core
-#. odoo-python
-#: code:addons/ewin_omnichannel_core/models/omnichannel_test.py:0
-msgid "Test customer"
-msgstr "Тестовий клієнт"
-
-#. module: ewin_omnichannel_core
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__omni_tester_id
-msgid "Tester"
-msgstr "Тестувальник"
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__text
 msgid "Text"
 msgstr "Текст"
@@ -2418,17 +2342,6 @@ msgstr ""
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_mail_message__omni_message_ids
 msgid "The conversation messages this chatter entry is a copy of."
 msgstr "Повідомлення розмови, копією яких є цей запис в історії."
-
-#. module: ewin_omnichannel_core
-#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__omni_tester_id
-msgid "The manager who writes as the customer in this test conversation."
-msgstr "Керівник, який пише від імені клієнта в цій тестовій розмові."
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
-msgid "The message was not sent."
-msgstr "Повідомлення не надіслано."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_identity__name
@@ -2499,12 +2412,6 @@ msgstr ""
 "Це відповіді, з яких оператор вибирає, закриваючи розмову. Чи запитувати їх "
 "узагалі й чи є відповідь обов'язковою, задається в Конфігурація → "
 "Налаштування."
-
-#. module: ewin_omnichannel_core
-#. odoo-python
-#: code:addons/ewin_omnichannel_core/models/omnichannel_test.py:0
-msgid "This is not your test conversation."
-msgstr "Це не ваша тестова розмова."
 
 #. module: ewin_omnichannel_core
 #. odoo-python
@@ -2712,27 +2619,6 @@ msgstr "Якщо вибрано Ctrl+Enter, звичайний Enter встав�
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 msgid "With send errors"
 msgstr "З помилками надсилання"
-
-#. module: ewin_omnichannel_core
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
-msgid "Without tests"
-msgstr "Без тестових"
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_test_chat.xml:0
-msgid ""
-"Write as a customer: the message goes the Inbox way, the answer appears "
-"here."
-msgstr ""
-"Пишіть як клієнт: повідомлення піде так само, як у Inbox, а відповідь "
-"з'явиться тут."
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/js/omni_test_chat.js:0
-msgid "You (customer)"
-msgstr "Ви (клієнт)"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript

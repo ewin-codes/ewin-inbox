@@ -56,12 +56,6 @@ class OmnichannelConversation(models.Model):
     account_id = fields.Many2one(
         "omnichannel.account", required=True, ondelete="restrict", index=True)
     channel_id = fields.Many2one(related="account_id.channel_id", store=True)
-    omni_is_test = fields.Boolean(
-        "Test", compute="_compute_omni_is_test", store=True, index=True,
-        help="A test conversation of the Test chat channel: out of the operators' queue and counters.")
-    omni_tester_id = fields.Many2one(
-        "res.users", "Tester", index=True, readonly=True,
-        help="The manager who writes as the customer in this test conversation.")
     channel_icon = fields.Html(
         compute="_compute_channel_icon", sanitize=False, string="Channel Icon")
     send_shortcut = fields.Char(
@@ -692,6 +686,32 @@ class OmnichannelConversation(models.Model):
             waiting._notify_menu_counters()
 
     @api.model
+    def _omni_queue_domain(self):
+        """Hook: the conditions a conversation meets to count in the queue and the menu counters. Empty here:
+        every conversation counts; a module with conversations of its own (a sandbox, say) narrows it."""
+        return []
+
+    @api.model
+    def _omni_drop_test_chat(self):
+        """Once, on the upgrade that took the test chat out of the Inbox: its conversations (with their messages
+        and mirrors), accounts, customer profiles and channel go, unless another module took the channel over
+        (holds an external id of it)."""
+        channels = self.env["omnichannel.channel"].sudo().with_context(active_test=False).search(
+            [("code", "=", "test_chat")])
+        taken = self.env["ir.model.data"].sudo().search([
+            ("model", "=", "omnichannel.channel"), ("res_id", "in", channels.ids),
+            ("module", "!=", "ewin_omnichannel_core")]).mapped("res_id")
+        channels = channels.filtered(lambda channel: channel.id not in taken)
+        accounts = self.env["omnichannel.account"].sudo().with_context(active_test=False).search(
+            [("channel_id", "in", channels.ids)])
+        conversations = self.sudo().with_context(active_test=False).search([("account_id", "in", accounts.ids)])
+        mirrors = conversations.discuss_channel_id
+        conversations.unlink()
+        mirrors.unlink()
+        accounts.unlink()
+        channels.unlink()
+
+    @api.model
     def _omni_park_answered(self):
         """Once, on the upgrade that made a reply wait for the customer: the new
         and open conversations already answered (a reply the customer got after
@@ -700,7 +720,7 @@ class OmnichannelConversation(models.Model):
         self.env.flush_all()
         self.env.cr.execute("""
             SELECT c.id FROM omnichannel_conversation c
-             WHERE c.state IN %s AND c.omni_is_test IS NOT TRUE
+             WHERE c.state IN %s
                AND EXISTS (
                    SELECT 1 FROM omnichannel_message m
                     WHERE m.conversation_id = c.id AND m.direction = 'inbound')
@@ -714,7 +734,8 @@ class OmnichannelConversation(models.Model):
                              AND o.state IN ('sent', 'delivered', 'read')
                              AND (o.id > m.id OR (o.scheduled_at IS NOT NULL AND o.sent_at > m.create_date))))
         """, [ACTIVE_STATES])
-        answered = self.browse([row[0] for row in self.env.cr.fetchall()])
+        answered = self.browse([row[0] for row in self.env.cr.fetchall()]).filtered_domain(
+            self._omni_queue_domain())
         answered.write({"state": "pending"})
         return answered
 
@@ -810,11 +831,6 @@ class OmnichannelConversation(models.Model):
                             self.close_reason_id.name))
         return escape(_("Reopened."))
 
-    @api.depends("account_id.channel_code")
-    def _compute_omni_is_test(self):
-        for conv in self:
-            conv.omni_is_test = conv.account_id.channel_code == "test_chat"
-
     @api.model
     def _omni_preview_text(self, message):
         """The start of ``message`` as one line of plain text."""
@@ -903,14 +919,15 @@ class OmnichannelConversation(models.Model):
         stays in it (kept open, handed over) is still work.
 
         Inbox is the queue the Inbox list shows (nobody has taken it, new or
-        open); My Conversations is the caller's own new and open ones. Test
-        conversations count in neither. Read with the caller's own rights, so
-        the record rules decide what an operator is told about, and counted by
-        the same rules as the cards, so a badge and its list agree.
+        open); My Conversations is the caller's own new and open ones. What
+        ``_omni_queue_domain`` leaves out counts in neither. Read with the
+        caller's own rights, so the record rules decide what an operator is
+        told about, and counted by the same rules as the cards, so a badge and
+        its list agree.
         """
         def count(domain):
             conversations = self.search(domain + [
-                ("state", "in", ACTIVE_STATES), ("omni_is_test", "=", False)])
+                ("state", "in", ACTIVE_STATES)] + self._omni_queue_domain())
             return {
                 "unread": len(conversations.filtered("unread_count")),
                 "total": len(conversations),
