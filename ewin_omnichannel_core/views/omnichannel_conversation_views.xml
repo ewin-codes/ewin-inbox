@@ -203,6 +203,9 @@
         <field name="arch" type="xml">
             <search>
                 <field name="partner_id"/>
+                <!-- any message of the conversation, notes included -->
+                <field name="omni_message_ids" string="Message"
+                       filter_domain="[('omni_message_ids.body', 'ilike', self)]"/>
                 <field name="subject"/>
                 <field name="account_id"/>
                 <field name="close_reason_id"/>

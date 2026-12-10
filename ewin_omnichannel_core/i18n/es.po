@@ -1364,6 +1364,7 @@ msgstr "Máximo de reintentos"
 #. module: ewin_omnichannel_core
 #: model:ir.model,name:ewin_omnichannel_core.model_mail_message
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__message_id
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_scheduled_list
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_template_form
 msgid "Message"
