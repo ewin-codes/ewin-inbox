@@ -707,16 +707,20 @@ class OmnichannelConversation(models.Model):
         return []
 
     @api.model
-    def _omni_drop_test_chat(self):
+    def _omni_drop_test_chat(self, include_taken=False):
         """Once, on the upgrade that took the test chat out of the Inbox: its conversations (with their messages
-        and mirrors), accounts, customer profiles and channel go, unless another module took the channel over
-        (holds an external id of it)."""
+        and mirrors), accounts, customer profiles and channel go, unless another installed module took the
+        channel over (holds an external id of it). ``include_taken``: that module's own uninstall, which drops
+        them all the same."""
         channels = self.env["omnichannel.channel"].sudo().with_context(active_test=False).search(
             [("code", "=", "test_chat")])
-        taken = self.env["ir.model.data"].sudo().search([
-            ("model", "=", "omnichannel.channel"), ("res_id", "in", channels.ids),
-            ("module", "!=", "ewin_omnichannel_core")]).mapped("res_id")
-        channels = channels.filtered(lambda channel: channel.id not in taken)
+        if not include_taken:
+            installed = self.env["ir.module.module"].sudo().search(
+                [("state", "in", ("installed", "to upgrade"))]).mapped("name")
+            taken = self.env["ir.model.data"].sudo().search([
+                ("model", "=", "omnichannel.channel"), ("res_id", "in", channels.ids),
+                ("module", "!=", "ewin_omnichannel_core"), ("module", "in", installed)]).mapped("res_id")
+            channels = channels.filtered(lambda channel: channel.id not in taken)
         accounts = self.env["omnichannel.account"].sudo().with_context(active_test=False).search(
             [("channel_id", "in", channels.ids)])
         conversations = self.sudo().with_context(active_test=False).search([("account_id", "in", accounts.ids)])
