@@ -69,10 +69,20 @@ class TestNoTestChat(OmnichannelCase):
 
     def test_upgrade_keeps_a_test_chat_another_module_took_over(self):
         channel = self.env["omnichannel.channel"].create({"name": "Sandbox", "code": "test_chat"})
-        self.env["ir.model.data"].create({"module": "some_sandbox", "name": "channel_test_chat",
+        self.env["ir.model.data"].create({"module": "base", "name": "sandbox_channel_test_chat",
                                           "model": "omnichannel.channel", "res_id": channel.id})
         account = self.env["omnichannel.account"].create({"name": "Sandbox", "channel_id": channel.id})
         conv = self._inbound("test-kept", account=account)
         self.Conv._omni_drop_test_chat()
         for record in (conv, account, channel):
             self.assertTrue(record.exists(), record)
+        self.Conv._omni_drop_test_chat(include_taken=True)
+        for record in (conv, account, channel):
+            self.assertFalse(record.exists(), record)
+
+    def test_an_export_id_does_not_take_the_channel_over(self):
+        channel = self.env["omnichannel.channel"].create({"name": "Exported", "code": "test_chat"})
+        self.env["ir.model.data"].create({"module": "__export__", "name": "omnichannel_channel_x",
+                                          "model": "omnichannel.channel", "res_id": channel.id})
+        self.Conv._omni_drop_test_chat()
+        self.assertFalse(channel.exists())
