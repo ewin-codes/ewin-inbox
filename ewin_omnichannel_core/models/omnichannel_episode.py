@@ -85,6 +85,55 @@ class OmnichannelEpisode(models.Model):
             if vals:
                 episode.write(vals)
 
+    @api.model
+    def _omni_backfill(self):
+        """One request for every conversation a customer has written in and
+        that has none yet, described by the conversation's own clocks and
+        messages; returns how many were made. Run once by the upgrade that
+        brought requests in: the history before it is one request per
+        conversation, whatever it really was."""
+        self.env.flush_all()
+        self.env.cr.execute("""
+            WITH replies AS (
+                SELECT m.conversation_id,
+                       min(COALESCE(m.sent_at, m.create_date)) AS first_reply_at,
+                       bool_or(m.sender_type = 'bot') AS bot_replied,
+                       bool_or(m.sender_type = 'operator') AS operator_replied,
+                       (array_agg(m.author_partner_id ORDER BY m.id)
+                            FILTER (WHERE m.sender_type = 'operator'))[1] AS responder_partner
+                  FROM omnichannel_message m
+                 WHERE m.direction = 'outbound' AND m.is_internal IS NOT TRUE
+                   AND m.state IN ('sent', 'delivered', 'read')
+              GROUP BY m.conversation_id
+            )
+            INSERT INTO omnichannel_episode (
+                conversation_id, company_id, account_id, channel_id, partner_id,
+                started_at, first_reply_at, first_operator_reply_at, first_response_seconds,
+                responder_id, bot_replied, operator_replied,
+                closed_at, closed_by, close_reason_id, state,
+                create_uid, create_date, write_uid, write_date)
+            SELECT c.id, c.company_id, c.account_id, c.channel_id, c.partner_id,
+                   c.first_customer_message_at, r.first_reply_at, c.first_operator_message_at,
+                   CASE WHEN c.first_operator_message_at >= c.first_customer_message_at
+                        THEN EXTRACT(EPOCH FROM c.first_operator_message_at
+                                                - c.first_customer_message_at)::int
+                        ELSE 0 END,
+                   (SELECT u.id FROM res_users u
+                     WHERE u.partner_id = r.responder_partner ORDER BY u.share, u.id LIMIT 1),
+                   COALESCE(r.bot_replied, FALSE), COALESCE(r.operator_replied, FALSE),
+                   c.closed_at, c.closed_by, c.close_reason_id,
+                   CASE WHEN c.closed_at IS NULL THEN 'open' ELSE 'closed' END,
+                   %(uid)s, now() at time zone 'UTC', %(uid)s, now() at time zone 'UTC'
+              FROM omnichannel_conversation c
+         LEFT JOIN replies r ON r.conversation_id = c.id
+             WHERE c.first_customer_message_at IS NOT NULL
+               AND NOT EXISTS (SELECT 1 FROM omnichannel_episode e WHERE e.conversation_id = c.id)
+        """, {"uid": self.env.uid})
+        created = self.env.cr.rowcount
+        self.invalidate_model()
+        self.env["omnichannel.conversation"].invalidate_model(["episode_ids"])
+        return created
+
     def action_open_conversation(self):
         """A row of the list opens the conversation the request belongs to."""
         self.ensure_one()
