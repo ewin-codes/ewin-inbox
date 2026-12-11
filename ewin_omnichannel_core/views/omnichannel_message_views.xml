@@ -78,7 +78,7 @@
             <!-- Every pending send across all conversations. Ordered by when it
                  goes out, not by id: this list is read as a timetable. -->
             <list create="0" delete="0" editable="bottom"
-                  default_order="scheduled_at">
+                  default_order="scheduled_at" class="o_omni_scheduled_list">
                 <field name="scheduled_at" string="Sends at"/>
                 <field name="conversation_id" readonly="1"/>
                 <field name="account_id" readonly="1" optional="show"/>

@@ -1190,3 +1190,13 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         }
     }
 }
+
+// The timetable of scheduled replies: a message's paragraphs keep their margin
+// below in the list too, which made the row tall and lifted every text in it
+// above the middle the checkbox sits on.
+.o_omni_scheduled_list .o_field_html {
+    p,
+    div {
+        margin: 0;
+    }
+}
