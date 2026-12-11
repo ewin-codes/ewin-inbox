@@ -476,6 +476,12 @@ msgid "Closed by %(user)s — %(reason)s"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+msgid "Closed by them"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
 msgid "Closing"
 msgstr ""
