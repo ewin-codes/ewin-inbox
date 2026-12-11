@@ -144,7 +144,8 @@ class MessageService(models.AbstractModel):
         if guest or (partner and partner == message.conversation_id.partner_id):
             return
         connector = message.account_id._get_connector(missing_ok=True)
-        sender = getattr(connector, "send_reaction", None) if connector else None
+        # a connector is an empty recordset, falsy: test for None
+        sender = getattr(connector, "send_reaction", None) if connector is not None else None
         if sender:
             try:
                 sender(message.account_id, message, content, action)
