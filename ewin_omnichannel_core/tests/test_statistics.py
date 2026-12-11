@@ -200,3 +200,10 @@ class TestStatistics(OmnichannelCase):
         topics = self.Stats.get_overview("7d")["topics"]
         self.assertEqual(topics["kind"], "tags")
         self.assertEqual([(r["name"], r["value"]) for r in topics["rows"]], [("Prices", 1)])
+
+    def test_filters_offer_the_channels_in_use_and_the_operators(self):
+        filters = self.Stats.get_filters()
+        self.assertIn(self.channel.id, [c["id"] for c in filters["channels"]])
+        names = [u["name"] for u in filters["operators"]]
+        self.assertIn("Anna", names)
+        self.assertIn("Bob", names)
