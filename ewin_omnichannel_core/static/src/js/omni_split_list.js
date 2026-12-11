@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, onMounted, onWillUnmount, onWillUpdateProps, useEffect, useRef, useState, useSubEnv } from "@odoo/owl";
+import { Component, onMounted, onWillUnmount, onWillUpdateProps, status, useEffect, useRef, useState, useSubEnv } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { listView } from "@web/views/list/list_view";
 import { formView } from "@web/views/form/form_view";
@@ -386,6 +386,11 @@ export class OmniSplitListController extends OmniConversationListController {
     }
 
     async reloadList() {
+        // A button that opened another screen (Bot replies, Topics) has
+        // replaced this list by the time it asks for a reload.
+        if (status(this) === "destroyed") {
+            return;
+        }
         await this.model.root.load();
     }
 
@@ -503,7 +508,10 @@ export class OmniConversationFormController extends FormController {
 
     async afterExecuteActionButton(clickParams) {
         const result = await super.afterExecuteActionButton(...arguments);
-        await this.env.omniSplitReload?.();
+        // the button may have opened another screen in place of this one
+        if (status(this) !== "destroyed") {
+            await this.env.omniSplitReload?.();
+        }
         return result;
     }
 }
