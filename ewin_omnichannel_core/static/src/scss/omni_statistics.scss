@@ -119,6 +119,9 @@ $o-omni-stats-muted: #666;
 }
 
 .o_omni_stats_card {
+    // a table wider than a phone scrolls inside its card, not the page
+    min-width: 0;
+    overflow-x: auto;
     padding: 14px 16px;
     border: 1px solid $o-omni-stats-border;
     border-radius: 8px;
