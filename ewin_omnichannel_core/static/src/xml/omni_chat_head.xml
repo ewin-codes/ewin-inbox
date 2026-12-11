@@ -44,4 +44,16 @@
         </div>
     </t>
 
+    <t t-name="ewin_omnichannel_core.OmniStatusSteps">
+        <div class="o_omni_status_steps">
+            <span class="o_omni_menu_label">Status</span>
+            <ol class="o_omni_status_list">
+                <li t-foreach="steps" t-as="step" t-key="step.value" class="o_omni_status_step"
+                    t-att-class="{ o_omni_status_current: step.current }">
+                    <t t-esc="step.label"/>
+                </li>
+            </ol>
+        </div>
+    </t>
+
 </templates>

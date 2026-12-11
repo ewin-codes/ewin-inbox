@@ -53,6 +53,8 @@
                             invisible="state == 'closed'"/>
                     <button name="action_reopen" string="Re-open" type="object"
                             invisible="state != 'closed'"/>
+                    <!-- a phone's menu shows the status as a list instead of the bar -->
+                    <widget name="omni_status_steps"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="new,open,pending,closed"/>
                 </header>
