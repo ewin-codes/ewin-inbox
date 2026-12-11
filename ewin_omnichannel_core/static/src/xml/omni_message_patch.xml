@@ -2,19 +2,42 @@
 <templates xml:space="preserve">
     <!-- In a conversation's chat in the Inbox the time sits inside the bubble,
          as in a messenger (see omni_message_patch.js). -->
+    <t t-name="ewin_omnichannel_core.OmniMsgTime">
+        <span class="o_omni_msg_time" t-att-title="message.datetimeShort">
+            <t t-esc="message.dateSimple"/>
+            <span t-if="omniDelivery" class="o_omni_msg_ticks" t-att-data-state="omniDelivery"
+                  t-att-title="omniDeliveryTitle">
+                <t t-if="omniDelivery === 'read'"><t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'check-check'"/><t t-set="lucideSize" t-value="14"/></t></t>
+                <t t-elif="omniDelivery === 'failed'"><t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'circle-alert'"/><t t-set="lucideSize" t-value="13"/></t></t>
+                <t t-elif="omniDelivery === 'queued' or omniDelivery === 'scheduled'"><t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'clock'"/><t t-set="lucideSize" t-value="12"/></t></t>
+                <t t-else=""><t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'check'"/><t t-set="lucideSize" t-value="14"/></t></t>
+            </span>
+        </span>
+    </t>
+
     <t t-inherit="mail.Message" t-inherit-mode="extension">
         <xpath expr="//div[hasclass('o-mail-Message-body')]/t[@t-else='']" position="inside">
-            <span t-if="env.omniThread and !message.is_transient" class="o_omni_msg_time"
-                  t-att-title="message.datetimeShort">
-                <t t-esc="message.dateSimple"/>
-                <span t-if="omniDelivery" class="o_omni_msg_ticks" t-att-data-state="omniDelivery"
-                      t-att-title="omniDeliveryTitle">
-                    <t t-if="omniDelivery === 'read'"><t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'check-check'"/><t t-set="lucideSize" t-value="14"/></t></t>
-                    <t t-elif="omniDelivery === 'failed'"><t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'circle-alert'"/><t t-set="lucideSize" t-value="13"/></t></t>
-                    <t t-elif="omniDelivery === 'queued' or omniDelivery === 'scheduled'"><t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'clock'"/><t t-set="lucideSize" t-value="12"/></t></t>
-                    <t t-else=""><t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'check'"/><t t-set="lucideSize" t-value="14"/></t></t>
-                </span>
-            </span>
+            <t t-if="env.omniThread and !message.is_transient">
+                <!-- reactions share the time's line at the bottom of the bubble, as in Telegram -->
+                <div t-if="message.reactions.length" class="o_omni_msg_foot">
+                    <span class="o_omni_reacts">
+                        <button t-foreach="message.reactions" t-as="reaction" t-key="reaction.content"
+                                type="button" class="o_omni_react"
+                                t-att-class="{ o_omni_react_mine: omniReactedByMe(reaction) }"
+                                t-att-title="omniReactionTitle(reaction)"
+                                t-on-click.stop="() => this.omniToggleReaction(reaction)">
+                            <span class="o_omni_react_emoji" t-esc="reaction.content"/>
+                            <span t-if="reaction.count > 1" class="o_omni_react_count" t-esc="reaction.count"/>
+                        </button>
+                    </span>
+                    <t t-call="ewin_omnichannel_core.OmniMsgTime"/>
+                </div>
+                <t t-else="" t-call="ewin_omnichannel_core.OmniMsgTime"/>
+            </t>
+        </xpath>
+        <!-- a message with text shows its reactions in the bubble (above); one without keeps Odoo's row -->
+        <xpath expr="//MessageReactions" position="attributes">
+            <attribute name="t-if">message.reactions.length and !omniReactsInBubble</attribute>
         </xpath>
         <!-- a bot's message says so next to the name: by colour alone it is easy to take for a person's -->
         <xpath expr="//span[hasclass('o-mail-Message-author')]" position="after">
