@@ -1,5 +1,6 @@
 from freezegun import freeze_time
 
+from odoo.exceptions import UserError
 from odoo.tests import new_test_user, tagged
 
 from .common import OmnichannelCase
@@ -135,6 +136,30 @@ class TestStatistics(OmnichannelCase):
         overview = self.Stats.get_overview("custom", "2026-09-01", "2026-12-11")
         self.assertEqual(overview["period"]["bucket"], "week")
         self.assertEqual(sum(r["value"] for r in overview["series"]), 5)
+
+    def test_a_custom_period_is_two_years_at_most(self):
+        """A year typed digit by digit passes through 0002: such a period is
+        refused rather than counted week by week for two thousand years."""
+        self.Stats.get_overview("custom", "2025-01-01", "2026-12-11")
+        with self.assertRaises(UserError):
+            self.Stats.get_overview("custom", "0002-12-11", "2026-12-11")
+
+    def test_a_malformed_date_is_refused_plainly(self):
+        with self.assertRaises(UserError):
+            self.Stats.get_overview("custom", "2026-13-45", "2026-12-11")
+
+    def test_an_operator_reads_only_the_requests_of_conversations_he_sees(self):
+        """Requests follow their conversation: an operator sees those of his
+        own, unassigned and team conversations, a manager all of them."""
+        theirs = self._episode("2026-12-10 09:00:00",
+                               conversation=self._conversation(operator_id=self.bob.id))
+        free = self._episode("2026-12-10 09:00:00")
+        visible = self.Episode.with_user(self.anna).search([])
+        self.assertIn(free, visible)
+        self.assertNotIn(theirs, visible)
+        manager = new_test_user(self.env, login="boss_all", tz="Europe/Moscow",
+                                groups="base.group_user,ewin_omnichannel_core.group_omni_manager")
+        self.assertIn(theirs, self.Episode.with_user(manager).search([]))
 
     def test_waiting_counts_from_the_oldest_unanswered_message(self):
         identity = self.env["omnichannel.identity"].create(

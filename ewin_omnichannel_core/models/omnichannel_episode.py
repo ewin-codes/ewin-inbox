@@ -96,14 +96,19 @@ class OmnichannelEpisode(models.Model):
         self.env.cr.execute("""
             WITH replies AS (
                 SELECT m.conversation_id,
-                       min(COALESCE(m.sent_at, m.create_date)) AS first_reply_at,
+                       min(r.sent) AS first_reply_at,
+                       min(r.sent) FILTER (WHERE m.sender_type = 'operator') AS first_operator_reply_at,
                        bool_or(m.sender_type = 'bot') AS bot_replied,
                        bool_or(m.sender_type = 'operator') AS operator_replied,
-                       (array_agg(m.author_partner_id ORDER BY m.id)
+                       (array_agg(m.author_partner_id ORDER BY r.sent, m.id)
                             FILTER (WHERE m.sender_type = 'operator'))[1] AS responder_partner
                   FROM omnichannel_message m
+                  JOIN omnichannel_conversation c ON c.id = m.conversation_id
+                 CROSS JOIN LATERAL (SELECT COALESCE(m.sent_at, m.create_date) AS sent) r
                  WHERE m.direction = 'outbound' AND m.is_internal IS NOT TRUE
                    AND m.state IN ('sent', 'delivered', 'read')
+                   -- what the company wrote before the customer did answers nothing
+                   AND r.sent >= c.first_customer_message_at
               GROUP BY m.conversation_id
             )
             INSERT INTO omnichannel_episode (
@@ -113,11 +118,8 @@ class OmnichannelEpisode(models.Model):
                 closed_at, closed_by, close_reason_id, state,
                 create_uid, create_date, write_uid, write_date)
             SELECT c.id, c.company_id, c.account_id, c.channel_id, c.partner_id,
-                   c.first_customer_message_at, r.first_reply_at, c.first_operator_message_at,
-                   CASE WHEN c.first_operator_message_at >= c.first_customer_message_at
-                        THEN EXTRACT(EPOCH FROM c.first_operator_message_at
-                                                - c.first_customer_message_at)::int
-                        ELSE 0 END,
+                   c.first_customer_message_at, r.first_reply_at, r.first_operator_reply_at,
+                   EXTRACT(EPOCH FROM r.first_operator_reply_at - c.first_customer_message_at)::int,
                    (SELECT u.id FROM res_users u
                      WHERE u.partner_id = r.responder_partner ORDER BY u.share, u.id LIMIT 1),
                    COALESCE(r.bot_replied, FALSE), COALESCE(r.operator_replied, FALSE),

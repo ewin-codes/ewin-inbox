@@ -138,4 +138,20 @@
         <field name="groups" eval="[(4, ref('group_omni_manager'))]"/>
         <field name="domain_force">[(1,'=',1)]</field>
     </record>
+
+    <!-- A request is read with the rights of its conversation: an operator
+         sees the requests of the conversations he sees, a manager all of
+         them in his companies. -->
+    <record id="rule_episode_operator_scope" model="ir.rule">
+        <field name="name">Request: operator scope</field>
+        <field name="model_id" ref="model_omnichannel_episode"/>
+        <field name="groups" eval="[(4, ref('group_omni_operator'))]"/>
+        <field name="domain_force">['|','|',('conversation_id.operator_id','=',user.id),('conversation_id.operator_id','=',False),('conversation_id.team_id.user_ids','in',[user.id])]</field>
+    </record>
+    <record id="rule_episode_manager_all" model="ir.rule">
+        <field name="name">Request: manager sees all in company</field>
+        <field name="model_id" ref="model_omnichannel_episode"/>
+        <field name="groups" eval="[(4, ref('group_omni_manager'))]"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
 </odoo>

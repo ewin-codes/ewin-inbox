@@ -107,7 +107,7 @@
                     </section>
                     <section t-if="state.data.topics.kind" class="o_omni_stats_card">
                         <h2 t-esc="topicsTitle"/>
-                        <button t-foreach="bars(state.data.topics.rows)" t-as="row" t-key="row.name" type="button"
+                        <button t-foreach="bars(state.data.topics.rows)" t-as="row" t-key="row_index" type="button"
                                 class="o_omni_stats_hbar" t-on-click="() => this.open(row.name, row.domain)">
                             <span class="o_omni_stats_hbar_name" t-esc="row.name"/>
                             <span class="o_omni_stats_hbar_track">

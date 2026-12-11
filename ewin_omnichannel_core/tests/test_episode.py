@@ -4,9 +4,9 @@ from itertools import count
 
 from freezegun import freeze_time
 
-from odoo import fields
+from odoo import SUPERUSER_ID, fields
 from odoo.tools.misc import file_path
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 
 from .common import OmnichannelCase
 
@@ -134,6 +134,45 @@ class TestEpisode(EpisodeCase):
         self.assertEqual(conv.episode_ids.first_reply_at, when)
         self.assertTrue(conv.episode_ids.operator_replied)
 
+    def test_scheduled_reply_sent_by_the_cron_belongs_to_its_author(self):
+        """The cron runs as the system user; the reply is still the
+        operator's who wrote it."""
+        anna = new_test_user(self.env, login="anna_sched", name="Anna",
+                             groups="base.group_user,ewin_omnichannel_core.group_omni_operator")
+        conv = self._inbound("hi")
+        conv.operator_id = anna
+        when = fields.Datetime.now() + timedelta(hours=1)
+        with self._with_connector(self._fake_connector()):
+            message = self.env["omnichannel.message.service"].with_user(anna).create_outbound(
+                conv, "later", scheduled_at=when)
+        with freeze_time(when), self._with_connector(self._fake_connector()):
+            self.env["omnichannel.message.service"].with_user(SUPERUSER_ID).release_scheduled(
+                message.with_user(SUPERUSER_ID))
+        self.assertEqual(conv.episode_ids.responder_id, anna)
+
+    def test_scheduled_reply_into_a_closed_conversation_leaves_its_request_closed(self):
+        """A reply planned before the close goes out after it: the request
+        the operator closed stays closed, with its close."""
+        conv = self._inbound("hi")
+        when = fields.Datetime.now() + timedelta(days=1)
+        message = self._reply(conv, "a reminder tomorrow", scheduled_at=when)
+        conv._close()
+        closed_at = conv.episode_ids.closed_at
+        with freeze_time(when), self._with_connector(self._fake_connector()):
+            self.env["omnichannel.message.service"].release_scheduled(message)
+        self.assertEqual(conv.episode_ids.state, "closed")
+        self.assertEqual(conv.episode_ids.closed_at, closed_at)
+
+    def test_reopened_by_hand_answered_and_closed_again_is_one_request(self):
+        conv = self._inbound("hi")
+        conv._close()
+        conv.action_reopen()
+        self._reply(conv, "one more thing")
+        conv._close()
+        self.assertEqual(len(conv.episode_ids), 1)
+        self.assertTrue(conv.episode_ids.operator_replied)
+        self.assertEqual(conv.episode_ids.closed_at, conv.closed_at)
+
     def test_operator_started_conversation_has_no_request_until_the_customer_writes(self):
         conv = self._new_conversation()
         self._reply(conv, "hello first")
@@ -168,6 +207,22 @@ class TestEpisodeBackfill(EpisodeCase):
         self.assertEqual(episode.closed_at, conv.closed_at)
         self.assertEqual(episode.channel_id, self.channel)
         self.assertFalse(other.episode_ids, "no customer message, no request")
+
+    def test_backfill_ignores_what_was_sent_before_the_customer_wrote(self):
+        """The operator wrote first and the customer answered: nobody has
+        replied to the customer yet."""
+        conv = self._new_conversation()
+        self._reply(conv, "hello first")
+        with freeze_time(fields.Datetime.now() + timedelta(hours=1)):
+            self.assertEqual(self._inbound("who is this?"), conv)
+        self._forget_requests()
+        self.env["omnichannel.episode"]._omni_backfill()
+        episode = conv.episode_ids
+        self.assertFalse(episode.first_reply_at)
+        self.assertFalse(episode.operator_replied)
+        self.assertFalse(episode.first_operator_reply_at)
+        self.assertFalse(episode.first_response_seconds)
+        self.assertFalse(episode.responder_id)
 
     def test_backfill_twice_creates_nothing_more(self):
         self._inbound("hi")
