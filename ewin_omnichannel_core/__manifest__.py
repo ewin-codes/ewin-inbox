@@ -49,6 +49,8 @@
             "ewin_omnichannel_core/static/src/js/omni_signature.js",
             "ewin_omnichannel_core/static/src/js/omni_composer.js",
             "ewin_omnichannel_core/static/src/xml/omni_composer.xml",
+            "ewin_omnichannel_core/static/src/js/omni_reply_to.js",
+            "ewin_omnichannel_core/static/src/xml/omni_reply_to.xml",
             "ewin_omnichannel_core/static/src/js/omni_compose_tabs.js",
             "ewin_omnichannel_core/static/src/xml/omni_compose_tabs.xml",
             "ewin_omnichannel_core/static/src/js/omni_attach_field.js",

@@ -18,5 +18,13 @@
                 <span>Bot</span>
             </span>
         </xpath>
+        <!-- the reply arrow beside the bubble: the reply card below answers this message -->
+        <xpath expr="//div[hasclass('o-mail-Message-content')]" position="after">
+            <button t-if="env.omniReply and !message.is_transient and message.message_type !== 'notification'"
+                    type="button" class="btn btn-sm o_omni_msg_reply" title="Reply to this message" aria-label="Reply to this message"
+                    t-on-click.stop="() => env.omniReply(message)">
+                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'reply'"/></t>
+            </button>
+        </xpath>
     </t>
 </templates>

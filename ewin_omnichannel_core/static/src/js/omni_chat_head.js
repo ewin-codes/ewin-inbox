@@ -62,8 +62,18 @@ export class OmniStatusBarButtons extends StatusBarButtons {
         this.state = useState({ fit: Infinity });
         useEffect(() => this.measure());
         let observer = null;
+        let barWidth = null;
         onMounted(() => {
-            observer = new ResizeObserver(() => this.measure());
+            observer = new ResizeObserver((entries) => {
+                this.measure();
+                // Odoo's status folds its steps on a window resize only; the
+                // bar also narrows when the list beside it widens.
+                const width = Math.round(entries[0]?.contentRect.width || 0);
+                if (barWidth !== null && width !== barWidth) {
+                    window.dispatchEvent(new Event("resize"));
+                }
+                barWidth = width;
+            });
             const bar = this.rowRef.el?.closest(".o_form_statusbar");
             if (bar) {
                 observer.observe(bar);
