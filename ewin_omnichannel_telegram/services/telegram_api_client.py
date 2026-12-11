@@ -57,7 +57,7 @@ class TelegramApiClient:
     def set_webhook(self, url, secret):
         return self._call("setWebhook", {
             "url": url, "secret_token": secret,
-            "allowed_updates": '["message"]'})
+            "allowed_updates": '["message", "message_reaction"]'})
 
     def delete_webhook(self):
         return self._call("deleteWebhook")
@@ -88,6 +88,13 @@ class TelegramApiClient:
         return self._call("sendDocument", self._with_reply(
             {"chat_id": chat_id, "caption": caption or ""}, reply_to),
             files={"document": (filename, file_bytes)})
+
+    def set_message_reaction(self, chat_id, message_id, emojis):
+        """The bot's reaction on a message: ``emojis`` replaces whatever it
+        had there, an empty list takes it off."""
+        return self._call("setMessageReaction", {
+            "chat_id": chat_id, "message_id": message_id,
+            "reaction": json.dumps([{"type": "emoji", "emoji": e} for e in emojis])})
 
     def send_chat_action(self, chat_id, action="typing"):
         return self._call("sendChatAction", {"chat_id": chat_id, "action": action})

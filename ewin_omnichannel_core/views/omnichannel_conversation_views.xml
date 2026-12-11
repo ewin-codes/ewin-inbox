@@ -147,6 +147,7 @@
                                widget="omni_scheduled_pane" class="o_omni_tabs"/>
 
                         <!-- Chat thread: full width, grows to fill the pane. -->
+                        <field name="omni_chat_features" invisible="1"/>
                         <field name="discuss_channel_id"
                                widget="omni_discuss_thread" nolabel="1" readonly="1"
                                class="o_omni_thread_field flex-grow-1"/>
