@@ -176,7 +176,15 @@ $omni-chat-brand: #714B67;
 
     // a reaction sits under its bubble, on the bubble's side
     .o-mail-MessageReactions {
-        margin-top: 2px;
+        margin-top: 2px !important;
+        margin-left: 0.25rem !important;
+    }
+
+    .o_omni_side_bot .o-mail-MessageReactions,
+    .o_omni_side_staff .o-mail-MessageReactions {
+        justify-content: flex-end;
+        margin-left: 0 !important;
+        margin-right: 0.25rem;
     }
 
     .o_omni_msg_time {
