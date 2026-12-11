@@ -532,6 +532,7 @@ export class OmniConversationFormCompiler extends FormCompiler {
         };
         const head = take("omni_chat_head");
         const search = take("omni_thread_search");
+        const steps = take("omni_status_steps");
         // the status closes the line, after whatever fields modules add to the header
         const status = header.querySelector(":scope > field[widget='statusbar']");
         if (status) {
@@ -554,6 +555,10 @@ export class OmniConversationFormCompiler extends FormCompiler {
         }
         if (search) {
             compiled.prepend(this.compileNode(search, params));
+        }
+        // a phone's menu ends with the status as steps; the line hides it
+        if (steps) {
+            compiled.append(this.compileNode(steps, params));
         }
         return compiled;
     }
