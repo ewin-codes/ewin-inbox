@@ -244,6 +244,8 @@
                 <separator/>
                 <filter name="send_errors" string="With send errors"
                         domain="[('omni_message_ids.state','=','failed')]"/>
+                <filter name="answered" string="Answered"
+                        domain="[('first_operator_message_at', '!=', False)]"/>
                 <group expand="0" string="Group By">
                     <filter name="g_state" string="Status" context="{'group_by':'state'}"/>
                     <filter name="g_channel" string="Channel"
