@@ -31,3 +31,4 @@ from . import test_unread
 from . import test_waiting
 from . import test_translations
 from . import test_search
+from . import test_episode
