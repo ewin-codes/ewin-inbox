@@ -955,6 +955,7 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 
 // The buttons that fit stay on the line; the rest wait in the menu after it.
 .o_omni_sbb_row {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -965,16 +966,21 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 .o_omni_sbb_item {
     flex: 0 0 auto;
 
+    // folded into the menu: still measured, but it holds no room in the row,
+    // so the menu's button follows the last button shown
     &.o_omni_sbb_over {
+        position: absolute;
         visibility: hidden;
     }
 }
 
+// a menu that says what it holds: Actions and a chevron
 .o_omni_sbb_more {
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
-    padding-left: 8px;
-    padding-right: 8px;
+    gap: 4px;
+    white-space: nowrap;
 }
 
 .o_omni_sbb_menu .o_omni_sbb_menu_item {

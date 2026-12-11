@@ -113,6 +113,7 @@ msgstr "Необхідна дія"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 msgid "Actions"
 msgstr "Дії"
@@ -612,11 +613,6 @@ msgid ""
 msgstr ""
 "Контакт %(partner)s прив'язано до цієї ідентичності в каналі %(channel)s: "
 "наступні розмови від неї потраплятимуть до того самого контакту."
-
-#. module: ewin_omnichannel_core
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_contacts
-msgid "Contacts"
-msgstr "Контакти"
 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_form

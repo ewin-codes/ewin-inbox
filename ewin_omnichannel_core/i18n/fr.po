@@ -113,6 +113,7 @@ msgstr "Nécessite une action"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 msgid "Actions"
 msgstr "Actions"
@@ -615,11 +616,6 @@ msgid ""
 msgstr ""
 "Le contact %(partner)s est lié à cette identité %(channel)s : les prochaines"
 " conversations de cette identité arriveront sur le même contact."
-
-#. module: ewin_omnichannel_core
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_contacts
-msgid "Contacts"
-msgstr "Contacts"
 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_form
