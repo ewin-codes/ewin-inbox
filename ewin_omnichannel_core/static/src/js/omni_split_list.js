@@ -512,8 +512,9 @@ export class OmniConversationFormController extends FormController {
 /** Inside the list's panel a phone shows the form's buttons (Take, Close...) on the status bar. */
 export class OmniConversationFormCompiler extends FormCompiler {
     /**
-     * One line on top of the conversation: who it is with at the left end, the buttons (folding
-     * into a menu when the line runs out), the status, and the message search at the right end.
+     * One line on top of the conversation: the message search and who it is with at the left end,
+     * the buttons (folding into a menu when the line runs out), then on the right the fields
+     * modules add (the bot's mode) and the status last.
      * The two widgets are written in the header but are not buttons, so they are taken out
      * before Odoo sorts the header into buttons and fields, and placed at the ends.
      */
@@ -529,6 +530,11 @@ export class OmniConversationFormCompiler extends FormCompiler {
         };
         const head = take("omni_chat_head");
         const search = take("omni_thread_search");
+        // the status closes the line, after whatever fields modules add to the header
+        const status = header.querySelector(":scope > field[widget='statusbar']");
+        if (status) {
+            header.append(status);
+        }
         const compiled = super.compileHeader(header, params);
         compiled.classList.add("o_omni_statusbar");
         const buttons = [...compiled.children].find((child) => child.tagName === "StatusBarButtons");
@@ -545,7 +551,7 @@ export class OmniConversationFormCompiler extends FormCompiler {
             compiled.prepend(this.compileNode(head, params));
         }
         if (search) {
-            compiled.append(this.compileNode(search, params));
+            compiled.prepend(this.compileNode(search, params));
         }
         return compiled;
     }
