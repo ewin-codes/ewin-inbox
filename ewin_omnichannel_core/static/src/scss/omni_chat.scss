@@ -110,38 +110,73 @@ $omni-chat-brand: #714B67;
         color: #5c4400;
     }
 
-    // What a message answers, over its bubble: Discuss draws it as a bubble
-    // of its own, which the chat's bubbles hide, so it is shown again here as
-    // a quote with a bar in the colour of the answer's side.
-    .o_omni_msg .o-mail-MessageInReply {
-        margin: 0 0 2px !important;
-        padding: 0 !important;
+    // What a message answers, inside its bubble on top, as messengers show
+    // it: a bar in the brand colour, the author, a line of the text.
+    .o_omni_inreply {
+        display: block;
+        max-width: 100%;
+        margin: 0 0 6px;
+        padding: 4px 8px;
+        border-left: 3px solid $omni-chat-brand;
+        border-radius: 6px;
+        background: rgba(113, 75, 103, 0.08);
+        font-size: 0.8125rem;
+        line-height: 1.3;
+        cursor: pointer;
+    }
 
-        .o-mail-MessageInReply-core {
-            display: flex !important;
-            max-width: 100%;
-            padding: 3px 8px !important;
-            border: 0 !important;
-            border-left: 3px solid $omni-chat-brand !important;
-            border-radius: 6px !important;
-            background: rgba(113, 75, 103, 0.08);
-        }
+    .o_omni_inreply_author {
+        display: block;
+        color: $omni-chat-brand;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
 
-        .o-mail-MessageInReply-avatar {
-            display: none;
-        }
+    .o_omni_inreply_text {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        color: #4b5563;
 
-        .o-mail-MessageInReply-content {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            color: #4b5563;
-        }
-
-        .o-mail-MessageInReply-message p {
+        p {
             display: inline;
             margin: 0;
         }
+    }
+
+    .o_omni_side_bot .o_omni_inreply {
+        border-left-color: #fff;
+        background: rgba(255, 255, 255, 0.16);
+
+        .o_omni_inreply_author,
+        .o_omni_inreply_text {
+            color: #fff;
+        }
+    }
+
+    .o_omni_msg_ticks {
+        display: inline-flex;
+        vertical-align: -2px;
+        margin-left: 3px;
+
+        &[data-state="read"] {
+            color: #0d9488;
+        }
+
+        &[data-state="failed"] {
+            color: #dc2626;
+        }
+    }
+
+    .o_omni_side_bot .o_omni_msg_ticks[data-state="read"] {
+        color: #a7f3d0;
+    }
+
+    // a reaction sits under its bubble, on the bubble's side
+    .o-mail-MessageReactions {
+        margin-top: 2px;
     }
 
     .o_omni_msg_time {

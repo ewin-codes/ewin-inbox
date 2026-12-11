@@ -1,8 +1,12 @@
+import logging
+
 from markupsafe import Markup
 
 from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import format_datetime
+
+_logger = logging.getLogger(__name__)
 
 def internal_badge(env):
     """The marker that opens an internal note mirrored into Discuss."""
@@ -125,6 +129,41 @@ class MessageService(models.AbstractModel):
                 "res_model": "omnichannel.conversation",
                 "res_id": conversation.id,
             })
+
+    @api.model
+    def _omni_reaction_from_chat(self, mail_message, content, action, partner, guest):
+        """An operator reacted in a conversation's chat: the customer gets the
+        same reaction on the same message, where the channel can show one."""
+        if mail_message.model != "discuss.channel" or not mail_message.res_id:
+            return
+        message = self.env["omnichannel.message"].search(
+            [("mail_message_id", "=", mail_message.id)], limit=1)
+        if not message or message.is_internal or not message.external_message_id:
+            return
+        # the customer's own reaction, mirrored here, goes nowhere back
+        if guest or (partner and partner == message.conversation_id.partner_id):
+            return
+        connector = message.account_id._get_connector(missing_ok=True)
+        sender = getattr(connector, "send_reaction", None) if connector else None
+        if sender:
+            try:
+                sender(message.account_id, message, content, action)
+            except Exception:  # noqa: BLE001
+                _logger.warning("Reaction not delivered", exc_info=True)
+
+    @api.model
+    def mirror_reaction(self, conversation, external_message_id, content, action,
+                        partner=None, guest=None):
+        """The customer reacted to a message in their channel: the chat shows
+        the reaction on the same message."""
+        message = self.env["omnichannel.message"].search([
+            ("conversation_id", "=", conversation.id),
+            ("external_message_id", "=", str(external_message_id))], limit=1)
+        if not message.mail_message_id:
+            return
+        message.mail_message_id.sudo().with_context(omni_reaction_echo=True)._message_reaction(
+            content, action, partner or self.env["res.partner"],
+            guest or self.env["mail.guest"])
 
     @api.model
     def _mirror_to_discuss(self, conversation, message):
