@@ -13,6 +13,8 @@ access_template_operator,Template: operator,omnichannel.template,ewin_omnichanne
 access_template_manager,Template: manager,omnichannel.template,ewin_omnichannel_core.group_omni_manager,crud,
 access_conversation_operator,"Conversation: operator, own, team and unassigned",omnichannel.conversation,ewin_omnichannel_core.group_omni_operator,cru,"['|', '|', ('operator_id', '=', user.id), ('operator_id', '=', False), ('team_id.user_ids', 'in', [user.id])]"
 access_conversation_manager,"Conversation: manager, all of the company",omnichannel.conversation,ewin_omnichannel_core.group_omni_manager,crud,
+access_episode_operator,Request: operator,omnichannel.episode,ewin_omnichannel_core.group_omni_operator,r,
+access_episode_admin,Request: administrator,omnichannel.episode,ewin_omnichannel_core.group_omni_admin,crud,
 access_message_operator,"Message: operator, as the conversation",omnichannel.message,ewin_omnichannel_core.group_omni_operator,cru,"['|', '|', ('conversation_id.operator_id', '=', user.id), ('conversation_id.operator_id', '=', False), ('conversation_id.team_id.user_ids', 'in', [user.id])]"
 access_message_manager,"Message: manager, all of the company",omnichannel.message,ewin_omnichannel_core.group_omni_manager,crud,
 access_event_manager,Event: manager,omnichannel.event,ewin_omnichannel_core.group_omni_manager,r,
@@ -28,6 +30,7 @@ access_conversation_seen_operator,Reading mark: operator,omnichannel.conversatio
 access_conversation_seen_admin,Reading mark: administrator,omnichannel.conversation.seen,ewin_omnichannel_core.group_omni_admin,crud,
 rule_account_company,Account: company,omnichannel.account,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 rule_conversation_company,Conversation: company,omnichannel.conversation,,crud,"[('company_id', 'in', company_ids)]"
+rule_episode_company,Request: company,omnichannel.episode,,crud,"[('company_id', 'in', company_ids)]"
 rule_message_company,Message: company,omnichannel.message,,crud,"[('company_id', 'in', company_ids)]"
 rule_identity_company,Identity: company,omnichannel.identity,,crud,"[('company_id', 'in', company_ids)]"
 rule_event_company,Event: company,omnichannel.event,,crud,"[('company_id', 'in', company_ids)]"

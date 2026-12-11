@@ -116,6 +116,8 @@ class OmnichannelConversation(models.Model):
              "included) left after them. New and open conversations only.")
     discuss_channel_id = fields.Many2one("discuss.channel", copy=False)
     closed_at = fields.Datetime(readonly=True)
+    episode_ids = fields.One2many(
+        "omnichannel.episode", "conversation_id", string="Requests", readonly=True)
     closed_by = fields.Many2one("res.users", readonly=True)
     close_reason_id = fields.Many2one(
         "omnichannel.close.reason", string="Close Reason", readonly=True,
@@ -814,6 +816,7 @@ class OmnichannelConversation(models.Model):
             "close_reason_id": reason.id if reason else False,
             "close_note": note or False,
         })
+        to_close._omni_episode_close()
         to_close._mark_read_by()
         for conv in to_close:
             conv.message_post(body=conv._close_message(reason, note))
@@ -837,6 +840,50 @@ class OmnichannelConversation(models.Model):
             conv.message_post(body=conv._reopen_message())
         self.write({"state": "open", "closed_at": False, "closed_by": False,
                     "close_reason_id": False, "close_note": False})
+        # Reopened by hand, the question is not settled after all: its last
+        # request goes on. A customer writing in starts a new one instead.
+        if not self.env.context.get("omni_reopen_by_customer"):
+            self._omni_episode_reopen()
+
+    # -- requests ---------------------------------------------------------
+
+    def _omni_episode_current(self):
+        """The open request of this conversation, or an empty recordset."""
+        self.ensure_one()
+        return self.env["omnichannel.episode"].sudo().search(
+            [("conversation_id", "=", self.id), ("state", "=", "open")],
+            order="id desc", limit=1)
+
+    def _omni_episode_open(self, when):
+        """The customer wrote: the open request, or a new one from ``when``."""
+        self.ensure_one()
+        return self._omni_episode_current() or self.env["omnichannel.episode"].sudo().create(
+            {"conversation_id": self.id, "started_at": when})
+
+    def _omni_episode_reply(self, sender_type, when, user):
+        """A reply went to the customer (``sender_type`` "operator" or "bot").
+        A conversation the company started has no request to record it in
+        until the customer writes."""
+        self.ensure_one()
+        self._omni_episode_current()._record_reply(sender_type, when, user)
+
+    def _omni_episode_close(self):
+        """The conversations were closed: so are their open requests."""
+        for conv in self:
+            conv._omni_episode_current().write({
+                "closed_at": conv.closed_at,
+                "closed_by": conv.closed_by.id,
+                "close_reason_id": conv.close_reason_id.id,
+            })
+
+    def _omni_episode_reopen(self):
+        """Reopened by hand: the last closed request is open again."""
+        Episode = self.env["omnichannel.episode"].sudo()
+        for conv in self:
+            if conv._omni_episode_current():
+                continue
+            Episode.search([("conversation_id", "=", conv.id)], order="id desc", limit=1).write(
+                {"closed_at": False, "closed_by": False, "close_reason_id": False})
 
     def _reopen_message(self):
         """Chatter body for a reopen: names the close reason about to be

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The requests behind a number of the Statistics page: a row opens the
+         conversation, where the request was answered. -->
+    <record id="view_episode_list" model="ir.ui.view">
+        <field name="name">omnichannel.episode.list</field>
+        <field name="model">omnichannel.episode</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0"
+                  action="action_open_conversation" type="object">
+                <field name="conversation_id"/>
+                <field name="partner_id" optional="show"/>
+                <field name="channel_id"/>
+                <field name="started_at"/>
+                <field name="first_reply_at" optional="show"/>
+                <field name="responder_id" optional="show" widget="many2one_avatar_user"/>
+                <field name="closed_at" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'closed'" decoration-info="state == 'open'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_episode_search" model="ir.ui.view">
+        <field name="name">omnichannel.episode.search</field>
+        <field name="model">omnichannel.episode</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="conversation_id"/>
+                <field name="partner_id"/>
+                <field name="responder_id"/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="g_channel" string="Channel" context="{'group_by': 'channel_id'}"/>
+                    <filter name="g_responder" string="Answered by" context="{'group_by': 'responder_id'}"/>
+                    <filter name="g_started" string="Started" context="{'group_by': 'started_at:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,138 @@
+from datetime import timedelta
+from itertools import count
+
+from freezegun import freeze_time
+
+from odoo import fields
+from odoo.tests import tagged
+
+from .common import OmnichannelCase
+
+
+class EpisodeCase(OmnichannelCase):
+    """A customer on an account of the test channel, writing in through the
+    same doors a connector uses: find the conversation, then post into it."""
+
+    def setUp(self):
+        super().setUp()
+        self.account = self.env["omnichannel.account"].create({
+            "name": "Requests", "channel_id": self.channel.id})
+        self.identity = self.env["omnichannel.identity"].create({
+            "account_id": self.account.id, "external_id": "cust-1"})
+        self._ids = count(1)
+
+    def _inbound(self, text):
+        """The customer writes: the conversation is found (a closed one is
+        reopened, as for a returning customer) and the message posted."""
+        conv = self.env["omnichannel.conversation.service"].find_or_create(
+            self.account, self.identity)
+        self.env["omnichannel.message.service"].create_inbound(conv, {
+            "text": text, "type": "text",
+            "external_message_id": f"in-{next(self._ids)}"})
+        return conv
+
+    def _new_conversation(self):
+        return self.env["omnichannel.conversation"].create({
+            "name": "Started here", "account_id": self.account.id,
+            "identity_id": self.identity.id})
+
+    def _reply(self, conv, body, **kwargs):
+        with self._with_connector(self._fake_connector()):
+            return self.env["omnichannel.message.service"].create_outbound(
+                conv, body, **kwargs)
+
+
+@tagged("post_install", "-at_install")
+class TestEpisode(EpisodeCase):
+
+    def test_first_customer_message_opens_a_request(self):
+        conv = self._inbound("hi")
+        self.assertEqual(len(conv.episode_ids), 1)
+        episode = conv.episode_ids
+        self.assertEqual(episode.state, "open")
+        self.assertEqual(episode.started_at, conv.first_customer_message_at)
+
+    def test_second_message_stays_in_the_same_request(self):
+        conv = self._inbound("hi")
+        self._inbound("are you there?")
+        self.assertEqual(len(conv.episode_ids), 1)
+
+    def test_operator_reply_records_the_first_response(self):
+        with freeze_time("2026-01-01 10:00:00"):
+            conv = self._inbound("hi")
+        with freeze_time("2026-01-01 10:03:00"):
+            self._reply(conv, "hello")
+        episode = conv.episode_ids
+        self.assertEqual(episode.first_response_seconds, 180)
+        self.assertEqual(episode.responder_id, self.env.user)
+        self.assertTrue(episode.operator_replied)
+        self.assertFalse(episode.bot_replied)
+
+    def test_bot_reply_is_a_reply_but_not_a_response(self):
+        conv = self._inbound("hi")
+        self._reply(conv, "auto", sender_type="bot")
+        episode = conv.episode_ids
+        self.assertTrue(episode.first_reply_at)
+        self.assertTrue(episode.bot_replied)
+        self.assertFalse(episode.first_operator_reply_at)
+        self.assertFalse(episode.responder_id)
+        self.assertFalse(episode.operator_replied)
+        self.assertFalse(episode.first_response_seconds)
+
+    def test_note_is_not_a_reply(self):
+        conv = self._inbound("hi")
+        self._reply(conv, "note", is_internal=True)
+        self.assertFalse(conv.episode_ids.first_reply_at)
+        self.assertFalse(conv.episode_ids.operator_replied)
+
+    def test_close_closes_the_request(self):
+        conv = self._inbound("hi")
+        conv._close()
+        episode = conv.episode_ids
+        self.assertEqual(episode.state, "closed")
+        self.assertEqual(episode.closed_by, self.env.user)
+        self.assertEqual(episode.closed_at, conv.closed_at)
+
+    def test_returning_customer_opens_a_new_request(self):
+        conv = self._inbound("hi")
+        conv._close()
+        again = self._inbound("me again")
+        self.assertEqual(again, conv, "the customer's closed conversation is reused")
+        first, second = conv.episode_ids.sorted("id")
+        self.assertEqual((first.state, second.state), ("closed", "open"))
+        self.assertTrue(first.closed_at)
+        self.assertFalse(second.closed_at)
+
+    def test_manual_reopen_continues_the_request(self):
+        conv = self._inbound("hi")
+        conv._close()
+        conv.action_reopen()
+        self.assertEqual(len(conv.episode_ids), 1)
+        self.assertEqual(conv.episode_ids.state, "open")
+        self.assertFalse(conv.episode_ids.closed_at)
+        self.assertFalse(conv.episode_ids.closed_by)
+
+    def test_reopened_by_hand_and_closed_again_keeps_the_second_close(self):
+        conv = self._inbound("hi")
+        with freeze_time(fields.Datetime.now() + timedelta(hours=1)):
+            conv._close()
+        conv.action_reopen()
+        with freeze_time(fields.Datetime.now() + timedelta(hours=2)):
+            conv._close()
+        self.assertEqual(len(conv.episode_ids), 1)
+        self.assertEqual(conv.episode_ids.closed_at, conv.closed_at)
+
+    def test_scheduled_reply_counts_when_released(self):
+        conv = self._inbound("hi")
+        when = fields.Datetime.now() + timedelta(hours=1)
+        message = self._reply(conv, "later", scheduled_at=when)
+        self.assertFalse(conv.episode_ids.first_reply_at)
+        with freeze_time(when), self._with_connector(self._fake_connector()):
+            self.env["omnichannel.message.service"].release_scheduled(message)
+        self.assertEqual(conv.episode_ids.first_reply_at, when)
+        self.assertTrue(conv.episode_ids.operator_replied)
+
+    def test_operator_started_conversation_has_no_request_until_the_customer_writes(self):
+        conv = self._new_conversation()
+        self._reply(conv, "hello first")
+        self.assertFalse(conv.episode_ids)

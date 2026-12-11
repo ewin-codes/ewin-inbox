@@ -17,7 +17,8 @@ class ConversationService(models.AbstractModel):
             if threaded:
                 conv = threaded.conversation_id
                 if conv.state == "closed" and reopen_closed:
-                    conv.action_reopen()
+                    # the customer writing in: a new request, not the old one
+                    conv.with_context(omni_reopen_by_customer=True).action_reopen()
                 return conv
         conv = Conversation.search([
             ("account_id", "=", account.id),
@@ -33,7 +34,7 @@ class ConversationService(models.AbstractModel):
                 ("state", "=", "closed"),
             ], limit=1, order="id desc")
             if closed:
-                closed.action_reopen()
+                closed.with_context(omni_reopen_by_customer=True).action_reopen()
                 return closed
         partner = identity.partner_id
         conv = Conversation.create({
