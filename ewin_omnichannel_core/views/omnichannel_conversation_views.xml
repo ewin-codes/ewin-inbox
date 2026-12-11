@@ -179,6 +179,10 @@
                              (a reply through the channel, or a note that
                              stays in Odoo), the text, and below it the tools
                              and the button that says what it will do. -->
+                        <!-- The message the next reply answers, picked with
+                             the arrow on it in the chat; a cross drops it. -->
+                        <field name="composer_reply_mail_id" nolabel="1"
+                               widget="omni_reply_to" class="o_omni_reply_to_field"/>
                         <div class="o_omni_composer_card">
                             <field name="composer_is_internal" nolabel="1"
                                    widget="omni_compose_tabs"/>

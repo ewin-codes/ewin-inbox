@@ -156,6 +156,14 @@ class OmnichannelConversation(models.Model):
              "edited copy below is what goes out.")
     composer_quote_body = fields.Html(
         copy=False, sanitize_style=True, string="Edited Quote")
+    # The id of the message's Discuss copy rather than a link to it: whoever
+    # reads the conversation is not always a member of that channel, and
+    # reading the link's name would refuse them the whole form.
+    composer_reply_mail_id = fields.Integer(
+        string="Replying To", copy=False,
+        help="The message of the chat the next reply answers, picked with the "
+             "reply arrow on it. Channels that can quote send the reply as an "
+             "answer to it; the chat shows it above the reply either way.")
     composer_editing_message_id = fields.Many2one(
         "omnichannel.message", string="Editing Scheduled Reply", copy=False,
         help="The waiting reply currently loaded into the composer, if any. "
@@ -984,6 +992,18 @@ class OmnichannelConversation(models.Model):
             return None
         return self.composer_quote_body or ""
 
+    def _composer_reply_to(self):
+        """The message of this conversation the composed reply answers, or
+        None. The chat knows its messages by their Discuss copy; a message of
+        another conversation is never answered from here."""
+        self.ensure_one()
+        if not self.composer_reply_mail_id:
+            return None
+        return self.env["omnichannel.message"].search([
+            ("conversation_id", "=", self.id),
+            ("mail_message_id", "=", self.composer_reply_mail_id)],
+            limit=1) or None
+
     def _post_composer(self, scheduled_at=None):
         """Post the composed reply, clearing the composer after; returns the
         message it wrote or edited (none when the composer was empty).
@@ -1012,11 +1032,12 @@ class OmnichannelConversation(models.Model):
             message = self.env["omnichannel.message.service"].create_outbound(
                 self, body, is_internal=self.composer_is_internal,
                 attachments=attachments, scheduled_at=scheduled_at,
-                quote=self._composer_quote())
+                quote=self._composer_quote(), reply_to=self._composer_reply_to())
         self.write({
             "composer_body": False,
             "composer_scheduled_at": False,
             "composer_editing_message_id": False,
+            "composer_reply_mail_id": False,
             "composer_attachment_ids": [(5, 0, 0)],
             "composer_quote_edited": False,
             "composer_quote_body": False,
@@ -1042,6 +1063,8 @@ class OmnichannelConversation(models.Model):
         quote = self._composer_quote()
         vals = {
             "body": body,
+            "reply_to_id": (self._composer_reply_to()
+                            or self.env["omnichannel.message"]).id,
             "quote_edited": quote is not None,
             "quote_body": quote or False,
         }
@@ -1089,6 +1112,7 @@ class OmnichannelConversation(models.Model):
             # the combination), so loading one always leaves note mode.
             "composer_is_internal": False,
             "composer_editing_message_id": message.id,
+            "composer_reply_mail_id": message.reply_to_id.mail_message_id.id,
         })
         return True
 
@@ -1111,6 +1135,7 @@ class OmnichannelConversation(models.Model):
             "composer_body": False,
             "composer_scheduled_at": False,
             "composer_editing_message_id": False,
+            "composer_reply_mail_id": False,
             "composer_quote_edited": False,
             "composer_quote_body": False,
         })

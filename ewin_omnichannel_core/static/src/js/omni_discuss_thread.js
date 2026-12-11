@@ -23,7 +23,16 @@ export class OmniDiscussThreadField extends Component {
         // the messages below are drawn as chat bubbles (omni_message_patch.js); a found
         // message is scrolled to and marked through messageHighlight, as in Discuss
         this.messageHighlight = useMessageScrolling();
-        useSubEnv({ omniThread: true, messageHighlight: this.messageHighlight });
+        useSubEnv({
+            omniThread: true,
+            messageHighlight: this.messageHighlight,
+            // the arrow on a message: the reply card below answers that message
+            omniReply: (message) =>
+                this.env.bus.trigger("OMNI:REPLY_TO", {
+                    resId: this.props.record.resId,
+                    messageId: message.id,
+                }),
+        });
         this.store = useState(useService("mail.store"));
         this.orm = useService("orm");
         this.busService = useService("bus_service");
