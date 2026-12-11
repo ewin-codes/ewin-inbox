@@ -62,6 +62,12 @@ class MessageService(models.AbstractModel):
             "attachment_ids": [(6, 0, (attachments or self.env["ir.attachment"]).ids)],
             "raw_payload": normalized_message.get("raw", {}),
         })
+        # A customer answering one of the messages: the chat shows which.
+        if message.external_reply_to_id:
+            message.reply_to_id = self.env["omnichannel.message"].search([
+                ("conversation_id", "=", conversation.id),
+                ("external_message_id", "=", message.external_reply_to_id),
+                ("id", "!=", message.id)], limit=1)
         conv_vals = {
             "last_message_at": now,
             "last_customer_message_at": now,
@@ -155,6 +161,8 @@ class MessageService(models.AbstractModel):
             message_type="comment",
             subtype_xmlid="mail.mt_comment",
             attachment_ids=message.attachment_ids.ids,
+            # an answer shows what it answers, above it, as Discuss draws one
+            parent_id=message.reply_to_id.mail_message_id.id or False,
         )
         message.mail_message_id = mail_message.id
         return mail_message
