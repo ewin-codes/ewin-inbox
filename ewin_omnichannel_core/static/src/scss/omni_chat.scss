@@ -174,17 +174,76 @@ $omni-chat-brand: #714B67;
         color: #a7f3d0;
     }
 
-    // a reaction sits under its bubble, on the bubble's side
-    .o-mail-MessageReactions {
-        margin-top: 2px !important;
-        margin-left: 0.25rem !important;
+    // Reactions on the bubble's last line, left of the time, as in Telegram:
+    // one look for everyone's, the operator's own a shade stronger. A count
+    // only from two up: in a one-to-one chat a "1" says nothing.
+    .o_omni_msg_foot {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 10px;
+        clear: both;
+        margin-top: 4px;
+
+        .o_omni_msg_time {
+            float: none;
+            margin: 0 0 -0.125rem auto;
+        }
+    }
+
+    .o_omni_reacts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .o_omni_react {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        height: 24px;
+        padding: 0 7px;
+        border: 0;
+        border-radius: 12px;
+        background: rgba(113, 75, 103, 0.1);
+        font-size: 14px;
+        line-height: 1;
+        color: $omni-chat-brand;
+
+        &:hover {
+            background: rgba(113, 75, 103, 0.18);
+        }
+
+        &.o_omni_react_mine {
+            background: rgba(113, 75, 103, 0.22);
+        }
+    }
+
+    .o_omni_react_count {
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .o_omni_side_bot .o_omni_react {
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+
+        &:hover,
+        &.o_omni_react_mine {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    }
+
+    // a message without a bubble (a file alone) keeps Odoo's row, in the same look
+    .o-mail-MessageReactions .o-mail-MessageReaction {
+        border: 0 !important;
+        border-radius: 12px !important;
+        background: rgba(113, 75, 103, 0.1) !important;
     }
 
     .o_omni_side_bot .o-mail-MessageReactions,
     .o_omni_side_staff .o-mail-MessageReactions {
         justify-content: flex-end;
-        margin-left: 0 !important;
-        margin-right: 0.25rem;
     }
 
     .o_omni_msg_time {
