@@ -112,6 +112,12 @@ class WhatsAppApiClient:
                               "text": {"preview_url": True, "body": body}},
                              reply_to=reply_to)
 
+    def send_reaction(self, to, message_id, emoji):
+        """React to a message of the chat; an empty ``emoji`` takes the
+        reaction off."""
+        return self._message({"to": to, "type": "reaction",
+                              "reaction": {"message_id": message_id, "emoji": emoji}})
+
     def send_media(self, to, media_type, media_id, caption=None, filename=None,
                    reply_to=None):
         media = {"id": media_id}

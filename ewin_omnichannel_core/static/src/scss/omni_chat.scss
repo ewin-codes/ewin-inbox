@@ -259,3 +259,30 @@ $omni-chat-brand: #714B67;
         color: rgba(255, 255, 255, 0.75);
     }
 }
+
+// Telegram's own reactions, a strip of them over the bubble (the popover sits
+// outside the chat panel, so this is not nested in it)
+.o_omni_react_strip {
+    display: grid;
+    grid-template-columns: repeat(8, 34px);
+    gap: 2px;
+    max-height: 220px;
+    padding: 6px;
+    overflow-y: auto;
+}
+
+.o_omni_react_strip_item {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 20px;
+    line-height: 1;
+
+    &:hover {
+        background: rgba(113, 75, 103, 0.1);
+        transform: scale(1.15);
+    }
+}

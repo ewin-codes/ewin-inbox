@@ -126,6 +126,19 @@ class OmnichannelMessage(models.Model):
                 channel.sudo()._bus_send_store(
                     message.mail_message_id, {"omniState": message._omni_delivery()})
 
+    def _omni_staff_reactions(self):
+        """The reactions the company's people left on this message in the
+        chat, oldest first: what a channel that keeps one reaction per sender
+        is to show is the last of them."""
+        self.ensure_one()
+        if not self.mail_message_id:
+            return []
+        reactions = self.env["mail.message.reaction"].sudo().search(
+            [("message_id", "=", self.mail_message_id.id), ("partner_id", "!=", False)],
+            order="id")
+        return [r.content for r in reactions
+                if any(user._is_internal() for user in r.partner_id.user_ids)]
+
     def _omni_side(self):
         """Where the conversation's thread draws this message: the customer's,
         the bot's or the company's side."""

@@ -156,6 +156,11 @@ class OmnichannelConversation(models.Model):
              "edited copy below is what goes out.")
     composer_quote_body = fields.Html(
         copy=False, sanitize_style=True, string="Edited Quote")
+    omni_chat_features = fields.Json(
+        compute="_compute_omni_chat_features",
+        help="What the chat offers for this conversation's channel: answering "
+             "a particular message, reactions. See chat_features on the "
+             "connector.")
     # The id of the message's Discuss copy rather than a link to it: whoever
     # reads the conversation is not always a member of that channel, and
     # reading the link's name would refuse them the whole form.
@@ -991,6 +996,14 @@ class OmnichannelConversation(models.Model):
         if not self.composer_quote_edited:
             return None
         return self.composer_quote_body or ""
+
+    @api.depends("account_id")
+    def _compute_omni_chat_features(self):
+        for conv in self:
+            connector = conv.account_id._get_connector(missing_ok=True) \
+                if conv.account_id else None
+            conv.omni_chat_features = (
+                connector.chat_features(conv.account_id) if connector is not None else {})
 
     def _composer_reply_to(self):
         """The message of this conversation the composed reply answers, or

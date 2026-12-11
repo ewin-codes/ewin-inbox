@@ -1,10 +1,26 @@
 /** @odoo-module **/
 
-import { useRef } from "@odoo/owl";
+import { Component, useRef } from "@odoo/owl";
+import { usePopover } from "@web/core/popover/popover_hook";
 import { Message } from "@mail/core/common/message";
 import { useEmojiPicker } from "@web/core/emoji_picker/emoji_picker";
 import { _t } from "@web/core/l10n/translation";
 import { patch } from "@web/core/utils/patch";
+
+/**
+ * The reactions a channel with a short list of its own accepts (Telegram), as
+ * a strip of emoji over the bubble: the full picker would offer hundreds the
+ * customer would never get.
+ */
+export class OmniReactionStrip extends Component {
+    static template = "ewin_omnichannel_core.OmniReactionStrip";
+    static props = { emojis: Array, onSelect: Function, close: Function };
+
+    pick(emoji) {
+        this.props.onSelect(emoji);
+        this.props.close();
+    }
+}
 
 /**
  * Inside a conversation's chat in the Inbox (the omni_discuss_thread widget
@@ -18,15 +34,41 @@ patch(Message.prototype, {
         super.setup(...arguments);
         if (this.env.omniThread) {
             // the smile beside the bubble: the operator's reaction, which the
-            // channel passes on to the customer where it can show one
+            // channel passes on to the customer
             this.omniReactRef = useRef("omniReact");
-            useEmojiPicker(this.omniReactRef, {
-                onSelect: (emoji) => this.omniReact(emoji),
-            });
+            if (this.omniFeatures.react_emojis) {
+                this.omniStrip = usePopover(OmniReactionStrip, { position: "top" });
+            } else {
+                useEmojiPicker(this.omniReactRef, {
+                    onSelect: (emoji) => this.omniReact(emoji),
+                });
+            }
         }
     },
 
+    get omniFeatures() {
+        return this.env.omniFeatures?.() || {};
+    },
+
+    /** The smile opens the channel's own short list where it has one. */
+    omniOpenReactions() {
+        if (!this.omniStrip) {
+            return; // the emoji picker listens on the button itself
+        }
+        if (this.omniStrip.isOpen) {
+            this.omniStrip.close();
+            return;
+        }
+        this.omniStrip.open(this.omniReactRef.el, {
+            emojis: this.omniFeatures.react_emojis,
+            onSelect: (emoji) => this.omniReact(emoji),
+        });
+    },
+
     omniReact(emoji) {
+        if (!this.omniFeatures.react) {
+            return;
+        }
         const mine = this.message.reactions.find(
             ({ content, personas }) =>
                 content === emoji && this.props.thread?.effectiveSelf.in(personas)
@@ -62,9 +104,14 @@ patch(Message.prototype, {
     omniToggleReaction(reaction) {
         if (this.omniReactedByMe(reaction)) {
             reaction.remove();
-        } else {
-            this.message.react(reaction.content);
+            return;
         }
+        // joining the customer's reaction is a reaction of one's own
+        const allowed = this.omniFeatures.react_emojis;
+        if (allowed && !allowed.includes(reaction.content.replace(/\ufe0f/g, ""))) {
+            return;
+        }
+        this.omniReact(reaction.content);
     },
 
     /** The ticks under a reply that went out: sent, read, failed. */

@@ -15,6 +15,14 @@
         </span>
     </t>
 
+    <t t-name="ewin_omnichannel_core.OmniReactionStrip">
+        <div class="o_omni_react_strip">
+            <button t-foreach="props.emojis" t-as="emoji" t-key="emoji" type="button"
+                    class="o_omni_react_strip_item" t-esc="emoji"
+                    t-on-click="() => this.pick(emoji)"/>
+        </div>
+    </t>
+
     <t t-inherit="mail.Message" t-inherit-mode="extension">
         <xpath expr="//div[hasclass('o-mail-Message-body')]/t[@t-else='']" position="inside">
             <t t-if="env.omniThread and !message.is_transient">
@@ -52,13 +60,14 @@
         </xpath>
         <!-- beside the bubble, on hover: a reaction, and the reply card below answering this message -->
         <xpath expr="//div[hasclass('o-mail-Message-content')]" position="after">
-            <div t-if="env.omniReply and !message.is_transient and message.message_type !== 'notification'"
+            <div t-if="env.omniReply and !message.is_transient and message.message_type !== 'notification' and (omniFeatures.react or omniFeatures.reply)"
                  class="o_omni_msg_tools">
-                <button type="button" class="o_omni_msg_tool" t-ref="omniReact"
-                        title="Add a reaction" aria-label="Add a reaction">
+                <button t-if="omniFeatures.react" type="button" class="o_omni_msg_tool" t-ref="omniReact"
+                        title="Add a reaction" aria-label="Add a reaction"
+                        t-on-click="omniOpenReactions">
                     <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'smile-plus'"/></t>
                 </button>
-                <button type="button" class="o_omni_msg_tool o_omni_msg_reply"
+                <button t-if="omniFeatures.reply" type="button" class="o_omni_msg_tool o_omni_msg_reply"
                         title="Reply to this message" aria-label="Reply to this message"
                         t-on-click.stop="() => env.omniReply(message)">
                     <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'reply'"/></t>

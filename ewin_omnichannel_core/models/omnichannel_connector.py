@@ -50,6 +50,32 @@ class OmnichannelConnector(models.AbstractModel):
         raise NotImplementedError
 
     @api.model
+    def chat_features(self, account):
+        """What the conversation's chat offers for this channel, beyond text.
+
+        Keys, all optional and false when absent:
+
+        * ``reply``: a reply can answer a particular message and the customer
+          sees which one;
+        * ``react``: the operator's reaction reaches the customer;
+        * ``react_single``: the channel keeps one reaction per sender, a new
+          one replacing the last;
+        * ``react_emojis``: the only reactions the channel accepts.
+
+        The chat shows only what reaches the customer: an arrow or a smile
+        that ends in the Inbox alone would tell the operator something
+        happened that did not.
+        """
+        return {}
+
+    @api.model
+    def send_reaction(self, account, message, content, action):
+        """Put the operator's reaction on ``message`` in the customer's
+        channel (``action`` is "add" or "remove"). Called only for a channel
+        whose ``chat_features`` offer ``react``; the default does nothing."""
+        return None
+
+    @api.model
     def send_typing(self, account, conversation, typing=True):
         """Show the customer that a reply is being written, where the channel
         can; ``typing=False`` ends the hint (the reply was sent, or none is
