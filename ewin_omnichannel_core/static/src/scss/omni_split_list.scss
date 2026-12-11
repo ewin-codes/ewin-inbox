@@ -472,6 +472,9 @@ $omni-brand: #714B67;
 
             // the bot's mode: its own row, label shown
             .o_omni_mode {
+                align-self: stretch;
+                width: auto !important;
+                margin: 0 !important;
                 padding: 10px 12px;
                 border-bottom: 1px solid $border-color;
 
