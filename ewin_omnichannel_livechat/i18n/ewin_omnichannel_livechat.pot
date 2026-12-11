@@ -21,6 +21,11 @@ msgid "Bridge Operator"
 msgstr ""
 
 #. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_discuss_channel_member
+msgid "Channel Member"
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_livechat.view_account_form_livechat
 msgid "Check Connection"
 msgstr ""
@@ -64,6 +69,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_livechat/models/livechat_connector.py:0
 msgid "Live Chat bridge connected."
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_mail_message
+msgid "Message"
 msgstr ""
 
 #. module: ewin_omnichannel_livechat
