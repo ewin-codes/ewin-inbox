@@ -179,7 +179,7 @@ $omni-chat-brand: #714B67;
     // only from two up: in a one-to-one chat a "1" says nothing.
     .o_omni_msg_foot {
         display: flex;
-        align-items: flex-end;
+        align-items: center;
         justify-content: space-between;
         gap: 10px;
         clear: both;
@@ -187,7 +187,7 @@ $omni-chat-brand: #714B67;
 
         .o_omni_msg_time {
             float: none;
-            margin: 0 0 -0.125rem auto;
+            margin: 0 0 0 auto;
         }
     }
 
