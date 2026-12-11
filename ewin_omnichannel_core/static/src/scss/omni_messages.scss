@@ -1133,25 +1133,46 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     color: #6b7280;
 }
 
+// A line of text with the current step marked, not chips: nothing here
+// invites a tap, the status changes through the actions above.
 .o_omni_status_list {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    align-items: center;
+    row-gap: 4px;
     margin: 0;
     padding: 0;
     list-style: none;
+    font-size: 13px;
 }
 
 .o_omni_status_step {
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #f3f4f6;
-    color: #6b7280;
-    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    color: #9ca3af;
+
+    // a thin separator between the steps
+    & + &::before {
+        content: "";
+        order: -2;
+        width: 14px;
+        height: 1px;
+        margin: 0 8px;
+        background: #d1d5db;
+    }
 
     &.o_omni_status_current {
-        background: #714B67;
-        color: #fff;
+        color: #111827;
         font-weight: 600;
+
+        &::after {
+            content: "";
+            order: -1;
+            width: 7px;
+            height: 7px;
+            margin-right: 6px;
+            border-radius: 50%;
+            background: #714B67;
+        }
     }
 }
