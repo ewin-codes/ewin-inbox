@@ -842,10 +842,11 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         min-width: 0;
     }
 
+    // a long name ends in "…" at 260 px: the line's other parts keep their place
     .o_widget_omni_chat_head {
         flex: 0 1 auto;
         min-width: 120px;
-        max-width: 40%;
+        max-width: min(260px, 40%);
     }
 
     .o_widget_omni_thread_search,
@@ -862,7 +863,7 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     }
 }
 
-@container (max-width: 760px) {
+@container (max-width: 980px) {
     .o_omni_statusbar .o_omni_mode_label {
         display: none !important;
     }
@@ -900,7 +901,7 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 
     // the name is what the line is for: the chip and the rest give way first
     .o_omni_head_name {
-        flex: 0 1 auto;
+        flex: 0 4 auto;
         min-width: 56px;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -908,7 +909,7 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     }
 
     .o_omni_chip {
-        flex: 0 4 auto;
+        flex: 0 1 auto;
         min-width: 26px;
         overflow: hidden;
         padding-top: 0;
