@@ -84,6 +84,20 @@ class OmnichannelStatistics(models.AbstractModel):
             "topics": self._omni_topics(requests, resolved, started, closed),
         }
 
+    @api.model
+    def get_filters(self):
+        """What the page's filters offer: the channels of the accounts in use
+        and the people who answer customers."""
+        channels = self.env["omnichannel.account"].search([]).channel_id
+        operators = self.env["res.users"].search([
+            ("share", "=", False),
+            ("groups_id", "in", self.env.ref("ewin_omnichannel_core.group_omni_operator").id),
+        ], order="name")
+        return {
+            "channels": [{"id": c.id, "name": c.display_name} for c in channels.sorted("name")],
+            "operators": [{"id": u.id, "name": u.name} for u in operators],
+        }
+
     # -- the period ---------------------------------------------------------
 
     @api.model
