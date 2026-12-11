@@ -137,6 +137,15 @@ class TestStatistics(OmnichannelCase):
         self.assertEqual(overview["period"]["bucket"], "week")
         self.assertEqual(sum(r["value"] for r in overview["series"]), 5)
 
+    def test_time_to_resolve_counts_requests_someone_closed(self):
+        """A request that ended in silence was not resolved: it stays out
+        of Time to resolve and its list."""
+        self._episode("2026-12-08 09:00:00", reply="2026-12-08 09:01:00", person=self.anna,
+                      closed_at="2026-12-08 09:01:00")
+        tile = self.Stats.get_overview("7d")["tiles"]["resolution"]
+        self.assertEqual(tile["value"], 5400)
+        self.assertEqual(self.Episode.search_count(tile["domain"]), 2)
+
     def test_a_custom_period_is_two_years_at_most(self):
         """A year typed digit by digit passes through 0002: such a period is
         refused rather than counted week by week for two thousand years."""

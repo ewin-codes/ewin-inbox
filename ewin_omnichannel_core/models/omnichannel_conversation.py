@@ -1,3 +1,4 @@
+from datetime import timedelta
 
 from markupsafe import Markup, escape
 
@@ -7,6 +8,8 @@ from odoo.tools import BinaryBytes, file_open, plaintext2html
 from odoo.tools.mail import html_to_inner_content
 
 PREVIEW_SIZE = 120
+# A request nobody closed ends after this many days without a message.
+REQUEST_QUIET_DAYS = 3
 # what a card says for a message that has no text of its own; lazy, so each
 # entry is translated where it is read, in that environment's language
 PREVIEW_KINDS = {
@@ -234,6 +237,7 @@ class OmnichannelConversation(models.Model):
                        SELECT 1 FROM omnichannel_message o
                         WHERE o.conversation_id = m.conversation_id
                           AND o.direction = 'outbound' AND o.is_internal IS NOT TRUE
+                          AND o.not_an_answer IS NOT TRUE
                           AND o.state IN ('sent', 'delivered', 'read')
                           AND (o.id > m.id OR (o.scheduled_at IS NOT NULL AND o.sent_at > m.create_date)))
               GROUP BY m.conversation_id
@@ -757,6 +761,7 @@ class OmnichannelConversation(models.Model):
                           SELECT 1 FROM omnichannel_message o
                            WHERE o.conversation_id = c.id
                              AND o.direction = 'outbound' AND o.is_internal IS NOT TRUE
+                             AND o.not_an_answer IS NOT TRUE
                              AND o.state IN ('sent', 'delivered', 'read')
                              AND (o.id > m.id OR (o.scheduled_at IS NOT NULL AND o.sent_at > m.create_date))))
         """, [ACTIVE_STATES])
@@ -862,10 +867,20 @@ class OmnichannelConversation(models.Model):
             [("conversation_id", "=", self.id), ("state", "=", "open")],
             order="id desc", limit=1)
 
-    def _omni_episode_open(self, when):
-        """The customer wrote: the open request, or a new one from ``when``."""
+    def _omni_episode_open(self, when, quiet_since=None):
+        """The customer wrote: the open request, or a new one from ``when``.
+
+        A request nobody closed ends after ``REQUEST_QUIET_DAYS`` without a
+        message: a customer writing after that comes with a new question.
+        ``quiet_since`` is the conversation's last message before this one;
+        the old request ends there, closed by no one.
+        """
         self.ensure_one()
-        return self._omni_episode_current() or self.env["omnichannel.episode"].sudo().create(
+        current = self._omni_episode_current()
+        if current and quiet_since and when - quiet_since >= timedelta(days=REQUEST_QUIET_DAYS):
+            current.write({"closed_at": quiet_since})
+            current = current.browse()
+        return current or self.env["omnichannel.episode"].sudo().create(
             {"conversation_id": self.id, "started_at": when})
 
     def _omni_episode_reply(self, sender_type, when, user):

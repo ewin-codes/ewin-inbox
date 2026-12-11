@@ -80,8 +80,9 @@ class MessageService(models.AbstractModel):
         }
         if not conversation.first_customer_message_at:
             conv_vals["first_customer_message_at"] = now
+        quiet_since = conversation.last_message_at
         conversation.write(conv_vals)
-        conversation._omni_episode_open(now)
+        conversation._omni_episode_open(now, quiet_since)
         self._anchor_attachments(conversation, message.attachment_ids)
         self._mirror_to_discuss(conversation, message)
         self.env["omnichannel.history.service"].mirror(message)
@@ -270,7 +271,8 @@ class MessageService(models.AbstractModel):
                 and not conversation.first_operator_message_at:
             conv_vals["first_operator_message_at"] = now
         conversation.write(conv_vals)
-        if not is_internal:
+        answers = not is_internal and not message.not_an_answer
+        if answers:
             # A scheduled reply is its author's, whoever releases it: the cron
             # runs as the system user, "send now" as whoever clicked.
             conversation._omni_episode_reply(
@@ -278,7 +280,7 @@ class MessageService(models.AbstractModel):
         self._mirror_to_discuss(conversation, message)
         self.env["omnichannel.history.service"].mirror(message)
         conversation._notify_omni_event("message_sent")
-        if not is_internal:
+        if answers:
             # Before the delivery: a delivery that fails at once brings it back.
             self._await_customer(conversation, message)
             # The first attempt is immediate (synchronous). Only retries go
@@ -308,7 +310,7 @@ class MessageService(models.AbstractModel):
     def create_outbound(self, conversation, body, is_internal=False,
                         attachments=None, scheduled_at=None, quote=None,
                         sender_type="operator", reply_to=None,
-                        author_partner=None):
+                        author_partner=None, not_an_answer=False):
         """Write and deliver a reply.
 
         ``quote`` is the quote the operator edited under the reply, sent
@@ -321,6 +323,9 @@ class MessageService(models.AbstractModel):
         when it is not the current user's contact. ``reply_to`` is the message
         of this conversation the reply answers: channels that can quote send
         the reply as an answer to it, the others send it plain.
+        ``not_an_answer`` marks a notice that tells the customer something
+        without answering them, such as a handoff to a person: it goes out
+        like any reply, and the conversation still waits for an answer.
         """
         if reply_to and reply_to.conversation_id != conversation:
             raise UserError(_(
@@ -331,6 +336,7 @@ class MessageService(models.AbstractModel):
             "reply_to_id": reply_to.id if reply_to else False,
             "author_partner_id": (
                 author_partner or self.env.user.partner_id).id,
+            "not_an_answer": not_an_answer,
         }
         if scheduled_at:
             if is_internal:

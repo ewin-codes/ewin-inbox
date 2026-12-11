@@ -173,6 +173,40 @@ class TestEpisode(EpisodeCase):
         self.assertTrue(conv.episode_ids.operator_replied)
         self.assertEqual(conv.episode_ids.closed_at, conv.closed_at)
 
+    def test_customer_back_after_three_quiet_days_starts_a_new_request(self):
+        """Nobody closed it, but three days of silence ended it: it ends when
+        the conversation went quiet, closed by no one."""
+        conv = self._inbound("hi")
+        self._reply(conv, "hello")
+        quiet_since = conv.last_message_at
+        with freeze_time(quiet_since + timedelta(days=3, minutes=1)):
+            self._inbound("me again")
+        first, second = conv.episode_ids.sorted("id")
+        self.assertEqual(first.state, "closed")
+        self.assertEqual(first.closed_at, quiet_since)
+        self.assertFalse(first.closed_by)
+        self.assertEqual(second.state, "open")
+        self.assertFalse(second.first_reply_at)
+
+    def test_customer_back_within_three_days_goes_on_with_the_request(self):
+        conv = self._inbound("hi")
+        self._reply(conv, "hello")
+        with freeze_time(conv.last_message_at + timedelta(days=2, hours=23)):
+            self._inbound("one more question")
+        self.assertEqual(len(conv.episode_ids), 1)
+        self.assertEqual(conv.episode_ids.state, "open")
+
+    def test_a_notice_is_not_an_answer(self):
+        """The bot saying a person will take over answers nothing: the
+        request stays unanswered and the customer is still waiting."""
+        conv = self._inbound("hi")
+        self._reply(conv, "A person will answer you shortly.",
+                    sender_type="bot", not_an_answer=True)
+        self.assertFalse(conv.episode_ids.first_reply_at)
+        self.assertFalse(conv.episode_ids.bot_replied)
+        self.assertEqual(conv.unanswered_count, 1)
+        self.assertNotEqual(conv.state, "pending")
+
     def test_operator_started_conversation_has_no_request_until_the_customer_writes(self):
         conv = self._new_conversation()
         self._reply(conv, "hello first")

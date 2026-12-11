@@ -106,6 +106,7 @@ class OmnichannelEpisode(models.Model):
                   JOIN omnichannel_conversation c ON c.id = m.conversation_id
                  CROSS JOIN LATERAL (SELECT COALESCE(m.sent_at, m.create_date) AS sent) r
                  WHERE m.direction = 'outbound' AND m.is_internal IS NOT TRUE
+                   AND m.not_an_answer IS NOT TRUE
                    AND m.state IN ('sent', 'delivered', 'read')
                    -- what the company wrote before the customer did answers nothing
                    AND r.sent >= c.first_customer_message_at

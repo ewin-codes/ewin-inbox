@@ -44,6 +44,11 @@ class OmnichannelMessage(models.Model):
          ("system", "System"), ("bot", "Bot")], required=True)
     is_internal = fields.Boolean(
         default=False, help="Internal note, not sent to the customer.")
+    not_an_answer = fields.Boolean(
+        readonly=True,
+        help="Sent to the customer but answers nothing, like the bot saying a "
+             "person will take over: the customer is still waiting, and "
+             "statistics do not count it as a reply.")
     author_partner_id = fields.Many2one("res.partner")
     external_message_id = fields.Char(index=True)
     external_reply_to_id = fields.Char()
