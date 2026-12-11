@@ -106,6 +106,7 @@ msgstr "Требуются действия"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 msgid "Actions"
 msgstr "Действия"
@@ -588,11 +589,6 @@ msgid ""
 msgstr ""
 "Контакт %(partner)s связан с этой идентификацией %(channel)s: будущие "
 "разговоры от неё попадут на тот же контакт."
-
-#. module: ewin_omnichannel_core
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_contacts
-msgid "Contacts"
-msgstr "Контакты"
 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_form

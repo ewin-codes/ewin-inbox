@@ -29,9 +29,9 @@
                 </t>
             </div>
             <Dropdown t-if="overflow.length" position="'bottom-end'" menuClass="'o_omni_sbb_menu'">
-                <button type="button" class="btn btn-secondary o_omni_sbb_more"
-                        title="More actions" aria-label="More actions">
-                    <t t-call="ewin_omnichannel_core.IconMore"/>
+                <button type="button" class="btn btn-secondary o_omni_sbb_more" title="More actions">
+                    <span>Actions</span>
+                    <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'chevron-down'"/><t t-set="lucideSize" t-value="14"/></t>
                 </button>
                 <t t-set-slot="content">
                     <t t-foreach="overflow" t-as="slot" t-key="slot">

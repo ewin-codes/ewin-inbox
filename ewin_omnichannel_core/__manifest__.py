@@ -12,7 +12,6 @@
     "depends": [
         "base",
         "mail",
-        "contacts",
     ],
     "data": [
         "security/omnichannel_security.xml",

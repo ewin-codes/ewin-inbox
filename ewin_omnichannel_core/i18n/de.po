@@ -110,6 +110,7 @@ msgstr "Aktion notwendig"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 msgid "Actions"
 msgstr "Aktionen"
@@ -591,11 +592,6 @@ msgid ""
 msgstr ""
 "Kontakt %(partner)s mit dieser %(channel)s-Identität verknüpft: Künftige "
 "Unterhaltungen von ihr landen beim selben Kontakt."
-
-#. module: ewin_omnichannel_core
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_contacts
-msgid "Contacts"
-msgstr "Kontakte"
 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_form
