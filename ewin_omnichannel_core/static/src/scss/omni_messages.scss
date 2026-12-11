@@ -830,9 +830,18 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         flex-wrap: nowrap !important;
     }
 
-    .o_statusbar_status {
+    // !important against Bootstrap's justify-content-between on the bar: the
+    // buttons follow the name, the status and what comes after it sit right
+    justify-content: flex-start !important;
+
+    .o_field_statusbar {
         margin-left: auto;
         flex: 0 0 auto;
+    }
+
+    // the states stay one strip; wrapped, they would take a second line back
+    .o_statusbar_status {
+        flex-wrap: nowrap;
     }
 
     .o_widget_omni_chat_head {
@@ -872,8 +881,10 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         background: #f3f4f6;
     }
 
+    // the name is what the line is for: the chip and the rest give way first
     .o_omni_head_name {
-        min-width: 0;
+        flex: 0 1 auto;
+        min-width: 56px;
         overflow: hidden;
         text-overflow: ellipsis;
         font-weight: 700;
@@ -881,7 +892,9 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     }
 
     .o_omni_chip {
-        flex: 0 0 auto;
+        flex: 0 4 auto;
+        min-width: 26px;
+        overflow: hidden;
 
         img {
             width: 14px;
@@ -894,6 +907,7 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     }
 
     .o_omni_head_extra {
+        flex: 0 8 auto;
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
