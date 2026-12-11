@@ -900,7 +900,9 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     }
 
     // the name is what the line is for: the chip and the rest give way first
+    // a block, not the row's inline-flex: an ellipsis needs a block to end in
     .o_omni_head_name {
+        display: block !important;
         flex: 0 4 auto;
         min-width: 56px;
         overflow: hidden;
