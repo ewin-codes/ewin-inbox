@@ -16,9 +16,6 @@
     <menuitem id="menu_omni_all" name="All Conversations"
               parent="menu_omnichannel_root"
               action="action_conversation_all" sequence="40"/>
-    <menuitem id="menu_omni_contacts" name="Contacts"
-              parent="menu_omnichannel_root"
-              action="contacts.action_contacts" sequence="50"/>
 
     <menuitem id="menu_omni_reporting" name="Reporting"
               parent="menu_omnichannel_root" sequence="80"

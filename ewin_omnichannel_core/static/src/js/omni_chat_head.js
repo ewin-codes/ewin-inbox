@@ -78,6 +78,12 @@ export class OmniStatusBarButtons extends StatusBarButtons {
             if (bar) {
                 observer.observe(bar);
             }
+            // the room for the buttons also changes when a neighbour in the
+            // bar changes (the customer's name loads, the bot's mode changes)
+            const slot = this.rowRef.el?.parentElement;
+            if (slot) {
+                observer.observe(slot);
+            }
         });
         onWillUnmount(() => observer?.disconnect());
     }
@@ -94,18 +100,24 @@ export class OmniStatusBarButtons extends StatusBarButtons {
             }
             return;
         }
+        // Every button stays in the row, the folded ones hidden and out of
+        // the flow, so each is measured even while it sits in the menu.
+        const slot = row.parentElement;
         const items = [...row.children];
-        const available = row.clientWidth;
+        const available = slot.clientWidth;
         const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-        let used = 0;
+        const widths = items.map((item) => item.offsetWidth);
+        const span = (count) =>
+            widths.slice(0, count).reduce((sum, width) => sum + width, 0) +
+            gap * Math.max(count - 1, 0);
         let fit = items.length;
-        for (const [index, item] of items.entries()) {
-            const next = used + (index ? gap : 0) + item.offsetWidth;
-            if (next > available + 0.5) {
-                fit = index;
-                break;
+        if (span(fit) > available + 0.5) {
+            // the menu's button takes its place at the end of the row
+            const more = slot.querySelector(".o_omni_sbb_more")?.offsetWidth || 110;
+            const slotGap = parseFloat(getComputedStyle(slot).columnGap) || 0;
+            while (fit > 0 && span(fit) + slotGap + more > available + 0.5) {
+                fit--;
             }
-            used = next;
         }
         if (fit !== this.state.fit) {
             this.state.fit = fit;
