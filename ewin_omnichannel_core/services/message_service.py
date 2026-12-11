@@ -81,6 +81,7 @@ class MessageService(models.AbstractModel):
         if not conversation.first_customer_message_at:
             conv_vals["first_customer_message_at"] = now
         conversation.write(conv_vals)
+        conversation._omni_episode_open(now)
         self._anchor_attachments(conversation, message.attachment_ids)
         self._mirror_to_discuss(conversation, message)
         self.env["omnichannel.history.service"].mirror(message)
@@ -269,6 +270,8 @@ class MessageService(models.AbstractModel):
                 and not conversation.first_operator_message_at:
             conv_vals["first_operator_message_at"] = now
         conversation.write(conv_vals)
+        if not is_internal:
+            conversation._omni_episode_reply(message.sender_type, now, self.env.user)
         self._mirror_to_discuss(conversation, message)
         self.env["omnichannel.history.service"].mirror(message)
         conversation._notify_omni_event("message_sent")
@@ -510,6 +513,7 @@ class MessageService(models.AbstractModel):
         if not conversation.first_operator_message_at:
             conv_vals["first_operator_message_at"] = now
         conversation.write(conv_vals)
+        conversation._omni_episode_reply("operator", now, self.env.user)
         self.env["omnichannel.history.service"].mirror(message)
         conversation._notify_omni_event("message_sent")
         self._await_customer(conversation, message)
