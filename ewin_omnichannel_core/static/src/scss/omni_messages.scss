@@ -1118,3 +1118,41 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         color: #6b7280;
     }
 }
+
+// ---- the status as steps: a phone's menu only (omni_split_list.scss) ----
+.o_widget_omni_status_steps {
+    display: none;
+}
+
+.o_omni_menu_label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #6b7280;
+}
+
+.o_omni_status_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.o_omni_status_step {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f3f4f6;
+    color: #6b7280;
+    font-size: 13px;
+
+    &.o_omni_status_current {
+        background: #714B67;
+        color: #fff;
+        font-weight: 600;
+    }
+}

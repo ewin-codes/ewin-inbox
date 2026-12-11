@@ -408,41 +408,86 @@ $omni-brand: #714B67;
             display: none !important;
         }
 
+        // The menu under the header's ⋮: a sheet with the conversation's
+        // actions as a list, the bot's mode, and the status as its four steps.
         &.o_omni_phone_menu_open .o_form_statusbar {
             display: flex !important;
             flex-direction: column;
             align-items: stretch;
-            gap: 8px;
+            gap: 0;
             // !important against Bootstrap's position-relative on the bar
             position: absolute !important;
             top: 46px;
             right: 6px;
+            left: 6px;
             z-index: 20;
-            width: calc(100% - 12px);
-            max-width: 260px;
-            padding: 8px;
+            padding: 6px 0;
             border: 1px solid $border-color;
-            border-radius: 8px;
+            border-radius: 12px;
             background: $o-view-background-color;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+            container-type: normal;
 
-            .o_statusbar_buttons {
-                display: flex;
+            > * {
+                max-width: none !important;
+                min-width: 0 !important;
+            }
+
+            // the actions: full-width rows
+            .o_omni_sbb {
+                display: block !important;
+                flex: none;
+                padding: 0 6px 6px;
+                border-bottom: 1px solid $border-color;
+            }
+
+            .o_omni_sbb_row {
                 flex-direction: column;
                 align-items: stretch;
                 // !important against the align-self-start Odoo gives the bar on a phone
                 align-self: stretch !important;
-                gap: 4px;
+                gap: 0;
+                overflow: visible;
+            }
 
-                .btn {
-                    width: 100%;
-                    margin: 0;
-                    text-align: left;
+            .o_omni_sbb_item .btn {
+                width: 100%;
+                margin: 0;
+                padding: 10px 12px;
+                border: 0;
+                border-radius: 8px;
+                background: transparent;
+                text-align: left;
+                font-size: 15px;
+                font-weight: 500;
+
+                &:active {
+                    background: #f3f4f6;
                 }
             }
 
-            .o_statusbar_status {
-                justify-content: flex-start;
+            .o_omni_sbb_more {
+                display: none;
+            }
+
+            // the bot's mode: its own row, label shown
+            .o_omni_mode {
+                padding: 10px 12px;
+                border-bottom: 1px solid $border-color;
+
+                .o_omni_mode_label {
+                    display: inline !important;
+                }
+            }
+
+            // the status: Odoo's bar gives way to the list of steps
+            .o_field_statusbar {
+                display: none !important;
+            }
+
+            .o_widget_omni_status_steps {
+                display: block !important;
+                padding: 10px 12px 4px;
             }
         }
 
