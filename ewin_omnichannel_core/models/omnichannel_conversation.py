@@ -848,8 +848,9 @@ class OmnichannelConversation(models.Model):
         self.write({"state": "open", "closed_at": False, "closed_by": False,
                     "close_reason_id": False, "close_note": False})
         # Reopened by hand, the question is not settled after all: its last
-        # request goes on. A customer writing in starts a new one instead.
-        if not self.env.context.get("omni_reopen_by_customer"):
+        # request goes on. A customer writing in starts a new one instead, and
+        # a scheduled reply going out reopens no request at all.
+        if not self.env.context.get("omni_reopen_keeps_request_closed"):
             self._omni_episode_reopen()
 
     # -- requests ---------------------------------------------------------

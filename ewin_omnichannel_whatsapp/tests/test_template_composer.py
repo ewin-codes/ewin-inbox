@@ -82,6 +82,19 @@ class TestTemplateComposer(TransactionCase):
                 self.account, self.conversation, self.template, ["Ann", "A-100"])
         self.assertEqual(self.conversation.state, "pending")
 
+    def test_a_template_answers_the_request(self):
+        """Past the 24-hour window a template is the only way to answer: the
+        customer's request gets its first reply from it, late as it is."""
+        self.conversation._omni_episode_open(fields.Datetime.now())
+        with patch("odoo.addons.ewin_omnichannel_whatsapp.services."
+                   "whatsapp_api_client.WhatsAppApiClient.send_template",
+                   return_value={"messages": [{"id": "wamid.R"}]}):
+            self.env["omnichannel.connector.whatsapp"].send_template(
+                self.account, self.conversation, self.template, ["Ann", "A-100"])
+        request = self.conversation.episode_ids
+        self.assertTrue(request.first_operator_reply_at)
+        self.assertEqual(request.responder_id, self.env.user)
+
     def test_a_template_send_reaches_the_customer_history(self):
         """A template is how an operator re-opens the 24-hour window, so it is
         still something the customer was told and belongs on their contact like

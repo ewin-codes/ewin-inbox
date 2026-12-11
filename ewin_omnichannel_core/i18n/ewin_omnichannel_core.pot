@@ -59,6 +59,12 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "A period can be two years long at most."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
 #: code:addons/ewin_omnichannel_core/services/message_service.py:0
 msgid "A reply can only quote a message of its own conversation."
 msgstr ""
@@ -1757,6 +1763,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_close_wizard.py:0
 msgid "Pick a reason or write a comment to close this conversation."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "Pick the period's dates in the calendar."
 msgstr ""
 
 #. module: ewin_omnichannel_core

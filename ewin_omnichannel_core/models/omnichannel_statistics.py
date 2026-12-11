@@ -14,6 +14,7 @@ MEDIAN_EXPRESSIONS = {
     "first_reply_seconds": "EXTRACT(EPOCH FROM first_reply_at - started_at)",
 }
 PERIOD_DAYS = {"7d": 7, "30d": 30}
+MAX_CUSTOM_DAYS = 731  # two years, a leap day included
 WEEKLY_AFTER_DAYS = 60
 TOPICS_SHOWN = 5
 
@@ -121,9 +122,14 @@ class OmnichannelStatistics(models.AbstractModel):
         elif period in PERIOD_DAYS:
             first_day, last_day = today - timedelta(days=PERIOD_DAYS[period] - 1), today
         elif period == "custom" and date_from and date_to:
-            first_day, last_day = fields.Date.to_date(date_from), fields.Date.to_date(date_to)
+            try:
+                first_day, last_day = fields.Date.to_date(date_from), fields.Date.to_date(date_to)
+            except ValueError:
+                raise UserError(_("Pick the period's dates in the calendar.")) from None
             if last_day < first_day:
                 raise UserError(_("The period ends before it starts."))
+            if (last_day - first_day).days >= MAX_CUSTOM_DAYS:
+                raise UserError(_("A period can be two years long at most."))
         else:
             raise UserError(_("Unknown period: %s", period))
         days = (last_day - first_day).days + 1

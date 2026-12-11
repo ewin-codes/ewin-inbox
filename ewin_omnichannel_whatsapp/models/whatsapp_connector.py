@@ -321,6 +321,7 @@ class WhatsAppConnector(models.AbstractModel):
         self.env["omnichannel.history.service"].mirror(message)
         conversation.write({"last_message_at": now,
                             "last_operator_message_at": now})
+        conversation._omni_episode_reply("operator", now, self.env.user)
         self.env["omnichannel.message.service"]._await_customer(conversation, message)
         return message
 

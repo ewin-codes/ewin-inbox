@@ -271,7 +271,10 @@ class MessageService(models.AbstractModel):
             conv_vals["first_operator_message_at"] = now
         conversation.write(conv_vals)
         if not is_internal:
-            conversation._omni_episode_reply(message.sender_type, now, self.env.user)
+            # A scheduled reply is its author's, whoever releases it: the cron
+            # runs as the system user, "send now" as whoever clicked.
+            conversation._omni_episode_reply(
+                message.sender_type, now, message.scheduled_by or self.env.user)
         self._mirror_to_discuss(conversation, message)
         self.env["omnichannel.history.service"].mirror(message)
         conversation._notify_omni_event("message_sent")
@@ -468,8 +471,9 @@ class MessageService(models.AbstractModel):
         conversation = message.conversation_id
         if conversation.state == "closed":
             # "Always send": a reply the operator committed to is not swallowed
-            # because the thread was closed in the meantime.
-            conversation.action_reopen()
+            # because the thread was closed in the meantime. The request it was
+            # planned in stays closed: the question was settled when it was.
+            conversation.with_context(omni_reopen_keeps_request_closed=True).action_reopen()
         self._finalize_send(conversation, message, is_internal=False,
                             operator=message.sender_type == "operator")
         return True
