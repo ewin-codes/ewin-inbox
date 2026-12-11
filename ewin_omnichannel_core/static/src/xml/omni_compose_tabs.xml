@@ -13,6 +13,7 @@
             <t t-elif="lucide === 'message-square-text'"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></t>
             <t t-elif="lucide === 'send'"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></t>
             <t t-elif="lucide === 'clock'"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></t>
+            <t t-elif="lucide === 'arrow-left'"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></t>
             <t t-elif="lucide === 'chevron-down'"><path d="m6 9 6 6 6-6"/></t>
             <t t-elif="lucide === 'x'"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></t>
             <t t-elif="lucide === 'list-filter'"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></t>
@@ -37,15 +38,20 @@
                 <span t-esc="noteLabel"/>
             </button>
             <!-- The replies waiting to go out, opened in place of the chat; only while there are some. -->
-            <button t-if="scheduledCount" type="button" class="o_omni_compose_sched"
-                    t-att-class="{ 'active': scheduled.open }"
-                    t-att-aria-pressed="scheduled.open ? 'true' : 'false'"
+            <!-- Open, the same place says the way back, so the operator sees
+                 they are no longer looking at the chat. -->
+            <button t-if="scheduledCount and scheduled.open" type="button"
+                    class="o_omni_compose_sched o_omni_compose_sched_back"
+                    t-on-click="toggleScheduled">
+                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'arrow-left'"/></t>
+                <span t-esc="backLabel"/>
+            </button>
+            <button t-elif="scheduledCount" type="button" class="o_omni_compose_sched"
                     title="Replies waiting to be sent"
                     t-on-click="toggleScheduled">
                 <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'clock'"/></t>
                 <span t-if="scheduledLabel" t-esc="scheduledLabel"/>
                 <span class="o_omni_compose_sched_count" t-esc="scheduledCount"/>
-                <t t-if="scheduled.open" t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'x'"/><t t-set="lucideSize" t-value="14"/></t>
             </button>
         </div>
     </t>

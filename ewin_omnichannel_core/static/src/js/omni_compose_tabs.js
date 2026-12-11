@@ -42,6 +42,10 @@ export class OmniComposeTabsField extends Component {
         return this.env.isSmall ? "" : _t("Scheduled");
     }
 
+    get backLabel() {
+        return this.env.isSmall ? _t("Chat") : _t("Back to chat");
+    }
+
     toggleScheduled() {
         this.env.bus.trigger("OMNI:SCHEDULED_TOGGLE", { resId: this.props.record.resId });
     }

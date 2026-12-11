@@ -820,9 +820,11 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     gap: 8px;
     flex-wrap: nowrap;
 
+    // everything after the buttons sits at the right end
     .o_omni_sbb {
         flex: 0 1 auto;
         min-width: 0;
+        margin-right: auto;
         flex-wrap: nowrap !important;
     }
 
@@ -831,7 +833,6 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     justify-content: flex-start !important;
 
     .o_field_statusbar {
-        margin-left: auto;
         flex: 0 0 auto;
     }
 
@@ -863,18 +864,20 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     padding-top: 0;
 }
 
+// One block, as tall as the buttons beside it (it is a .btn too), on a light
+// grey of its own so the name, the channel and the chevron read as one thing.
 .o_omni_head {
     @include omni-vrow(8px);
     max-width: 100%;
-    padding: 4px 8px;
-    border: 0;
-    border-radius: 6px;
-    background: transparent;
+    border: 1px solid #e5e7eb;
+    background: #f3f4f6;
     text-align: left;
     white-space: nowrap;
 
-    &:hover {
-        background: #f3f4f6;
+    &:hover,
+    &.o_omni_head_open {
+        background: #e9eaee;
+        border-color: #d9dbe0;
     }
 
     // the name is what the line is for: the chip and the rest give way first
@@ -884,13 +887,14 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         overflow: hidden;
         text-overflow: ellipsis;
         font-weight: 700;
-        font-size: 15px;
     }
 
     .o_omni_chip {
         flex: 0 4 auto;
         min-width: 26px;
         overflow: hidden;
+        padding-top: 0;
+        padding-bottom: 0;
 
         img {
             width: 14px;
@@ -976,10 +980,21 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     font-weight: 600;
     white-space: nowrap;
 
-    &:hover,
-    &.active {
+    &:hover {
         background: #fef3c7;
         border-color: #f59e0b;
+    }
+
+    // the list is open: the same place is now the way back to the chat
+    &.o_omni_compose_sched_back {
+        border-color: #714B67;
+        background: #714B67;
+        color: #fff;
+
+        &:hover {
+            background: #5e3d55;
+            border-color: #5e3d55;
+        }
     }
 }
 
