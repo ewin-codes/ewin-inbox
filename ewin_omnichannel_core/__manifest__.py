@@ -57,6 +57,8 @@
             "ewin_omnichannel_core/static/src/js/omni_quick_replies.js",
             "ewin_omnichannel_core/static/src/xml/omni_quick_replies.xml",
             "ewin_omnichannel_core/static/src/js/omni_conversation_list.js",
+            "ewin_omnichannel_core/static/src/js/omni_chat_head.js",
+            "ewin_omnichannel_core/static/src/xml/omni_chat_head.xml",
             "ewin_omnichannel_core/static/src/js/omni_split_list.js",
             "ewin_omnichannel_core/static/src/xml/omni_split_list.xml",
             "ewin_omnichannel_core/static/src/scss/omni_split_list.scss",

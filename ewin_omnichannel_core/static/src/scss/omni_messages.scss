@@ -278,91 +278,24 @@
     flex: 1 1 auto;
 }
 
-// Tab strip above the chat, and the swap it drives. The strip and the pane it
-// opens are both drawn by omni_scheduled_pane.js, inside this one field
-// wrapper, and only while replies are waiting.
-.o_omni_tabs:has(.o_omni_tabbar) {
-    margin-bottom: 6px;
-}
-
-// With the pane open this wrapper holds both the strip and the pane, so it has
-// to be a column that can shrink — otherwise the pane keeps its full height
-// and pushes the composer out of the sheet.
+// The waiting replies, opened in place of the chat from the switch on the
+// reply card (omni_compose_tabs.js) and drawn by omni_scheduled_pane.js inside
+// this field wrapper. Open, the wrapper is a column that can shrink, or the
+// pane keeps its full height and pushes the composer out of the sheet.
 .o_omni_tabs:has(.o_omni_scheduled) {
     display: flex;
     flex-direction: column;
     min-height: 0;
-
-    // A flex column stretches its items across, which would pull the two tabs
-    // the width of the pane. They keep their own width; the pane takes the rest.
-    .o_omni_tabbar {
-        align-self: flex-start;
-    }
 }
 
-// Nothing waiting: the widget draws nothing, but the field wrapper Odoo puts
-// around it is still a box, and `.o_form_view .o_field_empty:empty` holds it
-// open at 1.3125rem. That is a strip of blank above every ordinary
-// conversation, so take the box away too.
-.o_omni_tabs:not(:has(.o_omni_tabbar)) {
+// Closed, the widget draws nothing, but the field wrapper Odoo puts around it
+// is still a box, and `.o_form_view .o_field_empty:empty` holds it open at
+// 1.3125rem: a strip of blank above the chat. Take the box away too.
+.o_omni_tabs:not(:has(.o_omni_scheduled)) {
     display: none;
 }
 
-// Chat and Scheduled are tabs drawn like the reply card's own: a word with its
-// Lucide icon, the open one underlined, Scheduled in amber like the replies it
-// shows; the count sits in a small amber pill.
-.o_omni_tabbar {
-    display: flex;
-    gap: 2px;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-.o_omni_tabbar_tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    margin-bottom: -1px;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: transparent;
-    color: #6b7280;
-    font-weight: 600;
-    white-space: nowrap;
-
-    &:hover {
-        color: #374151;
-    }
-
-    &.active {
-        color: #714B67;
-        border-bottom-color: #714B67;
-    }
-
-    &.o_omni_tabbar_scheduled.active {
-        color: #92400e;
-        border-bottom-color: #f59e0b;
-    }
-
-    svg {
-        flex: 0 0 auto;
-    }
-}
-
-.o_omni_tabbar_count {
-    min-width: 18px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: #fef3c7;
-    color: #92400e;
-    font-size: 11px;
-    line-height: 18px;
-    text-align: center;
-}
-
-// The pane is drawn inside the strip's own field wrapper, so hiding the thread
-// is the only swap left for CSS to make.
-.o_omni_tabs:has(.o-scheduled-on) ~ .o_omni_thread_field {
+.o_omni_tabs:has(.o_omni_scheduled) ~ .o_omni_thread_field {
     display: none;
 }
 
@@ -880,4 +813,172 @@
 // there, the composer keeps that corner free.
 body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .o_omni_composer {
     padding-right: 72px;
+}
+
+// ---- one line on top of a conversation ----
+// Who it is with, the buttons, the status and the search share the form's own
+// status bar (OmniConversationFormCompiler); the customer and routing block
+// opens under it from the name, so its summary line is not drawn.
+.o_form_statusbar.o_omni_statusbar {
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+
+    .o_omni_sbb {
+        flex: 0 1 auto;
+        min-width: 0;
+        flex-wrap: nowrap !important;
+    }
+
+    .o_statusbar_status {
+        margin-left: auto;
+        flex: 0 0 auto;
+    }
+
+    .o_widget_omni_chat_head {
+        flex: 0 1 auto;
+        min-width: 120px;
+        max-width: 40%;
+    }
+
+    .o_widget_omni_thread_search {
+        flex: 0 0 auto;
+    }
+}
+
+.o_omni_info > summary.o_omni_info_summary {
+    display: none;
+}
+
+.o_omni_info:not([open]) {
+    display: none;
+}
+
+.o_omni_info[open] {
+    padding-top: 0;
+}
+
+.o_omni_head {
+    @include omni-vrow(8px);
+    max-width: 100%;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    text-align: left;
+    white-space: nowrap;
+
+    &:hover {
+        background: #f3f4f6;
+    }
+
+    .o_omni_head_name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 700;
+        font-size: 15px;
+    }
+
+    .o_omni_chip {
+        flex: 0 0 auto;
+
+        img {
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    .o_omni_chip_logo {
+        display: inline-flex;
+    }
+
+    .o_omni_head_extra {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 13px;
+    }
+
+    .o_omni_head_chevron {
+        display: inline-flex;
+        flex: 0 0 auto;
+
+        svg {
+            transition: transform 0.15s;
+        }
+    }
+
+    &.o_omni_head_open .o_omni_head_chevron svg {
+        transform: rotate(180deg);
+    }
+}
+
+// The buttons that fit stay on the line; the rest wait in the menu after it.
+.o_omni_sbb_row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.o_omni_sbb_item {
+    flex: 0 0 auto;
+
+    &.o_omni_sbb_over {
+        visibility: hidden;
+    }
+}
+
+.o_omni_sbb_more {
+    display: inline-flex;
+    align-items: center;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.o_omni_sbb_menu .o_omni_sbb_menu_item {
+    padding: 2px 6px;
+
+    .btn {
+        width: 100%;
+        text-align: left;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+}
+
+// The switch to the waiting replies, at the right end of the reply card's tabs.
+.o_omni_compose_sched {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: center;
+    margin-left: auto;
+    padding: 3px 10px;
+    border: 1px solid #fde68a;
+    border-radius: 999px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &:hover,
+    &.active {
+        background: #fef3c7;
+        border-color: #f59e0b;
+    }
+}
+
+.o_omni_compose_sched_count {
+    min-width: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #fde68a;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
 }

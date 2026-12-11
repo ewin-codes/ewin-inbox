@@ -15,6 +15,7 @@ import { useDebounced } from "@web/core/utils/timing";
 import { useService } from "@web/core/utils/hooks";
 import { OmniConversationListController } from "./omni_conversation_list";
 import { toggleThreadSearch } from "./omni_thread_search";
+import { OmniConversationFormRenderer } from "./omni_chat_head";
 
 const { DateTime } = luxon;
 
@@ -510,11 +511,41 @@ export class OmniConversationFormController extends FormController {
 
 /** Inside the list's panel a phone shows the form's buttons (Take, Close...) on the status bar. */
 export class OmniConversationFormCompiler extends FormCompiler {
+    /**
+     * One line on top of the conversation: who it is with at the left end, the buttons (folding
+     * into a menu when the line runs out), the status, and the message search at the right end.
+     * The two widgets are written in the header but are not buttons, so they are taken out
+     * before Odoo sorts the header into buttons and fields, and placed at the ends.
+     */
     compileHeader(el, params) {
-        const compiled = super.compileHeader(el, params);
-        if (!params.asDropdownItems) {
-            const buttons = [...compiled.children].find((child) => child.tagName === "StatusBarButtons");
-            buttons?.setAttribute("t-if", "!__comp__.env.isSmall or __comp__.env.inDialog or __comp__.env.omniSplitPanel");
+        if (params.asDropdownItems) {
+            return super.compileHeader(el, params);
+        }
+        const header = el.cloneNode(true);
+        const take = (name) => {
+            const node = header.querySelector(`:scope > widget[name='${name}']`);
+            node?.remove();
+            return node;
+        };
+        const head = take("omni_chat_head");
+        const search = take("omni_thread_search");
+        const compiled = super.compileHeader(header, params);
+        compiled.classList.add("o_omni_statusbar");
+        const buttons = [...compiled.children].find((child) => child.tagName === "StatusBarButtons");
+        if (buttons) {
+            const own = compiled.ownerDocument.createElement("OmniStatusBarButtons");
+            for (const attr of buttons.attributes) {
+                own.setAttribute(attr.name, attr.value);
+            }
+            own.setAttribute("t-if", "!__comp__.env.isSmall or __comp__.env.inDialog or __comp__.env.omniSplitPanel");
+            own.append(...buttons.childNodes);
+            buttons.replaceWith(own);
+        }
+        if (head) {
+            compiled.prepend(this.compileNode(head, params));
+        }
+        if (search) {
+            compiled.append(this.compileNode(search, params));
         }
         return compiled;
     }
@@ -523,5 +554,6 @@ export class OmniConversationFormCompiler extends FormCompiler {
 registry.category("views").add("omni_conversation_form", {
     ...formView,
     Controller: OmniConversationFormController,
+    Renderer: OmniConversationFormRenderer,
     Compiler: OmniConversationFormCompiler,
 });

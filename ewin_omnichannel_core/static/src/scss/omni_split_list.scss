@@ -563,3 +563,13 @@ $omni-brand: #714B67;
         }
     }
 }
+
+// A phone has its own header line with the name and the search.
+@include media-breakpoint-down(md) {
+    .o_omni_split_panel_inner .o_form_statusbar {
+        .o_widget_omni_chat_head,
+        .o_widget_omni_thread_search {
+            display: none;
+        }
+    }
+}

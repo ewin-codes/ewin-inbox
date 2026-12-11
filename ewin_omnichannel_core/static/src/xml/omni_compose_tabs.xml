@@ -36,6 +36,17 @@
                 <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'lock'"/></t>
                 <span t-esc="noteLabel"/>
             </button>
+            <!-- The replies waiting to go out, opened in place of the chat; only while there are some. -->
+            <button t-if="scheduledCount" type="button" class="o_omni_compose_sched"
+                    t-att-class="{ 'active': scheduled.open }"
+                    t-att-aria-pressed="scheduled.open ? 'true' : 'false'"
+                    title="Replies waiting to be sent"
+                    t-on-click="toggleScheduled">
+                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'clock'"/></t>
+                <span t-if="scheduledLabel" t-esc="scheduledLabel"/>
+                <span class="o_omni_compose_sched_count" t-esc="scheduledCount"/>
+                <t t-if="scheduled.open" t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'x'"/><t t-set="lucideSize" t-value="14"/></t>
+            </button>
         </div>
     </t>
 
