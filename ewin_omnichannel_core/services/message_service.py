@@ -143,14 +143,47 @@ class MessageService(models.AbstractModel):
         # the customer's own reaction, mirrored here, goes nowhere back
         if guest or (partner and partner == message.conversation_id.partner_id):
             return
-        connector = message.account_id._get_connector(missing_ok=True)
+        account = message.account_id
+        connector = account._get_connector(missing_ok=True)
         # a connector is an empty recordset, falsy: test for None
-        sender = getattr(connector, "send_reaction", None) if connector is not None else None
-        if sender:
-            try:
-                sender(message.account_id, message, content, action)
-            except Exception:  # noqa: BLE001
-                _logger.warning("Reaction not delivered", exc_info=True)
+        features = connector.chat_features(account) if connector is not None else {}
+        if not features.get("react"):
+            return
+        if action == "add" and features.get("react_single"):
+            # The customer sees one reaction from the company: the chat drops
+            # the operator's earlier one instead of showing two.
+            others = self.env["mail.message.reaction"].sudo().search([
+                ("message_id", "=", mail_message.id), ("partner_id", "=", partner.id),
+                ("content", "!=", content)])
+            echo = mail_message.sudo().with_context(omni_reaction_echo=True)
+            for reaction in others:
+                echo._message_reaction(reaction.content, "remove", partner, self.env["mail.guest"])
+        try:
+            connector.send_reaction(account, message, content, action)
+        except Exception:  # noqa: BLE001
+            # the reaction stays in the chat; a lost one is not worth failing the click
+            _logger.warning("Reaction not delivered to %s", account.display_name, exc_info=True)
+
+    @api.model
+    def set_customer_reactions(self, message, contents):
+        """The customer's reactions on ``message`` are now ``contents``: a
+        channel that reports the whole set (Telegram, WhatsApp) has the chat
+        show exactly that set, adding what is new and dropping what went."""
+        mail = message.mail_message_id
+        partner = message.conversation_id.partner_id
+        if not mail or not partner:
+            return False
+        current = self.env["mail.message.reaction"].sudo().search([
+            ("message_id", "=", mail.id), ("partner_id", "=", partner.id)]).mapped("content")
+        echo = mail.sudo().with_context(omni_reaction_echo=True)
+        guest = self.env["mail.guest"]
+        for content in current:
+            if content not in contents:
+                echo._message_reaction(content, "remove", partner, guest)
+        for content in contents:
+            if content not in current:
+                echo._message_reaction(content, "add", partner, guest)
+        return True
 
     @api.model
     def mirror_reaction(self, conversation, external_message_id, content, action,

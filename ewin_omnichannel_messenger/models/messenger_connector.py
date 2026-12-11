@@ -299,6 +299,12 @@ class MessengerConnector(models.AbstractModel):
 
     # --- outbound ---
     @api.model
+    def chat_features(self, account):
+        """Messenger quotes the answered message (``reply_to``). Reactions are
+        not passed on yet, so the chat offers none."""
+        return {"reply": True}
+
+    @api.model
     def send_message(self, account, message):
         recipient = message.conversation_id.identity_id.external_id
         client = self._client(account)

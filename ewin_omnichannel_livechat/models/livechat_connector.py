@@ -97,6 +97,12 @@ class LivechatConnector(models.AbstractModel):
         return parent
 
     @api.model
+    def chat_features(self, account):
+        """Odoo's own chat: it quotes the answered message and shows every
+        reaction, as many as are left."""
+        return {"reply": True, "react": True}
+
+    @api.model
     def send_reaction(self, account, message, content, action):
         """The operator's reaction on the same message in the visitor's chat."""
         channel = message.conversation_id.livechat_channel_id

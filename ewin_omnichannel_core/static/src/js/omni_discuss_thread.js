@@ -26,6 +26,8 @@ export class OmniDiscussThreadField extends Component {
         useSubEnv({
             omniThread: true,
             messageHighlight: this.messageHighlight,
+            // what the channel passes on to the customer: the chat offers no more
+            omniFeatures: () => this.props.record.data.omni_chat_features || {},
             // the arrow on a message: the reply card below answers that message
             omniReply: (message) =>
                 this.env.bus.trigger("OMNI:REPLY_TO", {
