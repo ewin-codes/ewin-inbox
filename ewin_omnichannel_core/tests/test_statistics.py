@@ -1,0 +1,202 @@
+from freezegun import freeze_time
+
+from odoo.tests import new_test_user, tagged
+
+from .common import OmnichannelCase
+
+NOW = "2026-12-11 12:00:00"  # UTC; 15:00 in Moscow, the user's timezone
+
+
+@tagged("post_install", "-at_install")
+@freeze_time(NOW)
+class TestStatistics(OmnichannelCase):
+    """A known week of requests and the numbers it must give.
+
+    In the last 7 days (5 to 11 December, Moscow): Anna answered one request
+    in 60 s and closed it after an hour, Bob one in 180 s, closed after two
+    hours, the bot alone answered a third, nobody the fourth. A week earlier:
+    one request.
+    """
+
+    def setUp(self):
+        super().setUp()
+        self.env.user.tz = "Europe/Moscow"
+        self.Stats = self.env["omnichannel.statistics"]
+        self.Episode = self.env["omnichannel.episode"]
+        self.account = self.env["omnichannel.account"].create({
+            "name": "Stats", "channel_id": self.channel.id})
+        self.anna = new_test_user(self.env, login="anna", name="Anna",
+                                  groups="base.group_user,ewin_omnichannel_core.group_omni_operator")
+        self.bob = new_test_user(self.env, login="bob", name="Bob",
+                                 groups="base.group_user,ewin_omnichannel_core.group_omni_operator")
+        self.e_anna = self._episode(
+            "2026-12-10 09:00:00", reply="2026-12-10 09:01:00", person=self.anna,
+            closed="2026-12-10 10:00:00")
+        self.e_bob = self._episode(
+            "2026-12-09 09:00:00", reply="2026-12-09 09:03:00", person=self.bob,
+            closed="2026-12-09 11:00:00")
+        self.e_bot = self._episode("2026-12-08 09:00:00", bot="2026-12-08 09:00:05")
+        self.e_none = self._episode("2026-12-07 09:00:00")
+        self.e_before = self._episode("2026-12-01 09:00:00")
+
+    def _conversation(self, account=None, **vals):
+        account = account or self.account
+        if "identity_id" not in vals:
+            self._customers = getattr(self, "_customers", 0) + 1
+            vals["identity_id"] = self.env["omnichannel.identity"].create({
+                "account_id": account.id, "external_id": f"customer-{self._customers}"}).id
+        return self.env["omnichannel.conversation"].create({
+            "name": "Customer", "account_id": account.id, **vals})
+
+    def _episode(self, started, reply=None, person=None, bot=None, closed=None,
+                 conversation=None, **vals):
+        """A request written as it would be at the end of its life."""
+        vals.update(conversation_id=(conversation or self._conversation()).id,
+                    started_at=started)
+        if bot:
+            vals.update(first_reply_at=bot, bot_replied=True)
+        if reply:
+            vals.update(first_reply_at=vals.get("first_reply_at") or reply,
+                        first_operator_reply_at=reply, responder_id=person.id,
+                        operator_replied=True)
+        if closed:
+            vals.update(closed_at=closed, closed_by=(person or self.env.user).id)
+        return self.Episode.create(vals)
+
+    def test_tiles_on_a_known_set(self):
+        tiles = self.Stats.get_overview("7d")["tiles"]
+        self.assertEqual(tiles["requests"]["value"], 4)
+        self.assertEqual(tiles["requests"]["previous"], 1)
+        self.assertEqual((tiles["answered"]["value"], tiles["answered"]["total"]), (3, 4))
+        self.assertEqual(tiles["first_response"]["value"], 120, "the median of 60 and 180")
+        self.assertEqual(tiles["resolution"]["value"], 5400, "the median of 3600 and 7200")
+        self.assertEqual((tiles["bot_only"]["value"], tiles["bot_only"]["total"]), (1, 4))
+
+    def test_every_number_matches_its_list(self):
+        overview = self.Stats.get_overview("7d")
+        Conversation = self.env["omnichannel.conversation"]
+        tiles = overview["tiles"]
+        self.assertEqual(self.Episode.search_count(tiles["requests"]["domain"]),
+                         tiles["requests"]["value"])
+        self.assertEqual(self.Episode.search_count(tiles["answered"]["domain"]),
+                         tiles["answered"]["total"] - tiles["answered"]["value"])
+        self.assertEqual(self.Episode.search_count(tiles["first_response"]["domain"]), 2)
+        self.assertEqual(self.Episode.search_count(tiles["resolution"]["domain"]), 2)
+        self.assertEqual(self.Episode.search_count(tiles["bot_only"]["domain"]),
+                         tiles["bot_only"]["value"])
+        self.assertEqual(Conversation.search_count(tiles["waiting"]["domain"]),
+                         tiles["waiting"]["value"])
+        for row in overview["series"] + overview["channels"] + overview["topics"]["rows"]:
+            self.assertEqual(self.Episode.search_count(row["domain"]), row["value"], row)
+        for row in overview["operators"]:
+            self.assertEqual(self.Episode.search_count(row["domain"]), row["requests"], row)
+
+    def test_series_has_every_day_of_the_period(self):
+        series = self.Stats.get_overview("7d")["series"]
+        self.assertEqual([r["key"] for r in series], [
+            "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08",
+            "2026-12-09", "2026-12-10", "2026-12-11"])
+        self.assertEqual([r["value"] for r in series], [0, 0, 1, 1, 1, 1, 0])
+
+    def test_today_is_by_the_hour(self):
+        self._episode("2026-12-11 06:30:00")  # 09:30 in Moscow
+        overview = self.Stats.get_overview("today")
+        self.assertEqual(overview["period"]["bucket"], "hour")
+        self.assertEqual(len(overview["series"]), 24)
+        self.assertEqual([r["key"] for r in overview["series"] if r["value"]], ["2026-12-11T09"])
+
+    def test_period_and_days_follow_the_user_timezone(self):
+        late = self._episode("2026-12-10 20:30:00")      # 23:30 on the 10th in Moscow
+        after = self._episode("2026-12-10 21:30:00")     # 00:30 on the 11th in Moscow
+        tenth = self.Stats.get_overview("custom", "2026-12-10", "2026-12-10")
+        self.assertEqual(tenth["tiles"]["requests"]["value"], 2, "Anna's and the late one")
+        self.assertEqual(self.Episode.search(tenth["tiles"]["requests"]["domain"]),
+                         self.e_anna | late)
+        eleventh = self.Stats.get_overview("custom", "2026-12-11", "2026-12-11")
+        self.assertEqual(self.Episode.search(eleventh["tiles"]["requests"]["domain"]), after)
+
+    def test_median_even_and_odd(self):
+        third = self._episode("2026-12-06 09:00:00", reply="2026-12-06 09:10:00", person=self.anna)
+        answered = self.e_anna | self.e_bob
+        self.assertEqual(self.Stats._omni_median(answered.ids, "first_response_seconds"), 120)
+        self.assertEqual(
+            self.Stats._omni_median((answered | third).ids, "first_response_seconds"), 180)
+        self.assertIsNone(self.Stats._omni_median([], "first_response_seconds"))
+
+    def test_empty_period(self):
+        overview = self.Stats.get_overview("custom", "2020-01-01", "2020-01-07")
+        self.assertEqual(overview["tiles"]["requests"]["value"], 0)
+        self.assertIsNone(overview["tiles"]["first_response"]["value"])
+        self.assertIsNone(overview["tiles"]["resolution"]["value"])
+        self.assertEqual(len(overview["series"]), 7)
+        self.assertEqual(overview["operators"], [])
+
+    def test_long_custom_period_is_by_the_week(self):
+        overview = self.Stats.get_overview("custom", "2026-09-01", "2026-12-11")
+        self.assertEqual(overview["period"]["bucket"], "week")
+        self.assertEqual(sum(r["value"] for r in overview["series"]), 5)
+
+    def test_waiting_counts_from_the_oldest_unanswered_message(self):
+        identity = self.env["omnichannel.identity"].create(
+            {"account_id": self.account.id, "external_id": "waiting"})
+        conv = self._conversation(identity_id=identity.id)
+        service = self.env["omnichannel.message.service"]
+        for when, ext in (("2026-12-11 11:40:00", "w1"), ("2026-12-11 11:55:00", "w2")):
+            with freeze_time(when):
+                service.create_inbound(conv, {"text": "hello?", "type": "text",
+                                              "external_message_id": ext})
+        waiting = self.Stats.get_overview("7d")["tiles"]["waiting"]
+        self.assertEqual(waiting["value"], 1)
+        self.assertEqual(waiting["longest"], 1200)
+
+    def test_channels(self):
+        channels = self.Stats.get_overview("7d")["channels"]
+        self.assertEqual([(r["id"], r["value"], r["first_response"]) for r in channels],
+                         [(self.channel.id, 4, 120)])
+
+    def test_operators_and_the_bot(self):
+        rows = {r["name"]: r for r in self.Stats.get_overview("7d")["operators"]}
+        self.assertEqual(
+            (rows["Anna"]["requests"], rows["Anna"]["first_response"],
+             rows["Anna"]["closed"], rows["Anna"]["resolution"]), (1, 60, 1, 3600))
+        self.assertEqual((rows["Bob"]["requests"], rows["Bob"]["closed"]), (1, 1))
+        bot = next(r for r in rows.values() if not r["id"])
+        self.assertEqual((bot["requests"], bot["first_response"]), (1, 5))
+        self.assertIsNone(bot["closed"])
+
+    def test_operator_filter(self):
+        overview = self.Stats.get_overview("7d", operator_id=self.anna.id)
+        self.assertEqual(overview["tiles"]["requests"]["value"], 1)
+        self.assertTrue(all(r["id"] for r in overview["operators"]), "no bot row then")
+
+    def test_channel_filter(self):
+        other = self.env["omnichannel.channel"].create({"name": "Other", "code": "other"})
+        account = self.env["omnichannel.account"].create({"name": "O", "channel_id": other.id})
+        self._episode("2026-12-10 09:00:00", conversation=self._conversation(account))
+        self.assertEqual(self.Stats.get_overview("7d")["tiles"]["requests"]["value"], 5)
+        self.assertEqual(
+            self.Stats.get_overview("7d", channel_id=other.id)["tiles"]["requests"]["value"], 1)
+
+    def test_other_company_is_not_counted(self):
+        company = self.env["res.company"].create({"name": "Elsewhere"})
+        account = self.env["omnichannel.account"].create({
+            "name": "Away", "channel_id": self.channel.id, "company_id": company.id})
+        self._episode("2026-12-10 09:00:00", conversation=self._conversation(account))
+        manager = new_test_user(self.env, login="boss", tz="Europe/Moscow",
+                                groups="base.group_user,ewin_omnichannel_core.group_omni_manager")
+        overview = self.Stats.with_user(manager).get_overview("7d")
+        self.assertEqual(overview["tiles"]["requests"]["value"], 4)
+
+    def test_tags_then_close_reasons_then_nothing(self):
+        self.assertIsNone(self.Stats.get_overview("7d")["topics"]["kind"])
+        Reason = self.env["omnichannel.close.reason"]
+        self.e_anna.close_reason_id = Reason.create({"name": "Solved"})
+        self.e_bob.close_reason_id = Reason.create({"name": "Spam"})
+        topics = self.Stats.get_overview("7d")["topics"]
+        self.assertEqual(topics["kind"], "reasons")
+        self.assertEqual(sorted(r["name"] for r in topics["rows"]), ["Solved", "Spam"])
+        tag = self.env["omnichannel.tag"].create({"name": "Prices"})
+        self.e_bot.conversation_id.tag_ids = tag
+        topics = self.Stats.get_overview("7d")["topics"]
+        self.assertEqual(topics["kind"], "tags")
+        self.assertEqual([(r["name"], r["value"]) for r in topics["rows"]], [("Prices", 1)])
