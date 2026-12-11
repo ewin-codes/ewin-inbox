@@ -136,3 +136,58 @@ class TestEpisode(EpisodeCase):
         conv = self._new_conversation()
         self._reply(conv, "hello first")
         self.assertFalse(conv.episode_ids)
+
+
+@tagged("post_install", "-at_install")
+class TestEpisodeBackfill(EpisodeCase):
+    """The upgrade gives every conversation so far the one request its own
+    clocks describe."""
+
+    def _forget_requests(self):
+        self.env["omnichannel.episode"].search([]).unlink()
+
+    def test_backfill_makes_one_request_per_conversation_with_a_customer(self):
+        conv = self._inbound("hi")
+        self._reply(conv, "hello")
+        conv._close()
+        other = self._new_conversation()
+        self._forget_requests()
+        created = self.env["omnichannel.episode"]._omni_backfill()
+        self.assertEqual(created, 1)
+        episode = conv.episode_ids
+        self.assertEqual(episode.started_at, conv.first_customer_message_at)
+        self.assertEqual(episode.first_operator_reply_at, conv.first_operator_message_at)
+        self.assertEqual(episode.first_reply_at, conv.first_operator_message_at)
+        self.assertEqual(episode.responder_id, self.env.user)
+        self.assertTrue(episode.operator_replied)
+        self.assertFalse(episode.bot_replied)
+        self.assertEqual(episode.state, "closed")
+        self.assertEqual(episode.closed_by, conv.closed_by)
+        self.assertEqual(episode.closed_at, conv.closed_at)
+        self.assertEqual(episode.channel_id, self.channel)
+        self.assertFalse(other.episode_ids, "no customer message, no request")
+
+    def test_backfill_twice_creates_nothing_more(self):
+        self._inbound("hi")
+        self._forget_requests()
+        self.env["omnichannel.episode"]._omni_backfill()
+        self.assertEqual(self.env["omnichannel.episode"]._omni_backfill(), 0)
+
+    def test_backfill_bot_only(self):
+        conv = self._inbound("hi")
+        self._reply(conv, "auto", sender_type="bot")
+        self._forget_requests()
+        self.env["omnichannel.episode"]._omni_backfill()
+        episode = conv.episode_ids
+        self.assertTrue(episode.bot_replied)
+        self.assertFalse(episode.operator_replied)
+        self.assertTrue(episode.first_reply_at)
+        self.assertFalse(episode.responder_id)
+        self.assertEqual(episode.state, "open")
+
+    def test_backfill_ignores_notes(self):
+        conv = self._inbound("hi")
+        self._reply(conv, "note", is_internal=True)
+        self._forget_requests()
+        self.env["omnichannel.episode"]._omni_backfill()
+        self.assertFalse(conv.episode_ids.first_reply_at)
