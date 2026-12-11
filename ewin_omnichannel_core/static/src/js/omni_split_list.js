@@ -215,14 +215,16 @@ export class OmniSplitPanel extends Component {
 
     /**
      * A tap on one of the form's buttons runs it and folds the menu; a tap
-     * anywhere else in the conversation just folds it. The status keeps it
-     * open: its own list of states is still to choose from.
+     * outside the menu folds it. Anything else inside keeps it open: the bot's
+     * mode opens its list of modes from there, and a menu folded under it would
+     * leave that list with nothing to hang from.
      */
     onPanelClick(ev) {
         if (!this.state.menuOpen || ev.target.closest(".o_omni_phone_menu")) {
             return;
         }
-        if (ev.target.closest(".o_statusbar_status")) {
+        const inMenu = ev.target.closest(".o_form_statusbar");
+        if (inMenu && !ev.target.closest(".o_statusbar_buttons .btn")) {
             return;
         }
         this.state.menuOpen = false;

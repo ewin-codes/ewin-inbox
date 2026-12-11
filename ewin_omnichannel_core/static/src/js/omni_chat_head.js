@@ -87,6 +87,13 @@ export class OmniStatusBarButtons extends StatusBarButtons {
         if (!row) {
             return;
         }
+        // a phone shows the buttons as a list in the header's menu: nothing folds
+        if (this.env.isSmall) {
+            if (this.state.fit !== Infinity) {
+                this.state.fit = Infinity;
+            }
+            return;
+        }
         const items = [...row.children];
         const available = row.clientWidth;
         const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
@@ -109,6 +116,28 @@ export class OmniStatusBarButtons extends StatusBarButtons {
         return this.visibleSlotNames.slice(this.state.fit);
     }
 }
+
+/**
+ * The conversation's status for a phone's menu: the four steps in order, the
+ * current one marked. Odoo's status bar folds its steps into a menu of its own
+ * when they do not fit a line, a menu inside a menu on a phone.
+ */
+export class OmniStatusSteps extends Component {
+    static template = "ewin_omnichannel_core.OmniStatusSteps";
+    static props = { ...standardWidgetProps };
+    static steps = ["new", "open", "pending", "closed"];
+
+    get steps() {
+        const selection = this.props.record.fields.state?.selection || [];
+        const labels = Object.fromEntries(selection);
+        const current = this.props.record.data.state;
+        return OmniStatusSteps.steps
+            .filter((value) => labels[value])
+            .map((value) => ({ value, label: labels[value], current: value === current }));
+    }
+}
+
+registry.category("view_widgets").add("omni_status_steps", { component: OmniStatusSteps });
 
 export class OmniConversationFormRenderer extends FormRenderer {
     static components = { ...FormRenderer.components, OmniStatusBarButtons };
