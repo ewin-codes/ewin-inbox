@@ -846,7 +846,7 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     .o_widget_omni_chat_head {
         flex: 0 1 auto;
         min-width: 120px;
-        max-width: min(260px, 40%);
+        max-width: 260px;
     }
 
     .o_widget_omni_thread_search,
