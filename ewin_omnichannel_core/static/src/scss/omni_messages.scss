@@ -1075,9 +1075,15 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     }
 }
 
+// Nothing answered: no box at all. Odoo's field wrapper is an inline-block,
+// which holds a line of its own even empty and pushed the text down.
+.o_omni_reply_to_field {
+    display: none !important;
+}
+
 .o_omni_reply_to_field:has(.o_omni_reply_to) {
-    display: block;
-    margin: 10px 14px 0;
+    display: block !important;
+    margin: 10px 14px 0 !important;
 }
 
 .o_omni_reply_to {
