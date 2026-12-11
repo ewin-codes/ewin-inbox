@@ -156,6 +156,8 @@ export class OmniStatistics extends Component {
                 value: formatDuration(t.first_response.value),
                 note: this.durationChange(t.first_response.value, t.first_response.previous),
                 domain: t.first_response.domain,
+                // the slowest answers first: they are what the number hides
+                orderBy: [{ name: "first_response_seconds", asc: false }],
             },
             {
                 key: "resolution",
@@ -263,7 +265,7 @@ export class OmniStatistics extends Component {
 
     // -- the lists behind them -----------------------------------------------
 
-    open(name, domain, model = "omnichannel.episode") {
+    open(name, domain, model = "omnichannel.episode", orderBy = undefined) {
         this.action.doAction({
             type: "ir.actions.act_window",
             name,
@@ -271,11 +273,11 @@ export class OmniStatistics extends Component {
             domain,
             views: [[false, "list"], [false, "form"]],
             context: { create: false },
-        });
+        }, orderBy ? { props: { orderBy } } : {});
     }
 
     openTile(tile) {
-        this.open(tile.listName || tile.label, tile.domain, tile.model);
+        this.open(tile.listName || tile.label, tile.domain, tile.model, tile.orderBy);
     }
 }
 

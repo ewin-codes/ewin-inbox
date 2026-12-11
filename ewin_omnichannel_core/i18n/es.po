@@ -3123,3 +3123,15 @@ msgstr "la más larga %(time)s"
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
 msgid "Closed by them"
 msgstr "Cerradas por él"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "A period can be two years long at most."
+msgstr "Un periodo puede durar dos años como máximo."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "Pick the period's dates in the calendar."
+msgstr "Elija las fechas del periodo en el calendario."

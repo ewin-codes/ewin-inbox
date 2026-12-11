@@ -3115,3 +3115,15 @@ msgstr "найдовше %(time)s"
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
 msgid "Closed by them"
 msgstr "Закрив"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "A period can be two years long at most."
+msgstr "Період може бути не довшим за два роки."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "Pick the period's dates in the calendar."
+msgstr "Виберіть дати періоду в календарі."
