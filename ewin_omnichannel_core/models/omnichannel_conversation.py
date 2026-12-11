@@ -106,6 +106,12 @@ class OmnichannelConversation(models.Model):
         string="First response (s)",
         help="Seconds between the customer's first message and the operator's "
              "first reply. 0 until the operator has responded.")
+    first_response_minutes = fields.Float(
+        compute="_compute_first_response_seconds", store=True, aggregator="avg",
+        string="First response (min)", digits=(16, 1),
+        help="Minutes between the customer's first message and the operator's "
+             "first reply, for Conversations Analysis; averaged, over the "
+             "answered conversations (the report's default filter).")
     unread_count = fields.Integer(
         compute="_compute_unread_count", string="Unread",
         help="Customer messages the current user has not had on screen yet "
@@ -332,6 +338,7 @@ class OmnichannelConversation(models.Model):
                 conv.first_response_seconds = int((end - start).total_seconds())
             else:
                 conv.first_response_seconds = 0
+            conv.first_response_minutes = conv.first_response_seconds / 60
 
     @api.model
     def _history_link_fields(self):

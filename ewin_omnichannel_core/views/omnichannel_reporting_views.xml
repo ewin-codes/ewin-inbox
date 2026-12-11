@@ -12,10 +12,12 @@
         <field name="name">omnichannel.conversation.graph</field>
         <field name="model">omnichannel.conversation</field>
         <field name="arch" type="xml">
-            <graph string="Conversations" sample="1">
-                <field name="channel_id"/>
-                <field name="state"/>
-                <field name="first_response_seconds" type="measure"/>
+            <!-- the average first response by day of the customer's first
+                 message; the action's default filter leaves out the
+                 conversations nobody answered, which would count as 0 -->
+            <graph string="Conversations" type="line" sample="1">
+                <field name="first_customer_message_at" interval="day"/>
+                <field name="first_response_minutes" type="measure"/>
             </graph>
         </field>
     </record>
@@ -28,7 +30,7 @@
                 <field name="channel_id" type="row"/>
                 <field name="operator_id" type="row"/>
                 <field name="state" type="col"/>
-                <field name="first_response_seconds" type="measure"/>
+                <field name="first_response_minutes" type="measure"/>
             </pivot>
         </field>
     </record>
@@ -37,7 +39,7 @@
         <field name="name">Conversations Analysis</field>
         <field name="res_model">omnichannel.conversation</field>
         <field name="view_mode">graph,pivot</field>
-        <field name="context">{'search_default_g_operator': 1}</field>
+        <field name="context">{'search_default_answered': 1}</field>
     </record>
 
     <!-- Message volume: inbound vs outbound over time, by channel/account. -->
@@ -45,8 +47,8 @@
         <field name="name">omnichannel.message.graph</field>
         <field name="model">omnichannel.message</field>
         <field name="arch" type="xml">
-            <graph string="Messages" sample="1">
-                <field name="channel_id"/>
+            <graph string="Messages" type="line" sample="1">
+                <field name="create_date" interval="day"/>
                 <field name="direction"/>
             </graph>
         </field>
