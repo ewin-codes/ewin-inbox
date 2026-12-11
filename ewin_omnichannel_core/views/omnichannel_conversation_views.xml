@@ -38,6 +38,12 @@
         <field name="arch" type="xml">
             <form class="o_omni_conversation_form" js_class="omni_conversation_form" create="0">
                 <header>
+                    <!-- Who the conversation is with, and the search over its
+                         messages: the compiler (omni_split_list.js) puts them
+                         at the two ends of the status bar, so the customer
+                         takes no line of their own above the chat. -->
+                    <widget name="omni_chat_head"/>
+                    <widget name="omni_thread_search"/>
                     <button name="action_take" string="Take" type="object"
                             class="btn-primary" invisible="operator_id == uid"/>
                     <button name="action_set_pending" string="Wait for customer"

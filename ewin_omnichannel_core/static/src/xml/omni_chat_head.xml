@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ewin_omnichannel_core.OmniChatHead">
+        <button type="button" class="btn o_omni_head" title="Customer and routing"
+                t-att-class="{ 'o_omni_head_open': state.open }"
+                t-att-aria-expanded="state.open ? 'true' : 'false'"
+                t-on-click="toggleInfo">
+            <span class="o_omni_head_name" t-esc="data.customer_name or ''"/>
+            <span t-if="channel" class="o_omni_chip">
+                <span class="o_omni_chip_logo" t-out="data.channel_icon"/>
+                <span t-esc="channel"/>
+            </span>
+            <span t-if="data.identity_handle" class="o_omni_head_extra text-muted" t-esc="data.identity_handle"/>
+            <span t-if="data.subject" class="o_omni_head_extra fw-bold" t-esc="data.subject"/>
+            <span class="o_omni_head_chevron text-muted">
+                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'chevron-down'"/><t t-set="lucideSize" t-value="14"/></t>
+            </span>
+        </button>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.OmniStatusBarButtons">
+        <div class="o_statusbar_buttons o_omni_sbb d-flex align-items-center gap-1">
+            <div class="o_omni_sbb_row" t-ref="row">
+                <t t-foreach="visibleSlotNames" t-as="slot" t-key="slot">
+                    <span class="o_omni_sbb_item" t-att-class="{ o_omni_sbb_over: slot_index >= state.fit }">
+                        <t t-slot="{{ slot }}"/>
+                    </span>
+                </t>
+            </div>
+            <Dropdown t-if="overflow.length" position="'bottom-end'" menuClass="'o_omni_sbb_menu'">
+                <button type="button" class="btn btn-secondary o_omni_sbb_more"
+                        title="More actions" aria-label="More actions">
+                    <t t-call="ewin_omnichannel_core.IconMore"/>
+                </button>
+                <t t-set-slot="content">
+                    <t t-foreach="overflow" t-as="slot" t-key="slot">
+                        <DropdownItem class="'o_omni_sbb_menu_item'">
+                            <t t-slot="{{ slot }}"/>
+                        </DropdownItem>
+                    </t>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+
+</templates>

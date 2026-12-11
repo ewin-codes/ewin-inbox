@@ -1,29 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="ewin_omnichannel_core.OmniScheduledPaneField">
-        <!-- Nothing waiting: no strip and no pane, so an ordinary conversation
-             looks exactly as it did before the feature existed. -->
+        <!-- Opened from the switch on the reply card (omni_compose_tabs.js);
+             nothing waiting, nothing drawn. -->
         <t t-if="state.count">
-            <div class="o_omni_tabbar" role="tablist">
-                <button type="button" role="tab" class="o_omni_tabbar_tab"
-                        t-att-class="{ active: !state.scheduledTab }"
-                        t-att-aria-selected="!state.scheduledTab ? 'true' : 'false'"
-                        t-on-click="() => this.showScheduled(false)">
-                    <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'message-circle'"/></t>
-                    <span>Chat</span>
-                </button>
-                <!-- o-scheduled-on is what the stylesheet reads to hide the
-                     thread below; keep the two in step. -->
-                <button type="button" role="tab" class="o_omni_tabbar_tab o_omni_tabbar_scheduled"
-                        t-att-class="{ active: state.scheduledTab, 'o-scheduled-on': state.scheduledTab }"
-                        t-att-aria-selected="state.scheduledTab ? 'true' : 'false'"
-                        t-on-click="() => this.showScheduled(true)">
-                    <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'clock'"/></t>
-                    <span>Scheduled</span>
-                    <span class="o_omni_tabbar_count" t-esc="state.count"/>
-                </button>
-            </div>
-
             <div t-if="state.scheduledTab" class="o_omni_scheduled">
                 <t t-foreach="days" t-as="day" t-key="day.day">
                     <div class="o_omni_sched_day">
