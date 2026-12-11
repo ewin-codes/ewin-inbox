@@ -37,6 +37,37 @@ patch(Message.prototype, {
         }
     },
 
+    /** Whether the bubble is drawn, and so holds the reactions on its last line. */
+    get omniReactsInBubble() {
+        const message = this.message;
+        return Boolean(
+            this.env.omniThread &&
+                !message.is_transient &&
+                message.message_type !== "notification" &&
+                (message.hasTextContent || message.subtype_description || message.edited ||
+                    message.parentMessage) &&
+                !(message.linkPreviewSquash && !message.parentMessage)
+        );
+    },
+
+    omniReactedByMe(reaction) {
+        const self = this.props.thread?.effectiveSelf;
+        return Boolean(self && self.in(reaction.personas));
+    },
+
+    omniReactionTitle(reaction) {
+        return reaction.personas.map((persona) => persona.name).join(", ");
+    },
+
+    /** A tap on a reaction: the operator's own goes, someone else's is joined. */
+    omniToggleReaction(reaction) {
+        if (this.omniReactedByMe(reaction)) {
+            reaction.remove();
+        } else {
+            this.message.react(reaction.content);
+        }
+    },
+
     /** The ticks under a reply that went out: sent, read, failed. */
     get omniDelivery() {
         return this.env.omniThread ? this.message.omniState || false : false;
