@@ -86,8 +86,10 @@ Depends on `base`, `mail`, `contacts`.
   wait by itself, arriving unread: the conversation goes back to *Open* if it has an operator,
   and back to *New* — the queue the Inbox shows to whoever is free — if it
   does not.
-- **Reporting.** Pivot and graph views over conversations and message volume,
-  including a stored first-response time per conversation.
+- **Statistics.** An overview page counts requests (each "the customer wrote,
+  the question was closed"): how many came in, got an answer, how fast, through
+  which channel and who answered. Graph and pivot views over conversations and
+  message volume stay beside it. See [Statistics](#statistics).
 
 ## Data model
 
@@ -98,6 +100,7 @@ Depends on `base`, `mail`, `contacts`.
 | `omnichannel.identity` | A customer as one provider knows them. Unique per `(account, external_id)`; links to `res.partner`. Its computed `handle` is the channel address to show an operator — `email`, `@username`, `phone` or the raw `external_id`, in that order. |
 | `omnichannel.conversation` | A thread with one customer on one account. States `new`/`open`/`pending`/`closed`, priority, team, operator, tags, close reason, and the linked `discuss.channel`. Inherits `mail.thread`. |
 | `omnichannel.message` | A single message, inbound or outbound, with type, body, attachments, provider ids and the delivery state machine — including `scheduled`, an operator-deferred reply waiting for its send time. |
+| `omnichannel.episode` | A request: one "the customer wrote, the question was closed" inside a conversation, with its first replies and its close. What Statistics counts. |
 | `omnichannel.event` | Raw provider events, deduplicated per `(account, external event id)` — this is what makes redelivered webhooks harmless. |
 | `omnichannel.job` | The retry queue: `pending`/`running`/`done`/`failed`, `next_run_at`, `retry_count`, `max_retries`. |
 | `omnichannel.team` | An operator team, used for routing and for the "my team" scope. |
@@ -412,6 +415,69 @@ conversation linked to a lead and nothing else is walked past by core's
 backfill, contact-only, with no error. Reaching it takes the bridge's own
 pass, over the same conversations, once its own override is in force — see
 `ewin_omnichannel_crm`'s README.
+
+## Statistics
+
+**Statistics → Overview** answers the questions an owner or a manager comes
+with: how many people wrote, how many got an answer, how fast, through which
+channels, and who did the answering. Every number is a link: a click opens
+the list of what it counts.
+
+### What is counted: requests
+
+The unit is a **request** (`omnichannel.episode`): one "the customer wrote,
+the question was closed" inside a conversation. A returning customer reuses
+their old conversation, so counting conversations would hide them from the
+new ones and stretch the time to resolve back to their first message months
+ago. A request instead:
+
+- **starts** with a customer message when the conversation has no open
+  request (`started_at` is when that message arrived);
+- **gets its first reply** from the first outbound message that is not an
+  internal note, the bot's or a person's (`first_reply_at`). A person's first
+  reply also sets `first_operator_reply_at`, `responder_id` and the
+  first-response time; a bot reply sets `bot_replied`;
+- **closes** when the conversation is closed (`closed_at`, `closed_by`,
+  `close_reason_id`);
+- **reopens** when an operator reopens the conversation by hand. A customer
+  writing into a closed conversation starts a new request instead.
+
+A conversation an operator started has no request until the customer
+answers. The upgrade to 18.0.1.18.0 gives every existing conversation the one
+request its own timestamps describe, in a single SQL statement.
+
+### The tiles
+
+The period is Today, 7 days (the default), 30 days or two dates, in the
+user's time zone. Each tile compares itself with the period of the same
+length right before it; a time going down is shown as good.
+
+| Tile | Counts | A click opens |
+|---|---|---|
+| New requests | requests started in the period | those requests |
+| Got an answer | the share of them with any reply, "231 of 248" | the ones without a reply |
+| First response | the median time to a person's first reply | those requests, slowest first |
+| Time to resolve | the median time from start to close, over requests closed in the period | those requests |
+| Handled by the bot | the share where the bot replied and no person did, closed or not | those requests |
+| Waiting for an answer now | new and open conversations whose customer wrote after the last reply; ignores the period. The caption gives the longest wait | those conversations |
+
+Times are medians, so one conversation left overnight does not move the
+number, and they are calendar time: a request that came in at night counts
+the night. Below the tiles: new requests by hour, day or week (weeks past 60
+days), requests per channel with each channel's first response, a table per
+operator (requests answered first, first response, closed, time to resolve,
+plus a Bot row) and the top five tags, or close reasons when there are no
+tags.
+
+Test conversations, such as those of a bot's test chat, are left out of every
+number: the page counts within `omnichannel.conversation._omni_queue_domain()`,
+which the add-on that makes them extends. Record rules apply as everywhere
+else, so a manager sees their companies only.
+
+**Conversations Analysis** and **Message Volume** stay under the same menu for
+the questions the overview does not ask. Both are line charts by day; the
+first one measures the average first response in minutes over the answered
+conversations.
 
 ## The connector contract
 
