@@ -3141,3 +3141,19 @@ msgstr "Une période ne peut pas dépasser deux ans."
 #: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
 msgid "Pick the period's dates in the calendar."
 msgstr "Choisissez les dates de la période dans le calendrier."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__not_an_answer
+msgid "Not An Answer"
+msgstr "Pas une réponse"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__not_an_answer
+msgid ""
+"Sent to the customer but answers nothing, like the bot saying a person will "
+"take over: the customer is still waiting, and statistics do not count it as "
+"a reply."
+msgstr ""
+"Envoyé au client mais ne répond à rien, comme le bot annonçant qu'une "
+"personne va prendre le relais : le client attend toujours, et les "
+"statistiques ne le comptent pas comme une réponse."

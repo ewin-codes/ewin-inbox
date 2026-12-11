@@ -3127,3 +3127,19 @@ msgstr "Період може бути не довшим за два роки."
 #: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
 msgid "Pick the period's dates in the calendar."
 msgstr "Виберіть дати періоду в календарі."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__not_an_answer
+msgid "Not An Answer"
+msgstr "Не відповідь"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__not_an_answer
+msgid ""
+"Sent to the customer but answers nothing, like the bot saying a person will "
+"take over: the customer is still waiting, and statistics do not count it as "
+"a reply."
+msgstr ""
+"Надіслано клієнту, але ні на що не відповідає, наприклад бот каже, що зараз "
+"підключиться людина: клієнт усе ще чекає, і статистика не вважає це "
+"відповіддю."

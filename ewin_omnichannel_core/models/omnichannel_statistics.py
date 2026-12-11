@@ -41,8 +41,10 @@ class OmnichannelStatistics(models.AbstractModel):
         base = self._omni_base_domain(channel_id, operator_id)
         started = base + self._omni_between("started_at", start, end)
         started_before = base + self._omni_between("started_at", prev_start, start)
-        closed = base + self._omni_between("closed_at", start, end)
-        closed_before = base + self._omni_between("closed_at", prev_start, start)
+        # Resolved means someone closed it: a request that ended in silence was not.
+        closed = base + self._omni_between("closed_at", start, end) + [("closed_by", "!=", False)]
+        closed_before = (base + self._omni_between("closed_at", prev_start, start)
+                         + [("closed_by", "!=", False)])
         answered_by_person = [("first_operator_reply_at", "!=", False)]
         bot_only = [("bot_replied", "=", True), ("operator_replied", "=", False)]
 
@@ -311,6 +313,7 @@ class OmnichannelStatistics(models.AbstractModel):
                        SELECT 1 FROM omnichannel_message o
                         WHERE o.conversation_id = m.conversation_id
                           AND o.direction = 'outbound' AND o.is_internal IS NOT TRUE
+                          AND o.not_an_answer IS NOT TRUE
                           AND o.state IN ('sent', 'delivered', 'read')
                           AND (o.id > m.id OR (o.scheduled_at IS NOT NULL AND o.sent_at > m.create_date)))
               GROUP BY m.conversation_id

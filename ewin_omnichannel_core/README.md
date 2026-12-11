@@ -436,9 +436,15 @@ ago. A request instead:
 - **gets its first reply** from the first outbound message that is not an
   internal note, the bot's or a person's (`first_reply_at`). A person's first
   reply also sets `first_operator_reply_at`, `responder_id` and the
-  first-response time; a bot reply sets `bot_replied`;
+  first-response time; a bot reply sets `bot_replied`. A message sent with
+  `not_an_answer` (the bot saying a person will take over) is not a reply:
+  the customer is still waiting, in the request and in the Inbox;
 - **closes** when the conversation is closed (`closed_at`, `closed_by`,
   `close_reason_id`);
+- **ends in silence** when nobody closed it and the conversation has had no
+  message for three days (`REQUEST_QUIET_DAYS`): the customer's next message
+  starts a new request, and the old one is closed at the last message, by
+  no one;
 - **reopens** when an operator reopens the conversation by hand. A customer
   writing into a closed conversation starts a new request instead.
 
@@ -457,7 +463,7 @@ length right before it; a time going down is shown as good.
 | New requests | requests started in the period | those requests |
 | Got an answer | the share of them with any reply, "231 of 248" | the ones without a reply |
 | First response | the median time to a person's first reply | those requests, slowest first |
-| Time to resolve | the median time from start to close, over requests closed in the period | those requests |
+| Time to resolve | the median time from start to close, over requests someone closed in the period (one that ended in silence was not resolved) | those requests |
 | Handled by the bot | the share where the bot replied and no person did, closed or not | those requests |
 | Waiting for an answer now | new and open conversations whose customer wrote after the last reply; ignores the period. The caption gives the longest wait | those conversations |
 

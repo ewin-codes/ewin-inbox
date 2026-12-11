@@ -3146,3 +3146,19 @@ msgstr "Ein Zeitraum darf höchstens zwei Jahre lang sein."
 #: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
 msgid "Pick the period's dates in the calendar."
 msgstr "Wählen Sie die Daten des Zeitraums im Kalender."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__not_an_answer
+msgid "Not An Answer"
+msgstr "Keine Antwort"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__not_an_answer
+msgid ""
+"Sent to the customer but answers nothing, like the bot saying a person will "
+"take over: the customer is still waiting, and statistics do not count it as "
+"a reply."
+msgstr ""
+"An den Kunden gesendet, beantwortet aber nichts, etwa wenn der Bot sagt, "
+"dass ein Mensch übernimmt: Der Kunde wartet weiter, und die Statistik zählt "
+"es nicht als Antwort."
