@@ -88,7 +88,7 @@
                                     <th>Operator</th>
                                     <th class="o_omni_stats_num">Requests</th>
                                     <th class="o_omni_stats_num">First response</th>
-                                    <th class="o_omni_stats_num">Closed</th>
+                                    <th class="o_omni_stats_num">Closed by them</th>
                                     <th class="o_omni_stats_num">Time to resolve</th>
                                 </tr>
                             </thead>
