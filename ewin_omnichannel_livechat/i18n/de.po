@@ -148,3 +148,13 @@ msgstr "Die Live-Chat-Sitzung ist nicht mehr verfügbar."
 #: code:addons/ewin_omnichannel_livechat/models/omnichannel_conversation.py:0
 msgid "The operator has closed this conversation."
 msgstr "Der Mitarbeiter hat diese Unterhaltung geschlossen."
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_discuss_channel_member
+msgid "Channel Member"
+msgstr "Kanalmitglied"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_mail_message
+msgid "Message"
+msgstr "Nachricht"

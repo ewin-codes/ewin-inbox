@@ -1,9 +1,11 @@
+import importlib.util
 from datetime import timedelta
 from itertools import count
 
 from freezegun import freeze_time
 
 from odoo import fields
+from odoo.tools.misc import file_path
 from odoo.tests import tagged
 
 from .common import OmnichannelCase
@@ -191,3 +193,29 @@ class TestEpisodeBackfill(EpisodeCase):
         self._forget_requests()
         self.env["omnichannel.episode"]._omni_backfill()
         self.assertFalse(conv.episode_ids.first_reply_at)
+
+
+@tagged("post_install", "-at_install")
+class TestStatisticsMigration(OmnichannelCase):
+    """The upgrade to 18.0.1.18.0 renames the reporting menu to Statistics."""
+
+    def _migrate(self):
+        path = file_path(
+            "ewin_omnichannel_core/migrations/18.0.1.18.0/post-migrate.py"
+        )
+        spec = importlib.util.spec_from_file_location("omni_post_migrate", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.migrate(self.env.cr, "18.0.1.17.0")
+
+    def test_old_menu_translations_give_way(self):
+        """A database that said "Отчетность" for Reporting loses that word, so
+        the module's translations can name the menu Statistics."""
+        menu = self.env.ref("ewin_omnichannel_core.menu_omni_reporting")
+        self.env.cr.execute(
+            "UPDATE ir_ui_menu SET name = name || %s::jsonb WHERE id = %s",
+            ['{"ru_RU": "Отчетность"}', menu.id],
+        )
+        self._migrate()
+        self.env.cr.execute("SELECT name FROM ir_ui_menu WHERE id = %s", [menu.id])
+        self.assertEqual(self.env.cr.fetchone()[0], {"en_US": "Statistics"})
