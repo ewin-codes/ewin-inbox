@@ -4,6 +4,7 @@ import { Component, onWillStart, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
+import { router } from "@web/core/browser/router";
 import { useSetupAction } from "@web/search/action_hook";
 
 const { DateTime } = luxon;
@@ -50,13 +51,16 @@ export class OmniStatistics extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
+        // the period and the filters come back from the breadcrumb
+        // (props.state) or from the address (router), in that order
         const restored = this.props.state || {};
+        const url = router.current || {};
         this.state = useState({
-            period: restored.period || "7d",
-            dateFrom: restored.dateFrom || "",
-            dateTo: restored.dateTo || "",
-            channelId: restored.channelId || 0,
-            operatorId: restored.operatorId || 0,
+            period: restored.period || url.period || "7d",
+            dateFrom: restored.dateFrom || url.date_from || "",
+            dateTo: restored.dateTo || url.date_to || "",
+            channelId: restored.channelId || parseInt(url.channel) || 0,
+            operatorId: restored.operatorId || parseInt(url.operator) || 0,
             filters: { channels: [], operators: [] },
             data: null,
         });
@@ -93,6 +97,14 @@ export class OmniStatistics extends Component {
         if (period === "custom" && !(dateFrom && dateTo)) {
             return;
         }
+        // in the address too, so the browser's Back and a shared link keep them
+        this.props.updateActionState?.({
+            period,
+            date_from: period === "custom" ? dateFrom : undefined,
+            date_to: period === "custom" ? dateTo : undefined,
+            channel: channelId || undefined,
+            operator: operatorId || undefined,
+        });
         this.state.data = await this.orm.call("omnichannel.statistics", "get_overview", [], {
             period,
             date_from: period === "custom" ? dateFrom : null,
