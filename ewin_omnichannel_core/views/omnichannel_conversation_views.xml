@@ -192,6 +192,7 @@
                             <div class="o_omni_composer_foot">
                                 <field name="composer_attachment_ids" nolabel="1"
                                        widget="omni_attach" class="o_omni_attach_field"/>
+                                <widget name="omni_emoji"/>
                                 <!-- The channel decides which templates apply,
                                      which is why the button hangs off that
                                      field; what it renders goes into the

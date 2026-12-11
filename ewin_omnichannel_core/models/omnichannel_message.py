@@ -109,6 +109,23 @@ class OmnichannelMessage(models.Model):
             ON omnichannel_message (account_id, external_message_id)
         """)
 
+    def _omni_delivery(self):
+        """What the chat shows under a reply that went out: on its way, sent
+        or read by the customer, or failed. Nothing for what came in and for
+        a note, which goes nowhere."""
+        self.ensure_one()
+        if self.direction != "outbound" or self.is_internal:
+            return False
+        return self.state
+
+    def _omni_push_delivery(self):
+        """Move the ticks of these replies in every open chat."""
+        for message in self.filtered(lambda m: m.mail_message_id and m.direction == "outbound"):
+            channel = message.conversation_id.discuss_channel_id
+            if channel:
+                channel.sudo()._bus_send_store(
+                    message.mail_message_id, {"omniState": message._omni_delivery()})
+
     def _omni_side(self):
         """Where the conversation's thread draws this message: the customer's,
         the bot's or the company's side."""
@@ -185,6 +202,8 @@ class OmnichannelMessage(models.Model):
             self._check_send_time_is_future(vals["scheduled_at"])
             old_times = {message.id: message.scheduled_at for message in self}
         result = super().write(vals)
+        if "state" in vals:
+            self._omni_push_delivery()
         # Post a chatter line for each reply whose send time actually moved.
         if old_times:
             service = self.env["omnichannel.message.service"]

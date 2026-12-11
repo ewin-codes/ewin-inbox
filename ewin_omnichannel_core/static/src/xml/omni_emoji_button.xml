@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ewin_omnichannel_core.OmniEmojiButton">
+        <button type="button" class="btn o_omni_icon_btn o_omni_emoji_btn" t-ref="button"
+                title="Add an emoji" aria-label="Add an emoji">
+            <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'smile'"/><t t-set="lucideSize" t-value="18"/></t>
+        </button>
+    </t>
+</templates>

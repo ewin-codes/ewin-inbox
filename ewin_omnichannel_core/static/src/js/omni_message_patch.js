@@ -1,6 +1,9 @@
 /** @odoo-module **/
 
+import { useRef } from "@odoo/owl";
 import { Message } from "@mail/core/common/message";
+import { useEmojiPicker } from "@web/core/emoji_picker/emoji_picker";
+import { _t } from "@web/core/l10n/translation";
 import { patch } from "@web/core/utils/patch";
 
 /**
@@ -11,6 +14,42 @@ import { patch } from "@web/core/utils/patch";
  * logged in. Everywhere else (Discuss, chat windows, chatter) nothing changes.
  */
 patch(Message.prototype, {
+    setup() {
+        super.setup(...arguments);
+        if (this.env.omniThread) {
+            // the smile beside the bubble: the operator's reaction, which the
+            // channel passes on to the customer where it can show one
+            this.omniReactRef = useRef("omniReact");
+            useEmojiPicker(this.omniReactRef, {
+                onSelect: (emoji) => this.omniReact(emoji),
+            });
+        }
+    },
+
+    omniReact(emoji) {
+        const mine = this.message.reactions.find(
+            ({ content, personas }) =>
+                content === emoji && this.props.thread?.effectiveSelf.in(personas)
+        );
+        if (!mine) {
+            this.message.react(emoji);
+        }
+    },
+
+    /** The ticks under a reply that went out: sent, read, failed. */
+    get omniDelivery() {
+        return this.env.omniThread ? this.message.omniState || false : false;
+    },
+
+    get omniDeliveryTitle() {
+        return {
+            read: _t("Read"),
+            failed: _t("Not delivered"),
+            queued: _t("Sending"),
+            scheduled: _t("Sending"),
+        }[this.omniDelivery] || _t("Sent");
+    },
+
     get omniSide() {
         return this.env.omniThread ? this.message.omniSide || "staff" : null;
     },
