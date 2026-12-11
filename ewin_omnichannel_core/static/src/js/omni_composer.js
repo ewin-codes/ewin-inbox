@@ -65,6 +65,13 @@ export class OmniComposerField extends Component {
                 if (!el || (this.typed !== null && this.value === this.typed)) {
                     return;
                 }
+                // Anything else is an external change, and it ends the echo
+                // window: the box now shows what the record says, not what
+                // was typed. Kept, the stale keystroke would swallow the next
+                // external value that happens to repeat it — a reply typed,
+                // scheduled and then opened for editing comes back as exactly
+                // those words, and the box would stay empty.
+                this.typed = null;
                 const shown = this.value || this.signature;
                 if (el.value !== shown) {
                     el.value = shown;
