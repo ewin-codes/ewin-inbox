@@ -97,6 +97,20 @@ class LivechatConnector(models.AbstractModel):
         return parent
 
     @api.model
+    def send_reaction(self, account, message, content, action):
+        """The operator's reaction on the same message in the visitor's chat."""
+        channel = message.conversation_id.livechat_channel_id
+        ext = message.external_message_id or ""
+        if not channel or not channel.exists() or not ext.isdigit():
+            return
+        target = self.env["mail.message"].sudo().browse(int(ext)).exists()
+        if target.model != "discuss.channel" or target.res_id != channel.id:
+            return
+        target.with_context(omni_reaction_echo=True)._message_reaction(
+            content, action, self._operator_partner(account, channel),
+            self.env["mail.guest"])
+
+    @api.model
     def send_typing(self, account, conversation, typing=True):
         channel = conversation.livechat_channel_id
         if not channel or not channel.exists():
