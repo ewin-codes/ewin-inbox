@@ -26,5 +26,7 @@ class OmnichannelConversation(models.Model):
                 author_id=operator_partner.id,
                 message_type="comment",
                 subtype_xmlid="mail.mt_comment")
-            channel.sudo()._close_livechat_session()
+            # Ended without Odoo's _close_livechat_session(): that one tells
+            # the chat "Visitor left the conversation", and the operator closed it.
+            channel.sudo().livechat_active = False
         return res
