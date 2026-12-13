@@ -70,9 +70,9 @@ patch(Message.prototype, {
         if (!this.omniFeatures.react) {
             return;
         }
+        const self = this.message.effectiveSelf;
         const mine = this.message.reactions.find(
-            ({ content, personas }) =>
-                content === emoji && this.props.thread?.effectiveSelf.in(personas)
+            ({ content, personas }) => content === emoji && self?.in(personas)
         );
         if (!mine) {
             this.message.react(emoji);
@@ -85,15 +85,15 @@ patch(Message.prototype, {
         return Boolean(
             this.env.omniThread &&
                 !message.is_transient &&
-                message.message_type !== "notification" &&
-                (message.hasTextContent || message.subtype_description || message.edited ||
-                    message.parentMessage) &&
-                !(message.linkPreviewSquash && !message.parentMessage)
+                !["notification", "tracking"].includes(message.message_type) &&
+                (message.hasTextContent || message.subtype_id?.description || message.edited ||
+                    message.parent_id) &&
+                !(message.linkPreviewSquash && !message.parent_id)
         );
     },
 
     omniReactedByMe(reaction) {
-        const self = this.props.thread?.effectiveSelf;
+        const self = this.message.effectiveSelf;
         return Boolean(self && self.in(reaction.personas));
     },
 

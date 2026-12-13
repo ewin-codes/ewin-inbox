@@ -60,7 +60,7 @@
         </xpath>
         <!-- beside the bubble, on hover: a reaction, and the reply card below answering this message -->
         <xpath expr="//div[hasclass('o-mail-Message-content')]" position="after">
-            <div t-if="env.omniReply and !message.is_transient and message.message_type !== 'notification' and (omniFeatures.react or omniFeatures.reply)"
+            <div t-if="env.omniReply and !message.is_transient and !['notification', 'tracking'].includes(message.message_type) and (omniFeatures.react or omniFeatures.reply)"
                  class="o_omni_msg_tools">
                 <button t-if="omniFeatures.react" type="button" class="o_omni_msg_tool" t-ref="omniReact"
                         title="Add a reaction" aria-label="Add a reaction"
@@ -76,13 +76,14 @@
         </xpath>
         <!-- what a message answers, inside its bubble on top, as messengers show it -->
         <xpath expr="//MessageInReply" position="attributes">
-            <attribute name="t-if">message.parentMessage and !env.omniThread</attribute>
+            <attribute name="t-if">message.parent_id and !env.omniThread</attribute>
         </xpath>
-        <xpath expr="//div[hasclass('o-mail-Message-body')]/Composer" position="before">
-            <div t-if="env.omniThread and message.parentMessage and !state.isEditing"
+        <!-- placed before Odoo's t-if / t-elif / t-else chain of the body, so it does not split it -->
+        <xpath expr="//div[hasclass('o-mail-Message-body')]/i[@t-if='message.isEmpty']" position="before">
+            <div t-if="env.omniThread and message.parent_id and !isEditing"
                  class="o_omni_inreply" t-on-click="() => props.onParentMessageClick?.()">
-                <t t-set="omniParent" t-value="message.parentMessage"/>
-                <b class="o_omni_inreply_author" t-esc="omniParent.author?.name ?? omniParent.email_from"/>
+                <t t-set="omniParent" t-value="message.parent_id"/>
+                <b class="o_omni_inreply_author" t-esc="omniParent.authorName"/>
                 <span class="o_omni_inreply_text">
                     <t t-if="omniParent.isEmpty"><em>Original message was deleted</em></t>
                     <t t-elif="!omniParent.isBodyEmpty" t-out="omniParent.body"/>

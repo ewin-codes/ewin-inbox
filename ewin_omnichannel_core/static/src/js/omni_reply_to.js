@@ -35,12 +35,11 @@ export class OmniReplyToField extends Component {
     }
 
     get message() {
-        return this.messageId ? this.store.Message.get(this.messageId) : null;
+        return this.messageId ? this.store["mail.message"].get(this.messageId) : null;
     }
 
     get author() {
-        const message = this.message;
-        return message?.author?.name || message?.email_from || "";
+        return this.message?.authorName || "";
     }
 
     get excerpt() {

@@ -258,7 +258,6 @@ export class OmniSplitPanel extends Component {
                 resId: this.props.resId,
                 context: this.props.context || {},
                 display: { controlPanel: false },
-                mode: "edit",
                 __beforeLeave__: this.props.recorder,
             };
         }
