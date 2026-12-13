@@ -13,6 +13,7 @@ class OmnichannelErrorLog(models.Model):
     _name = "omnichannel.error.log"
     _description = "Omnichannel Error Log"
     _order = "id desc"
+    _rec_name = "summary"
 
     create_date = fields.Datetime(string="Date", readonly=True)
     account_id = fields.Many2one("omnichannel.account", ondelete="cascade", index=True)
