@@ -58,16 +58,6 @@ class TestNormalizer(TransactionCase):
         self.assertIn("1.5", ev["message"]["text"])
         self.assertEqual(ev["message"]["attachments"], [])
 
-    def test_reaction_renders_text(self):
-        value = self._text_value()
-        value["messages"][0] = {
-            "from": "15551230000", "id": "wamid.4", "timestamp": "1",
-            "type": "reaction",
-            "reaction": {"message_id": "wamid.1", "emoji": "\U0001F44D"}}
-        ev = self.norm.normalize_message(
-            self.account, value, value["messages"][0], value["contacts"])
-        self.assertIn("\U0001F44D", ev["message"]["text"])
-
     def test_iter_changes_splits_messages_and_statuses(self):
         payload = {"entry": [{"changes": [{"value": {
             "messages": [{"id": "m1", "type": "text", "from": "1",

@@ -87,6 +87,27 @@ class TelegramConnector(models.AbstractModel):
         return self._notify_ui(_("Webhook registered."))
 
     @api.model
+    def _tg_refresh_webhooks(self):
+        """Register every registered webhook again, with its own address and
+        secret: Telegram keeps the updates it was first asked for, and a
+        webhook from before reactions hears no reactions. A refusal is only
+        logged; the account stays as it was. Returns the accounts refreshed."""
+        accounts = self.env["omnichannel.account"].sudo().search([
+            ("channel_id.code", "=", "telegram"),
+            ("tg_webhook_status", "=", "registered")])
+        refreshed = accounts.browse()
+        for account in accounts:
+            try:
+                self._client(account).set_webhook(
+                    self._webhook_url(account), account.tg_webhook_secret)
+            except TelegramApiError as err:
+                _logger.warning("Telegram webhook of account %s not refreshed: %s",
+                                account.id, err.description)
+                continue
+            refreshed |= account
+        return refreshed
+
+    @api.model
     def remove_webhook(self, account):
         try:
             self._client(account).delete_webhook()
