@@ -47,6 +47,17 @@ class TestOutboundQueue(OmnichannelCase):
         self.assertTrue(self.env["omnichannel.job"].search(
             [("method", "=", "send_outbound")]))
 
+    def test_an_account_without_a_token_fails_the_reply_at_once(self):
+        # A missing token is the account's setup, not a network blip: retrying
+        # for hours would leave the reply "queued" with nothing to say why.
+        self.account.tg_bot_token = False
+        msg = self.env["omnichannel.message.service"].create_outbound(
+            self.conv, "reply")
+        self.assertEqual(msg.state, "failed")
+        self.assertIn("token", msg.error_message or "")
+        self.assertFalse(self.env["omnichannel.job"].search(
+            [("method", "=", "send_outbound")]))
+
     def test_outbound_retry_exhaustion_marks_message_failed(self):
         from odoo.addons.ewin_omnichannel_telegram.services.telegram_api_client \
             import TelegramApiError
