@@ -3,7 +3,7 @@ import { registry } from "@web/core/registry";
 import { useBus, useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
-import { deserializeDateTime, formatDate } from "@web/core/l10n/dates";
+import { deserializeDateTime } from "@web/core/l10n/dates";
 import { _t } from "@web/core/l10n/translation";
 
 /**
@@ -29,6 +29,17 @@ import { _t } from "@web/core/l10n/translation";
  * in the composer. Reading them here makes a refresh a plain re-read, which is
  * what lets the bus keep this pane honest the moment the cron releases a reply.
  */
+/** "Today", "Tomorrow", then "Dec 16" (with the year when it is another one). */
+function dayLabel(when) {
+    const days = Math.round(when.startOf("day").diff(luxon.DateTime.local().startOf("day"), "days").days);
+    if (days === 0 || days === 1) {
+        const word = when.toRelativeCalendar({ unit: "days" }) || "";
+        return word.charAt(0).toUpperCase() + word.slice(1);
+    }
+    const sameYear = when.year === luxon.DateTime.local().year;
+    return when.toLocaleString(sameYear ? { month: "short", day: "numeric" } : luxon.DateTime.DATE_MED);
+}
+
 export class OmniScheduledPaneField extends Component {
     static template = "ewin_omnichannel_core.OmniScheduledPaneField";
 
@@ -104,8 +115,9 @@ export class OmniScheduledPaneField extends Component {
         const days = [];
         for (const message of this.state.messages) {
             const when = deserializeDateTime(message.scheduled_at);
-            const day = formatDate(when);
-            const time = when.toFormat("HH:mm");
+            // as the Send button says it: "Tomorrow", "7:00 PM" in the user's own language
+            const day = dayLabel(when);
+            const time = when.toLocaleString(luxon.DateTime.TIME_SIMPLE);
             const bubble = {
                 ...message,
                 time,
