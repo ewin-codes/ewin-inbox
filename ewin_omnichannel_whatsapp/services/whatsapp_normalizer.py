@@ -83,10 +83,6 @@ class WhatsAppNormalizer(models.AbstractModel):
         if wa_type == "contacts":
             return "contact", self._format_contacts(
                 message.get("contacts") or []), []
-        if wa_type == "reaction":
-            reaction = message.get("reaction") or {}
-            emoji = reaction.get("emoji") or ""
-            return "text", Markup("%s") % (emoji or "⭐"), []
         if wa_type == "button":
             return "text", (message.get("button") or {}).get("text"), []
         if wa_type == "interactive":
