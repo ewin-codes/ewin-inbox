@@ -95,7 +95,7 @@ class OmnichannelStatistics(models.AbstractModel):
         channels = self.env["omnichannel.account"].with_context(active_test=False).search([]).channel_id
         operators = self.env["res.users"].search([
             ("share", "=", False),
-            ("groups_id", "in", self.env.ref("ewin_omnichannel_core.group_omni_operator").id),
+            ("all_group_ids", "in", self.env.ref("ewin_omnichannel_core.group_omni_operator").id),
         ], order="name")
         return {
             "channels": [{"id": c.id, "name": c.display_name} for c in channels.sorted("name")],
