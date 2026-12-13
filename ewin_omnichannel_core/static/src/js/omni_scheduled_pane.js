@@ -1,6 +1,6 @@
 import { Component, onWillDestroy, proxy, useOnChange, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { deserializeDateTime, formatDate } from "@web/core/l10n/dates";
@@ -63,6 +63,22 @@ export class OmniScheduledPaneField extends Component {
                     this._load();
                 }
             })
+        );
+        // The switch lives on the reply card (omni_compose_tabs.js): it asks
+        // this pane to open or close, and hears back what the pane shows.
+        useBus(this.env.bus, "OMNI:SCHEDULED_TOGGLE", ({ detail }) => {
+            if (detail?.resId === this.props.record.resId) {
+                this.showScheduled(!this.state.scheduledTab);
+            }
+        });
+        useOnChange(
+            () => [this.state.count, this.state.scheduledTab],
+            (count, open) =>
+                this.env.bus.trigger("OMNI:SCHEDULED_STATE", {
+                    resId: this.props.record.resId,
+                    count,
+                    open,
+                })
         );
     }
 

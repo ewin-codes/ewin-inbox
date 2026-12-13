@@ -1,6 +1,6 @@
 import { Component, markup, proxy, signal, t, useEffect, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { _t } from "@web/core/l10n/translation";
 import { replyEnd, signatureBlock } from "./omni_signature";
@@ -47,6 +47,17 @@ export class OmniComposerField extends Component {
         // Same for the quote: once the operator edits it, the editor is the
         // source and must not be overwritten under their caret.
         this.quoteTyped = false;
+        // a smile picked beside the paperclip goes where the caret is
+        useBus(this.env.bus, "OMNI:INSERT_TEXT", (ev) => {
+            const { resId, text } = ev.detail || {};
+            const el = this.textareaRef();
+            if (resId !== this.props.record.resId || !el || !text) {
+                return;
+            }
+            el.focus();
+            el.setRangeText(text, el.selectionStart, el.selectionEnd, "end");
+            this.onInput({ target: el });
+        });
         // Both effects re-run on what they read: the element once it is on
         // the page, and the record and the fold whenever they move.
         useEffect(() => this.syncReply());

@@ -1,6 +1,6 @@
-import { Component, useProps } from "@odoo/owl";
+import { Component, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { _t } from "@web/core/l10n/translation";
 
@@ -19,10 +19,35 @@ export class OmniComposeTabsField extends Component {
 
     setup() {
         this.uiService = useService("ui");
+        // What the scheduled pane above shows: it reads the waiting replies
+        // itself, so its count runs ahead of the record's between reloads.
+        this.scheduled = proxy({ count: null, open: false });
+        useBus(this.env.bus, "OMNI:SCHEDULED_STATE", ({ detail }) => {
+            if (detail?.resId === this.props.record.resId) {
+                this.scheduled.count = detail.count;
+                this.scheduled.open = detail.open;
+            }
+        });
     }
 
     get data() {
         return this.props.record.data;
+    }
+
+    get scheduledCount() {
+        return this.scheduled.count ?? (this.data.scheduled_count || 0);
+    }
+
+    get scheduledLabel() {
+        return this.uiService.isSmall ? "" : _t("Scheduled");
+    }
+
+    get backLabel() {
+        return this.uiService.isSmall ? _t("Chat") : _t("Back to chat");
+    }
+
+    toggleScheduled() {
+        this.env.bus.trigger("OMNI:SCHEDULED_TOGGLE", { resId: this.props.record.resId });
     }
 
     get isNote() {

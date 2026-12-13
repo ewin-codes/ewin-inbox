@@ -457,6 +457,8 @@ $omni-brand: #714B67;
                 border: 0;
                 border-radius: 8px;
                 background: transparent;
+                // a row of the list: Take keeps no white text of its primary button
+                color: $body-color;
                 text-align: left;
                 font-size: 15px;
                 font-weight: 500;

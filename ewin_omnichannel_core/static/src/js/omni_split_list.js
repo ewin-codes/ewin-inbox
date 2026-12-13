@@ -1,8 +1,9 @@
-import { Component, onMounted, onPatched, onWillDestroy, proxy, signal, t, useOnChange, useProps } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillDestroy, proxy, signal, status, t, useOnChange, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { listView } from "@web/views/list/list_view";
 import { formView } from "@web/views/form/form_view";
 import { FormController } from "@web/views/form/form_controller";
+import { FormCompiler } from "@web/views/form/form_compiler";
 import { View } from "@web/views/view";
 import { CallbackRecorder, useSetupAction } from "@web/search/action_hook";
 import { useBus, useService } from "@web/core/utils/hooks";
@@ -13,6 +14,7 @@ import { render } from "@web/owl2/utils";
 import { useSubEnv } from "@web/owl2/utils";
 import { OmniConversationListController } from "./omni_conversation_list";
 import { toggleThreadSearch } from "./omni_thread_search";
+import { OmniConversationFormRenderer } from "./omni_chat_head";
 
 const { DateTime } = luxon;
 
@@ -226,14 +228,16 @@ export class OmniSplitPanel extends Component {
 
     /**
      * A tap on one of the form's buttons runs it and folds the menu; a tap
-     * anywhere else in the conversation just folds it. The status keeps it
-     * open: its own list of states is still to choose from.
+     * outside the menu folds it. Anything else inside keeps it open: the bot's
+     * mode opens its list of modes from there, and a menu folded under it would
+     * leave that list with nothing to hang from.
      */
     onPanelClick(ev) {
         if (!this.state.menuOpen || ev.target.closest(".o_omni_phone_menu")) {
             return;
         }
-        if (ev.target.closest(".o_statusbar_status")) {
+        const inMenu = ev.target.closest(".o_form_statusbar");
+        if (inMenu && !ev.target.closest(".o_statusbar_buttons .btn")) {
             return;
         }
         this.state.menuOpen = false;
@@ -400,6 +404,11 @@ export class OmniSplitListController extends OmniConversationListController {
     }
 
     async reloadList() {
+        // A button that opened another screen (Bot replies, Topics) has
+        // replaced this list by the time it asks for a reload.
+        if (status(this) === "destroyed") {
+            return;
+        }
         await this.model.root.load();
     }
 
@@ -516,12 +525,65 @@ export class OmniConversationFormController extends FormController {
 
     async afterExecuteActionButton(clickParams) {
         const result = await super.afterExecuteActionButton(...arguments);
-        await this.env.omniSplitReload?.();
+        // the button may have opened another screen in place of this one
+        if (status(this) !== "destroyed") {
+            await this.env.omniSplitReload?.();
+        }
         return result;
+    }
+}
+
+export class OmniConversationFormCompiler extends FormCompiler {
+    /**
+     * One line on top of the conversation: the message search and who it is with at the left end,
+     * the buttons (folding into a menu when the line runs out), then on the right the fields
+     * modules add (the bot's mode) and the status last.
+     * The two widgets are written in the header but are not buttons, so they are taken out
+     * before Odoo sorts the header into buttons and fields, and placed at the ends.
+     */
+    compileHeader(el, params) {
+        const header = el.cloneNode(true);
+        const take = (name) => {
+            const node = header.querySelector(`:scope > widget[name='${name}']`);
+            node?.remove();
+            return node;
+        };
+        const head = take("omni_chat_head");
+        const search = take("omni_thread_search");
+        const steps = take("omni_status_steps");
+        // the status closes the line, after whatever fields modules add to the header
+        const statusField = header.querySelector(":scope > field[widget='statusbar']");
+        if (statusField) {
+            header.append(statusField);
+        }
+        const compiled = super.compileHeader(header, params);
+        compiled.classList.add("o_omni_statusbar");
+        const buttons = [...compiled.children].find((child) => child.tagName === "StatusBarButtons");
+        if (buttons) {
+            const own = compiled.ownerDocument.createElement("OmniStatusBarButtons");
+            for (const attr of buttons.attributes) {
+                own.setAttribute(attr.name, attr.value);
+            }
+            own.append(...buttons.childNodes);
+            buttons.replaceWith(own);
+        }
+        if (head) {
+            compiled.prepend(this.compileNode(head, params));
+        }
+        if (search) {
+            compiled.prepend(this.compileNode(search, params));
+        }
+        // a phone's menu ends with the status as steps; the line hides it
+        if (steps) {
+            compiled.append(this.compileNode(steps, params));
+        }
+        return compiled;
     }
 }
 
 registry.category("views").add("omni_conversation_form", {
     ...formView,
     Controller: OmniConversationFormController,
+    Renderer: OmniConversationFormRenderer,
+    Compiler: OmniConversationFormCompiler,
 });

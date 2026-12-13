@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ewin_omnichannel_core.OmniStatistics">
+        <div class="o_action o_omni_stats">
+            <div class="o_omni_stats_head">
+                <h1 class="o_omni_stats_title">Statistics</h1>
+                <div class="o_omni_stats_periods" role="group">
+                    <button t-foreach="this.periods" t-as="p" t-key="p.key" type="button"
+                            class="o_omni_stats_chip" t-att-class="{ o_omni_stats_chip_on: this.state.period === p.key }"
+                            t-on-click="() => this.setPeriod(p.key)" t-out="p.label"/>
+                </div>
+                <t t-if="this.state.period === 'custom'">
+                    <input type="date" class="form-control o_omni_stats_date" t-att-value="this.state.dateFrom"
+                           t-on-change="(ev) => this.setFilter('dateFrom', ev)" aria-label="From"/>
+                    <input type="date" class="form-control o_omni_stats_date" t-att-value="this.state.dateTo"
+                           t-on-change="(ev) => this.setFilter('dateTo', ev)" aria-label="To"/>
+                </t>
+                <select class="form-select o_omni_stats_select" t-on-change="(ev) => this.setFilter('channelId', ev)"
+                        aria-label="Channel">
+                    <option value="0" t-att-selected="!this.state.channelId">All channels</option>
+                    <option t-foreach="this.state.filters.channels" t-as="c" t-key="c.id" t-att-value="c.id"
+                            t-att-selected="this.state.channelId === c.id" t-out="c.name"/>
+                </select>
+                <select class="form-select o_omni_stats_select" t-on-change="(ev) => this.setFilter('operatorId', ev)"
+                        aria-label="Operator">
+                    <option value="0" t-att-selected="!this.state.operatorId">All operators</option>
+                    <option t-foreach="this.state.filters.operators" t-as="u" t-key="u.id" t-att-value="u.id"
+                            t-att-selected="this.state.operatorId === u.id" t-out="u.name"/>
+                </select>
+            </div>
+
+            <t t-if="this.state.data">
+                <div class="o_omni_stats_tiles">
+                    <button t-foreach="this.tiles" t-as="tile" t-key="tile.key" type="button"
+                            class="o_omni_stats_tile" t-att-data-tile="tile.key" t-on-click="() => this.openTile(tile)">
+                        <span class="o_omni_stats_tile_label" t-out="tile.label"/>
+                        <span class="o_omni_stats_tile_value" t-out="tile.value"/>
+                        <span class="o_omni_stats_tile_note" t-att-data-tone="tile.note.tone" t-out="tile.note.text"/>
+                    </button>
+                </div>
+
+                <p t-if="this.isEmpty" class="o_omni_stats_empty">No requests in this period.</p>
+
+                <div class="o_omni_stats_row">
+                    <section class="o_omni_stats_card o_omni_stats_card_wide">
+                        <h2 t-out="this.seriesTitle"/>
+                        <div class="o_omni_stats_columns">
+                            <button t-foreach="this.series" t-as="bar" t-key="bar.key" type="button"
+                                    class="o_omni_stats_column" t-on-click="() => this.open(bar.label, bar.domain)"
+                                    t-att-aria-label="bar.label + ': ' + bar.value">
+                                <span class="o_omni_stats_column_bar" t-att-style="'height: ' + bar.height + '%'"/>
+                                <span class="o_omni_stats_tip"><t t-out="bar.label"/>: <b t-out="bar.value"/></span>
+                            </button>
+                        </div>
+                        <div class="o_omni_stats_axis">
+                            <span t-foreach="this.series" t-as="bar" t-key="bar.key" t-out="bar.showLabel ? bar.label : ''"/>
+                        </div>
+                    </section>
+                    <section class="o_omni_stats_card">
+                        <h2>Where they write</h2>
+                        <t t-if="this.state.data.channels.length">
+                            <button t-foreach="this.bars(this.state.data.channels)" t-as="row" t-key="row.id" type="button"
+                                    class="o_omni_stats_hbar" t-on-click="() => this.open(row.name, row.domain)">
+                                <span class="o_omni_stats_hbar_name" t-out="row.name"/>
+                                <span class="o_omni_stats_hbar_track">
+                                    <span class="o_omni_stats_hbar_fill" t-att-style="'width: ' + row.width + '%'"/>
+                                </span>
+                                <span class="o_omni_stats_hbar_value" t-out="row.value"/>
+                            </button>
+                            <p class="o_omni_stats_hint">
+                                First response by channel:
+                                <t t-foreach="this.state.data.channels" t-as="row" t-key="row.id">
+                                    <t t-out="row.name"/> <t t-out="this.formatDuration(row.first_response)"/><t t-if="!row_last">, </t>
+                                </t>
+                            </p>
+                        </t>
+                        <p t-else="" class="o_omni_stats_hint">No requests in this period.</p>
+                    </section>
+                </div>
+
+                <div class="o_omni_stats_row">
+                    <section class="o_omni_stats_card o_omni_stats_card_wide">
+                        <h2>Operators</h2>
+                        <table t-if="this.state.data.operators.length" class="o_omni_stats_table">
+                            <thead>
+                                <tr>
+                                    <th>Operator</th>
+                                    <th class="o_omni_stats_num">Requests</th>
+                                    <th class="o_omni_stats_num">First response</th>
+                                    <th class="o_omni_stats_num">Closed by them</th>
+                                    <th class="o_omni_stats_num">Time to resolve</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="this.state.data.operators" t-as="row" t-key="row.id or 'bot'"
+                                    t-on-click="() => this.open(row.name, row.domain)">
+                                    <td t-out="row.name"/>
+                                    <td class="o_omni_stats_num" t-out="row.requests"/>
+                                    <td class="o_omni_stats_num" t-out="this.formatDuration(row.first_response)"/>
+                                    <td class="o_omni_stats_num" t-out="row.closed === null ? '—' : row.closed"/>
+                                    <td class="o_omni_stats_num" t-out="this.formatDuration(row.resolution)"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="" class="o_omni_stats_hint">Nobody answered in this period.</p>
+                    </section>
+                    <section t-if="this.state.data.topics.kind" class="o_omni_stats_card">
+                        <h2 t-out="this.topicsTitle"/>
+                        <button t-foreach="this.bars(this.state.data.topics.rows)" t-as="row" t-key="row_index" type="button"
+                                class="o_omni_stats_hbar" t-on-click="() => this.open(row.name, row.domain)">
+                            <span class="o_omni_stats_hbar_name" t-out="row.name"/>
+                            <span class="o_omni_stats_hbar_track">
+                                <span class="o_omni_stats_hbar_fill" t-att-style="'width: ' + row.width + '%'"/>
+                            </span>
+                            <span class="o_omni_stats_hbar_value" t-out="row.value"/>
+                        </button>
+                    </section>
+                </div>
+            </t>
+        </div>
+    </t>
+
+</templates>

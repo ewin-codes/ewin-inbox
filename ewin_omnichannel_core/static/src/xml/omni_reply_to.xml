@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ewin_omnichannel_core.OmniReplyToField">
+        <div t-if="this.messageId" class="o_omni_reply_to">
+            <span class="o_omni_reply_to_icon">
+                <t t-call="ewin_omnichannel_core.Lucide" lucide="'reply'"/>
+            </span>
+            <span class="o_omni_reply_to_text">
+                <b class="o_omni_reply_to_author" t-out="this.author"/>
+                <span class="o_omni_reply_to_excerpt text-muted" t-out="this.excerpt"/>
+            </span>
+            <button type="button" class="btn btn-link btn-sm o_omni_reply_to_clear"
+                    title="Cancel reply" aria-label="Cancel reply"
+                    t-on-click="this.clear">
+                <t t-call="ewin_omnichannel_core.Lucide" lucide="'x'"/>
+            </button>
+        </div>
+    </t>
+</templates>

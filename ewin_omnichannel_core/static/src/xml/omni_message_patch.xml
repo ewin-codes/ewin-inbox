@@ -2,10 +2,50 @@
 <templates xml:space="preserve">
     <!-- In a conversation's chat in the Inbox the time sits inside the bubble,
          as in a messenger (see omni_message_patch.js). -->
+    <t t-name="ewin_omnichannel_core.OmniMsgTime">
+        <span class="o_omni_msg_time" t-att-title="this.message.datetimeMedium">
+            <t t-out="this.message.dateSimple"/>
+            <span t-if="this.omniDelivery" class="o_omni_msg_ticks" t-att-data-state="this.omniDelivery"
+                  t-att-title="this.omniDeliveryTitle">
+                <t t-if="this.omniDelivery === 'read'" t-call="ewin_omnichannel_core.Lucide" lucide="'check-check'" lucideSize="14"/>
+                <t t-elif="this.omniDelivery === 'failed'" t-call="ewin_omnichannel_core.Lucide" lucide="'circle-alert'" lucideSize="13"/>
+                <t t-elif="this.omniDelivery === 'queued' or this.omniDelivery === 'scheduled'" t-call="ewin_omnichannel_core.Lucide" lucide="'clock'" lucideSize="12"/>
+                <t t-else="" t-call="ewin_omnichannel_core.Lucide" lucide="'check'" lucideSize="14"/>
+            </span>
+        </span>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.OmniReactionStrip">
+        <div class="o_omni_react_strip">
+            <button t-foreach="this.props.emojis" t-as="emoji" t-key="emoji" type="button"
+                    class="o_omni_react_strip_item" t-out="emoji"
+                    t-on-click="() => this.pick(emoji)"/>
+        </div>
+    </t>
+
     <t t-inherit="mail.Message" t-inherit-mode="extension">
         <xpath expr="//div[hasclass('o-mail-Message-body')]/t[@t-else='']" position="inside">
-            <span t-if="this.env.omniThread and !this.message.is_transient" class="o_omni_msg_time"
-                  t-att-title="this.message.datetimeMedium" t-out="this.message.dateSimple"/>
+            <t t-if="this.env.omniThread and !this.message.is_transient">
+                <!-- reactions share the time's line at the bottom of the bubble, as in Telegram -->
+                <div t-if="this.message.reactions.length" class="o_omni_msg_foot">
+                    <span class="o_omni_reacts">
+                        <button t-foreach="this.message.sortedReactions" t-as="reaction" t-key="reaction.content"
+                                type="button" class="o_omni_react"
+                                t-att-class="{ o_omni_react_mine: this.omniReactedByMe(reaction) }"
+                                t-att-title="this.omniReactionTitle(reaction)"
+                                t-on-click.stop="() => this.omniToggleReaction(reaction)">
+                            <span class="o_omni_react_emoji" t-out="reaction.content"/>
+                            <span t-if="reaction.count > 1" class="o_omni_react_count" t-out="reaction.count"/>
+                        </button>
+                    </span>
+                    <t t-call="ewin_omnichannel_core.OmniMsgTime"/>
+                </div>
+                <t t-else="" t-call="ewin_omnichannel_core.OmniMsgTime"/>
+            </t>
+        </xpath>
+        <!-- a message with text shows its reactions in the bubble (above); one without keeps Odoo's row -->
+        <xpath expr="//MessageReactions" position="attributes">
+            <attribute name="t-if">this.message.reactions.length and !this.omniReactsInBubble</attribute>
         </xpath>
         <!-- a bot's message says so next to the name: by colour alone it is easy to take for a person's -->
         <xpath expr="//span[hasclass('o-mail-Message-author')]" position="after">
@@ -17,6 +57,40 @@
                 </svg>
                 <span>Bot</span>
             </span>
+        </xpath>
+        <!-- beside the bubble, on hover: a reaction, and the reply card below answering this message -->
+        <xpath expr="//div[hasclass('o-mail-Message-content')]" position="after">
+            <div t-if="this.env.omniReply and !this.message.is_transient and !['notification', 'tracking'].includes(this.message.message_type) and (this.omniFeatures.react or this.omniFeatures.reply)"
+                 class="o_omni_msg_tools">
+                <button t-if="this.omniFeatures.react" type="button" class="o_omni_msg_tool" t-ref="this.omniReactRef"
+                        title="Add a reaction" aria-label="Add a reaction"
+                        t-on-click="() => this.omniOpenReactions()">
+                    <t t-call="ewin_omnichannel_core.Lucide" lucide="'smile-plus'"/>
+                </button>
+                <button t-if="this.omniFeatures.reply" type="button" class="o_omni_msg_tool o_omni_msg_reply"
+                        title="Reply to this message" aria-label="Reply to this message"
+                        t-on-click.stop="() => this.env.omniReply(this.message)">
+                    <t t-call="ewin_omnichannel_core.Lucide" lucide="'reply'"/>
+                </button>
+            </div>
+        </xpath>
+        <!-- what a message answers, inside its bubble on top, as messengers show it -->
+        <xpath expr="//MessageInReply" position="attributes">
+            <attribute name="t-if">this.message.parent_id and !this.env.omniThread</attribute>
+        </xpath>
+        <!-- placed before Odoo's t-if / t-elif / t-else chain of the body, so it does not split it -->
+        <xpath expr="//div[hasclass('o-mail-Message-body')]/i[@t-if='this.message.isEmpty']" position="before">
+            <div t-if="this.env.omniThread and this.message.parent_id and !this.isEditing"
+                 class="o_omni_inreply"
+                 t-on-click="(ev) => this.onParentMessageClick?.(ev, { parentAtRender: this.message.parent_id })">
+                <t t-set="omniParent" t-value="this.message.parent_id"/>
+                <b class="o_omni_inreply_author" t-out="omniParent.authorName"/>
+                <span class="o_omni_inreply_text">
+                    <t t-if="omniParent.isEmpty"><em>Original message was deleted</em></t>
+                    <t t-elif="!omniParent.isBodyEmpty" t-out="omniParent.body"/>
+                    <t t-else=""><em>Attachment</em></t>
+                </span>
+            </div>
         </xpath>
     </t>
 </templates>
