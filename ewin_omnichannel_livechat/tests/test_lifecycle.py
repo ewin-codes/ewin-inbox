@@ -36,6 +36,9 @@ class TestLivechatLifecycle(LivechatCase):
         self.assertTrue(channel.livechat_end_dt)
         self.assertTrue(any(
             "closed" in (m.body or "").lower() for m in channel.message_ids))
+        # the operator closed it: the visitor must not read that they left
+        self.assertFalse(any(
+            "left the conversation" in (m.body or "") for m in channel.message_ids))
         # closing notice must not create a new inbound omni message
         inbound = conv.omni_message_ids.filtered(
             lambda m: m.direction == "inbound")
