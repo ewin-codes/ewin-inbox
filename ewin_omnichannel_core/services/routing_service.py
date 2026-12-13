@@ -1,4 +1,5 @@
 from odoo import api, models
+from odoo.exceptions import UserError
 
 
 class RoutingService(models.AbstractModel):
@@ -79,6 +80,9 @@ class RoutingService(models.AbstractModel):
             connector.send_message(account, message)
         except NonRetriableError:
             self._message_failed(message)
+        except UserError as err:
+            # the account's setup (no token, no address): no retry will mend it
+            self._message_failed(message, str(err))
         except Exception:  # noqa: BLE001 - transient: retry via the queue
             message.write({"state": "queued"})
             self.enqueue_outbound(message)
@@ -98,6 +102,10 @@ class RoutingService(models.AbstractModel):
             # terminal: mark the message failed, notify, do not retry
             self._message_failed(message)
             raise
+        except UserError as err:
+            # the account's setup: as terminal as a provider's refusal
+            self._message_failed(message, str(err))
+            raise NonRetriableError(str(err)) from err
         except Exception:
             # retriable transient error: leave the message queued for the queue
             # to retry. error_message was already recorded by the connector
@@ -121,9 +129,13 @@ class RoutingService(models.AbstractModel):
         self._message_failed(message)
 
     @api.model
-    def _message_failed(self, message):
+    def _message_failed(self, message, error=None):
         """A reply will never reach the customer: mark it, bring the
-        conversation back from waiting for an answer to it, and tell the panel."""
-        message.write({"state": "failed"})
+        conversation back from waiting for an answer to it, and tell the panel.
+        ``error`` is the reason when the connector had no chance to record one."""
+        values = {"state": "failed"}
+        if error and not message.error_message:
+            values["error_message"] = error
+        message.write(values)
         message.conversation_id._omni_back_to_queue()
         message.conversation_id._notify_omni_event("message_failed")
