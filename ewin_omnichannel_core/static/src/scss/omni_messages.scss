@@ -225,7 +225,8 @@
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 2;
+    // above the thread's own layers: Odoo 20 lifts an attachment's hover layer to 2
+    z-index: 5;
     overflow-y: auto;
     padding: 8px;
     background: $o-view-background-color;
@@ -274,91 +275,24 @@
     flex: 1 1 auto;
 }
 
-// Tab strip above the chat, and the swap it drives. The strip and the pane it
-// opens are both drawn by omni_scheduled_pane.js, inside this one field
-// wrapper, and only while replies are waiting.
-.o_omni_tabs:has(.o_omni_tabbar) {
-    margin-bottom: 6px;
-}
-
-// With the pane open this wrapper holds both the strip and the pane, so it has
-// to be a column that can shrink — otherwise the pane keeps its full height
-// and pushes the composer out of the sheet.
+// The waiting replies, opened in place of the chat from the switch on the
+// reply card (omni_compose_tabs.js) and drawn by omni_scheduled_pane.js inside
+// this field wrapper. Open, the wrapper is a column that can shrink, or the
+// pane keeps its full height and pushes the composer out of the sheet.
 .o_omni_tabs:has(.o_omni_scheduled) {
     display: flex;
     flex-direction: column;
     min-height: 0;
-
-    // A flex column stretches its items across, which would pull the two tabs
-    // the width of the pane. They keep their own width; the pane takes the rest.
-    .o_omni_tabbar {
-        align-self: flex-start;
-    }
 }
 
-// Nothing waiting: the widget draws nothing, but the field wrapper Odoo puts
-// around it is still a box, and `.o_form_view .o_field_empty:empty` holds it
-// open at 1.3125rem. That is a strip of blank above every ordinary
-// conversation, so take the box away too.
-.o_omni_tabs:not(:has(.o_omni_tabbar)) {
+// Closed, the widget draws nothing, but the field wrapper Odoo puts around it
+// is still a box, and `.o_form_view .o_field_empty:empty` holds it open at
+// 1.3125rem: a strip of blank above the chat. Take the box away too.
+.o_omni_tabs:not(:has(.o_omni_scheduled)) {
     display: none;
 }
 
-// Chat and Scheduled are tabs drawn like the reply card's own: a word with its
-// Lucide icon, the open one underlined, Scheduled in amber like the replies it
-// shows; the count sits in a small amber pill.
-.o_omni_tabbar {
-    display: flex;
-    gap: 2px;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-.o_omni_tabbar_tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    margin-bottom: -1px;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: transparent;
-    color: #6b7280;
-    font-weight: 600;
-    white-space: nowrap;
-
-    &:hover {
-        color: #374151;
-    }
-
-    &.active {
-        color: #714B67;
-        border-bottom-color: #714B67;
-    }
-
-    &.o_omni_tabbar_scheduled.active {
-        color: #92400e;
-        border-bottom-color: #f59e0b;
-    }
-
-    svg {
-        flex: 0 0 auto;
-    }
-}
-
-.o_omni_tabbar_count {
-    min-width: 18px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: #fef3c7;
-    color: #92400e;
-    font-size: 11px;
-    line-height: 18px;
-    text-align: center;
-}
-
-// The pane is drawn inside the strip's own field wrapper, so hiding the thread
-// is the only swap left for CSS to make.
-.o_omni_tabs:has(.o-scheduled-on) ~ .o_omni_thread_field {
+.o_omni_tabs:has(.o_omni_scheduled) ~ .o_omni_thread_field {
     display: none;
 }
 
@@ -876,4 +810,399 @@
 // there, the composer keeps that corner free.
 body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .o_omni_composer {
     padding-right: 72px;
+}
+
+// ---- one line on top of a conversation ----
+// Who it is with, the buttons, the status and the search share the form's own
+// status bar (OmniConversationFormCompiler); the customer and routing block
+// opens under it from the name, so its summary line is not drawn.
+.o_form_statusbar.o_omni_statusbar {
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    // the widths below are the bar's own, not the window's: the list beside a
+    // conversation takes part of the screen
+    container-type: inline-size;
+
+    // !important against Bootstrap's justify-content-between on the bar
+    justify-content: flex-start !important;
+
+    // The buttons take what the others leave and no more (basis 0): those
+    // that do not fit fold into the menu instead of pushing the bot's mode
+    // over the menu and the status off the line. The menu always fits.
+    .o_omni_sbb {
+        flex: 1 1 0;
+        min-width: 34px;
+        flex-wrap: nowrap !important;
+    }
+
+    // Narrowed, the status folds its steps into a menu by itself (Odoo's
+    // statusbar does that once its steps would wrap onto a second line).
+    .o_field_statusbar {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    // a long name ends in "…" at 260 px: the line's other parts keep their place
+    .o_widget_omni_chat_head {
+        flex: 0 1 auto;
+        min-width: 120px;
+        max-width: 260px;
+    }
+
+    .o_widget_omni_thread_search,
+    .o_omni_mode {
+        flex: 0 0 auto;
+    }
+}
+
+// Tight lines keep the essentials: first the login and the subject go from
+// the name, then the bot's mode keeps only its icon.
+@container (max-width: 900px) {
+    .o_omni_statusbar .o_omni_head .o_omni_head_extra {
+        display: none !important;
+    }
+}
+
+@container (max-width: 980px) {
+    .o_omni_statusbar .o_omni_mode_label {
+        display: none !important;
+    }
+}
+
+.o_omni_info > summary.o_omni_info_summary {
+    display: none;
+}
+
+.o_omni_info:not([open]) {
+    display: none;
+}
+
+.o_omni_info[open] {
+    padding-top: 0;
+}
+
+// One block, as tall as the buttons beside it (it is a .btn too), on a light
+// grey of its own so the name, the channel and the chevron read as one thing.
+.o_omni_head {
+    @include omni-vrow(8px);
+    // the buttons' own line height, so the block is exactly as tall as they are
+    line-height: var(--btn-line-height, 1.5);
+    max-width: 100%;
+    border: 1px solid #e5e7eb;
+    background: #f3f4f6;
+    text-align: left;
+    white-space: nowrap;
+
+    &:hover,
+    &.o_omni_head_open {
+        background: #e9eaee;
+        border-color: #d9dbe0;
+    }
+
+    // the name is what the line is for: the chip and the rest give way first
+    // a block, not the row's inline-flex: an ellipsis needs a block to end in
+    .o_omni_head_name {
+        display: block !important;
+        flex: 0 4 auto;
+        min-width: 56px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 700;
+    }
+
+    .o_omni_chip {
+        flex: 0 1 auto;
+        min-width: 26px;
+        overflow: hidden;
+        padding-top: 0;
+        padding-bottom: 0;
+
+        img {
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    .o_omni_chip_logo {
+        display: inline-flex;
+    }
+
+    .o_omni_head_extra {
+        flex: 0 8 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 13px;
+    }
+
+    .o_omni_head_chevron {
+        display: inline-flex;
+        flex: 0 0 auto;
+
+        svg {
+            transition: transform 0.15s;
+        }
+    }
+
+    &.o_omni_head_open .o_omni_head_chevron svg {
+        transform: rotate(180deg);
+    }
+}
+
+// The buttons that fit stay on the line; the rest wait in the menu after it.
+.o_omni_sbb_row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.o_omni_sbb_item {
+    flex: 0 0 auto;
+    // one width whether shown or folded: taken out of the flow, a label would
+    // wrap and measure narrower, and the row would fold and unfold forever
+    white-space: nowrap;
+
+    // folded into the menu: still measured, but it holds no room in the row,
+    // so the menu's button follows the last button shown
+    &.o_omni_sbb_over {
+        position: absolute;
+        visibility: hidden;
+    }
+}
+
+// a menu that says what it holds: Actions and a chevron
+.o_omni_sbb_more {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.o_omni_sbb_menu .o_omni_sbb_menu_item {
+    padding: 2px 6px;
+
+    .btn {
+        width: 100%;
+        text-align: left;
+        border: 0;
+        background: transparent;
+        // Take keeps no white text of its primary button on the menu's white
+        color: $body-color;
+        box-shadow: none;
+    }
+}
+
+// The switch to the waiting replies, at the right end of the reply card's tabs.
+.o_omni_compose_sched {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: center;
+    margin-left: auto;
+    padding: 3px 10px;
+    border: 1px solid #fde68a;
+    border-radius: 999px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &:hover {
+        background: #fef3c7;
+        border-color: #f59e0b;
+    }
+
+    // the list is open: the same place is now the way back to the chat
+    &.o_omni_compose_sched_back {
+        border-color: #714B67;
+        background: #714B67;
+        color: #fff;
+
+        &:hover {
+            background: #5e3d55;
+            border-color: #5e3d55;
+        }
+    }
+}
+
+.o_omni_compose_sched_count {
+    min-width: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #fde68a;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+}
+
+// ---- answering a particular message ----
+// The arrow beside a bubble, shown on hover; the message then rides over the
+// reply card until it is sent or dropped with the cross.
+// at the bubble's foot, as in Telegram: a long message keeps them where the
+// pointer will be, not halfway up the screen
+.o_omni_thread_panel .o_omni_msg_tools {
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 0 0 auto;
+    margin: 0 6px 2px;
+    opacity: 0;
+    transition: opacity 0.12s;
+}
+
+.o_omni_thread_panel .o_omni_msg_tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    color: #6b7280;
+
+    &:hover {
+        color: #714B67;
+        background: #fff;
+    }
+}
+
+.o_omni_thread_panel .o-mail-Message:hover .o_omni_msg_tools,
+.o_omni_thread_panel .o_omni_msg_tools:focus-within {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .o_omni_thread_panel .o_omni_msg_tools {
+        opacity: 0.7;
+    }
+}
+
+// Nothing answered: no box at all. Odoo's field wrapper is an inline-block,
+// which holds a line of its own even empty and pushed the text down.
+.o_omni_reply_to_field {
+    display: none !important;
+}
+
+.o_omni_reply_to_field:has(.o_omni_reply_to) {
+    display: block !important;
+    margin: 10px 14px 0 !important;
+}
+
+.o_omni_reply_to {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 4px 4px 10px;
+    border-left: 3px solid #714B67;
+    border-radius: 6px;
+    background: #f6eff4;
+    font-size: 12px;
+
+    .o_omni_reply_to_icon {
+        display: inline-flex;
+        color: #714B67;
+    }
+
+    .o_omni_reply_to_text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        flex: 1 1 auto;
+        line-height: 1.3;
+    }
+
+    .o_omni_reply_to_author {
+        color: #714B67;
+    }
+
+    .o_omni_reply_to_excerpt {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .o_omni_reply_to_clear {
+        display: inline-flex;
+        padding: 4px;
+        color: #6b7280;
+    }
+}
+
+// ---- the status as steps: a phone's menu only (omni_split_list.scss) ----
+.o_widget_omni_status_steps {
+    display: none;
+}
+
+.o_omni_menu_label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #6b7280;
+}
+
+// A line of text with the current step marked, not chips: nothing here
+// invites a tap, the status changes through the actions above.
+.o_omni_status_list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+}
+
+.o_omni_status_step {
+    display: inline-flex;
+    align-items: center;
+    color: #9ca3af;
+
+    // a thin separator between the steps
+    & + &::before {
+        content: "";
+        order: -2;
+        width: 14px;
+        height: 1px;
+        margin: 0 8px;
+        background: #d1d5db;
+    }
+
+    &.o_omni_status_current {
+        color: #111827;
+        font-weight: 600;
+
+        &::after {
+            content: "";
+            order: -1;
+            width: 7px;
+            height: 7px;
+            margin-right: 6px;
+            border-radius: 50%;
+            background: #714B67;
+        }
+    }
+}
+
+// The timetable of scheduled replies: a message's paragraphs keep their margin
+// below in the list too, which made the row tall and lifted every text in it
+// above the middle the checkbox sits on.
+.o_omni_scheduled_list .o_field_html {
+    p,
+    div {
+        margin: 0;
+    }
 }

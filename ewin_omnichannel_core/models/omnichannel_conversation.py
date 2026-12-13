@@ -1,4 +1,5 @@
 import base64
+from datetime import timedelta
 
 from markupsafe import Markup, escape
 
@@ -8,6 +9,8 @@ from odoo.tools import file_open, plaintext2html
 from odoo.tools.mail import html_to_inner_content
 
 PREVIEW_SIZE = 120
+# A request nobody closed ends after this many days without a message.
+REQUEST_QUIET_DAYS = 3
 # what a card says for a message that has no text of its own; lazy, so each
 # entry is translated where it is read, in that environment's language
 PREVIEW_KINDS = {
@@ -118,6 +121,18 @@ class OmnichannelConversation(models.Model):
         string="First response (s)",
         help="Seconds between the customer's first message and the operator's "
              "first reply. 0 until the operator has responded.")
+    first_response_minutes = fields.Float(
+        compute="_compute_first_response_seconds", store=True, aggregator="avg",
+        string="First response (min)", digits=(16, 1),
+        help="Minutes between the customer's first message and the operator's "
+             "first reply, for Conversations Analysis; averaged, over the "
+             "answered conversations (the report's default filter).")
+    first_response_counted = fields.Boolean(
+        compute="_compute_first_response_seconds", store=True,
+        string="Answered by a person",
+        help="A person replied after the customer's first message. A "
+             "conversation the company started, or one the customer never wrote "
+             "in, has no first response to count.")
     unread_count = fields.Integer(
         compute="_compute_unread_count", string="Unread",
         help="Customer messages the current user has not had on screen yet "
@@ -128,6 +143,8 @@ class OmnichannelConversation(models.Model):
              "included) left after them. New and open conversations only.")
     discuss_channel_id = fields.Many2one("discuss.channel", copy=False)
     closed_at = fields.Datetime(readonly=True)
+    episode_ids = fields.One2many(
+        "omnichannel.episode", "conversation_id", string="Requests", readonly=True)
     closed_by = fields.Many2one("res.users", readonly=True)
     close_reason_id = fields.Many2one(
         "omnichannel.close.reason", string="Close Reason", readonly=True,
@@ -156,6 +173,19 @@ class OmnichannelConversation(models.Model):
              "edited copy below is what goes out.")
     composer_quote_body = fields.Html(
         copy=False, sanitize_style=True, string="Edited Quote")
+    omni_chat_features = fields.Json(
+        compute="_compute_omni_chat_features",
+        help="What the chat offers for this conversation's channel: answering "
+             "a particular message, reactions. See chat_features on the "
+             "connector.")
+    # The id of the message's Discuss copy rather than a link to it: whoever
+    # reads the conversation is not always a member of that channel, and
+    # reading the link's name would refuse them the whole form.
+    composer_reply_mail_id = fields.Integer(
+        string="Replying To", copy=False, aggregator=None,
+        help="The message of the chat the next reply answers, picked with the "
+             "reply arrow on it. Channels that can quote send the reply as an "
+             "answer to it; the chat shows it above the reply either way.")
     composer_editing_message_id = fields.Many2one(
         "omnichannel.message", string="Editing Scheduled Reply", copy=False,
         help="The waiting reply currently loaded into the composer, if any. "
@@ -225,6 +255,7 @@ class OmnichannelConversation(models.Model):
                        SELECT 1 FROM omnichannel_message o
                         WHERE o.conversation_id = m.conversation_id
                           AND o.direction = 'outbound' AND o.is_internal IS NOT TRUE
+                          AND o.not_an_answer IS NOT TRUE
                           AND o.state IN ('sent', 'delivered', 'read')
                           AND (o.id > m.id OR (o.scheduled_at IS NOT NULL AND o.sent_at > m.create_date)))
               GROUP BY m.conversation_id
@@ -326,10 +357,12 @@ class OmnichannelConversation(models.Model):
         for conv in self:
             start = conv.first_customer_message_at
             end = conv.first_operator_message_at
-            if start and end and end >= start:
+            conv.first_response_counted = bool(start and end and end >= start)
+            if conv.first_response_counted:
                 conv.first_response_seconds = int((end - start).total_seconds())
             else:
                 conv.first_response_seconds = 0
+            conv.first_response_minutes = conv.first_response_seconds / 60
 
     @api.model
     def _history_link_fields(self):
@@ -750,6 +783,7 @@ class OmnichannelConversation(models.Model):
                           SELECT 1 FROM omnichannel_message o
                            WHERE o.conversation_id = c.id
                              AND o.direction = 'outbound' AND o.is_internal IS NOT TRUE
+                             AND o.not_an_answer IS NOT TRUE
                              AND o.state IN ('sent', 'delivered', 'read')
                              AND (o.id > m.id OR (o.scheduled_at IS NOT NULL AND o.sent_at > m.create_date))))
         """, [ACTIVE_STATES])
@@ -816,6 +850,7 @@ class OmnichannelConversation(models.Model):
             "close_reason_id": reason.id if reason else False,
             "close_note": note or False,
         })
+        to_close._omni_episode_close()
         to_close._mark_read_by(sync=True)
         for conv in to_close:
             conv.message_post(body=conv._close_message(reason, note))
@@ -839,6 +874,61 @@ class OmnichannelConversation(models.Model):
             conv.message_post(body=conv._reopen_message())
         self.write({"state": "open", "closed_at": False, "closed_by": False,
                     "close_reason_id": False, "close_note": False})
+        # Reopened by hand, the question is not settled after all: its last
+        # request goes on. A customer writing in starts a new one instead, and
+        # a scheduled reply going out reopens no request at all.
+        if not self.env.context.get("omni_reopen_keeps_request_closed"):
+            self._omni_episode_reopen()
+
+    # -- requests ---------------------------------------------------------
+
+    def _omni_episode_current(self):
+        """The open request of this conversation, or an empty recordset."""
+        self.ensure_one()
+        return self.env["omnichannel.episode"].sudo().search(
+            [("conversation_id", "=", self.id), ("state", "=", "open")],
+            order="id desc", limit=1)
+
+    def _omni_episode_open(self, when, quiet_since=None):
+        """The customer wrote: the open request, or a new one from ``when``.
+
+        A request nobody closed ends after ``REQUEST_QUIET_DAYS`` without a
+        message: a customer writing after that comes with a new question.
+        ``quiet_since`` is the conversation's last message before this one;
+        the old request ends there, closed by no one.
+        """
+        self.ensure_one()
+        current = self._omni_episode_current()
+        if current and quiet_since and when - quiet_since >= timedelta(days=REQUEST_QUIET_DAYS):
+            current.write({"closed_at": quiet_since})
+            current = current.browse()
+        return current or self.env["omnichannel.episode"].sudo().create(
+            {"conversation_id": self.id, "started_at": when})
+
+    def _omni_episode_reply(self, sender_type, when, user):
+        """A reply went to the customer (``sender_type`` "operator" or "bot").
+        A conversation the company started has no request to record it in
+        until the customer writes."""
+        self.ensure_one()
+        self._omni_episode_current()._record_reply(sender_type, when, user)
+
+    def _omni_episode_close(self):
+        """The conversations were closed: so are their open requests."""
+        for conv in self:
+            conv._omni_episode_current().write({
+                "closed_at": conv.closed_at,
+                "closed_by": conv.closed_by.id,
+                "close_reason_id": conv.close_reason_id.id,
+            })
+
+    def _omni_episode_reopen(self):
+        """Reopened by hand: the last closed request is open again."""
+        Episode = self.env["omnichannel.episode"].sudo()
+        for conv in self:
+            if conv._omni_episode_current():
+                continue
+            Episode.search([("conversation_id", "=", conv.id)], order="id desc", limit=1).write(
+                {"closed_at": False, "closed_by": False, "close_reason_id": False})
 
     def _reopen_message(self):
         """Chatter body for a reopen: names the close reason about to be
@@ -984,6 +1074,26 @@ class OmnichannelConversation(models.Model):
             return None
         return self.composer_quote_body or ""
 
+    @api.depends("account_id")
+    def _compute_omni_chat_features(self):
+        for conv in self:
+            connector = conv.account_id._get_connector(missing_ok=True) \
+                if conv.account_id else None
+            conv.omni_chat_features = (
+                connector.chat_features(conv.account_id) if connector is not None else {})
+
+    def _composer_reply_to(self):
+        """The message of this conversation the composed reply answers, or
+        None. The chat knows its messages by their Discuss copy; a message of
+        another conversation is never answered from here."""
+        self.ensure_one()
+        if not self.composer_reply_mail_id:
+            return None
+        return self.env["omnichannel.message"].search([
+            ("conversation_id", "=", self.id),
+            ("mail_message_id", "=", self.composer_reply_mail_id)],
+            limit=1) or None
+
     def _post_composer(self, scheduled_at=None):
         """Post the composed reply, clearing the composer after; returns the
         message it wrote or edited (none when the composer was empty).
@@ -1012,11 +1122,12 @@ class OmnichannelConversation(models.Model):
             message = self.env["omnichannel.message.service"].create_outbound(
                 self, body, is_internal=self.composer_is_internal,
                 attachments=attachments, scheduled_at=scheduled_at,
-                quote=self._composer_quote())
+                quote=self._composer_quote(), reply_to=self._composer_reply_to())
         self.write({
             "composer_body": False,
             "composer_scheduled_at": False,
             "composer_editing_message_id": False,
+            "composer_reply_mail_id": False,
             "composer_attachment_ids": [(5, 0, 0)],
             "composer_quote_edited": False,
             "composer_quote_body": False,
@@ -1042,6 +1153,8 @@ class OmnichannelConversation(models.Model):
         quote = self._composer_quote()
         vals = {
             "body": body,
+            "reply_to_id": (self._composer_reply_to()
+                            or self.env["omnichannel.message"]).id,
             "quote_edited": quote is not None,
             "quote_body": quote or False,
         }
@@ -1089,6 +1202,7 @@ class OmnichannelConversation(models.Model):
             # the combination), so loading one always leaves note mode.
             "composer_is_internal": False,
             "composer_editing_message_id": message.id,
+            "composer_reply_mail_id": message.reply_to_id.mail_message_id.id,
         })
         return True
 
@@ -1111,6 +1225,7 @@ class OmnichannelConversation(models.Model):
             "composer_body": False,
             "composer_scheduled_at": False,
             "composer_editing_message_id": False,
+            "composer_reply_mail_id": False,
             "composer_quote_edited": False,
             "composer_quote_body": False,
         })

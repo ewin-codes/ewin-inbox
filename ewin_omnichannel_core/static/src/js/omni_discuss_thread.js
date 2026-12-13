@@ -23,7 +23,18 @@ export class OmniDiscussThreadField extends Component {
         // the messages below are drawn as chat bubbles (omni_message_patch.js); a found
         // message is scrolled to and marked through messageHighlight, as in Discuss
         this.messageHighlight = useMessageHighlight();
-        useSubEnv({ omniThread: true, messageHighlight: this.messageHighlight });
+        useSubEnv({
+            omniThread: true,
+            messageHighlight: this.messageHighlight,
+            // what the channel passes on to the customer: the chat offers no more
+            omniFeatures: () => this.props.record.data.omni_chat_features || {},
+            // the arrow on a message: the reply card below answers that message
+            omniReply: (message) =>
+                this.env.bus.trigger("OMNI:REPLY_TO", {
+                    resId: this.props.record.resId,
+                    messageId: message.id,
+                }),
+        });
         this.store = useState(useService("mail.store"));
         this.orm = useService("orm");
         this.busService = useService("bus_service");
@@ -88,7 +99,28 @@ export class OmniDiscussThreadField extends Component {
         this.state.searchOpen = false;
     }
 
+    /**
+     * One reading at a time: a single message arrives by several signals at
+     * once (the operator's, the floor's, the reply card's), and readings sent
+     * side by side collide on the server. Those asked for meanwhile make one more.
+     */
     async _markSeen() {
+        if (this._seenRunning) {
+            this._seenAgain = true;
+            return;
+        }
+        this._seenRunning = true;
+        try {
+            do {
+                this._seenAgain = false;
+                await this._markSeenOnce();
+            } while (this._seenAgain);
+        } finally {
+            this._seenRunning = false;
+        }
+    }
+
+    async _markSeenOnce() {
         const resId = this.props.record.resId;
         if (!resId || document.visibilityState !== "visible") {
             return;

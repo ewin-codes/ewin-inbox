@@ -1,5 +1,6 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import plaintext2html
 
 
 class LivechatConnector(models.AbstractModel):
@@ -57,13 +58,15 @@ class LivechatConnector(models.AbstractModel):
             raise NonRetriableError(_(
                 "The livechat session is no longer available."))
         operator_partner = self._operator_partner(account, channel)
+        text = message.body_text() or ""
         extra = {}
         parent = self._reply_parent(channel, message)
         if parent:
             extra["parent_id"] = parent.id
         mail_message = channel.sudo().with_context(
             omni_livechat_outbound=True).message_post(
-            body=message.body_text() or "",
+            # the visitor's chat shows HTML: the reply's lines as line breaks
+            body=plaintext2html(text) if text else "",
             author_id=operator_partner.id,
             message_type="comment",
             subtype_xmlid="mail.mt_comment",
@@ -95,6 +98,26 @@ class LivechatConnector(models.AbstractModel):
         if parent.model != "discuss.channel" or parent.res_id != channel.id:
             return self.env["mail.message"]
         return parent
+
+    @api.model
+    def chat_features(self, account):
+        """Odoo's own chat: it quotes the answered message and shows every
+        reaction, as many as are left."""
+        return {"reply": True, "react": True}
+
+    @api.model
+    def send_reaction(self, account, message, content, action):
+        """The operator's reaction on the same message in the visitor's chat."""
+        channel = message.conversation_id.livechat_channel_id
+        ext = message.external_message_id or ""
+        if not channel or not channel.exists() or not ext.isdigit():
+            return
+        target = self.env["mail.message"].sudo().browse(int(ext)).exists()
+        if target.model != "discuss.channel" or target.res_id != channel.id:
+            return
+        target.with_context(omni_reaction_echo=True)._message_reaction(
+            content, action, self._operator_partner(account, channel),
+            self.env["mail.guest"])
 
     @api.model
     def send_typing(self, account, conversation, typing=True):

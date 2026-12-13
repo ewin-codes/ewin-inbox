@@ -75,7 +75,9 @@ class WhatsAppConnector(models.AbstractModel):
         normalizer = self.env["omnichannel.whatsapp.normalizer"]
         account.sudo().last_webhook_at = fields.Datetime.now()
         for kind, value, item in normalizer.iter_changes(payload):
-            if kind == "message":
+            if kind == "message" and item.get("type") == "reaction":
+                self._receive_reaction(account, item)
+            elif kind == "message":
                 self._handle_message(account, value, item)
             elif kind == "status":
                 self.apply_status(account, item)
@@ -101,6 +103,43 @@ class WhatsAppConnector(models.AbstractModel):
                 "internal", "Failed to process WhatsApp message",
                 account=account, event_id=event.id, technical=str(err))
             raise
+
+    @api.model
+    def _receive_reaction(self, account, item):
+        """A reaction is not a message: it changes the customer's one reaction
+        on a message of the chat (an empty emoji takes it off)."""
+        reaction = item.get("reaction") or {}
+        target = reaction.get("message_id")
+        if not target:
+            return
+        message = self.env["omnichannel.message"].search([
+            ("account_id", "=", account.id), ("external_message_id", "=", target)], limit=1)
+        if not message:
+            return
+        emoji = reaction.get("emoji") or ""
+        self.env["omnichannel.message.service"].set_customer_reactions(
+            message, [emoji] if emoji else [])
+
+    @api.model
+    def chat_features(self, account):
+        """WhatsApp quotes the answered message, and keeps one reaction per
+        sender on a message."""
+        return {"reply": True, "react": True, "react_single": True}
+
+    @api.model
+    def send_reaction(self, account, message, content, action):
+        """Set the business's one reaction to the operator's latest, or take
+        it off when the chat has none left."""
+        if not message.external_message_id:
+            return None
+        mine = message._omni_staff_reactions()
+        try:
+            self._client(account).send_reaction(
+                message.conversation_id.identity_id.external_id,
+                message.external_message_id, mine[-1] if mine else "")
+        except WhatsAppApiError as err:
+            _logger.warning("WhatsApp refused the reaction: %s", err.message)
+        return None
 
     @api.model
     def parse_webhook_job(self, account_id, payload, signature):
@@ -282,6 +321,7 @@ class WhatsAppConnector(models.AbstractModel):
         self.env["omnichannel.history.service"].mirror(message)
         conversation.write({"last_message_at": now,
                             "last_operator_message_at": now})
+        conversation._omni_episode_reply("operator", now, self.env.user)
         self.env["omnichannel.message.service"]._await_customer(conversation, message)
         return message
 

@@ -9,6 +9,8 @@ from odoo.tools import html2plaintext, is_html_empty
 _logger = logging.getLogger(__name__)
 
 BR_WITH_ATTRIBUTES = re.compile(r"<br\b[^>]*>", re.IGNORECASE)
+# the end of a <div> followed by more: Odoo's editor writes a line per <div>
+DIV_BREAK = re.compile(r"</div>(?=\s*(?:<div\b|<p\b|[^<\s]))", re.IGNORECASE)
 
 
 class EmailConnector(models.AbstractModel):
@@ -62,6 +64,11 @@ class EmailConnector(models.AbstractModel):
         account behind the operator's back.
         """
         from ..services.email_client import EmailError
+        if not account.email_imap_host:
+            # poll_account skips such an account quietly, for the cron; the
+            # button must not answer "Mailbox polled." for a poll never made
+            return self._notify_ui(
+                _("Mailbox poll failed - %s", "IMAP server is not set."), kind="danger")
         try:
             self.poll_account(account)
         except EmailError as err:
@@ -218,9 +225,12 @@ class EmailConnector(models.AbstractModel):
         ``html2plaintext`` turns only a bare ``<br>`` into a line break, and
         Odoo stores a user's signature with ``data-o-mail-quote`` on every
         tag — so "--<br data-o-mail-quote='1'>Name" would come out as
-        "-- Name". The attributes are dropped from line breaks first.
+        "-- Name". The attributes are dropped from line breaks first. Odoo's
+        editor writes each line as a ``<div>``, which ``html2plaintext`` runs
+        together: a ``<div>`` that something follows ends with a break.
         """
-        return html2plaintext(BR_WITH_ATTRIBUTES.sub("<br/>", html)).strip()
+        html = DIV_BREAK.sub("</div><br/>", BR_WITH_ATTRIBUTES.sub("<br/>", html))
+        return html2plaintext(html).strip()
 
     @api.model
     def composer_quote(self, conversation):

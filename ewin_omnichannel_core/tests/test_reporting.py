@@ -1,4 +1,7 @@
+import ast
 from unittest.mock import patch
+
+from lxml import etree
 
 from odoo.tests import tagged
 
@@ -53,3 +56,65 @@ class TestReporting(OmnichannelCase):
         svc = self.env["omnichannel.message.service"]
         svc.create_outbound(self.conv, "note", is_internal=True)
         self.assertFalse(self.conv.first_operator_message_at)
+
+
+@tagged("post_install", "-at_install")
+class TestConversationsAnalysis(OmnichannelCase):
+    """Conversations Analysis reads the average first response in minutes,
+    over the conversations somebody answered (a filter on by default)."""
+
+    def setUp(self):
+        super().setUp()
+        account = self.env["omnichannel.account"].create(
+            {"name": "Analysis", "channel_id": self.channel.id})
+        Conversation = self.env["omnichannel.conversation"]
+        self.convs = Conversation
+        for ext, answered_after in (("a", 120), ("b", None)):
+            identity = self.env["omnichannel.identity"].create(
+                {"account_id": account.id, "external_id": ext})
+            conv = Conversation.create({
+                "name": ext, "account_id": account.id, "identity_id": identity.id,
+                "first_customer_message_at": "2026-01-01 10:00:00"})
+            if answered_after:
+                conv.first_operator_message_at = f"2026-01-01 10:0{answered_after // 60}:00"
+            self.convs |= conv
+
+    def _answered_filter(self):
+        arch = self.env["omnichannel.conversation"].get_view(
+            self.env.ref("ewin_omnichannel_core.view_conversation_search").id, "search")["arch"]
+        node = etree.fromstring(arch).xpath("//filter[@name='answered']")[0]
+        return ast.literal_eval(node.get("domain"))
+
+    def test_first_response_in_minutes(self):
+        self.assertEqual(self.convs[0].first_response_minutes, 2.0)
+
+    def test_the_answered_filter_skips_conversations_the_company_started(self):
+        """An operator who wrote before the customer answered no question:
+        such a conversation, or one the customer never wrote in, is not
+        counted at 0 minutes."""
+        account = self.convs[0].account_id
+        Conversation = self.env["omnichannel.conversation"]
+        for ext, customer_at in (("c", "2026-01-01 10:00:00"), ("d", False)):
+            identity = self.env["omnichannel.identity"].create(
+                {"account_id": account.id, "external_id": ext})
+            self.convs |= Conversation.create({
+                "name": ext, "account_id": account.id, "identity_id": identity.id,
+                "first_customer_message_at": customer_at,
+                "first_operator_message_at": "2026-01-01 09:00:00"})
+        domain = [("id", "in", self.convs.ids)] + self._answered_filter()
+        [(average,)] = Conversation._read_group(domain, [], ["first_response_minutes:avg"])
+        self.assertEqual(average, 2.0)
+
+    def test_the_average_skips_the_unanswered_by_default(self):
+        action = self.env.ref("ewin_omnichannel_core.action_report_conversations")
+        self.assertIn("search_default_answered", action.context)
+        domain = [("id", "in", self.convs.ids)] + self._answered_filter()
+        [(average,)] = self.env["omnichannel.conversation"]._read_group(
+            domain, [], ["first_response_minutes:avg"])
+        self.assertEqual(average, 2.0)
+
+    def test_the_reply_target_id_is_not_offered_as_a_measure(self):
+        # a message id summed up means nothing in Conversations Analysis
+        info = self.env["omnichannel.conversation"].fields_get(
+            ["composer_reply_mail_id"], ["aggregator"])
+        self.assertFalse(info["composer_reply_mail_id"].get("aggregator"))

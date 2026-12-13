@@ -33,13 +33,11 @@ Depends on `base`, `mail`, `contacts`.
   still need an answer — *New* and *Open*, unassigned. Taking one moves it to
   **My Conversations**; dropping the *Unassigned* facet shows the whole
   floor's active work.
-- **Counters on the menu.** **Inbox** wears a grey badge with the number of
-  inbound messages in the queue it lists, and **My Conversations** a red one
-  with what is unread in the new and open conversations assigned to the
-  reader.
-  Both move on their own over the bus — the grey one for every operator at
-  once, the red one for its owner — so nobody has to walk the menu to find out
-  whether it holds anything new.
+- **Counters on the menu.** **Inbox** and **My Conversations** each wear a
+  badge counting conversations, not messages: red with the number that hold
+  something the reader has not read, otherwise a plain one with the length of
+  the list. Both move on their own over the bus, so nobody has to walk the
+  menu to find out whether it holds anything new.
 - **Discuss mirror.** Every conversation is mirrored into a `discuss.channel`,
   so operators get native Odoo unread badges and notifications, and can reply
   either from the Inbox composer or straight from Discuss — both paths reach
@@ -49,7 +47,8 @@ Depends on `base`, `mail`, `contacts`.
 - **Delivery lifecycle.** Messages carry a real state machine
   (`received` → `scheduled` → `queued` → `processing` → `sent` → `delivered` →
   `read`, plus `failed` / `cancelled`), so a reply that never arrived is
-  visible instead of silently lost.
+  visible instead of silently lost. A failed reply shows the reason under its
+  bubble with a Retry button, which sends it again once the cause is fixed.
 - **Retry queue.** The first send attempt is synchronous, inside the operator's
   own request. Only failures fall back to `omnichannel.job` with exponential
   retries, so a healthy send is instant and a flaky provider does not block
@@ -86,8 +85,10 @@ Depends on `base`, `mail`, `contacts`.
   wait by itself, arriving unread: the conversation goes back to *Open* if it has an operator,
   and back to *New* — the queue the Inbox shows to whoever is free — if it
   does not.
-- **Reporting.** Pivot and graph views over conversations and message volume,
-  including a stored first-response time per conversation.
+- **Statistics.** An overview page counts requests (each "the customer wrote,
+  the question was closed"): how many came in, got an answer, how fast, through
+  which channel and who answered. Graph and pivot views over conversations and
+  message volume stay beside it. See [Statistics](#statistics).
 
 ## Data model
 
@@ -98,6 +99,7 @@ Depends on `base`, `mail`, `contacts`.
 | `omnichannel.identity` | A customer as one provider knows them. Unique per `(account, external_id)`; links to `res.partner`. Its computed `handle` is the channel address to show an operator — `email`, `@username`, `phone` or the raw `external_id`, in that order. |
 | `omnichannel.conversation` | A thread with one customer on one account. States `new`/`open`/`pending`/`closed`, priority, team, operator, tags, close reason, and the linked `discuss.channel`. Inherits `mail.thread`. |
 | `omnichannel.message` | A single message, inbound or outbound, with type, body, attachments, provider ids and the delivery state machine — including `scheduled`, an operator-deferred reply waiting for its send time. |
+| `omnichannel.episode` | A request: one "the customer wrote, the question was closed" inside a conversation, with its first replies and its close. What Statistics counts. |
 | `omnichannel.event` | Raw provider events, deduplicated per `(account, external event id)` — this is what makes redelivered webhooks harmless. |
 | `omnichannel.job` | The retry queue: `pending`/`running`/`done`/`failed`, `next_run_at`, `retry_count`, `max_retries`. |
 | `omnichannel.team` | An operator team, used for routing and for the "my team" scope. |
@@ -284,26 +286,22 @@ off each other's rows instead of one blocking on the other.
 The two menus an operator lives in wear their own number, so the answer to
 "is there anything new?" is on screen instead of one click away.
 
-| Menu | Colour | Counts |
-|---|---|---|
-| **Inbox** | grey | inbound messages in new and open conversations with no operator — the list Inbox shows |
-| **My Conversations** | red | unread messages in the new and open conversations assigned to the reader |
+| Menu | Lists |
+|---|---|
+| **Inbox** | new and open conversations with no operator, the list Inbox shows |
+| **My Conversations** | new and open conversations assigned to the reader |
 
-Grey is the queue that belongs to whoever is free; red is addressed to the
-reader personally, and is the one worth leaving another app for. Both are
-message counts, not conversation counts, and `omni_menu_counters()` reads them
-with the caller's own rights — the record rules decide what an operator is
-told about.
+Each badge counts conversations. It is red, with the number of conversations
+holding something the reader has not read, while there is any; otherwise it
+shows the length of the list, since whatever stays in it is still work.
+`omni_menu_counters()` reads both with the caller's own rights, so the record
+rules decide what an operator is told about, and by the same rules as the
+cards, so a badge and its list agree.
 
 A conversation waiting for the customer or closed is in neither: nothing in it
 is anyone's work until the customer writes again, and that message returns it
 to *New* or *Open*. Parking and closing also mark it read for every member of
 its mirror, so the unread pill on its row in the list goes with it.
-
-There is no read state to subtract from the grey one: reading is a
-`discuss.channel` membership, and an untaken conversation has no member, so
-nothing in it has been read by anyone. Taking it, parking it or closing it is
-what empties the number.
 
 Neither is polled. The server pushes an empty `omni.menu.counters` over the
 bus and the client asks for both numbers again:
@@ -412,6 +410,76 @@ conversation linked to a lead and nothing else is walked past by core's
 backfill, contact-only, with no error. Reaching it takes the bridge's own
 pass, over the same conversations, once its own override is in force — see
 `ewin_omnichannel_crm`'s README.
+
+## Statistics
+
+**Statistics → Overview** answers the questions an owner or a manager comes
+with: how many people wrote, how many got an answer, how fast, through which
+channels, and who did the answering. Every number is a link: a click opens
+the list of what it counts.
+
+### What is counted: requests
+
+The unit is a **request** (`omnichannel.episode`): one "the customer wrote,
+the question was closed" inside a conversation. A returning customer reuses
+their old conversation, so counting conversations would hide them from the
+new ones and stretch the time to resolve back to their first message months
+ago. A request instead:
+
+- **starts** with a customer message when the conversation has no open
+  request (`started_at` is when that message arrived);
+- **gets its first reply** from the first outbound message that is not an
+  internal note, the bot's or a person's (`first_reply_at`). A person's first
+  reply also sets `first_operator_reply_at`, `responder_id` and the
+  first-response time; a bot reply sets `bot_replied`. A message sent with
+  `not_an_answer` (the bot saying a person will take over) is not a reply:
+  the customer is still waiting, in the request and in the Inbox;
+- **closes** when the conversation is closed (`closed_at`, `closed_by`,
+  `close_reason_id`);
+- **ends in silence** when nobody closed it and the conversation has had no
+  message for three days (`REQUEST_QUIET_DAYS`): the customer's next message
+  starts a new request, and the old one is closed at the last message, by
+  no one;
+- **reopens** when an operator reopens the conversation by hand. A customer
+  writing into a closed conversation starts a new request instead.
+
+A conversation an operator started has no request until the customer
+answers. The upgrade to 18.0.1.18.0 gives every existing conversation the one
+request its own timestamps describe, in a single SQL statement.
+
+### The tiles
+
+The period is Today, 7 days (the default), 30 days or two dates, in the
+user's time zone. Each tile compares itself with the period of the same
+length right before it; a time going down is shown as good.
+
+| Tile | Counts | A click opens |
+|---|---|---|
+| New requests | requests started in the period | those requests |
+| Got an answer | the share of them with any reply, "231 of 248" | the ones without a reply |
+| First response | the median time to a person's first reply | those requests, slowest first |
+| Time to resolve | the median time from start to close, over requests someone closed in the period (one that ended in silence was not resolved) | those requests |
+| Handled by the bot | the share where the bot replied and no person did, closed or not | those requests |
+| Waiting for an answer now | new and open conversations whose customer wrote after the last reply; ignores the period. The caption gives the longest wait | those conversations |
+
+Times are medians, so one conversation left overnight does not move the
+number, and they are calendar time: a request that came in at night counts
+the night. Below the tiles: new requests by hour, day or week (weeks past 60
+days), requests per channel with each channel's first response, a table per
+operator (requests answered first, first response, closed, time to resolve,
+plus a Bot row) and the top five tags, or close reasons when there are no
+tags, the rest gathered as Other. On the days the clocks change, Today has 23
+or 25 hourly bars: every bar is one real hour.
+
+Test conversations, such as those of a bot's test chat, are left out of every
+number: the page counts within `omnichannel.conversation._omni_queue_domain()`,
+which the add-on that makes them extends. Record rules apply as everywhere
+else, so a manager sees their companies only.
+
+**Conversations Analysis** and **Message Volume** stay under the same menu for
+the questions the overview does not ask. Both are line charts by day; the
+first one measures the average first response in minutes over the answered
+conversations.
 
 ## The connector contract
 

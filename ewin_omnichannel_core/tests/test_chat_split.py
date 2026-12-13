@@ -88,6 +88,40 @@ class TestChatSplit(OmnichannelCase):
         message = partner.message_post(body="hello")
         self.assertIsNone(self._side(message))
 
+    def _row(self, mail_message):
+        rows = Store(mail_message).get_result().get("mail.message", [])
+        return next(r for r in rows if r["id"] == mail_message.id)
+
+    def test_a_failed_reply_tells_the_chat_why(self):
+        """Under a failed bubble the operator sees why before pressing Retry."""
+        conversation = self._inbound().conversation_id
+        reply = self._reply(conversation, "Hola")
+        self.assertFalse(self._row(reply.mail_message_id).get("omniError"))
+        sent = []
+        bus = type(self.env["bus.bus"])
+        original = bus._sendone
+
+        def record(this, target, notification_type, message):
+            sent.append(message)
+            return original(this, target, notification_type, message)
+
+        with patch.object(bus, "_sendone", record):
+            reply.write({"state": "failed", "error_message": "The bot token is invalid."})
+        row = self._row(reply.mail_message_id)
+        self.assertEqual(row.get("omniState"), "failed")
+        self.assertEqual(row.get("omniError"), "The bot token is invalid.")
+        pushed = [r.get("omniError") for payload in sent if isinstance(payload, dict)
+                  for r in payload.get("mail.message", []) if r.get("id") == reply.mail_message_id.id]
+        self.assertEqual(pushed, ["The bot token is invalid."])
+
+    def test_an_empty_list_says_what_lands_there(self):
+        """Nobody creates a conversation by hand: Odoo's own "Create new
+        document" over an empty Inbox list asks for the impossible."""
+        for xmlid in ("action_conversation_inbox", "action_conversation_my",
+                      "action_conversation_all", "action_message_scheduled"):
+            action = self.env.ref(f"ewin_omnichannel_core.{xmlid}")
+            self.assertIn("o_view_nocontent", action.help or "", xmlid)
+
     # ---- the start of the last message ----
 
     def test_preview_follows_the_last_message(self):

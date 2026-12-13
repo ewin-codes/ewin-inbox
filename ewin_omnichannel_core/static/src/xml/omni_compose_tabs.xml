@@ -13,10 +13,18 @@
             <t t-elif="lucide === 'message-square-text'"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></t>
             <t t-elif="lucide === 'send'"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></t>
             <t t-elif="lucide === 'clock'"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></t>
+            <t t-elif="lucide === 'arrow-left'"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></t>
             <t t-elif="lucide === 'chevron-down'"><path d="m6 9 6 6 6-6"/></t>
             <t t-elif="lucide === 'x'"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></t>
+            <t t-elif="lucide === 'rotate-cw'"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></t>
             <t t-elif="lucide === 'list-filter'"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></t>
             <t t-elif="lucide === 'search'"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></t>
+            <t t-elif="lucide === 'check'"><path d="M20 6 9 17l-5-5"/></t>
+            <t t-elif="lucide === 'check-check'"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></t>
+            <t t-elif="lucide === 'circle-alert'"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></t>
+            <t t-elif="lucide === 'smile-plus'"><path d="M22 11v1a10 10 0 1 1-9-10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/><path d="M16 5h6"/><path d="M19 2v6"/></t>
+            <t t-elif="lucide === 'smile'"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></t>
+            <t t-elif="lucide === 'reply'"><path d="M20 18v-2a4 4 0 0 0-4-4H4"/><path d="m9 17-5-5 5-5"/></t>
             <t t-elif="lucide === 'pencil'"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></t>
         </svg>
     </t>
@@ -35,6 +43,22 @@
                     t-on-click="() => this.select(true)">
                 <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'lock'"/></t>
                 <span t-esc="noteLabel"/>
+            </button>
+            <!-- The replies waiting to go out, opened in place of the chat; only while there are some. -->
+            <!-- Open, the same place says the way back, so the operator sees
+                 they are no longer looking at the chat. -->
+            <button t-if="scheduledCount and scheduled.open" type="button"
+                    class="o_omni_compose_sched o_omni_compose_sched_back"
+                    t-on-click="toggleScheduled">
+                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'arrow-left'"/></t>
+                <span t-esc="backLabel"/>
+            </button>
+            <button t-elif="scheduledCount" type="button" class="o_omni_compose_sched"
+                    title="Replies waiting to be sent"
+                    t-on-click="toggleScheduled">
+                <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'clock'"/></t>
+                <span t-if="scheduledLabel" t-esc="scheduledLabel"/>
+                <span class="o_omni_compose_sched_count" t-esc="scheduledCount"/>
             </button>
         </div>
     </t>

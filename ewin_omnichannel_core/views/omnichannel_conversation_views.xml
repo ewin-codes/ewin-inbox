@@ -38,6 +38,12 @@
         <field name="arch" type="xml">
             <form class="o_omni_conversation_form" js_class="omni_conversation_form" create="0">
                 <header>
+                    <!-- Who the conversation is with, and the search over its
+                         messages: the compiler (omni_split_list.js) puts them
+                         at the two ends of the status bar, so the customer
+                         takes no line of their own above the chat. -->
+                    <widget name="omni_chat_head"/>
+                    <widget name="omni_thread_search"/>
                     <button name="action_take" string="Take" type="object"
                             class="btn-primary" invisible="operator_id == uid"/>
                     <button name="action_set_pending" string="Wait for customer"
@@ -47,6 +53,8 @@
                             invisible="state == 'closed'"/>
                     <button name="action_reopen" string="Re-open" type="object"
                             invisible="state != 'closed'"/>
+                    <!-- a phone's menu shows the status as a list instead of the bar -->
+                    <widget name="omni_status_steps"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="new,open,pending,closed"/>
                 </header>
@@ -139,6 +147,7 @@
                                widget="omni_scheduled_pane" class="o_omni_tabs"/>
 
                         <!-- Chat thread: full width, grows to fill the pane. -->
+                        <field name="omni_chat_features" invisible="1"/>
                         <field name="discuss_channel_id"
                                widget="omni_discuss_thread" nolabel="1" readonly="1"
                                class="o_omni_thread_field flex-grow-1"/>
@@ -176,12 +185,18 @@
                         <div class="o_omni_composer_card">
                             <field name="composer_is_internal" nolabel="1"
                                    widget="omni_compose_tabs"/>
+                            <!-- The message the next reply answers, picked with
+                                 the arrow on it in the chat; a cross drops it.
+                                 Inside the card, over the text it goes with. -->
+                            <field name="composer_reply_mail_id" nolabel="1"
+                                   widget="omni_reply_to" class="o_omni_reply_to_field"/>
                             <field name="composer_body" nolabel="1"
                                    widget="omni_composer"
                                    placeholder="Type a reply to the customer..."/>
                             <div class="o_omni_composer_foot">
                                 <field name="composer_attachment_ids" nolabel="1"
                                        widget="omni_attach" class="o_omni_attach_field"/>
+                                <widget name="omni_emoji"/>
                                 <!-- The channel decides which templates apply,
                                      which is why the button hangs off that
                                      field; what it renders goes into the
@@ -229,6 +244,8 @@
                 <separator/>
                 <filter name="send_errors" string="With send errors"
                         domain="[('omni_message_ids.state','=','failed')]"/>
+                <filter name="answered" string="Answered"
+                        domain="[('first_response_counted', '=', True)]"/>
                 <group expand="0" string="Group By">
                     <filter name="g_state" string="Status" context="{'group_by':'state'}"/>
                     <filter name="g_channel" string="Channel"
@@ -253,17 +270,29 @@
         <field name="res_model">omnichannel.conversation</field>
         <field name="view_mode">list,form</field>
         <field name="context">{'search_default_unassigned': 1, 'search_default_new': 1, 'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No conversations are waiting to be taken</p>
+            <p>A customer who writes in on any of your channels lands here until an operator takes the conversation.</p>
+        </field>
     </record>
     <record id="action_conversation_my" model="ir.actions.act_window">
         <field name="name">My Conversations</field>
         <field name="res_model">omnichannel.conversation</field>
         <field name="view_mode">list,form</field>
         <field name="context">{'search_default_my': 1, 'search_default_new': 1, 'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">You have no conversations to answer</p>
+            <p>Take one from the Inbox, or reply to a new one: it moves here.</p>
+        </field>
     </record>
     <record id="action_conversation_all" model="ir.actions.act_window">
         <field name="name">All Conversations</field>
         <field name="res_model">omnichannel.conversation</field>
         <field name="view_mode">list,form</field>
         <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No conversations yet</p>
+            <p>Connect a channel under Configuration &gt; Accounts: every customer who writes in starts a conversation here.</p>
+        </field>
     </record>
 </odoo>

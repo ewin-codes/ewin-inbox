@@ -22,6 +22,20 @@ FRIENDLY_ERRORS = {
 }
 
 
+# The reactions a bot may set (ReactionTypeEmoji in the Bot API): any other
+# emoji is refused. Written as Telegram sends them, without the variation
+# selector (U+FE0F) an emoji keyboard adds to some of them.
+TELEGRAM_REACTIONS = (
+    "❤", "👍", "👎", "🔥", "🥰", "👏", "😁", "🤔", "🤯", "😱", "🤬", "😢",
+    "🎉", "🤩", "🤮", "💩", "🙏", "👌", "🕊", "🤡", "🥱", "🥴", "😍", "🐳",
+    "❤\u200d🔥", "🌚", "🌭", "💯", "🤣", "⚡", "🍌", "🏆", "💔", "🤨", "😐",
+    "🍓", "🍾", "💋", "🖕", "😈", "😴", "😭", "🤓", "👻", "👨\u200d💻", "👀",
+    "🎃", "🙈", "😇", "😨", "🤝", "✍", "🤗", "🫡", "🎅", "🎄", "☃", "💅",
+    "🤪", "🗿", "🆒", "💘", "🙉", "🦄", "😘", "💊", "🙊", "😎", "👾",
+    "🤷\u200d♂", "🤷", "🤷\u200d♀", "😡",
+)
+
+
 class TelegramConnector(models.AbstractModel):
     _name = "omnichannel.connector.telegram"
     _inherit = "omnichannel.connector"
@@ -73,6 +87,27 @@ class TelegramConnector(models.AbstractModel):
         return self._notify_ui(_("Webhook registered."))
 
     @api.model
+    def _tg_refresh_webhooks(self):
+        """Register every registered webhook again, with its own address and
+        secret: Telegram keeps the updates it was first asked for, and a
+        webhook from before reactions hears no reactions. A refusal is only
+        logged; the account stays as it was. Returns the accounts refreshed."""
+        accounts = self.env["omnichannel.account"].sudo().search([
+            ("channel_id.code", "=", "telegram"),
+            ("tg_webhook_status", "=", "registered")])
+        refreshed = accounts.browse()
+        for account in accounts:
+            try:
+                self._client(account).set_webhook(
+                    self._webhook_url(account), account.tg_webhook_secret)
+            except TelegramApiError as err:
+                _logger.warning("Telegram webhook of account %s not refreshed: %s",
+                                account.id, err.description)
+                continue
+            refreshed |= account
+        return refreshed
+
+    @api.model
     def remove_webhook(self, account):
         try:
             self._client(account).delete_webhook()
@@ -118,6 +153,10 @@ class TelegramConnector(models.AbstractModel):
         if not created and event.state in ("processed", "skipped"):
             return True  # genuine already-handled duplicate
         # pending or failed existing event -> fall through and (re)process it
+        if payload.get("message_reaction"):
+            self._receive_reaction(account, payload["message_reaction"])
+            event.mark_processed()
+            return True
         try:
             normalized = normalizer.normalize_update(account, payload)
             if normalized is None:
@@ -168,6 +207,48 @@ class TelegramConnector(models.AbstractModel):
             "error_message": False, "error_code": False,
         })
         return True
+
+    @api.model
+    def chat_features(self, account):
+        """Telegram quotes the answered message, and a bot reacts with one
+        emoji per message, from Telegram's own short list."""
+        return {"reply": True, "react": True, "react_single": True,
+                "react_emojis": list(TELEGRAM_REACTIONS)}
+
+    @api.model
+    def send_reaction(self, account, message, content, action):
+        """Set the bot's one reaction to the operator's latest; none left in
+        the chat takes it off in Telegram too."""
+        if not (message.external_message_id or "").isdigit():
+            return None
+        allowed = [e.replace("\ufe0f", "") for e in message._omni_staff_reactions()]
+        allowed = [e for e in allowed if e in TELEGRAM_REACTIONS]
+        try:
+            self._client(account).set_message_reaction(
+                message.conversation_id.identity_id.external_id,
+                int(message.external_message_id), allowed[-1:])
+        except TelegramApiError as err:
+            _logger.warning("Telegram refused the reaction: %s", err.description)
+        return None
+
+    @api.model
+    def _receive_reaction(self, account, update):
+        """The customer changed their reactions on a message: the update holds
+        the whole new set, which the chat then shows."""
+        chat_id = str((update.get("chat") or {}).get("id") or "")
+        message_id = update.get("message_id")
+        if not chat_id or message_id is None:
+            return
+        # a message id is unique within its chat only
+        message = self.env["omnichannel.message"].search([
+            ("account_id", "=", account.id),
+            ("external_message_id", "=", str(message_id)),
+            ("conversation_id.identity_id.external_id", "=", chat_id)], limit=1)
+        if not message:
+            return
+        contents = [r["emoji"] for r in update.get("new_reaction") or []
+                    if r.get("type") == "emoji" and r.get("emoji")]
+        self.env["omnichannel.message.service"].set_customer_reactions(message, contents)
 
     @api.model
     def _reply_to(self, message):

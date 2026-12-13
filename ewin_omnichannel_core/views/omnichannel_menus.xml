@@ -16,13 +16,13 @@
     <menuitem id="menu_omni_all" name="All Conversations"
               parent="menu_omnichannel_root"
               action="action_conversation_all" sequence="40"/>
-    <menuitem id="menu_omni_contacts" name="Contacts"
-              parent="menu_omnichannel_root"
-              action="contacts.action_contacts" sequence="50"/>
 
-    <menuitem id="menu_omni_reporting" name="Reporting"
+    <menuitem id="menu_omni_reporting" name="Statistics"
               parent="menu_omnichannel_root" sequence="80"
               groups="ewin_omnichannel_core.group_omni_manager"/>
+    <menuitem id="menu_statistics_overview" name="Overview"
+              parent="menu_omni_reporting" action="action_statistics_overview"
+              sequence="5"/>
     <menuitem id="menu_report_conversations" name="Conversations Analysis"
               parent="menu_omni_reporting" action="action_report_conversations"
               sequence="10"/>

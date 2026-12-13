@@ -2,10 +2,10 @@
 
 import { Component, useEffect, useState, onWillUnmount } from "@odoo/owl";
 import { registry } from "@web/core/registry";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
-import { deserializeDateTime, formatDate } from "@web/core/l10n/dates";
+import { deserializeDateTime } from "@web/core/l10n/dates";
 import { _t } from "@web/core/l10n/translation";
 
 /**
@@ -31,6 +31,17 @@ import { _t } from "@web/core/l10n/translation";
  * in the composer. Reading them here makes a refresh a plain re-read, which is
  * what lets the bus keep this pane honest the moment the cron releases a reply.
  */
+/** "Today", "Tomorrow", then "Dec 16" (with the year when it is another one). */
+function dayLabel(when) {
+    const days = Math.round(when.startOf("day").diff(luxon.DateTime.local().startOf("day"), "days").days);
+    if (days === 0 || days === 1) {
+        const word = when.toRelativeCalendar({ unit: "days" }) || "";
+        return word.charAt(0).toUpperCase() + word.slice(1);
+    }
+    const sameYear = when.year === luxon.DateTime.local().year;
+    return when.toLocaleString(sameYear ? { month: "short", day: "numeric" } : luxon.DateTime.DATE_MED);
+}
+
 export class OmniScheduledPaneField extends Component {
     static template = "ewin_omnichannel_core.OmniScheduledPaneField";
     static props = { ...standardFieldProps };
@@ -68,6 +79,22 @@ export class OmniScheduledPaneField extends Component {
         onWillUnmount(() =>
             this.busService.unsubscribe("omni.inbox", this._onOmniEvent)
         );
+        // The switch lives on the reply card (omni_compose_tabs.js): it asks
+        // this pane to open or close, and hears back what the pane shows.
+        useBus(this.env.bus, "OMNI:SCHEDULED_TOGGLE", ({ detail }) => {
+            if (detail?.resId === this.props.record.resId) {
+                this.showScheduled(!this.state.scheduledTab);
+            }
+        });
+        useEffect(
+            (count, open) =>
+                this.env.bus.trigger("OMNI:SCHEDULED_STATE", {
+                    resId: this.props.record.resId,
+                    count,
+                    open,
+                }),
+            () => [this.state.count, this.state.scheduledTab]
+        );
     }
 
     get recordCount() {
@@ -92,8 +119,9 @@ export class OmniScheduledPaneField extends Component {
         const days = [];
         for (const message of this.state.messages) {
             const when = deserializeDateTime(message.scheduled_at);
-            const day = formatDate(when);
-            const time = when.toFormat("HH:mm");
+            // as the Send button says it: "Tomorrow", "7:00 PM" in the user's own language
+            const day = dayLabel(when);
+            const time = when.toLocaleString(luxon.DateTime.TIME_SIMPLE);
             const bubble = {
                 ...message,
                 time,
@@ -198,8 +226,18 @@ export class OmniScheduledPaneField extends Component {
         await record.load();
     }
 
+    /**
+     * A reply sent now changes the conversation as a Send does (its state, the
+     * thread, the list), so the form is brought up to date the same way: what
+     * is being typed is saved first and comes back with the reload.
+     */
     async sendNow(message) {
+        const record = this.props.record;
+        await record.save();
         await this._act("omnichannel.message", "action_send_now", message);
+        await record.load();
+        this.env.bus.trigger("OMNI:SENT", { resId: record.resId });
+        await this.env.omniSplitReload?.();
     }
 
     cancelReply(message) {

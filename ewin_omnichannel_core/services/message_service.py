@@ -1,8 +1,12 @@
+import logging
+
 from markupsafe import Markup
 
 from odoo import SUPERUSER_ID, _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import format_datetime
+
+_logger = logging.getLogger(__name__)
 
 def internal_badge(env):
     """The marker that opens an internal note mirrored into Discuss."""
@@ -62,6 +66,12 @@ class MessageService(models.AbstractModel):
             "attachment_ids": [(6, 0, (attachments or self.env["ir.attachment"]).ids)],
             "raw_payload": normalized_message.get("raw", {}),
         })
+        # A customer answering one of the messages: the chat shows which.
+        if message.external_reply_to_id:
+            message.reply_to_id = self.env["omnichannel.message"].search([
+                ("conversation_id", "=", conversation.id),
+                ("external_message_id", "=", message.external_reply_to_id),
+                ("id", "!=", message.id)], limit=1)
         conv_vals = {
             "last_message_at": now,
             "last_customer_message_at": now,
@@ -70,7 +80,9 @@ class MessageService(models.AbstractModel):
         }
         if not conversation.first_customer_message_at:
             conv_vals["first_customer_message_at"] = now
+        quiet_since = conversation.last_message_at
         conversation.write(conv_vals)
+        conversation._omni_episode_open(now, quiet_since)
         self._anchor_attachments(conversation, message.attachment_ids)
         self._mirror_to_discuss(conversation, message)
         self.env["omnichannel.history.service"].mirror(message)
@@ -121,6 +133,75 @@ class MessageService(models.AbstractModel):
             })
 
     @api.model
+    def _omni_reaction_from_chat(self, mail_message, content, action, partner, guest):
+        """An operator reacted in a conversation's chat: the customer gets the
+        same reaction on the same message, where the channel can show one."""
+        if mail_message.model != "discuss.channel" or not mail_message.res_id:
+            return
+        message = self.env["omnichannel.message"].search(
+            [("mail_message_id", "=", mail_message.id)], limit=1)
+        if not message or message.is_internal or not message.external_message_id:
+            return
+        # the customer's own reaction, mirrored here, goes nowhere back
+        if guest or (partner and partner == message.conversation_id.partner_id):
+            return
+        account = message.account_id
+        connector = account._get_connector(missing_ok=True)
+        # a connector is an empty recordset, falsy: test for None
+        features = connector.chat_features(account) if connector is not None else {}
+        if not features.get("react"):
+            return
+        if action == "add" and features.get("react_single"):
+            # The customer sees one reaction from the company: the chat drops
+            # the operator's earlier one instead of showing two.
+            others = self.env["mail.message.reaction"].sudo().search([
+                ("message_id", "=", mail_message.id), ("partner_id", "=", partner.id),
+                ("content", "!=", content)])
+            echo = mail_message.sudo().with_context(omni_reaction_echo=True)
+            for reaction in others:
+                echo._message_reaction(reaction.content, "remove", partner, self.env["mail.guest"])
+        try:
+            connector.send_reaction(account, message, content, action)
+        except Exception:  # noqa: BLE001
+            # the reaction stays in the chat; a lost one is not worth failing the click
+            _logger.warning("Reaction not delivered to %s", account.display_name, exc_info=True)
+
+    @api.model
+    def set_customer_reactions(self, message, contents):
+        """The customer's reactions on ``message`` are now ``contents``: a
+        channel that reports the whole set (Telegram, WhatsApp) has the chat
+        show exactly that set, adding what is new and dropping what went."""
+        mail = message.mail_message_id
+        partner = message.conversation_id.partner_id
+        if not mail or not partner:
+            return False
+        current = self.env["mail.message.reaction"].sudo().search([
+            ("message_id", "=", mail.id), ("partner_id", "=", partner.id)]).mapped("content")
+        echo = mail.sudo().with_context(omni_reaction_echo=True)
+        guest = self.env["mail.guest"]
+        for content in current:
+            if content not in contents:
+                echo._message_reaction(content, "remove", partner, guest)
+        for content in contents:
+            if content not in current:
+                echo._message_reaction(content, "add", partner, guest)
+        return True
+
+    @api.model
+    def mirror_reaction(self, conversation, external_message_id, content, action,
+                        partner=None, guest=None):
+        """The customer reacted to a message in their channel: the chat shows
+        the reaction on the same message."""
+        message = self.env["omnichannel.message"].search([
+            ("conversation_id", "=", conversation.id),
+            ("external_message_id", "=", str(external_message_id))], limit=1)
+        if not message.mail_message_id:
+            return
+        message.mail_message_id.sudo().with_context(omni_reaction_echo=True)._message_reaction(
+            content, action, partner or self.env["res.partner"],
+            guest or self.env["mail.guest"])
+
+    @api.model
     def _mirror_to_discuss(self, conversation, message):
         channel = conversation._ensure_discuss_channel()
         # An inbound arrives in a webhook request, which runs as the public
@@ -155,6 +236,8 @@ class MessageService(models.AbstractModel):
             message_type="comment",
             subtype_xmlid="mail.mt_comment",
             attachment_ids=message.attachment_ids.ids,
+            # an answer shows what it answers, above it, as Discuss draws one
+            parent_id=message.reply_to_id.mail_message_id.id or False,
         )
         message.mail_message_id = mail_message.id
         return mail_message
@@ -188,10 +271,16 @@ class MessageService(models.AbstractModel):
                 and not conversation.first_operator_message_at:
             conv_vals["first_operator_message_at"] = now
         conversation.write(conv_vals)
+        answers = not is_internal and not message.not_an_answer
+        if answers:
+            # A scheduled reply is its author's, whoever releases it: the cron
+            # runs as the system user, "send now" as whoever clicked.
+            conversation._omni_episode_reply(
+                message.sender_type, now, message.scheduled_by or self.env.user)
         self._mirror_to_discuss(conversation, message)
         self.env["omnichannel.history.service"].mirror(message)
         conversation._notify_omni_event("message_sent")
-        if not is_internal:
+        if answers:
             # Before the delivery: a delivery that fails at once brings it back.
             self._await_customer(conversation, message)
             # The first attempt is immediate (synchronous). Only retries go
@@ -221,7 +310,7 @@ class MessageService(models.AbstractModel):
     def create_outbound(self, conversation, body, is_internal=False,
                         attachments=None, scheduled_at=None, quote=None,
                         sender_type="operator", reply_to=None,
-                        author_partner=None):
+                        author_partner=None, not_an_answer=False):
         """Write and deliver a reply.
 
         ``quote`` is the quote the operator edited under the reply, sent
@@ -234,6 +323,9 @@ class MessageService(models.AbstractModel):
         when it is not the current user's contact. ``reply_to`` is the message
         of this conversation the reply answers: channels that can quote send
         the reply as an answer to it, the others send it plain.
+        ``not_an_answer`` marks a notice that tells the customer something
+        without answering them, such as a handoff to a person: it goes out
+        like any reply, and the conversation still waits for an answer.
         """
         if reply_to and reply_to.conversation_id != conversation:
             raise UserError(_(
@@ -244,6 +336,7 @@ class MessageService(models.AbstractModel):
             "reply_to_id": reply_to.id if reply_to else False,
             "author_partner_id": (
                 author_partner or self.env.user.partner_id).id,
+            "not_an_answer": not_an_answer,
         }
         if scheduled_at:
             if is_internal:
@@ -384,8 +477,9 @@ class MessageService(models.AbstractModel):
         conversation = message.conversation_id
         if conversation.state == "closed":
             # "Always send": a reply the operator committed to is not swallowed
-            # because the thread was closed in the meantime.
-            conversation.action_reopen()
+            # because the thread was closed in the meantime. The request it was
+            # planned in stays closed: the question was settled when it was.
+            conversation.with_context(omni_reopen_keeps_request_closed=True).action_reopen()
         self._finalize_send(conversation, message, is_internal=False,
                             operator=message.sender_type == "operator")
         return True
@@ -429,6 +523,7 @@ class MessageService(models.AbstractModel):
         if not conversation.first_operator_message_at:
             conv_vals["first_operator_message_at"] = now
         conversation.write(conv_vals)
+        conversation._omni_episode_reply("operator", now, self.env.user)
         self.env["omnichannel.history.service"].mirror(message)
         conversation._notify_omni_event("message_sent")
         self._await_customer(conversation, message)
