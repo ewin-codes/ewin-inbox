@@ -89,7 +89,7 @@ class TestChatSplit(OmnichannelCase):
         self.assertIsNone(self._side(message))
 
     def _row(self, mail_message):
-        rows = Store(mail_message).get_result().get("mail.message", [])
+        rows = Store().add(mail_message).get_result().get("mail.message", [])
         return next(r for r in rows if r["id"] == mail_message.id)
 
     def test_a_failed_reply_tells_the_chat_why(self):

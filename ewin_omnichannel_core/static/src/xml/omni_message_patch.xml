@@ -47,7 +47,7 @@
                         <t t-if="message.omniError" t-esc="message.omniError"/>
                         <t t-else="">Not delivered</t>
                     </span>
-                    <button type="button" class="o_omni_msg_retry" t-att-disabled="omniRetrying"
+                    <button type="button" class="o_omni_msg_retry" t-att-disabled="omniRetryState.busy"
                             t-on-click.stop="omniRetry">
                         <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'rotate-cw'"/><t t-set="lucideSize" t-value="12"/></t>
                         <span>Retry</span>

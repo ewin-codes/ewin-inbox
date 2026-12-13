@@ -449,8 +449,14 @@ class OmnichannelMessage(models.Model):
 
     @api.model
     def action_retry_chat_message(self, mail_message_id):
-        """Retry from the chat, which knows its own message, not this row."""
-        return self.search([("mail_message_id", "=", mail_message_id)]).action_retry()
+        """Retry from the chat, which knows its own message, not this row.
+
+        Answers with what the bubble draws now: the chat hears the mirror
+        channel's bus only once its membership has settled, so it does not
+        wait for it."""
+        message = self.search([("mail_message_id", "=", mail_message_id)], limit=1)
+        message.action_retry()
+        return message._omni_delivery_store() if message else {}
 
     def action_cancel_schedule(self):
         """Drop a scheduled reply before it is sent.
