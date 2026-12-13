@@ -36,6 +36,14 @@ class TestLivechatOutbound(LivechatCase):
             lambda m: m.direction == "outbound")
         self.assertEqual(out.state, "sent")
 
+    def test_a_multi_line_reply_reaches_the_visitor_with_its_lines(self):
+        conv, channel = self._open_conversation()
+        self.env["omnichannel.message.service"].create_outbound(
+            conv, "First line\nsecond line")
+        posted = channel.message_ids.filtered(
+            lambda m: "First line" in (m.body or ""))
+        self.assertIn("First line<br>second line", posted.body)
+
     def test_outbound_is_not_reingested(self):
         conv, channel = self._open_conversation()
         self.env["omnichannel.message.service"].create_outbound(

@@ -1,5 +1,6 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import plaintext2html
 
 
 class LivechatConnector(models.AbstractModel):
@@ -57,13 +58,15 @@ class LivechatConnector(models.AbstractModel):
             raise NonRetriableError(_(
                 "The livechat session is no longer available."))
         operator_partner = self._operator_partner(account, channel)
+        text = message.body_text() or ""
         extra = {}
         parent = self._reply_parent(channel, message)
         if parent:
             extra["parent_id"] = parent.id
         mail_message = channel.sudo().with_context(
             omni_livechat_outbound=True).message_post(
-            body=message.body_text() or "",
+            # the visitor's chat shows HTML: the reply's lines as line breaks
+            body=plaintext2html(text) if text else "",
             author_id=operator_partner.id,
             message_type="comment",
             subtype_xmlid="mail.mt_comment",
