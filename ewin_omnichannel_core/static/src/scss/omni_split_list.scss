@@ -14,6 +14,8 @@ $omni-brand: #714B67;
         flex: 0 0 42%;
         min-width: 0;
         overflow: auto;
+        // Odoo's "nothing here" picture stays inside the list, not over the open chat
+        position: relative;
     }
 
     &.o_omni_split_closed .o_omni_split_list {
