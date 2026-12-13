@@ -22,6 +22,11 @@ msgid "Bridge Operator"
 msgstr "Оператор моста"
 
 #. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_discuss_channel_member
+msgid "Channel Member"
+msgstr "Участник канала"
+
+#. module: ewin_omnichannel_livechat
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_livechat.view_account_form_livechat
 msgid "Check Connection"
 msgstr "Проверить соединение"
@@ -33,6 +38,8 @@ msgstr "Канал обсуждения"
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_discuss_channel_member__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_mail_message__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_account__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_connector_livechat__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__display_name
@@ -52,6 +59,8 @@ msgstr "EWIN Inbox: сигнал присутствия моста Live Chat"
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_discuss_channel__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_discuss_channel_member__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_mail_message__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_account__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_connector_livechat__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__id
@@ -89,6 +98,11 @@ msgstr "Сессия Live Chat"
 #: code:addons/ewin_omnichannel_livechat/models/livechat_connector.py:0
 msgid "Live Chat bridge connected."
 msgstr "Мост Live Chat подключён."
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_mail_message
+msgid "Message"
+msgstr "Сообщение"
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.module.module,summary:base.module_ewin_omnichannel_livechat
@@ -158,13 +172,3 @@ msgstr "Сессия Live Chat больше недоступна."
 #: code:addons/ewin_omnichannel_livechat/models/omnichannel_conversation.py:0
 msgid "The operator has closed this conversation."
 msgstr "Оператор закрыл этот разговор."
-
-#. module: ewin_omnichannel_livechat
-#: model:ir.model,name:ewin_omnichannel_livechat.model_discuss_channel_member
-msgid "Channel Member"
-msgstr "Участник канала"
-
-#. module: ewin_omnichannel_livechat
-#: model:ir.model,name:ewin_omnichannel_livechat.model_mail_message
-msgid "Message"
-msgstr "Сообщение"

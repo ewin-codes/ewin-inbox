@@ -18,9 +18,81 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "%(change)s vs the previous period"
+msgstr "%(change)s до попереднього періоду"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "%(d)s d"
+msgstr "%(d)s д"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "%(d)s d %(h)s h"
+msgstr "%(d)s д %(h)s год"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "%(h)s h"
+msgstr "%(h)s год"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "%(h)s h %(m)s min"
+msgstr "%(h)s год %(m)s хв"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "%(m)s min"
+msgstr "%(m)s хв"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "%(m)s min %(s)s s"
+msgstr "%(m)s хв %(s)s с"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "%(n)s of %(total)s"
+msgstr "%(n)s з %(total)s"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "%(n)s without an operator"
+msgstr "%(n)s без оператора"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "%(s)s s"
+msgstr "%(s)s с"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_scheduled_pane.js:0
 msgid "%s attached"
 msgstr "Прикріплено: %s"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "30 days"
+msgstr "30 днів"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "7 days"
+msgstr "7 днів"
 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_wizard_form
@@ -66,6 +138,23 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "A period can be two years long at most."
+msgstr "Період може бути не довшим за два роки."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__first_response_counted
+msgid ""
+"A person replied after the customer's first message. A conversation the "
+"company started, or one the customer never wrote in, has no first response "
+"to count."
+msgstr ""
+"Людина відповіла після першого повідомлення клієнта. У діалогу, який почала "
+"компанія, або де клієнт так і не написав, немає першої відповіді для "
+"підрахунку."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
 #: code:addons/ewin_omnichannel_core/services/message_service.py:0
 msgid "A reply can only quote a message of its own conversation."
 msgstr "Відповідь може цитувати лише повідомлення зі своєї розмови."
@@ -84,6 +173,7 @@ msgstr "У запланованого повідомлення має бути �
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__account_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__account_id
@@ -140,6 +230,18 @@ msgid "Add a comment..."
 msgstr "Додайте коментар..."
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
+msgid "Add a reaction"
+msgstr "Поставити реакцію"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_emoji_button.xml:0
+msgid "Add an emoji"
+msgstr "Вставити смайлик"
+
+#. module: ewin_omnichannel_core
 #: model:res.groups,name:ewin_omnichannel_core.group_omni_admin
 msgid "Administrator"
 msgstr "Адміністратор"
@@ -149,6 +251,18 @@ msgstr "Адміністратор"
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_all
 msgid "All Conversations"
 msgstr "Усі розмови"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+msgid "All channels"
+msgstr "Усі канали"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+msgid "All operators"
+msgstr "Усі оператори"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.constraint,message:ewin_omnichannel_core.constraint_omnichannel_identity_account_external_uniq
@@ -163,6 +277,22 @@ msgid ""
 "An internal note is never delivered to the customer, so there is nothing to "
 "schedule."
 msgstr "Внутрішня нотатка ніколи не надходить клієнту, тож планувати нічого."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Answered"
+msgstr "З відповіддю"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__responder_id
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_episode_search
+msgid "Answered by"
+msgstr "Відповів"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__first_response_counted
+msgid "Answered by a person"
+msgstr "Відповіла людина"
 
 #. module: ewin_omnichannel_core
 #: model:res.groups,comment:ewin_omnichannel_core.group_omni_operator
@@ -225,6 +355,9 @@ msgid "Attach files"
 msgstr "Прикріпити файли"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_reply_to.js:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__attachment
 msgid "Attachment"
 msgstr "Вкладення"
@@ -274,6 +407,12 @@ msgid "Back"
 msgstr "Назад"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_compose_tabs.js:0
+msgid "Back to chat"
+msgstr "Назад до чату"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__body
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__body
 msgid "Body"
@@ -281,10 +420,17 @@ msgstr "Текст"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__bot
 msgid "Bot"
 msgstr "Бот"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__bot_replied
+msgid "Bot Replied"
+msgstr "Відповів бот"
 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
@@ -292,6 +438,12 @@ msgstr "Бот"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_scheduled_list
 msgid "Cancel"
 msgstr "Скасувати"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_reply_to.xml:0
+msgid "Cancel reply"
+msgstr "Скасувати відповідь"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
@@ -329,15 +481,19 @@ msgid "Category"
 msgstr "Категорія"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
 #: code:addons/ewin_omnichannel_core/services/history_service.py:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__channel_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__channel_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__channel_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__channel_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__channel_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__channel_id
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_episode_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
 msgid "Channel"
 msgstr "Канал"
@@ -379,7 +535,7 @@ msgstr "Канали"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_scheduled_pane.xml:0
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_compose_tabs.js:0
 msgid "Chat"
 msgstr "Чат"
 
@@ -441,6 +597,7 @@ msgstr "Закрити розмову"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__close_reason_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__close_reason_id
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 msgid "Close Reason"
 msgstr "Причина закриття"
@@ -466,17 +623,21 @@ msgstr "Закрити пошук"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__state__closed
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_episode__state__closed
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_episode_search
 msgid "Closed"
 msgstr "Закрито"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__closed_at
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__closed_at
 msgid "Closed At"
 msgstr "Закрито о"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__closed_by
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__closed_by
 msgid "Closed By"
 msgstr "Ким закрито"
 
@@ -491,6 +652,12 @@ msgstr "Закрито користувачем %(user)s"
 #: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
 msgid "Closed by %(user)s — %(reason)s"
 msgstr "Закрито користувачем %(user)s: %(reason)s"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+msgid "Closed by them"
+msgstr "Закрив"
 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
@@ -524,6 +691,7 @@ msgstr "Коментар"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__company_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__company_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__company_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__company_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__company_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__company_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__company_id
@@ -623,6 +791,7 @@ msgstr "Вміст"
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__conversation_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__conversation_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__conversation_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__conversation_id
 msgid "Conversation"
@@ -677,6 +846,7 @@ msgstr "Створіть першу швидку відповідь"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__create_uid
@@ -696,6 +866,7 @@ msgstr "Створив"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__create_date
@@ -719,6 +890,7 @@ msgstr "Ctrl+Enter"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__customer_label
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__partner_id
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__customer
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_list
 msgid "Customer"
@@ -736,6 +908,7 @@ msgstr "Ім'я клієнта"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 msgid "Customer and routing"
 msgstr "Клієнт і маршрутизація"
@@ -821,6 +994,7 @@ msgstr "Канал обговорення"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_history_service__display_name
@@ -830,10 +1004,10 @@ msgstr "Канал обговорення"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_routing_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_statistics__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__display_name
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_test__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__display_name
 msgid "Display Name"
@@ -1029,14 +1203,43 @@ msgid "First Operator Message At"
 msgstr "Перше повідомлення оператора о"
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__first_operator_reply_at
+msgid "First Operator Reply At"
+msgstr "Перша відповідь людини"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__first_reply_at
+msgid "First Reply At"
+msgstr "Перша відповідь"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__first_seen_at
 msgid "First Seen At"
 msgstr "Вперше помічено о"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+msgid "First response"
+msgstr "Перша відповідь"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__first_response_minutes
+msgid "First response (min)"
+msgstr "Перша відповідь (хв)"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__first_response_seconds
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__first_response_seconds
 msgid "First response (s)"
 msgstr "Перша відповідь (с)"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+msgid "First response by channel:"
+msgstr "Перша відповідь за каналами:"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__message_follower_ids
@@ -1049,10 +1252,28 @@ msgid "Followers (Partners)"
 msgstr "Підписники (Партнери)"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+msgid "From"
+msgstr "З"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Got an answer"
+msgstr "Отримали відповідь"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__identity_handle
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__handle
 msgid "Handle"
 msgstr "Адреса в каналі"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Handled by the bot"
+msgstr "Впорався бот"
 
 #. module: ewin_omnichannel_core
 #: model:omnichannel.close.reason,name:ewin_omnichannel_core.close_reason_elsewhere
@@ -1081,8 +1302,15 @@ msgstr "Копії в історії"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_identity__handle
-msgid "How this person is addressed on their channel: the email address, the @username or the phone number. Empty when the channel gives none of them. Shown next to the customer so an operator can tell two same-named people apart."
-msgstr "Як до цієї людини звертаються в її каналі: адреса email, @username або номер телефону. Порожньо, якщо канал не надає нічого з цього. Показується поруч із клієнтом, щоб оператор міг розрізнити двох людей з однаковими іменами."
+msgid ""
+"How this person is addressed on their channel: the email address, the "
+"@username or the phone number. Empty when the channel gives none of them. "
+"Shown next to the customer so an operator can tell two same-named people "
+"apart."
+msgstr ""
+"Як до цієї людини звертаються в її каналі: адреса email, @username або номер"
+" телефону. Порожньо, якщо канал не надає нічого з цього. Показується поруч "
+"із клієнтом, щоб оператор міг розрізнити двох людей з однаковими іменами."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_discuss_channel__id
@@ -1096,6 +1324,7 @@ msgstr "Як до цієї людини звертаються в її кана�
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_history_service__id
@@ -1105,10 +1334,10 @@ msgstr "Як до цієї людини звертаються в її кана�
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_routing_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_statistics__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__id
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_test__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_config_settings__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__id
 msgid "ID"
@@ -1150,6 +1379,11 @@ msgstr "Вхідне"
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_inbox
 msgid "Inbox"
 msgstr "Вхідні"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_statistics
+msgid "Inbox Statistics"
+msgstr "Статистика Inbox"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__internal
@@ -1261,6 +1495,7 @@ msgstr "Востаннє помічено о"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__write_uid
@@ -1280,6 +1515,7 @@ msgstr "Востаннє оновив"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__write_date
@@ -1397,6 +1633,17 @@ msgid "Method"
 msgstr "Метод"
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__first_response_minutes
+msgid ""
+"Minutes between the customer's first message and the operator's first reply,"
+" for Conversations Analysis; averaged, over the answered conversations (the "
+"report's default filter)."
+msgstr ""
+"Хвилини від першого повідомлення клієнта до першої відповіді оператора, для "
+"Аналізу розмов; усереднюються за діалогами з відповіддю (типовий фільтр "
+"звіту)."
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_mail_mail__omni_message_ids
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_mail_message__omni_message_ids
 msgid "Mirrored Messages"
@@ -1415,6 +1662,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__model
 msgid "Model"
 msgstr "Модель"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "More actions"
+msgstr "Інші дії"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
@@ -1465,6 +1718,30 @@ msgid "New"
 msgstr "Новий"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "New requests"
+msgstr "Нових звернень"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "New requests by day"
+msgstr "Нові звернення по днях"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "New requests by hour"
+msgstr "Нові звернення по годинах"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "New requests by week"
+msgstr "Нові звернення по тижнях"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__next_retry_at
 msgid "Next Retry At"
 msgstr "Наступна спроба о"
@@ -1502,9 +1779,26 @@ msgid "No messages in this conversation yet."
 msgstr "У цій розмові ще немає повідомлень."
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+msgid "No requests in this period."
+msgstr "За цей період звернень не було."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+msgid "Nobody answered in this period."
+msgstr "За цей період ніхто не відповідав."
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__priority__0
 msgid "Normal"
 msgstr "Звичайний"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__not_an_answer
+msgid "Not An Answer"
+msgstr "Не відповідь"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__state
@@ -1516,6 +1810,12 @@ msgstr ""
 "Не копіюється: дубль повідомлення починає з 'received', а не відтворює стан "
 "на кшталт 'scheduled', який не мав би scheduled_at і порушив би обмеження, "
 "що їх пов'язує."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_message_patch.js:0
+msgid "Not delivered"
+msgstr "Не доставлено"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
@@ -1542,6 +1842,11 @@ msgstr "Кількість повідомлень, які вимагають д�
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Кількість повідомлень з помилкою доставки"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__omni_chat_features
+msgid "Omni Chat Features"
+msgstr "Можливості чату"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_conversation_count
@@ -1692,11 +1997,15 @@ msgstr "Цю нотатку бачать лише ваші колеги..."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__state__open
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_episode__state__open
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_episode_search
 msgid "Open"
 msgstr "Відкрито"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__operator_id
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__operator
 #: model:res.groups,name:ewin_omnichannel_core.group_omni_operator
@@ -1705,6 +2014,13 @@ msgid "Operator"
 msgstr "Оператор"
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__operator_replied
+msgid "Operator Replied"
+msgstr "Відповіла людина"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__user_ids
 msgid "Operators"
 msgstr "Оператори"
@@ -1731,10 +2047,28 @@ msgstr ""
 "Звичайні ставте першими."
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
+msgid "Original message was deleted"
+msgstr "Початкове повідомлення видалено"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "Other"
+msgstr "Інше"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__direction__outbound
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
 msgid "Outbound"
 msgstr "Вихідне"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.client,name:ewin_omnichannel_core.action_statistics_overview
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_statistics_overview
+msgid "Overview"
+msgstr "Огляд"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__partner_id
@@ -1760,6 +2094,12 @@ msgstr "Очікує"
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__state__pending
 msgid "Pending Customer"
 msgstr "Чекає на клієнта"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Period"
+msgstr "Період"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__permission
@@ -1794,6 +2134,12 @@ msgstr ""
 #: code:addons/ewin_omnichannel_core/models/omnichannel_close_wizard.py:0
 msgid "Pick a reason or write a comment to close this conversation."
 msgstr "Виберіть причину або напишіть коментар, щоб закрити цю розмову."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "Pick the period's dates in the calendar."
+msgstr "Виберіть дати періоду в календарі."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__policy
@@ -1872,6 +2218,8 @@ msgid "Re-open"
 msgstr "Відкрити знову"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_message_patch.js:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__read
 msgid "Read"
 msgstr "Прочитано"
@@ -1920,8 +2268,10 @@ msgid "Reopened."
 msgstr "Відкрито знову."
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_compose_tabs.xml:0
 msgid "Replies waiting to be sent"
 msgstr "Відповіді, що чекають на надсилання"
 
@@ -1961,9 +2311,33 @@ msgid "Reply to customer in %s"
 msgstr "Відповідь клієнту в %s"
 
 #. module: ewin_omnichannel_core
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_reporting
-msgid "Reporting"
-msgstr "Звітність"
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
+msgid "Reply to this message"
+msgstr "Відповісти на це повідомлення"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__composer_reply_mail_id
+msgid "Replying To"
+msgstr "Відповідь на повідомлення"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_episode
+msgid "Request"
+msgstr "Звернення"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__episode_ids
+msgid "Requests"
+msgstr "Звернення"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Requests without an answer"
+msgstr "Звернення без відповіді"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_close_wizard__policy__required
@@ -1982,6 +2356,12 @@ msgstr "Перенести"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
 msgid "Resolved"
 msgstr "Вирішено"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Resolved requests"
+msgstr "Вирішені звернення"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__responsible_id
@@ -2013,7 +2393,7 @@ msgstr "Зберегти нотатку"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_scheduled_pane.xml:0
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_compose_tabs.js:0
 #: model:ir.actions.act_window,name:ewin_omnichannel_core.action_message_scheduled
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_scheduled
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
@@ -2054,6 +2434,19 @@ msgid "Scheduled to send"
 msgstr "Заплановано"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+msgid "Search conversations"
+msgstr "Пошук у розмовах"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_thread_search.xml:0
+msgid "Search messages"
+msgstr "Пошук у повідомленнях"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__first_response_seconds
 msgid ""
 "Seconds between the customer's first message and the operator's first reply."
@@ -2063,17 +2456,13 @@ msgstr ""
 "доки оператор не відповів."
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
-msgid "Search conversations"
-msgstr "Пошук у розмовах"
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_thread_search.xml:0
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
-msgid "Search messages"
-msgstr "Пошук у повідомленнях"
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_episode__first_response_seconds
+msgid ""
+"Seconds from the start of the request to a person's first reply; empty while"
+" no person has answered."
+msgstr ""
+"Секунди від початку звернення до першої відповіді людини; порожньо, доки "
+"ніхто не відповів."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_seen__seen_message_id
@@ -2139,12 +2528,20 @@ msgid "Sender Type"
 msgstr "Тип відправника"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_message_patch.js:0
+msgid "Sending"
+msgstr "Надсилається"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__scheduled_at
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_scheduled_list
 msgid "Sends at"
 msgstr "Надсилається о"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_message_patch.js:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__sent
 msgid "Sent"
 msgstr "Надіслано"
@@ -2158,6 +2555,17 @@ msgstr "Надіслано о"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__composer_quote
 msgid "Sent With the Reply"
 msgstr "Надсилається з відповіддю"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__not_an_answer
+msgid ""
+"Sent to the customer but answers nothing, like the bot saying a person will "
+"take over: the customer is still waiting, and statistics do not count it as "
+"a reply."
+msgstr ""
+"Надіслано клієнту, але ні на що не відповідає, наприклад бот каже, що зараз "
+"підключиться людина: клієнт усе ще чекає, і статистика не вважає це "
+"відповіддю."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__sequence
@@ -2179,21 +2587,9 @@ msgstr "Скорочення"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/js/omni_split_list.js:0
-msgid "Show as a table"
-msgstr "Показати таблицею"
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_composer.xml:0
 msgid "Show or hide what is sent with this reply"
 msgstr "Показати або сховати те, що надсилається з цією відповіддю"
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/js/omni_split_list.js:0
-msgid "Show the conversation beside the list"
-msgstr "Показувати розмову поруч зі списком"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__composer_signature
@@ -2211,8 +2607,19 @@ msgid "Spam"
 msgstr "Спам"
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_episode_search
+msgid "Started"
+msgstr "Початок"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__started_at
+msgid "Started At"
+msgstr "Початок"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__state
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__state
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__state
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__state
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__state
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__state
@@ -2221,6 +2628,15 @@ msgid "State"
 msgstr "Стан"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_reporting
+msgid "Statistics"
+msgstr "Статистика"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
@@ -2340,6 +2756,27 @@ msgid "The conversation messages this chatter entry is a copy of."
 msgstr "Повідомлення розмови, копією яких є цей запис в історії."
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_episode__first_operator_reply_at
+msgid "The first reply a person wrote."
+msgstr "Перша відповідь, написана людиною."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_episode__first_reply_at
+msgid "The first reply the customer got, a person's or the bot's."
+msgstr "Перша відповідь, яку отримав клієнт: від людини чи від бота."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__composer_reply_mail_id
+msgid ""
+"The message of the chat the next reply answers, picked with the reply arrow "
+"on it. Channels that can quote send the reply as an answer to it; the chat "
+"shows it above the reply either way."
+msgstr ""
+"Повідомлення чату, на яке відповідає наступна відповідь, вибране стрілкою "
+"відповіді на ньому. Канали, що вміють цитувати, надсилають відповідь як "
+"відповідь на нього; чат у будь-якому разі показує його над відповіддю."
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_identity__name
 msgid "The name the channel reports for this person."
 msgstr "Ім'я, яке канал повідомляє для цієї людини."
@@ -2363,6 +2800,17 @@ msgid ""
 msgstr ""
 "Власні слова оператора про закриття, для всього, що не охоплюють готові "
 "причини."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "The period ends before it starts."
+msgstr "Період закінчується раніше, ніж починається."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_episode__responder_id
+msgid "The person who answered the request first."
+msgstr "Людина, яка першою відповіла на звернення."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__quote_body
@@ -2439,6 +2887,25 @@ msgstr ""
 "першого вхідного повідомлення."
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+msgid "Time to resolve"
+msgstr "Час до вирішення"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+msgid "To"
+msgstr "По"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Today"
+msgstr "Сьогодні"
+
+#. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
 msgid "Type"
 msgstr "Тип"
@@ -2474,6 +2941,12 @@ msgstr "Унікальний код каналу, наприклад 'telegram',
 #: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
 msgid "Unknown"
 msgstr "Невідомо"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "Unknown period: %s"
+msgstr "Невідомий період: %s"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__unread_count
@@ -2535,6 +3008,12 @@ msgid "Wait for customer"
 msgstr "Чекати на клієнта"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Waiting for an answer now"
+msgstr "Чекають на відповідь зараз"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.constraint,message:ewin_omnichannel_core.constraint_omnichannel_account_webhook_uuid_uniq
 msgid "Webhook UUID must be unique."
 msgstr "UUID вебхука має бути унікальним."
@@ -2563,6 +3042,21 @@ msgstr ""
 "кожну відповідь із цього підпису, нижче від курсора."
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__omni_chat_features
+msgid ""
+"What the chat offers for this conversation's channel: answering a particular"
+" message, reactions. See chat_features on the connector."
+msgstr ""
+"Що чат уміє для каналу цього діалогу: відповідь на конкретне повідомлення, "
+"реакції. Див. chat_features у конекторі."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "What they come with"
+msgstr "З чим приходять"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_message__scheduled_at
 msgid ""
 "When an outbound reply an operator deferred is due. Kept after delivery: "
@@ -2571,6 +3065,17 @@ msgstr ""
 "Коли має піти вихідна відповідь, яку оператор відклав. Зберігається після "
 "доставки: 'sent_at' показує, коли вона справді пішла, а це поле показує, "
 "коли мала піти."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_episode__started_at
+msgid "When the customer's message that opened the request arrived."
+msgstr "Коли надійшло повідомлення клієнта, що відкрило звернення."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+msgid "Where they write"
+msgstr "Звідки пишуть"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_res_config_settings__omni_close_reason_policy
@@ -2607,6 +3112,12 @@ msgstr ""
 "лишається в хронології запису."
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Why they were closed"
+msgstr "Чому закрили"
+
+#. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
 msgid "With Ctrl+Enter, plain Enter inserts a newline."
 msgstr "Якщо вибрано Ctrl+Enter, звичайний Enter вставляє новий рядок."
@@ -2641,6 +3152,30 @@ msgid "file"
 msgstr "файл"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "median"
+msgstr "медіана"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "median, %(change)s"
+msgstr "медіана, %(change)s"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "nobody is waiting"
+msgstr "ніхто не чекає"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "nothing in the previous period"
+msgstr "у попередньому періоді не було"
+
+#. module: ewin_omnichannel_core
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/res_partner.py:0
 msgid "partner_id"
@@ -2657,6 +3192,12 @@ msgstr "надішлеться о %s"
 #: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
 msgid "the customer's channel"
 msgstr "канал клієнта"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "the longest %(time)s"
+msgstr "найдовше %(time)s"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript

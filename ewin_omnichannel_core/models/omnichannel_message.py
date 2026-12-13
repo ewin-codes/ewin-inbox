@@ -5,6 +5,8 @@ from markupsafe import Markup, escape
 from odoo import _, api, fields, models, modules
 from odoo.exceptions import UserError, ValidationError
 
+from odoo.addons.mail.tools.discuss import Store
+
 _logger = logging.getLogger(__name__)
 
 MESSAGE_TYPES = [
@@ -127,7 +129,8 @@ class OmnichannelMessage(models.Model):
         for message in self.filtered(lambda m: m.mail_message_id and m.direction == "outbound"):
             channel = message.conversation_id.discuss_channel_id
             if channel:
-                channel.sudo()._bus_send_store(
+                # a Store given a bus channel sends itself when the request ends
+                Store(bus_channel=channel.sudo()).add(
                     message.mail_message_id, {"omniState": message._omni_delivery()})
 
     def _omni_staff_reactions(self):

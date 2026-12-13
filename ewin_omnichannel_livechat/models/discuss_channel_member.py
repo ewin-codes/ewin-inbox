@@ -9,7 +9,7 @@ class DiscussChannelMember(models.Model):
         replies up to it are read, and the Inbox chat shows it."""
         super()._set_last_seen_message(message, notify=notify)
         channel = self.channel_id
-        if channel.channel_type != "livechat" or self.partner_id == channel.livechat_operator_id:
+        if channel.channel_type != "livechat" or self.livechat_member_type in ("agent", "bot"):
             return
         if any(user._is_internal() for user in self.partner_id.user_ids):
             return  # an operator of the session, not its visitor

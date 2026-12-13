@@ -449,7 +449,7 @@ ago. A request instead:
   writing into a closed conversation starts a new request instead.
 
 A conversation an operator started has no request until the customer
-answers. The upgrade to 18.0.1.18.0 gives every existing conversation the one
+answers. The upgrade to 20.0.1.18.0 gives every existing conversation the one
 request its own timestamps describe, in a single SQL statement.
 
 ### The tiles

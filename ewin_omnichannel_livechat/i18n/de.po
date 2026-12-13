@@ -22,6 +22,11 @@ msgid "Bridge Operator"
 msgstr "Bridge-Mitarbeiter"
 
 #. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_discuss_channel_member
+msgid "Channel Member"
+msgstr "Kanalmitglied"
+
+#. module: ewin_omnichannel_livechat
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_livechat.view_account_form_livechat
 msgid "Check Connection"
 msgstr "Verbindung prüfen"
@@ -33,6 +38,8 @@ msgstr "Diskussionskanal"
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_discuss_channel_member__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_mail_message__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_account__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_connector_livechat__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__display_name
@@ -52,6 +59,8 @@ msgstr "EWIN Inbox: Presence-Heartbeat der Live-Chat-Bridge"
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_discuss_channel__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_discuss_channel_member__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_mail_message__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_account__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_connector_livechat__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__id
@@ -89,6 +98,11 @@ msgstr "Live-Chat-Sitzung"
 #: code:addons/ewin_omnichannel_livechat/models/livechat_connector.py:0
 msgid "Live Chat bridge connected."
 msgstr "Live-Chat-Bridge verbunden."
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_mail_message
+msgid "Message"
+msgstr "Nachricht"
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.module.module,summary:base.module_ewin_omnichannel_livechat
@@ -158,13 +172,3 @@ msgstr "Die Live-Chat-Sitzung ist nicht mehr verfügbar."
 #: code:addons/ewin_omnichannel_livechat/models/omnichannel_conversation.py:0
 msgid "The operator has closed this conversation."
 msgstr "Der Mitarbeiter hat diese Unterhaltung geschlossen."
-
-#. module: ewin_omnichannel_livechat
-#: model:ir.model,name:ewin_omnichannel_livechat.model_discuss_channel_member
-msgid "Channel Member"
-msgstr "Kanalmitglied"
-
-#. module: ewin_omnichannel_livechat
-#: model:ir.model,name:ewin_omnichannel_livechat.model_mail_message
-msgid "Message"
-msgstr "Nachricht"

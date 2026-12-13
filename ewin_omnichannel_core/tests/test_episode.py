@@ -286,16 +286,16 @@ class TestEpisodeBackfill(EpisodeCase):
 
 @tagged("post_install", "-at_install")
 class TestStatisticsMigration(OmnichannelCase):
-    """The upgrade to 18.0.1.18.0 renames the reporting menu to Statistics."""
+    """The upgrade to 20.0.1.18.0 renames the reporting menu to Statistics."""
 
     def _migrate(self):
         path = file_path(
-            "ewin_omnichannel_core/migrations/18.0.1.18.0/post-migrate.py"
+            "ewin_omnichannel_core/migrations/20.0.1.18.0/post-migrate.py"
         )
         spec = importlib.util.spec_from_file_location("omni_post_migrate", path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        module.migrate(self.env.cr, "18.0.1.17.0")
+        module.migrate(self.env.cr, "20.0.1.17.0")
 
     def test_old_menu_translations_give_way(self):
         """A database that said "Отчетность" for Reporting loses that word, so

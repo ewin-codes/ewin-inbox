@@ -32,7 +32,7 @@
                 <field name="responder_id"/>
                 <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
                 <filter name="closed" string="Closed" domain="[('state', '=', 'closed')]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="g_channel" string="Channel" context="{'group_by': 'channel_id'}"/>
                     <filter name="g_responder" string="Answered by" context="{'group_by': 'responder_id'}"/>
                     <filter name="g_started" string="Started" context="{'group_by': 'started_at:day'}"/>
