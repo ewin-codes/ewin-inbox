@@ -91,7 +91,8 @@ class OmnichannelStatistics(models.AbstractModel):
     def get_filters(self):
         """What the page's filters offer: the channels of the accounts in use
         and the people who answer customers."""
-        channels = self.env["omnichannel.account"].search([]).channel_id
+        # an archived account's requests are still in the history
+        channels = self.env["omnichannel.account"].with_context(active_test=False).search([]).channel_id
         operators = self.env["res.users"].search([
             ("share", "=", False),
             ("groups_id", "in", self.env.ref("ewin_omnichannel_core.group_omni_operator").id),
@@ -142,9 +143,9 @@ class OmnichannelStatistics(models.AbstractModel):
                 "prev_start": start - (end - start), "bucket": bucket}
 
     @staticmethod
-    def _omni_utc(tz, day, hour=0):
-        """Local midnight (or ``hour``) of ``day`` as a naive UTC datetime."""
-        local = tz.localize(datetime.combine(day, time(hour)))
+    def _omni_utc(tz, day):
+        """Local midnight of ``day`` as a naive UTC datetime."""
+        local = tz.localize(datetime.combine(day, time()))
         return local.astimezone(pytz.utc).replace(tzinfo=None)
 
     @staticmethod
@@ -191,10 +192,14 @@ class OmnichannelStatistics(models.AbstractModel):
         tz = self._omni_tz()
         buckets = []
         if bounds["bucket"] == "hour":
-            day = bounds["first_day"]
-            for hour in range(24):
-                start = self._omni_utc(tz, day, hour)
-                buckets.append((f"{day.isoformat()}T{hour:02d}", start, start + timedelta(hours=1)))
+            # real hours, counted in UTC: the day the clocks go back has 25 of
+            # them (02:00 twice, told apart by the offset in the key), the day
+            # they go forward 23
+            start = bounds["start"]
+            while start < bounds["end"]:
+                local = pytz.utc.localize(start).astimezone(tz)
+                buckets.append((local.strftime("%Y-%m-%dT%H%z"), start, start + timedelta(hours=1)))
+                start += timedelta(hours=1)
         else:
             step = 7 if bounds["bucket"] == "week" else 1
             day = bounds["first_day"]
@@ -270,6 +275,13 @@ class OmnichannelStatistics(models.AbstractModel):
             rows = [{"name": tag.display_name, "value": len(group),
                      "domain": started + [("conversation_id.tag_ids", "in", [tag.id])]}
                     for tag, group in ranked[:TOPICS_SHOWN]]
+            shown = [tag.id for tag, _group in ranked[:TOPICS_SHOWN]]
+            other = requests.filtered(lambda e: e.conversation_id.tag_ids
+                                      and not set(e.conversation_id.tag_ids.ids) & set(shown))
+            if other:
+                rows.append(self._omni_other_row(other, started + [
+                    ("conversation_id.tag_ids", "!=", False),
+                    ("conversation_id.tag_ids", "not in", shown)]))
             return {"kind": "tags", "rows": rows}
         reasons = sorted(self._omni_group(resolved.filtered("close_reason_id"), "close_reason_id"),
                          key=lambda item: (-len(item[1]), item[0].display_name))
@@ -277,8 +289,18 @@ class OmnichannelStatistics(models.AbstractModel):
             rows = [{"name": reason.display_name, "value": len(group),
                      "domain": closed + [("close_reason_id", "=", reason.id)]}
                     for reason, group in reasons[:TOPICS_SHOWN]]
+            other = [episode for _reason, group in reasons[TOPICS_SHOWN:] for episode in group]
+            if other:
+                shown = [reason.id for reason, _group in reasons[:TOPICS_SHOWN]]
+                rows.append(self._omni_other_row(other, closed + [
+                    ("close_reason_id", "!=", False), ("close_reason_id", "not in", shown)]))
             return {"kind": "reasons", "rows": rows}
         return {"kind": None, "rows": []}
+
+    @staticmethod
+    def _omni_other_row(requests, domain):
+        """Everything past the topics shown, as one row."""
+        return {"name": _("Other"), "value": len(requests), "domain": domain}
 
     @staticmethod
     def _omni_group(records, field, key=False):

@@ -105,13 +105,18 @@ export class OmniStatistics extends Component {
             channel: channelId || undefined,
             operator: operatorId || undefined,
         });
-        this.state.data = await this.orm.call("omnichannel.statistics", "get_overview", [], {
+        // a slower answer to an earlier choice must not land under the newer one
+        const call = (this.lastCall = (this.lastCall || 0) + 1);
+        const data = await this.orm.call("omnichannel.statistics", "get_overview", [], {
             period,
             date_from: period === "custom" ? dateFrom : null,
             date_to: period === "custom" ? dateTo : null,
             channel_id: channelId || null,
             operator_id: operatorId || null,
         });
+        if (call === this.lastCall) {
+            this.state.data = data;
+        }
     }
 
     setPeriod(period) {
@@ -225,7 +230,7 @@ export class OmniStatistics extends Component {
 
     bucketLabel(key, bucket) {
         if (bucket === "hour") {
-            return `${key.slice(11)}:00`;
+            return `${key.slice(11, 13)}:00`;
         }
         const day = DateTime.fromISO(key);
         if (bucket === "week") {

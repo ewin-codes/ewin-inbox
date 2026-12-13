@@ -88,6 +88,23 @@ class TestConversationsAnalysis(OmnichannelCase):
     def test_first_response_in_minutes(self):
         self.assertEqual(self.convs[0].first_response_minutes, 2.0)
 
+    def test_the_answered_filter_skips_conversations_the_company_started(self):
+        """An operator who wrote before the customer answered no question:
+        such a conversation, or one the customer never wrote in, is not
+        counted at 0 minutes."""
+        account = self.convs[0].account_id
+        Conversation = self.env["omnichannel.conversation"]
+        for ext, customer_at in (("c", "2026-01-01 10:00:00"), ("d", False)):
+            identity = self.env["omnichannel.identity"].create(
+                {"account_id": account.id, "external_id": ext})
+            self.convs |= Conversation.create({
+                "name": ext, "account_id": account.id, "identity_id": identity.id,
+                "first_customer_message_at": customer_at,
+                "first_operator_message_at": "2026-01-01 09:00:00"})
+        domain = [("id", "in", self.convs.ids)] + self._answered_filter()
+        [(average,)] = Conversation._read_group(domain, [], ["first_response_minutes:avg"])
+        self.assertEqual(average, 2.0)
+
     def test_the_average_skips_the_unanswered_by_default(self):
         action = self.env.ref("ewin_omnichannel_core.action_report_conversations")
         self.assertIn("search_default_answered", action.context)
