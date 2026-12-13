@@ -125,8 +125,28 @@ export class OmniDiscussThreadField extends Component {
     /**
      * What is on screen is read, for this operator alone. A hidden tab reads
      * nothing: a message arriving there stays red until the operator is back.
+     *
+     * One reading at a time: a single message arrives by several signals at
+     * once (the operator's, the floor's, the reply card's), and readings sent
+     * side by side collide on the server. Those asked for meanwhile make one more.
      */
     async _markSeen() {
+        if (this._seenRunning) {
+            this._seenAgain = true;
+            return;
+        }
+        this._seenRunning = true;
+        try {
+            do {
+                this._seenAgain = false;
+                await this._markSeenOnce();
+            } while (this._seenAgain);
+        } finally {
+            this._seenRunning = false;
+        }
+    }
+
+    async _markSeenOnce() {
         const resId = this.props.record.resId;
         if (!resId || document.visibilityState !== "visible") {
             return;
