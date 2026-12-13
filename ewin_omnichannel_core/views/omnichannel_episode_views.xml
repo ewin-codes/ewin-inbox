@@ -12,7 +12,8 @@
                 <field name="partner_id" optional="show"/>
                 <field name="channel_id"/>
                 <field name="started_at"/>
-                <field name="first_reply_at" optional="show"/>
+                <field name="first_operator_reply_at" optional="show"/>
+                <field name="bot_replied" optional="hide"/>
                 <field name="responder_id" optional="show" widget="many2one_avatar_user"/>
                 <field name="closed_at" optional="show"/>
                 <field name="state" widget="badge"

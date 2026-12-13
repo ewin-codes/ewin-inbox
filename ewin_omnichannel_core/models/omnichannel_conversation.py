@@ -115,6 +115,12 @@ class OmnichannelConversation(models.Model):
         help="Minutes between the customer's first message and the operator's "
              "first reply, for Conversations Analysis; averaged, over the "
              "answered conversations (the report's default filter).")
+    first_response_counted = fields.Boolean(
+        compute="_compute_first_response_seconds", store=True,
+        string="Answered by a person",
+        help="A person replied after the customer's first message. A "
+             "conversation the company started, or one the customer never wrote "
+             "in, has no first response to count.")
     unread_count = fields.Integer(
         compute="_compute_unread_count", string="Unread",
         help="Customer messages the current user has not had on screen yet "
@@ -338,7 +344,8 @@ class OmnichannelConversation(models.Model):
         for conv in self:
             start = conv.first_customer_message_at
             end = conv.first_operator_message_at
-            if start and end and end >= start:
+            conv.first_response_counted = bool(start and end and end >= start)
+            if conv.first_response_counted:
                 conv.first_response_seconds = int((end - start).total_seconds())
             else:
                 conv.first_response_seconds = 0
