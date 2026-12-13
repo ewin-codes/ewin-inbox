@@ -124,6 +124,13 @@ class OmnichannelMessage(models.Model):
             return False
         return self.state
 
+    def _omni_delivery_store(self):
+        """The delivery the chat draws under a reply, and why it failed."""
+        self.ensure_one()
+        state = self._omni_delivery()
+        return {"omniState": state,
+                "omniError": (self.error_message or False) if state == "failed" else False}
+
     def _omni_push_delivery(self):
         """Move the ticks of these replies in every open chat."""
         for message in self.filtered(lambda m: m.mail_message_id and m.direction == "outbound"):
@@ -131,7 +138,7 @@ class OmnichannelMessage(models.Model):
             if channel:
                 # a Store given a bus channel sends itself when the request ends
                 Store(bus_channel=channel.sudo()).add(
-                    message.mail_message_id, {"omniState": message._omni_delivery()})
+                    message.mail_message_id, message._omni_delivery_store())
 
     def _omni_staff_reactions(self):
         """The reactions the company's people left on this message in the
@@ -421,6 +428,30 @@ class OmnichannelMessage(models.Model):
                     "Scheduled reply sent now by %(user)s, ahead of %(when)s.",
                     user=self.env.user.name, when=when))
         return True
+
+    def action_retry(self):
+        """Send a reply that failed once more (Retry under its bubble).
+
+        Only a failed reply goes: a second click, or a chat that has not
+        caught up yet, must not deliver one twice. The old reason is dropped
+        so a new failure records its own. As on the first send, the
+        conversation waits for the customer before the attempt, and a failure
+        brings it back."""
+        service = self.env["omnichannel.message.service"]
+        routing = self.env["omnichannel.routing.service"]
+        for message in self.filtered(lambda m: m.state == "failed"
+                                     and m.direction == "outbound" and not m.is_internal):
+            message.check_access("write")
+            message.write({"state": "queued", "error_message": False, "error_code": False})
+            if not message.not_an_answer:
+                service._await_customer(message.conversation_id, message)
+            routing.deliver_outbound(message)
+        return True
+
+    @api.model
+    def action_retry_chat_message(self, mail_message_id):
+        """Retry from the chat, which knows its own message, not this row."""
+        return self.search([("mail_message_id", "=", mail_message_id)]).action_retry()
 
     def action_cancel_schedule(self):
         """Drop a scheduled reply before it is sent.
