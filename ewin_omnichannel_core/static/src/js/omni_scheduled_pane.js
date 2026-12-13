@@ -222,8 +222,18 @@ export class OmniScheduledPaneField extends Component {
         await record.load();
     }
 
+    /**
+     * A reply sent now changes the conversation as a Send does (its state, the
+     * thread, the list), so the form is brought up to date the same way: what
+     * is being typed is saved first and comes back with the reload.
+     */
     async sendNow(message) {
+        const record = this.props.record;
+        await record.save();
         await this._act("omnichannel.message", "action_send_now", message);
+        await record.load();
+        this.env.bus.trigger("OMNI:SENT", { resId: record.resId });
+        await this.env.omniSplitReload?.();
     }
 
     cancelReply(message) {
