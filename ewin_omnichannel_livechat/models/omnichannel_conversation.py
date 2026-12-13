@@ -1,4 +1,5 @@
 from odoo import _, fields, models
+from odoo.addons.mail.tools.discuss import Store
 
 
 class OmnichannelConversation(models.Model):
@@ -28,5 +29,6 @@ class OmnichannelConversation(models.Model):
                 subtype_xmlid="mail.mt_comment")
             # Ended without Odoo's _close_livechat_session(): that one tells
             # the chat "Visitor left the conversation", and the operator closed it.
-            channel.sudo().livechat_active = False
+            channel.sudo().livechat_end_dt = fields.Datetime.now()
+            Store(bus_channel=channel).add(channel, "livechat_end_dt").bus_send()
         return res
