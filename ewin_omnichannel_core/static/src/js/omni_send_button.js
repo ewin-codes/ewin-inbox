@@ -162,7 +162,10 @@ export class OmniSendButtonField extends Component {
             this.disarmApply(); // closed some other way
             return;
         }
-        const apply = ev.type === "click" ? ev.target.closest?.(".o_apply") : ev.key === "Enter";
+        // Apply is .o_apply up to Odoo 18, the primary of .o_datetime_buttons from 19 on
+        const apply = ev.type === "click"
+            ? ev.target.closest?.(".o_apply, .o_datetime_buttons .btn-primary")
+            : ev.key === "Enter";
         if (!apply) {
             return;
         }
