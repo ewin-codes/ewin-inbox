@@ -3143,3 +3143,25 @@ msgstr ""
 "Надіслано клієнту, але ні на що не відповідає, наприклад бот каже, що зараз "
 "підключиться людина: клієнт усе ще чекає, і статистика не вважає це "
 "відповіддю."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__first_response_counted
+msgid ""
+"A person replied after the customer's first message. A conversation the "
+"company started, or one the customer never wrote in, has no first response "
+"to count."
+msgstr ""
+"Людина відповіла після першого повідомлення клієнта. У діалогу, який почала "
+"компанія, або де клієнт так і не написав, немає першої відповіді для "
+"підрахунку."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__first_response_counted
+msgid "Answered by a person"
+msgstr "Відповіла людина"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "Other"
+msgstr "Інше"

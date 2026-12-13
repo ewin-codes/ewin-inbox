@@ -1,4 +1,5 @@
 from freezegun import freeze_time
+from lxml import etree
 
 from odoo.exceptions import UserError
 from odoo.tests import new_test_user, tagged
@@ -104,7 +105,7 @@ class TestStatistics(OmnichannelCase):
         overview = self.Stats.get_overview("today")
         self.assertEqual(overview["period"]["bucket"], "hour")
         self.assertEqual(len(overview["series"]), 24)
-        self.assertEqual([r["key"] for r in overview["series"] if r["value"]], ["2026-12-11T09"])
+        self.assertEqual([r["key"] for r in overview["series"] if r["value"]], ["2026-12-11T09+0300"])
 
     def test_period_and_days_follow_the_user_timezone(self):
         late = self._episode("2026-12-10 20:30:00")      # 23:30 on the 10th in Moscow
@@ -145,6 +146,50 @@ class TestStatistics(OmnichannelCase):
         tile = self.Stats.get_overview("7d")["tiles"]["resolution"]
         self.assertEqual(tile["value"], 5400)
         self.assertEqual(self.Episode.search_count(tile["domain"]), 2)
+
+    def test_topics_past_the_top_five_are_other(self):
+        """Six tags: the five biggest by name, the rest as Other, and Other's
+        number is its list's."""
+        Tag = self.env["omnichannel.tag"]
+        for i, name in enumerate(["A", "B", "C", "D", "E", "F"]):
+            tag = Tag.create({"name": f"Topic {name}"})
+            for _n in range(6 - i):
+                self._episode("2026-12-10 09:00:00", conversation=self._conversation(tag_ids=[tag.id]))
+        rows = self.Stats.get_overview("7d")["topics"]["rows"]
+        self.assertEqual([r["name"] for r in rows][:5],
+                         ["Topic A", "Topic B", "Topic C", "Topic D", "Topic E"])
+        other = rows[5]
+        self.assertEqual((other["name"], other["value"]), ("Other", 1))
+        self.assertEqual(self.Episode.search_count(other["domain"]), 1)
+
+    @freeze_time("2026-10-25 12:00:00")
+    def test_the_day_the_clocks_go_back_has_25_hours(self):
+        """Berlin, 25 October: 02:00 comes twice. Every hour has its bar and
+        a request in the repeated hour is counted."""
+        self.env.user.tz = "Europe/Berlin"
+        self._episode("2026-10-25 00:30:00")  # 02:30 summer time, before the clocks go back
+        series = self.Stats.get_overview("today")["series"]
+        self.assertEqual(len(series), 25)
+        self.assertEqual(sum(r["value"] for r in series), 1)
+        self.assertEqual(len({r["key"] for r in series}), 25)
+
+    def test_a_channel_of_an_archived_account_can_be_picked(self):
+        """Its requests are still in the history, so its channel stays in
+        the filter."""
+        channel = self.env["omnichannel.channel"].create({"name": "Old line", "code": "old_line"})
+        self.env["omnichannel.account"].create(
+            {"name": "Gone", "channel_id": channel.id, "active": False})
+        names = [c["name"] for c in self.Stats.get_filters()["channels"]]
+        self.assertIn("Old line", names)
+
+    def test_the_requests_list_shows_a_persons_first_reply(self):
+        """The First response tile is a person's: its list shows when a
+        person first replied, not the bot's instant answer."""
+        arch = self.Episode.get_view(
+            self.env.ref("ewin_omnichannel_core.view_episode_list").id, "list")["arch"]
+        fields_shown = etree.fromstring(arch).xpath("//field/@name")
+        self.assertIn("first_operator_reply_at", fields_shown)
+        self.assertNotIn("first_reply_at", fields_shown)
 
     def test_a_custom_period_is_two_years_at_most(self):
         """A year typed digit by digit passes through 0002: such a period is

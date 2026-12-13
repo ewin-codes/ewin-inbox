@@ -3157,3 +3157,25 @@ msgstr ""
 "Envoyé au client mais ne répond à rien, comme le bot annonçant qu'une "
 "personne va prendre le relais : le client attend toujours, et les "
 "statistiques ne le comptent pas comme une réponse."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__first_response_counted
+msgid ""
+"A person replied after the customer's first message. A conversation the "
+"company started, or one the customer never wrote in, has no first response "
+"to count."
+msgstr ""
+"Une personne a répondu après le premier message du client. Une conversation "
+"lancée par l'entreprise, ou dans laquelle le client n'a jamais écrit, n'a "
+"pas de première réponse à compter."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__first_response_counted
+msgid "Answered by a person"
+msgstr "Réponse d'une personne"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "Other"
+msgstr "Autres"

@@ -3162,3 +3162,25 @@ msgstr ""
 "An den Kunden gesendet, beantwortet aber nichts, etwa wenn der Bot sagt, "
 "dass ein Mensch übernimmt: Der Kunde wartet weiter, und die Statistik zählt "
 "es nicht als Antwort."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__first_response_counted
+msgid ""
+"A person replied after the customer's first message. A conversation the "
+"company started, or one the customer never wrote in, has no first response "
+"to count."
+msgstr ""
+"Ein Mensch hat nach der ersten Nachricht des Kunden geantwortet. Ein vom "
+"Unternehmen begonnenes Gespräch oder eines, in dem der Kunde nie geschrieben"
+" hat, hat keine erste Antwort zum Zählen."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__first_response_counted
+msgid "Answered by a person"
+msgstr "Von einem Menschen beantwortet"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "Other"
+msgstr "Sonstige"

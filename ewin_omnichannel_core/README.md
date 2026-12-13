@@ -473,7 +473,8 @@ the night. Below the tiles: new requests by hour, day or week (weeks past 60
 days), requests per channel with each channel's first response, a table per
 operator (requests answered first, first response, closed, time to resolve,
 plus a Bot row) and the top five tags, or close reasons when there are no
-tags.
+tags, the rest gathered as Other. On the days the clocks change, Today has 23
+or 25 hourly bars: every bar is one real hour.
 
 Test conversations, such as those of a bot's test chat, are left out of every
 number: the page counts within `omnichannel.conversation._omni_queue_domain()`,

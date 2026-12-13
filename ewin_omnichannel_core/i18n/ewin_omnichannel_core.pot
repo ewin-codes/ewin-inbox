@@ -136,6 +136,14 @@ msgid "A period can be two years long at most."
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__first_response_counted
+msgid ""
+"A person replied after the customer's first message. A conversation the "
+"company started, or one the customer never wrote in, has no first response "
+"to count."
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/services/message_service.py:0
 msgid "A reply can only quote a message of its own conversation."
@@ -263,6 +271,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__responder_id
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_episode_search
 msgid "Answered by"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__first_response_counted
+msgid "Answered by a person"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -1954,6 +1967,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
 msgid "Original message was deleted"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
+msgid "Other"
 msgstr ""
 
 #. module: ewin_omnichannel_core
