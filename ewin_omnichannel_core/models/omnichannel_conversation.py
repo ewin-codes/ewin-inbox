@@ -182,7 +182,7 @@ class OmnichannelConversation(models.Model):
     # reads the conversation is not always a member of that channel, and
     # reading the link's name would refuse them the whole form.
     composer_reply_mail_id = fields.Integer(
-        string="Replying To", copy=False,
+        string="Replying To", copy=False, aggregator=None,
         help="The message of the chat the next reply answers, picked with the "
              "reply arrow on it. Channels that can quote send the reply as an "
              "answer to it; the chat shows it above the reply either way.")
