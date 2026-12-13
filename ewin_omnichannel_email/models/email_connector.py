@@ -64,6 +64,11 @@ class EmailConnector(models.AbstractModel):
         account behind the operator's back.
         """
         from ..services.email_client import EmailError
+        if not account.email_imap_host:
+            # poll_account skips such an account quietly, for the cron; the
+            # button must not answer "Mailbox polled." for a poll never made
+            return self._notify_ui(
+                _("Mailbox poll failed - %s", "IMAP server is not set."), kind="danger")
         try:
             self.poll_account(account)
         except EmailError as err:
