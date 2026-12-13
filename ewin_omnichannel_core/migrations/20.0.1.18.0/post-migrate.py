@@ -23,3 +23,9 @@ def migrate(cr, version):
             "UPDATE ir_ui_menu SET name = jsonb_build_object('en_US', name->>'en_US') WHERE id = %s",
             [menu.id],
         )
+    # the default pre-migrate gave Website's column for this upgrade's views
+    cr.execute(
+        "SELECT 1 FROM information_schema.columns"
+        " WHERE table_name = 'ir_ui_view' AND column_name = 'visibility'")
+    if cr.fetchone():
+        cr.execute("ALTER TABLE ir_ui_view ALTER COLUMN visibility DROP DEFAULT")
