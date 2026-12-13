@@ -33,13 +33,11 @@ Depends on `base`, `mail`, `contacts`.
   still need an answer — *New* and *Open*, unassigned. Taking one moves it to
   **My Conversations**; dropping the *Unassigned* facet shows the whole
   floor's active work.
-- **Counters on the menu.** **Inbox** wears a grey badge with the number of
-  inbound messages in the queue it lists, and **My Conversations** a red one
-  with what is unread in the new and open conversations assigned to the
-  reader.
-  Both move on their own over the bus — the grey one for every operator at
-  once, the red one for its owner — so nobody has to walk the menu to find out
-  whether it holds anything new.
+- **Counters on the menu.** **Inbox** and **My Conversations** each wear a
+  badge counting conversations, not messages: red with the number that hold
+  something the reader has not read, otherwise a plain one with the length of
+  the list. Both move on their own over the bus, so nobody has to walk the
+  menu to find out whether it holds anything new.
 - **Discuss mirror.** Every conversation is mirrored into a `discuss.channel`,
   so operators get native Odoo unread badges and notifications, and can reply
   either from the Inbox composer or straight from Discuss — both paths reach
@@ -287,26 +285,22 @@ off each other's rows instead of one blocking on the other.
 The two menus an operator lives in wear their own number, so the answer to
 "is there anything new?" is on screen instead of one click away.
 
-| Menu | Colour | Counts |
-|---|---|---|
-| **Inbox** | grey | inbound messages in new and open conversations with no operator — the list Inbox shows |
-| **My Conversations** | red | unread messages in the new and open conversations assigned to the reader |
+| Menu | Lists |
+|---|---|
+| **Inbox** | new and open conversations with no operator, the list Inbox shows |
+| **My Conversations** | new and open conversations assigned to the reader |
 
-Grey is the queue that belongs to whoever is free; red is addressed to the
-reader personally, and is the one worth leaving another app for. Both are
-message counts, not conversation counts, and `omni_menu_counters()` reads them
-with the caller's own rights — the access rules decide what an operator is
-told about.
+Each badge counts conversations. It is red, with the number of conversations
+holding something the reader has not read, while there is any; otherwise it
+shows the length of the list, since whatever stays in it is still work.
+`omni_menu_counters()` reads both with the caller's own rights, so the access
+rules decide what an operator is told about, and by the same rules as the
+cards, so a badge and its list agree.
 
 A conversation waiting for the customer or closed is in neither: nothing in it
 is anyone's work until the customer writes again, and that message returns it
 to *New* or *Open*. Parking and closing also mark it read for every member of
 its mirror, so the unread pill on its row in the list goes with it.
-
-There is no read state to subtract from the grey one: reading is a
-`discuss.channel` membership, and an untaken conversation has no member, so
-nothing in it has been read by anyone. Taking it, parking it or closing it is
-what empties the number.
 
 Neither is polled. The server pushes an empty `omni.menu.counters` over the
 bus and the client asks for both numbers again:
