@@ -225,7 +225,8 @@
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 2;
+    // above the thread's own layers: Odoo 20 lifts an attachment's hover layer to 2
+    z-index: 5;
     overflow-y: auto;
     padding: 8px;
     background: $o-view-background-color;
@@ -965,6 +966,9 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 
 .o_omni_sbb_item {
     flex: 0 0 auto;
+    // one width whether shown or folded: taken out of the flow, a label would
+    // wrap and measure narrower, and the row would fold and unfold forever
+    white-space: nowrap;
 
     // folded into the menu: still measured, but it holds no room in the row,
     // so the menu's button follows the last button shown
