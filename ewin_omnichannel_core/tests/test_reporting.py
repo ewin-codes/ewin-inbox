@@ -112,3 +112,9 @@ class TestConversationsAnalysis(OmnichannelCase):
         [(average,)] = self.env["omnichannel.conversation"]._read_group(
             domain, [], ["first_response_minutes:avg"])
         self.assertEqual(average, 2.0)
+
+    def test_the_reply_target_id_is_not_offered_as_a_measure(self):
+        # a message id summed up means nothing in Conversations Analysis
+        info = self.env["omnichannel.conversation"].fields_get(
+            ["composer_reply_mail_id"], ["aggregator"])
+        self.assertFalse(info["composer_reply_mail_id"].get("aggregator"))

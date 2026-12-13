@@ -22,3 +22,8 @@ class TestConnectorContract(OmnichannelCase):
         self.assertIsNone(self.env["omnichannel.connector"].send_typing(account, conv))
         self.assertIsNone(self.env["omnichannel.connector"].send_typing(account, conv, typing=False))
         self.assertEqual(self.env["omnichannel.error.log"].search_count([]), logs)
+
+    def test_an_error_log_is_named_by_its_summary(self):
+        # the breadcrumbs of an open error say what went wrong, not "omnichannel.error.log,4"
+        log = self.env["omnichannel.error.log"].log("provider", "Telegram bot token is not set.")
+        self.assertEqual(log.display_name, "Telegram bot token is not set.")
