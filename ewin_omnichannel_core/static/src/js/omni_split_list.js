@@ -206,6 +206,8 @@ export class OmniSplitPanel extends Component {
 
     setup() {
         this.state = proxy({ menuOpen: false });
+        // kept on an object of the panel's own: see the controller's titleCache
+        this.viewCache = { key: null, props: null };
         const config = this.env.config;
         useSubEnv({
             // the form must not rename the page or step back in the breadcrumbs: the page is the list
@@ -258,9 +260,10 @@ export class OmniSplitPanel extends Component {
      */
     get viewProps() {
         const key = JSON.stringify([this.props.resModel, this.props.resId, this.props.context || {}]);
-        if (this._viewPropsKey !== key) {
-            this._viewPropsKey = key;
-            this._viewProps = {
+        const cache = this.viewCache;
+        if (cache.key !== key) {
+            cache.key = key;
+            cache.props = {
                 type: "form",
                 resModel: this.props.resModel,
                 resId: this.props.resId,
@@ -270,7 +273,7 @@ export class OmniSplitPanel extends Component {
                 __beforeLeave__: this.props.recorder,
             };
         }
-        return this._viewProps;
+        return cache.props;
     }
 }
 
@@ -280,9 +283,15 @@ export class OmniSplitListController extends OmniConversationListController {
 
     setup() {
         super.setup();
-        this.split = proxy({ resId: null, open: true });
+        // A dialog that picks conversations (a lead's Link Conversation) wants Odoo's own list:
+        // rows to tick and the search with its facets, not a conversation opening beside them.
+        this.split = proxy({ resId: null, open: !this.env.inDialog });
         this.splitRef = signal.ref();
         this.recorder = new CallbackRecorder();
+        // what the open conversation's card said, for when it leaves the list. A plain object of
+        // the controller's own: a template calls getters on a context made from the controller,
+        // and a value set on `this` there is gone by the next render.
+        this.titleCache = { title: undefined };
         this.onKeydown = this.onKeydown.bind(this);
         this.onScroll = this.onScroll.bind(this);
         // leaving the list for another menu saves the open conversation's draft too
@@ -334,14 +343,15 @@ export class OmniSplitListController extends OmniConversationListController {
         if (record) {
             const data = record.data;
             const channel = data.channel_id;
-            this._splitTitle = {
+            this.titleCache.title = {
                 resId: record.resId,
                 name: data.customer_name || "",
                 channel: (channel && (channel.display_name || channel[1])) || "",
                 icon: data.channel_icon || "",
             };
         }
-        return this._splitTitle?.resId === this.split.resId ? this._splitTitle : undefined;
+        const title = this.titleCache.title;
+        return title?.resId === this.split.resId ? title : undefined;
     }
 
     /** Save what the open conversation holds unsaved; false when it could not be saved. */
