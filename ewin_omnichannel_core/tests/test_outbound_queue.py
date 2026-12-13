@@ -111,9 +111,11 @@ class TestOutboundQueue(OmnichannelCase):
         with patch("odoo.addons.ewin_omnichannel_telegram.services."
                    "telegram_api_client.TelegramApiClient.send_message",
                    return_value={"message_id": 13}):
-            self.env["omnichannel.message"].action_retry_chat_message(
+            result = self.env["omnichannel.message"].action_retry_chat_message(
                 msg.mail_message_id.id)
         self.assertEqual(msg.state, "sent")
+        # the answer carries what the bubble draws: the chat may not hear the bus
+        self.assertEqual(result, {"omniState": "sent", "omniError": False})
 
     def test_outbound_retry_exhaustion_marks_message_failed(self):
         from odoo.addons.ewin_omnichannel_telegram.services.telegram_api_client \
