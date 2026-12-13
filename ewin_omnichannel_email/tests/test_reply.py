@@ -168,6 +168,13 @@ class TestEmailReply(TransactionCase):
             "--\nMitchell, support lead\n---\nACME Ltd\nacme.example",
             "plain text, a line per line, the writer's signature first")
 
+    def test_a_signature_typed_line_by_line_in_the_editor_keeps_its_lines(self):
+        # Odoo's editor writes each line of the account's signature as a <div>
+        self.account.email_signature = (
+            '<div data-oe-version="1.2">Best regards,</div><div>Lumen Home team</div>')
+        conv = self._inbound("<in1@x.com>", "Hi").conversation_id
+        self.assertEqual(conv.composer_signature, "Best regards,\nLumen Home team")
+
     def test_the_signature_is_sent_as_written_and_kept_in_the_thread(self):
         self.account.email_signature = "<p>ACME Ltd</p>"
         conv = self._inbound("<in1@x.com>", "Hi").conversation_id
