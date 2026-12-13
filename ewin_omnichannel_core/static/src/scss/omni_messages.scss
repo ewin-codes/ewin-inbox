@@ -987,6 +987,8 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         text-align: left;
         border: 0;
         background: transparent;
+        // Take keeps no white text of its primary button on the menu's white
+        color: $body-color;
         box-shadow: none;
     }
 }
