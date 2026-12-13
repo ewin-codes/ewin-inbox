@@ -120,6 +120,9 @@ class EmailClient:
         acc = self.account
         host = acc.email_smtp_host
         port = acc.email_smtp_port or 587
+        if not host:
+            # the account's setup: no retry will find a server to send through
+            raise EmailError("SMTP server is not set.", retriable=False)
         if acc.email_smtp_security not in ("starttls", "ssl"):
             raise EmailError(
                 "SMTP requires STARTTLS or SSL/TLS; refusing plaintext auth.",

@@ -118,6 +118,14 @@ class TestEmailOutbound(TransactionCase):
                 conv, "boom")
         self.assertEqual(msg.state, "failed")
 
+    def test_a_mailbox_without_an_smtp_server_fails_the_reply_at_once(self):
+        # the account's setup, not a network blip: no retries for hours
+        conv = self._seed_inbound().conversation_id
+        self.account.email_smtp_host = False
+        msg = self.env["omnichannel.message.service"].create_outbound(conv, "hi")
+        self.assertEqual(msg.state, "failed")
+        self.assertIn("SMTP", msg.error_message or "")
+
     def test_retriable_smtp_error_queues(self):
         from odoo.addons.ewin_omnichannel_email.services.email_client \
             import EmailError
