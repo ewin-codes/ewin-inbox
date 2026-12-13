@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component } from "@odoo/owl";
+import { Component, onWillUnmount } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
@@ -45,6 +45,8 @@ export class OmniSendButtonField extends Component {
                 }
             },
         });
+        this.onPickerKey = this.onPickerKey.bind(this);
+        onWillUnmount(() => this.disarmApply());
     }
 
     get data() {
@@ -135,6 +137,40 @@ export class OmniSendButtonField extends Component {
 
     sendLater() {
         this.picker.open(0);
+        this.armApply();
+    }
+
+    /**
+     * The picker opens on a proposed moment (the next round hour), and Odoo's picker calls
+     * onApply only for a value other than the one it opened on: Apply on the proposal would do
+     * nothing. Apply (the button, or Enter) takes what the picker shows, proposal or not.
+     */
+    armApply() {
+        this.disarmApply();
+        document.addEventListener("click", this.onPickerKey, true);
+        document.addEventListener("keydown", this.onPickerKey, true);
+    }
+
+    disarmApply() {
+        document.removeEventListener("click", this.onPickerKey, true);
+        document.removeEventListener("keydown", this.onPickerKey, true);
+    }
+
+    onPickerKey(ev) {
+        const picker = document.querySelector(".o_datetime_picker");
+        if (!picker) {
+            this.disarmApply(); // closed some other way
+            return;
+        }
+        const apply = ev.type === "click" ? ev.target.closest?.(".o_apply") : ev.key === "Enter";
+        if (!apply) {
+            return;
+        }
+        this.disarmApply();
+        const value = this.picker.state.value;
+        if (value && !this.when) {
+            this.props.record.update({ [this.props.name]: value });
+        }
     }
 
     clear() {
