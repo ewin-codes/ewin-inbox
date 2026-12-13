@@ -104,3 +104,10 @@ class TestButtonFailure(TransactionCase):
             action = self.connector.fetch_now(self.account)
         self.assertEqual(action["params"]["type"], "success")
         self.assertFalse(action["params"]["sticky"])
+
+    def test_fetch_now_without_a_mailbox_server_says_so(self):
+        # nothing was polled: "Mailbox polled." would be a lie
+        self.account.email_imap_host = False
+        action = self.connector.fetch_now(self.account)
+        self.assertEqual(action["params"]["type"], "danger")
+        self.assertIn("IMAP", action["params"]["message"])
