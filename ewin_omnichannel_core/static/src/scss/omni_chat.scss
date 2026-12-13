@@ -83,6 +83,13 @@ $omni-chat-brand: #714B67;
             justify-content: flex-end;
         }
 
+        // a reply with files: the bubble and the files keep to the right edge,
+        // whichever of them is wider (Odoo 19 leaves the bubble at the left)
+        .o-mail-Message-textContent,
+        .o-mail-AttachmentList > .d-flex {
+            justify-content: flex-end;
+        }
+
         .o-mail-Message-body {
             border-bottom-right-radius: 0.25rem !important;
         }
