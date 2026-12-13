@@ -120,6 +120,22 @@ patch(Message.prototype, {
         return this.env.omniThread ? this.message.omniState || false : false;
     },
 
+    /** Retry under a failed reply: the ticks move by themselves once it goes. */
+    async omniRetry() {
+        if (this.omniRetrying) {
+            return;
+        }
+        this.omniRetrying = true;
+        this.render();
+        try {
+            await this.env.services.orm.call(
+                "omnichannel.message", "action_retry_chat_message", [this.message.id]);
+        } finally {
+            this.omniRetrying = false;
+            this.render();
+        }
+    },
+
     get omniDeliveryTitle() {
         return {
             read: _t("Read"),
