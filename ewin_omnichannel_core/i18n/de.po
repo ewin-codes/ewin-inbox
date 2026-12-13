@@ -2905,6 +2905,7 @@ msgstr "In diesem Zeitraum hat niemand geantwortet."
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_message_patch.js:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
 msgid "Not delivered"
 msgstr "Nicht zugestellt"
 
@@ -3184,3 +3185,63 @@ msgstr "Von einem Menschen beantwortet"
 #: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
 msgid "Other"
 msgstr "Sonstige"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_inbox
+msgid ""
+"A customer who writes in on any of your channels lands here until an "
+"operator takes the conversation."
+msgstr ""
+"Hier landet jeder Kunde, der über einen Ihrer Kanäle schreibt, bis ein "
+"Operator die Unterhaltung übernimmt."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_all
+msgid ""
+"Connect a channel under Configuration &gt; Accounts: every customer who "
+"writes in starts a conversation here."
+msgstr ""
+"Verbinden Sie einen Kanal unter Konfiguration &gt; Konten: Jeder Kunde, der "
+"schreibt, beginnt hier eine Unterhaltung."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_message_scheduled
+msgid ""
+"In a conversation, open the arrow next to Send and pick Send later: the "
+"reply waits here until its time."
+msgstr ""
+"Öffnen Sie in einer Unterhaltung den Pfeil neben Senden und wählen Sie "
+"Später senden: Die Antwort wartet hier auf ihren Zeitpunkt."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_inbox
+msgid "No conversations are waiting to be taken"
+msgstr "Keine Unterhaltungen warten auf Übernahme"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_all
+msgid "No conversations yet"
+msgstr "Noch keine Unterhaltungen"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_message_scheduled
+msgid "No replies are scheduled"
+msgstr "Keine geplanten Antworten"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
+msgid "Retry"
+msgstr "Erneut versuchen"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_my
+msgid "Take one from the Inbox, or reply to a new one: it moves here."
+msgstr ""
+"Übernehmen Sie eine aus dem Posteingang oder antworten Sie auf eine neue: "
+"Sie erscheint hier."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_my
+msgid "You have no conversations to answer"
+msgstr "Sie haben keine Unterhaltungen zu beantworten"

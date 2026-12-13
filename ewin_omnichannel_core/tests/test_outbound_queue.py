@@ -58,6 +58,63 @@ class TestOutboundQueue(OmnichannelCase):
         self.assertFalse(self.env["omnichannel.job"].search(
             [("method", "=", "send_outbound")]))
 
+    def _failed_reply(self):
+        """A reply that failed for the account's setup (no token)."""
+        self.account.tg_bot_token = False
+        msg = self.env["omnichannel.message.service"].create_outbound(
+            self.conv, "reply")
+        self.assertEqual(msg.state, "failed")
+        self.account.tg_bot_token = "T"
+        return msg
+
+    def test_retry_sends_a_failed_reply_again(self):
+        # The operator fixed the token and presses Retry under the bubble.
+        msg = self._failed_reply()
+        with patch("odoo.addons.ewin_omnichannel_telegram.services."
+                   "telegram_api_client.TelegramApiClient.send_message",
+                   return_value={"message_id": 11}) as mock_send:
+            msg.action_retry()
+        self.assertEqual(mock_send.call_count, 1)
+        self.assertEqual(msg.state, "sent")
+        self.assertFalse(msg.error_message)
+        # the reply reached the customer: the conversation waits for them again
+        self.assertEqual(self.conv.state, "pending")
+
+    def test_a_retry_that_fails_again_says_why(self):
+        from odoo.addons.ewin_omnichannel_telegram.services.telegram_api_client \
+            import TelegramApiError
+        msg = self._failed_reply()
+        with patch("odoo.addons.ewin_omnichannel_telegram.services."
+                   "telegram_api_client.TelegramApiClient.send_message",
+                   side_effect=TelegramApiError(403, "Forbidden: bot was blocked by the user",
+                                                retriable=False)):
+            msg.action_retry()
+        self.assertEqual(msg.state, "failed")
+        self.assertIn("blocked", msg.error_message or "")
+        self.assertNotEqual(self.conv.state, "pending")
+
+    def test_retry_leaves_a_reply_that_did_not_fail_alone(self):
+        # a second click, or a stale chat: a delivered reply is not sent twice
+        with patch("odoo.addons.ewin_omnichannel_telegram.services."
+                   "telegram_api_client.TelegramApiClient.send_message",
+                   return_value={"message_id": 12}) as mock_send:
+            msg = self.env["omnichannel.message.service"].create_outbound(
+                self.conv, "reply")
+            msg.action_retry()
+        self.assertEqual(mock_send.call_count, 1)
+        self.assertEqual(msg.state, "sent")
+
+    def test_the_chat_retries_by_its_own_message(self):
+        # the bubble knows its chat message, not the conversation's ledger row
+        msg = self._failed_reply()
+        self.assertTrue(msg.mail_message_id)
+        with patch("odoo.addons.ewin_omnichannel_telegram.services."
+                   "telegram_api_client.TelegramApiClient.send_message",
+                   return_value={"message_id": 13}):
+            self.env["omnichannel.message"].action_retry_chat_message(
+                msg.mail_message_id.id)
+        self.assertEqual(msg.state, "sent")
+
     def test_outbound_retry_exhaustion_marks_message_failed(self):
         from odoo.addons.ewin_omnichannel_telegram.services.telegram_api_client \
             import TelegramApiError

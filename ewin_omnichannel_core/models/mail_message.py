@@ -33,11 +33,12 @@ class MailMessage(models.Model):
             return
         omni = self.env["omnichannel.message"].sudo().search([("mail_message_id", "in", mine.ids)])
         sides = {m.mail_message_id.id: m._omni_side() for m in omni}
-        states = {m.mail_message_id.id: m._omni_delivery() for m in omni}
+        states = {m.mail_message_id.id: m._omni_delivery_store() for m in omni}
         posting = self.env.context.get("omni_mirror_side")
         for message in mine:
             side = sides.get(message.id) or posting or "staff"
-            store.add(message, {"omniSide": side, "omniState": states.get(message.id) or False})
+            store.add(message, {"omniSide": side, "omniState": False, "omniError": False,
+                                **states.get(message.id, {})})
 
     def _message_reaction(self, content, action, partner, guest, store=None):
         """A reaction in a conversation's chat reaches the customer, and one

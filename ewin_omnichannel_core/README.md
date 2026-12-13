@@ -47,7 +47,8 @@ Depends on `base`, `mail`, `contacts`.
 - **Delivery lifecycle.** Messages carry a real state machine
   (`received` → `scheduled` → `queued` → `processing` → `sent` → `delivered` →
   `read`, plus `failed` / `cancelled`), so a reply that never arrived is
-  visible instead of silently lost.
+  visible instead of silently lost. A failed reply shows the reason under its
+  bubble with a Retry button, which sends it again once the cause is fixed.
 - **Retry queue.** The first send attempt is synchronous, inside the operator's
   own request. Only failures fall back to `omnichannel.job` with exponential
   retries, so a healthy send is instant and a flaky provider does not block
