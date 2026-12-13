@@ -137,6 +137,15 @@ msgstr ""
 " знову."
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_inbox
+msgid ""
+"A customer who writes in on any of your channels lands here until an "
+"operator takes the conversation."
+msgstr ""
+"Сюди потрапляє кожен клієнт, який написав у будь-який із ваших каналів, доки"
+" оператор не візьме розмову."
+
+#. module: ewin_omnichannel_core
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
 msgid "A period can be two years long at most."
@@ -740,6 +749,15 @@ msgstr "Налаштування"
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_config
 msgid "Configuration"
 msgstr "Конфігурація"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_all
+msgid ""
+"Connect a channel under Configuration &gt; Accounts: every customer who "
+"writes in starts a conversation here."
+msgstr ""
+"Підключіть канал у Конфігурація &gt; Акаунти: кожен клієнт, який напише, "
+"почне тут розмову."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_account__state__connected
@@ -1369,6 +1387,15 @@ msgid "Image"
 msgstr "Зображення"
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_message_scheduled
+msgid ""
+"In a conversation, open the arrow next to Send and pick Send later: the "
+"reply waits here until its time."
+msgstr ""
+"У розмові відкрийте стрілку поруч із Надіслати й виберіть Надіслати пізніше:"
+" відповідь чекає тут свого часу."
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__direction__inbound
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
 msgid "Inbound"
@@ -1773,10 +1800,25 @@ msgid "No contact"
 msgstr "Без контакту"
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_inbox
+msgid "No conversations are waiting to be taken"
+msgstr "Немає розмов, які чекають на оператора"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_all
+msgid "No conversations yet"
+msgstr "Розмов поки немає"
+
+#. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_discuss_thread.xml:0
 msgid "No messages in this conversation yet."
 msgstr "У цій розмові ще немає повідомлень."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_message_scheduled
+msgid "No replies are scheduled"
+msgstr "Запланованих відповідей немає"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
@@ -2374,6 +2416,12 @@ msgid "Restrict this template to one channel. Empty = all channels."
 msgstr "Обмежити цей шаблон одним каналом. Порожньо: усі канали."
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
+msgid "Retry"
+msgstr "Повторити"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__retry_count
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__retry_count
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__retry_count
@@ -2689,6 +2737,12 @@ msgstr "Мітки"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
 msgid "Take"
 msgstr "Взяти"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_my
+msgid "Take one from the Inbox, or reply to a new one: it moves here."
+msgstr ""
+"Візьміть розмову у Вхідних або дайте відповідь на нову: вона з'явиться тут."
 
 #. module: ewin_omnichannel_core
 #. odoo-python
@@ -3126,6 +3180,11 @@ msgstr "Якщо вибрано Ctrl+Enter, звичайний Enter встав�
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 msgid "With send errors"
 msgstr "З помилками надсилання"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_my
+msgid "You have no conversations to answer"
+msgstr "У вас немає розмов, що чекають на відповідь"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript

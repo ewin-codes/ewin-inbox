@@ -1,4 +1,4 @@
-import { Component, signal, t, useProps } from "@odoo/owl";
+import { Component, proxy, signal, t, useProps } from "@odoo/owl";
 import { usePopover } from "@web/core/popover/popover_hook";
 import { Message } from "@mail/core/common/message";
 import { Thread } from "@mail/core/common/thread";
@@ -37,6 +37,7 @@ patch(Message.prototype, {
     setup() {
         super.setup(...arguments);
         if (this.env.omniThread) {
+            this.omniRetryState = proxy({ busy: false });
             // the smile beside the bubble: the operator's reaction, which the
             // channel passes on to the customer
             this.omniReactRef = signal.ref();
@@ -123,19 +124,18 @@ patch(Message.prototype, {
         return this.env.omniThread ? this.message.omniState || false : false;
     },
 
-    /** Retry under a failed reply: the ticks move by themselves once it goes. */
+    /** Retry under a failed reply: the bubble takes the outcome from the answer. */
     async omniRetry() {
-        if (this.omniRetrying) {
+        if (this.omniRetryState.busy) {
             return;
         }
-        this.omniRetrying = true;
-        this.render();
+        this.omniRetryState.busy = true;
         try {
-            await this.env.services.orm.call(
+            const delivery = await this.env.services.orm.call(
                 "omnichannel.message", "action_retry_chat_message", [this.message.id]);
+            Object.assign(this.message, delivery);
         } finally {
-            this.omniRetrying = false;
-            this.render();
+            this.omniRetryState.busy = false;
         }
     },
 

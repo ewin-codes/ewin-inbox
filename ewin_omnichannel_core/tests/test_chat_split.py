@@ -96,7 +96,7 @@ class TestChatSplit(OmnichannelCase):
         self.assertIsNone(self._side(message))
 
     def _row(self, mail_message):
-        rows = Store(mail_message).get_result().get("mail.message", [])
+        rows = self._rows(Store().add(mail_message, "_store_message_fields"), "mail.message")
         return next(r for r in rows if r["id"] == mail_message.id)
 
     def test_a_failed_reply_tells_the_chat_why(self):
@@ -117,8 +117,11 @@ class TestChatSplit(OmnichannelCase):
         row = self._row(reply.mail_message_id)
         self.assertEqual(row.get("omniState"), "failed")
         self.assertEqual(row.get("omniError"), "The bot token is invalid.")
-        pushed = [r.get("omniError") for payload in sent if isinstance(payload, dict)
-                  for r in payload.get("mail.message", []) if r.get("id") == reply.mail_message_id.id]
+        # a Store given a bus channel hands the bus itself, read when the request ends
+        pushed = [r.get("omniError") for payload in sent
+                  for r in self._rows(payload if isinstance(payload, Store)
+                                      else payload.get("store_data") or payload, "mail.message")
+                  if r.get("id") == reply.mail_message_id.id]
         self.assertEqual(pushed, ["The bot token is invalid."])
 
     def test_an_empty_list_says_what_lands_there(self):

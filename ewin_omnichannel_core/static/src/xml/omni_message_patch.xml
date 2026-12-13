@@ -42,14 +42,14 @@
                 </div>
                 <t t-else="" t-call="ewin_omnichannel_core.OmniMsgTime"/>
                 <!-- a reply that never reached the customer says why and offers another try -->
-                <div t-if="omniDelivery === 'failed'" class="o_omni_msg_failed">
+                <div t-if="this.omniDelivery === 'failed'" class="o_omni_msg_failed">
                     <span class="o_omni_msg_failed_why">
-                        <t t-if="message.omniError" t-esc="message.omniError"/>
+                        <t t-if="this.message.omniError" t-out="this.message.omniError"/>
                         <t t-else="">Not delivered</t>
                     </span>
-                    <button type="button" class="o_omni_msg_retry" t-att-disabled="omniRetrying"
-                            t-on-click.stop="omniRetry">
-                        <t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'rotate-cw'"/><t t-set="lucideSize" t-value="12"/></t>
+                    <button type="button" class="o_omni_msg_retry" t-att-disabled="this.omniRetryState.busy"
+                            t-on-click.stop="() => this.omniRetry()">
+                        <t t-call="ewin_omnichannel_core.Lucide" lucide="'rotate-cw'" lucideSize="12"/>
                         <span>Retry</span>
                     </button>
                 </div>

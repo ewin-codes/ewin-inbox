@@ -137,6 +137,15 @@ msgstr ""
 "Une conversation fermée ne peut pas attendre le client. Rouvrez-la d'abord."
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_inbox
+msgid ""
+"A customer who writes in on any of your channels lands here until an "
+"operator takes the conversation."
+msgstr ""
+"Chaque client qui écrit sur l'un de vos canaux arrive ici, jusqu'à ce qu'un "
+"opérateur prenne la conversation."
+
+#. module: ewin_omnichannel_core
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_statistics.py:0
 msgid "A period can be two years long at most."
@@ -742,6 +751,15 @@ msgstr "Paramètres de configuration"
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_config
 msgid "Configuration"
 msgstr "Configuration"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_all
+msgid ""
+"Connect a channel under Configuration &gt; Accounts: every customer who "
+"writes in starts a conversation here."
+msgstr ""
+"Connectez un canal dans Configuration &gt; Comptes : chaque client qui écrit"
+" ouvrira ici une conversation."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_account__state__connected
@@ -1375,6 +1393,15 @@ msgid "Image"
 msgstr "Image"
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_message_scheduled
+msgid ""
+"In a conversation, open the arrow next to Send and pick Send later: the "
+"reply waits here until its time."
+msgstr ""
+"Dans une conversation, ouvrez la flèche à côté d'Envoyer et choisissez "
+"Envoyer plus tard : la réponse attend ici son heure."
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__direction__inbound
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
 msgid "Inbound"
@@ -1778,10 +1805,25 @@ msgid "No contact"
 msgstr "Aucun contact"
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_inbox
+msgid "No conversations are waiting to be taken"
+msgstr "Aucune conversation n'attend d'être prise"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_all
+msgid "No conversations yet"
+msgstr "Pas encore de conversations"
+
+#. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_discuss_thread.xml:0
 msgid "No messages in this conversation yet."
 msgstr "Aucun message dans cette conversation pour le moment."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_message_scheduled
+msgid "No replies are scheduled"
+msgstr "Aucune réponse programmée"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
@@ -2384,6 +2426,12 @@ msgid "Restrict this template to one channel. Empty = all channels."
 msgstr "Limiter ce modèle à un seul canal. Vide = tous les canaux."
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
+msgid "Retry"
+msgstr "Réessayer"
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__retry_count
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__retry_count
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__retry_count
@@ -2701,6 +2749,13 @@ msgstr "Étiquettes"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
 msgid "Take"
 msgstr "Prendre"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_my
+msgid "Take one from the Inbox, or reply to a new one: it moves here."
+msgstr ""
+"Prenez-en une dans la Boîte de réception ou répondez à une nouvelle : elle "
+"arrive ici."
 
 #. module: ewin_omnichannel_core
 #. odoo-python
@@ -3142,6 +3197,11 @@ msgstr "Avec Ctrl+Entrée, la touche Entrée seule insère un saut de ligne."
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 msgid "With send errors"
 msgstr "Avec erreurs d'envoi"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_my
+msgid "You have no conversations to answer"
+msgstr "Vous n'avez aucune conversation à traiter"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
