@@ -42,9 +42,11 @@ patch(DiscussChannel.prototype, {
     },
 
     // Odoo opens a channel from the messaging menu in Discuss, before any
-    // chat window is asked for, so the mirror is caught here as well.
+    // chat window is asked for, so the mirror is caught here as well. Inside
+    // the Discuss app itself the channel opens there, as in Odoo 18: no chat
+    // window covers anything, and the operator chose Discuss.
     openChannel() {
-        if (!this.isOmniMirror) {
+        if (!this.isOmniMirror || this.store.discuss?.isActive) {
             return super.openChannel(...arguments);
         }
         this.openOmniConversation();
