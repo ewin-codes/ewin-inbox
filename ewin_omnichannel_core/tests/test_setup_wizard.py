@@ -168,3 +168,33 @@ class TestSetupWizard(TransactionCase):
         action = self.env.ref("ewin_omnichannel_core.action_setup_wizard")
         self.assertEqual((action._name, action.tag, action.target),
                          ("ir.actions.client", "ewin_omnichannel_core.setup_wizard", "new"))
+
+    def _finish(self, codes, public_url):
+        """Pass the given channels with checks that connect; only Telegram says it needs webhooks."""
+        self.env["ir.config_parameter"].sudo().set_param("web.base.url", public_url)
+        wizard = self._wizard(codes=codes)
+        cls = type(self.Wizard)
+        with patch.object(cls, "_omni_setup_check_telegram", self._connects(), create=True), \
+                patch.object(cls, "_omni_setup_check_livechat", self._connects(), create=True), \
+                patch.object(cls, "_omni_setup_step_telegram", lambda self: {"needs_public_url": True}, create=True), \
+                patch.object(cls, "_omni_setup_step_livechat", lambda self: {"needs_public_url": False}, create=True):
+            for _code in codes:
+                state = wizard.action_check()
+        return wizard, state
+
+    def test_done_lists_each_connection_with_how_to_try_it(self):
+        wizard, state = self._finish(["telegram", "livechat"], "http://localhost:8069")
+        self.assertEqual(len(state["done"]), 2)
+        accounts = wizard.line_ids.account_id
+        self.assertEqual([row["name"] for row in state["done"]], accounts.mapped("name"))
+        self.assertTrue(all(row["hint"] for row in state["done"]))
+        telegram = accounts.filtered(lambda account: account.channel_code == "telegram")
+        self.assertIn(telegram._get_public_address() or telegram.name, state["done"][0]["hint"])
+
+    def test_done_warns_about_an_unreachable_odoo_only_for_webhook_channels(self):
+        _wizard, state = self._finish(["livechat"], "http://localhost:8069")
+        self.assertFalse(state["done_offline"])
+        _wizard, state = self._finish(["telegram"], "http://localhost:8069")
+        self.assertTrue(state["done_offline"])
+        _wizard, state = self._finish(["telegram"], "https://65.109.224.44")
+        self.assertFalse(state["done_offline"])

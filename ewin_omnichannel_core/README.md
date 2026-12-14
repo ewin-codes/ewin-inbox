@@ -90,6 +90,39 @@ Depends on `base`, `mail`, `contacts`.
   which channel and who answered. Graph and pivot views over conversations and
   message volume stay beside it. See [Statistics](#statistics).
 
+## Connecting channels
+
+**EWIN Inbox → Configuration → Setup Wizard** opens a window that connects
+channels one after another.
+
+1. **Channels.** Pick the channels; each card says what it needs. A channel
+   whose module is missing links to Odoo Apps. A system administrator can
+   install an available connector from the window: the page reloads and the
+   window comes back on the next step. Other Inbox administrators are asked to
+   turn to their Odoo administrator.
+2. **One step per channel.** Telegram asks for the bot token. Email asks for
+   the address and password; the servers of Gmail, Yandex, Mail.ru and iCloud
+   are filled in, other domains get the IMAP and SMTP fields, Microsoft 365 is
+   not supported yet. Live Chat asks for the chat and who answers in it, and
+   puts a new chat on a website that has none. WhatsApp, Messenger and
+   Instagram ask for the values from the Meta app and give back the webhook
+   address and verify token to paste there. Viber asks for the token of a bot
+   Viber has issued. **Check and continue** checks the connection with the
+   service and moves on once it is connected.
+3. **Done** lists each connection with how to try it, and warns when Odoo is
+   not reachable from the internet and a connected channel takes webhooks.
+
+The window writes into a draft connection. Leaving half way keeps the draft,
+and the next wizard picks it up. Secrets typed in the window go to the
+connection and never come back to the browser.
+
+**Configuration → Channels** shows the same cards as a kanban with Install,
+Connect and Connect another. **Configuration → Connections** lists the
+connections themselves, with the technical settings in the form's *Advanced*
+group. **Channel Types** (developer mode) keeps the technical channel records.
+An Inbox without a connected channel offers the wizard on its empty screens to
+Inbox administrators.
+
 ## Data model
 
 | Model | Purpose |
@@ -641,6 +674,15 @@ reasonable reading would put the control elsewhere:
    — the address a customer writes to (a mailbox, `@bot`, phone, page), read
    under `sudo()`, an empty string when unknown — and call `super()` for every
    other code. The Telegram notifier names the inbox by it.
+8. Give the setup wizard a step: a `data/omnichannel_setup_channel_data.xml`
+   record in the core lists the channel; your addon inherits
+   `omnichannel.setup.wizard` with `_omni_setup_step_<code>()` (the step's
+   title, instructions, fields, copy blocks and notes over the defaults),
+   `_omni_setup_write_<code>(fields)` (typed values into the draft connection;
+   `_omni_setup_store` does it for plain fields) and
+   `_omni_setup_check_<code>()` (check the connection, return a message when
+   it fails). Override `_omni_setup_hint` for the Done line. No JavaScript is
+   needed.
 
 If your connector needs to react when a conversation actually closes (ending
 a live session, notifying a third party, and so on), override

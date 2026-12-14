@@ -19,6 +19,10 @@ for _domains, _preset in (
 # Microsoft lets no app into IMAP and SMTP with a password; its sign-in (OAuth) is not there yet
 MICROSOFT_DOMAINS = ("outlook.com", "hotmail.com", "live.com", "msn.com")
 
+# What mail servers answer to a wrong address or password
+REFUSED_MARKERS = ("authenticationfailed", "invalid credentials", "authentication failed", "login failed",
+                   "auth failed", "incorrect password", "username and password not accepted")
+
 SERVER_FIELDS = ("imap_host", "imap_port", "smtp_host", "smtp_port", "smtp_security")
 
 
@@ -133,6 +137,12 @@ class OmnichannelSetupWizard(models.TransientModel):
         if account.state == "connected":
             return False
         message = account.last_error or _("The check did not pass.")
+        refused = any(marker in message.lower() for marker in REFUSED_MARKERS)
+        if refused and domain in EMAIL_PRESETS:
+            return _("%s did not take the password: it needs an app password, not your usual one",
+                     EMAIL_PRESETS[domain][5])
+        if refused:
+            message = _("The mail server did not take the address and password")
         if domain not in EMAIL_PRESETS:
             message = "%s\n%s" % (message, self._omni_setup_microsoft_text())
         return message

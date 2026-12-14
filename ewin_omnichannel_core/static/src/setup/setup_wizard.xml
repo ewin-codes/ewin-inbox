@@ -167,7 +167,7 @@
                             <div class="text-muted" t-esc="row.hint"/>
                         </div>
                     </div>
-                    <div t-if="!data.public_url" class="o_omni_setup_note">
+                    <div t-if="data.done_offline" class="o_omni_setup_note">
                         <div class="o_omni_setup_note_title">
                             <OmniSetupIcon name="'triangle-alert'" size="16"/> Odoo is not reachable from the internet
                         </div>

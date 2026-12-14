@@ -3825,3 +3825,15 @@ msgstr "Bitte ausfüllen: %s"
 #: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 msgid "It is kept only in your Odoo."
 msgstr "Er wird nur in Ihrem Odoo gespeichert."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__needs_public_url
+msgid "Needs Public Url"
+msgstr "Braucht eine öffentliche Adresse"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__needs_public_url
+msgid "The channel's connection takes webhooks: set when its check passes."
+msgstr ""
+"Die Verbindung des Kanals empfängt Webhooks: wird gesetzt, wenn ihre Prüfung"
+" besteht."

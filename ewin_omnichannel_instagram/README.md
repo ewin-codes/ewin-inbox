@@ -20,7 +20,7 @@ docker compose exec -T odoo odoo -d <your-db> -i ewin_omnichannel_instagram --st
 
 (Or from the Odoo Apps UI: install **EWIN Inbox Core**, then **EWIN Inbox
 Instagram**.) After install, create an **Instagram Direct** account under
-**Inbox → Configuration → Accounts** — see below.
+**Inbox → Configuration → Connections** — see below.
 
 ## What it does
 
@@ -92,7 +92,10 @@ Instagram**.) After install, create an **Instagram Direct** account under
 
 ## Configuring the account in Odoo
 
-1. Go to **Inbox → Configuration → Accounts** and create a new account with
+The setup wizard (**EWIN Inbox → Configuration → Setup Wizard**) asks for the
+same values and checks them; the steps below do it by hand.
+
+1. Go to **Inbox → Configuration → Connections** and create a new account with
    channel **Instagram Direct**.
 2. Fill in:
    - **Access Token** — the long-lived token; visible to the omnichannel admin

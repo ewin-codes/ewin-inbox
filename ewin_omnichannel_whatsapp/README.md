@@ -67,7 +67,10 @@ Depends on `ewin_omnichannel_core`.
 
 ## Configuring the account in Odoo
 
-1. Go to **Inbox → Configuration → Accounts** and create a new account with
+The setup wizard (**EWIN Inbox → Configuration → Setup Wizard**) asks for the
+same values and checks them; the steps below do it by hand.
+
+1. Go to **Inbox → Configuration → Connections** and create a new account with
    channel **WhatsApp**.
 2. Fill in:
    - **Access Token** — the permanent token from step 2 above (visible to
