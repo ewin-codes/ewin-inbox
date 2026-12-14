@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- the setup window is a client action: its own footer instead of the dialog's -->
+    <record id="action_setup_wizard" model="ir.actions.client">
+        <field name="name">Connect channels</field>
+        <field name="tag">ewin_omnichannel_core.setup_wizard</field>
+        <field name="target">new</field>
+        <field name="context">{'footer': False, 'dialog_size': 'large'}</field>
+    </record>
+</odoo>
