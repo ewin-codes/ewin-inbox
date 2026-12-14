@@ -1,7 +1,7 @@
 {
     "name": "EWIN Inbox: Viber",
     "summary": "Viber bot connector for EWIN Inbox",
-    "version": "20.0.1.0.1",
+    "version": "20.0.1.1.0",
     "category": "Productivity/Discuss",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",

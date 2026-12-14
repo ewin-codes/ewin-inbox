@@ -5,7 +5,7 @@
         <field name="model">omnichannel.account</field>
         <field name="inherit_id" ref="ewin_omnichannel_core.view_account_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//sheet" position="inside">
+            <xpath expr="//group[@name='omni_advanced']" position="before">
                 <div class="alert alert-info" role="alert" colspan="2"
                      invisible="channel_code != 'instagram'">
                     <b>Setup — connect your Instagram professional account
@@ -67,10 +67,6 @@
                                groups="ewin_omnichannel_core.group_omni_admin"/>
                     </group>
                     <group string="Options">
-                        <field name="ig_graph_version" string="Graph API Version"/>
-                        <field name="ig_download_files" string="Download Files"/>
-                        <field name="ig_max_file_size"
-                               string="Max File Size (MB)"/>
                         <field name="ig_create_contacts"
                                string="Auto-create Contacts"/>
                         <field name="ig_fetch_profile"
@@ -78,6 +74,11 @@
                         <field name="ig_human_agent"/>
                     </group>
                 </group>
+            </xpath>
+            <xpath expr="//group[@name='omni_advanced']" position="inside">
+                <field name="ig_graph_version" string="Graph API Version" invisible="channel_code != 'instagram'"/>
+                <field name="ig_download_files" string="Download Files" invisible="channel_code != 'instagram'"/>
+                <field name="ig_max_file_size" string="Max File Size (MB)" invisible="channel_code != 'instagram'"/>
             </xpath>
             <xpath expr="//header" position="inside">
                 <button name="action_ig_check_connection" type="object"
