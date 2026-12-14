@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Channels: the channels one can connect, as cards, installed or not -->
+    <record id="view_setup_channel_kanban" model="ir.ui.view">
+        <field name="name">omnichannel.setup.channel.kanban</field>
+        <field name="model">omnichannel.setup.channel</field>
+        <field name="arch" type="xml">
+            <kanban create="false" edit="false" delete="false" class="o_omni_setup_channels" can_open="0">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="need"/>
+                <field name="setup_kind"/>
+                <field name="module_state"/>
+                <field name="connected_count"/>
+                <field name="image_url"/>
+                <field name="apps_url"/>
+                <templates>
+                    <t t-name="card" class="flex-row align-items-start gap-3 p-3">
+                        <img t-if="record.image_url.raw_value" t-att-src="record.image_url.raw_value" alt=""
+                             class="o_omni_setup_channel_logo"/>
+                        <div class="flex-grow-1 d-flex flex-column gap-1">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="need" class="text-muted"/>
+                            <div class="small">
+                                <span t-if="record.connected_count.raw_value" class="text-success">
+                                    <t t-esc="record.connected_count.raw_value"/> connected
+                                </span>
+                                <span t-elif="record.module_state.raw_value === 'installed'" class="text-muted">Not connected</span>
+                                <span t-elif="record.module_state.raw_value !== 'none'" class="text-muted">Not installed</span>
+                            </div>
+                            <div class="mt-2">
+                                <t t-if="record.setup_kind.raw_value === 'contact'">
+                                    <a class="btn btn-secondary btn-sm" href="mailto:info@ewin.codes">Write to us</a>
+                                </t>
+                                <t t-elif="record.module_state.raw_value === 'missing'">
+                                    <a class="btn btn-secondary btn-sm" t-att-href="record.apps_url.raw_value" target="_blank"
+                                       rel="noopener">Get it on Odoo Apps</a>
+                                </t>
+                                <t t-elif="record.module_state.raw_value === 'installable'">
+                                    <button name="action_connect" type="object" class="btn btn-primary btn-sm"
+                                            groups="base.group_system">Install</button>
+                                    <span class="text-muted small" groups="!base.group_system">Ask your Odoo administrator to install it</span>
+                                </t>
+                                <t t-elif="record.connected_count.raw_value">
+                                    <button name="action_connect" type="object" class="btn btn-secondary btn-sm">Connect another</button>
+                                </t>
+                                <t t-else="">
+                                    <button name="action_connect" type="object" class="btn btn-primary btn-sm">Connect</button>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_setup_channels" model="ir.actions.act_window">
+        <field name="name">Channels</field>
+        <field name="res_model">omnichannel.setup.channel</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_setup_channel_kanban"/>
+    </record>
+</odoo>

@@ -39,8 +39,11 @@
               parent="menu_omni_config" action="action_omni_settings" sequence="5"
               groups="base.group_system"/>
     <menuitem id="menu_omni_channels" name="Channels"
-              parent="menu_omni_config" action="action_channel" sequence="10"/>
-    <menuitem id="menu_omni_accounts" name="Accounts"
+              parent="menu_omni_config" action="action_setup_channels" sequence="10"/>
+    <menuitem id="menu_omni_channel_types" name="Channel Types"
+              parent="menu_omni_config" action="action_channel" sequence="60"
+              groups="base.group_no_one"/>
+    <menuitem id="menu_omni_accounts" name="Connections"
               parent="menu_omni_config" action="action_account" sequence="20"/>
     <menuitem id="menu_omni_teams" name="Teams"
               parent="menu_omni_config" action="action_team" sequence="30"/>
