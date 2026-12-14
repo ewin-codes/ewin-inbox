@@ -63,7 +63,7 @@ class TestSetupWizardEmail(TransactionCase):
 
     def test_a_refused_login_is_said_plainly_without_the_password(self):
         wizard = self._wizard()
-        with patch(f"{CLIENT}.connect_imap", side_effect=EmailError("AUTHENTICATIONFAILED")), \
+        with patch(f"{CLIENT}.connect_imap", side_effect=EmailError("IMAP login refused: AUTHENTICATIONFAILED")), \
                 patch(f"{CLIENT}.check_smtp"), patch(f"{CLIENT}.logout"):
             wizard.wizard_write({"fields": {"address": "anna@company.example", "password": "typed-app-pass",
                                             "imap_host": "mail.company.example",
@@ -86,6 +86,15 @@ class TestSetupWizardEmail(TransactionCase):
         self.assertEqual(state["check_message"],
                          "Outlook and Microsoft 365 mailboxes are not supported yet; write to us: info@ewin.codes")
 
+    def test_a_microsoft_address_makes_no_draft_and_keeps_no_password(self):
+        wizard = self._wizard()
+        state = wizard.wizard_write({"fields": {"address": "anna@outlook.com", "password": "typed-app-pass"}})
+        self.assertFalse(wizard.account_id)
+        self.assertFalse(self.env["omnichannel.account"].search([("email_address", "=", "anna@outlook.com")]))
+        address = next(field for field in state["channel"]["fields"] if field["name"] == "address")
+        self.assertEqual(address["value"], "anna@outlook.com")
+        self.assertNotIn("typed-app-pass", str(state))
+
     def test_no_address_asks_for_one(self):
         state = self._wizard().action_check()
         self.assertEqual(state["check_message"], "Type the mailbox address")
@@ -100,7 +109,7 @@ class TestSetupWizardEmail(TransactionCase):
 
     def test_a_refused_password_of_a_known_provider_asks_for_an_app_password(self):
         wizard = self._wizard()
-        refused = EmailError("IMAP connect/login failed: b'[AUTHENTICATIONFAILED] Invalid credentials (Failure)'")
+        refused = EmailError("IMAP login refused: b'[AUTHENTICATIONFAILED] Invalid credentials (Failure)'")
         with patch(f"{CLIENT}.connect_imap", side_effect=refused), \
                 patch(f"{CLIENT}.check_smtp"), patch(f"{CLIENT}.logout"):
             wizard.wizard_write({"fields": {"address": "anna@googlemail.com", "password": "typed-app-pass"}})
@@ -108,3 +117,13 @@ class TestSetupWizardEmail(TransactionCase):
         self.assertEqual(state["check_message"],
                          "Gmail did not take the password: it needs an app password, not your usual one")
         self.assertIn("AUTHENTICATIONFAILED", wizard.line_ids.account_id.last_error)
+
+    def test_an_unreachable_server_is_not_called_a_refused_password(self):
+        wizard = self._wizard()
+        down = EmailError("cannot reach the IMAP server ([Errno -2] Name or service not known)")
+        with patch(f"{CLIENT}.connect_imap", side_effect=down), \
+                patch(f"{CLIENT}.check_smtp"), patch(f"{CLIENT}.logout"):
+            wizard.wizard_write({"fields": {"address": "anna@googlemail.com", "password": "typed-app-pass"}})
+            state = wizard.action_check()
+        self.assertNotIn("did not take", state["check_message"])
+        self.assertIn("cannot reach the IMAP server", state["check_message"])
