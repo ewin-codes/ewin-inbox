@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- the channels the setup wizard and the Channels page offer, installed or not -->
+    <record id="setup_channel_telegram" model="omnichannel.setup.channel">
+        <field name="code">telegram</field>
+        <field name="name">Telegram</field>
+        <field name="module_name">ewin_omnichannel_telegram</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_telegram</field>
+        <field name="setup_kind">full</field>
+        <field name="need">A bot from @BotFather, free</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="setup_channel_email" model="omnichannel.setup.channel">
+        <field name="code">email</field>
+        <field name="name">Email</field>
+        <field name="module_name">ewin_omnichannel_email</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_email</field>
+        <field name="setup_kind">full</field>
+        <field name="need">A mailbox address and its password</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="setup_channel_livechat" model="omnichannel.setup.channel">
+        <field name="code">livechat</field>
+        <field name="name">Live Chat</field>
+        <field name="module_name">ewin_omnichannel_livechat</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_livechat</field>
+        <field name="setup_kind">full</field>
+        <field name="need">The chat on your Odoo website (installs Website if needed)</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="setup_channel_whatsapp" model="omnichannel.setup.channel">
+        <field name="code">whatsapp</field>
+        <field name="name">WhatsApp</field>
+        <field name="module_name">ewin_omnichannel_whatsapp</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_whatsapp</field>
+        <field name="setup_kind">short</field>
+        <field name="need">A Meta business app with WhatsApp</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="setup_channel_messenger" model="omnichannel.setup.channel">
+        <field name="code">messenger</field>
+        <field name="name">Messenger</field>
+        <field name="module_name">ewin_omnichannel_messenger</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_messenger</field>
+        <field name="setup_kind">short</field>
+        <field name="need">A Facebook page and a Meta app</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="setup_channel_instagram" model="omnichannel.setup.channel">
+        <field name="code">instagram</field>
+        <field name="name">Instagram</field>
+        <field name="module_name">ewin_omnichannel_instagram</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_instagram</field>
+        <field name="setup_kind">short</field>
+        <field name="need">A professional Instagram account and a Meta app</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="setup_channel_viber" model="omnichannel.setup.channel">
+        <field name="code">viber</field>
+        <field name="name">Viber</field>
+        <field name="module_name">ewin_omnichannel_viber</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_viber</field>
+        <field name="setup_kind">short</field>
+        <field name="need">A bot approved by Viber, from 100 eur a month</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="setup_channel_telegram_personal" model="omnichannel.setup.channel">
+        <field name="code">telegram_personal</field>
+        <field name="name">Personal Telegram</field>
+        <field name="setup_kind">contact</field>
+        <field name="need">Your own account instead of a bot, on request</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="setup_channel_whatsapp_personal" model="omnichannel.setup.channel">
+        <field name="code">whatsapp_personal</field>
+        <field name="name">Personal WhatsApp</field>
+        <field name="setup_kind">contact</field>
+        <field name="need">Your own number instead of the API, on request</field>
+        <field name="sequence">90</field>
+    </record>
+</odoo>

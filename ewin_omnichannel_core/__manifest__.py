@@ -1,7 +1,7 @@
 {
     "name": "EWIN Inbox",
     "summary": "Omnichannel customer inbox for Odoo",
-    "version": "18.0.1.18.0",
+    "version": "18.0.1.19.0",
     "category": "Productivity/Discuss",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
@@ -18,6 +18,7 @@
         "security/ir.model.access.csv",
         "data/cron_data.xml",
         "data/close_reason_data.xml",
+        "data/omnichannel_setup_channel_data.xml",
         "views/omnichannel_channel_views.xml",
         "views/omnichannel_account_views.xml",
         "views/omnichannel_team_views.xml",
