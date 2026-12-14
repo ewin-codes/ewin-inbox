@@ -22,8 +22,15 @@ export const omniSetupResumeService = {
         } catch {
             return;
         }
+        // The web client loads the action of the address after WEB_CLIENT_READY, and loading it closes or replaces
+        // an open dialog: the window opens once that first action is on screen.
+        let opened = false;
         const open = () => {
-            env.bus.removeEventListener("WEB_CLIENT_READY", open);
+            if (opened) {
+                return;
+            }
+            opened = true;
+            env.bus.removeEventListener("ACTION_MANAGER:UI-UPDATED", open);
             action.doAction("ewin_omnichannel_core.action_setup_wizard", {
                 additionalContext: { setup_codes: codes },
                 onClose: (info) => {
@@ -33,7 +40,7 @@ export const omniSetupResumeService = {
                 },
             });
         };
-        env.bus.addEventListener("WEB_CLIENT_READY", open);
+        env.bus.addEventListener("ACTION_MANAGER:UI-UPDATED", open);
     },
 };
 

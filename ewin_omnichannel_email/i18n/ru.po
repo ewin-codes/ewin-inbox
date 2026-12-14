@@ -473,3 +473,16 @@ msgstr "Укажите пароль"
 #: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
 msgid "name@company.com"
 msgstr "name@company.com"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"%s did not take the password: it needs an app password, not your usual one"
+msgstr "%s не принял пароль: нужен пароль приложения, а не обычный"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "The mail server did not take the address and password"
+msgstr "Почтовый сервер не принял адрес и пароль"
