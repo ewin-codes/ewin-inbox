@@ -188,6 +188,8 @@ msgid "Operator's Signature"
 msgstr "Підпис оператора"
 
 #. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_password
 msgid "Password"
 msgstr "Пароль"
@@ -309,3 +311,148 @@ msgstr "наприклад, назва компанії, адреса, сайт"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
 msgid "e.g. support@yourdomain.com"
 msgstr "наприклад, support@yourdomain.com"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "%s needs an app password, not your usual one"
+msgstr "%s потребує пароль застосунку, а не ваш звичайний пароль"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model,name:ewin_omnichannel_email.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr "Майстер підключення каналів"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Connect a mailbox"
+msgstr "Підключіть поштову скриньку"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Customers write to this address; replies go from it."
+msgstr "Клієнти пишуть на цю адресу; відповіді йдуть з неї."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "IMAP port"
+msgstr "Порт IMAP"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "IMAP server (incoming)"
+msgstr "Сервер IMAP (вхідна)"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Letters to this address land in the Inbox, replies go from it."
+msgstr "Листи на цю адресу потрапляють у Вхідні, відповіді йдуть з неї."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Mailbox address"
+msgstr "Адреса скриньки"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Open app passwords"
+msgstr "Відкрити паролі застосунків"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Outlook and Microsoft 365 mailboxes are not supported yet; write to us: "
+"info@ewin.codes"
+msgstr ""
+"Скриньки Outlook і Microsoft 365 поки не підтримуються; напишіть нам: "
+"info@ewin.codes"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Outlook is not supported yet"
+msgstr "Outlook поки не підтримується"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste the password"
+msgstr "Вставте пароль"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "SMTP port"
+msgstr "Порт SMTP"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "SMTP security"
+msgstr "Захист SMTP"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "SMTP server (outgoing)"
+msgstr "Сервер SMTP (вихідна)"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Send a letter to %s: it appears in the Inbox."
+msgstr "Надішліть лист на %s: він з'явиться у Вхідних."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "The check did not pass."
+msgstr "Перевірка не пройшла."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "The password is kept only in your Odoo."
+msgstr "Пароль зберігається лише у вашому Odoo."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Turn on two-step sign-in in the account, then make an app password and paste"
+" it below."
+msgstr ""
+"Увімкніть двоетапний вхід в акаунті, потім створіть пароль застосунку й "
+"вставте його нижче."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Type the IMAP and SMTP servers of the mailbox"
+msgstr "Вкажіть сервери IMAP і SMTP скриньки"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Type the mailbox address"
+msgstr "Вкажіть адресу скриньки"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Type the password"
+msgstr "Вкажіть пароль"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "name@company.com"
+msgstr "name@company.com"

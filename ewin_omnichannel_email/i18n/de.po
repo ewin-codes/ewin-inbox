@@ -188,6 +188,8 @@ msgid "Operator's Signature"
 msgstr "Signatur des Mitarbeiters"
 
 #. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_password
 msgid "Password"
 msgstr "Passwort"
@@ -309,3 +311,149 @@ msgstr "z. B. Firmenname, Adresse, Website"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
 msgid "e.g. support@yourdomain.com"
 msgstr "z. B. support@ihredomain.de"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "%s needs an app password, not your usual one"
+msgstr "%s braucht ein App-Passwort, nicht Ihr übliches Passwort"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model,name:ewin_omnichannel_email.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr "Assistent zum Verbinden von Kanälen"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Connect a mailbox"
+msgstr "Postfach verbinden"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Customers write to this address; replies go from it."
+msgstr "Kunden schreiben an diese Adresse; Antworten gehen von ihr aus."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "IMAP port"
+msgstr "IMAP-Port"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "IMAP server (incoming)"
+msgstr "IMAP-Server (eingehend)"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Letters to this address land in the Inbox, replies go from it."
+msgstr ""
+"Briefe an diese Adresse landen im Posteingang, Antworten gehen von ihr aus."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Mailbox address"
+msgstr "Postfachadresse"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Open app passwords"
+msgstr "App-Passwörter öffnen"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Outlook and Microsoft 365 mailboxes are not supported yet; write to us: "
+"info@ewin.codes"
+msgstr ""
+"Outlook- und Microsoft-365-Postfächer werden noch nicht unterstützt; "
+"schreiben Sie uns: info@ewin.codes"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Outlook is not supported yet"
+msgstr "Outlook wird noch nicht unterstützt"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste the password"
+msgstr "Passwort einfügen"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "SMTP port"
+msgstr "SMTP-Port"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "SMTP security"
+msgstr "SMTP-Sicherheit"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "SMTP server (outgoing)"
+msgstr "SMTP-Server (ausgehend)"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Send a letter to %s: it appears in the Inbox."
+msgstr "Senden Sie einen Brief an %s: Er erscheint im Posteingang."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "The check did not pass."
+msgstr "Die Prüfung ist fehlgeschlagen."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "The password is kept only in your Odoo."
+msgstr "Das Passwort wird nur in Ihrem Odoo gespeichert."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Turn on two-step sign-in in the account, then make an app password and paste"
+" it below."
+msgstr ""
+"Schalten Sie im Konto die Anmeldung in zwei Schritten ein, erstellen Sie ein"
+" App-Passwort und fügen Sie es unten ein."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Type the IMAP and SMTP servers of the mailbox"
+msgstr "Geben Sie die IMAP- und SMTP-Server des Postfachs ein"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Type the mailbox address"
+msgstr "Geben Sie die Postfachadresse ein"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Type the password"
+msgstr "Geben Sie das Passwort ein"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "name@company.com"
+msgstr "name@company.com"
