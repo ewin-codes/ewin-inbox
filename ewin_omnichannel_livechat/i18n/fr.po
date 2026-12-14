@@ -139,3 +139,82 @@ msgstr "Membre du canal"
 #: model:ir.model,name:ewin_omnichannel_livechat.model_mail_message
 msgid "Message"
 msgstr "Message"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Answers in the chat"
+msgstr "Répond dans le chat"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr "Assistant de connexion des canaux"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Chat"
+msgstr "Chat"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Connect the website chat"
+msgstr "Connecter le chat du site web"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Create a new one"
+msgstr "En créer un nouveau"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_setup_wizard__livechat_choice
+msgid "Livechat Choice"
+msgstr "Chat choisi"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Open your website and write in the chat."
+msgstr "Ouvrez votre site web et écrivez dans le chat."
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "The chat %s is connected"
+msgstr "Le chat %s est connecté"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "The chat button appears on your website pages."
+msgstr "Le bouton du chat apparaît sur les pages de votre site web."
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,help:ewin_omnichannel_livechat.field_omnichannel_setup_wizard__livechat_choice
+msgid "The chat channel picked on the Live Chat step, or 'new'."
+msgstr "Le canal de chat choisi à l'étape Live Chat, ou 'new'."
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"The wizard leaves it there. Pick it above to answer its visitors in the "
+"Inbox."
+msgstr ""
+"L'assistant le laisse en place. Choisissez-le ci-dessus pour répondre à ses "
+"visiteurs dans l'Inbox."
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Your website shows the chat %s"
+msgstr "Votre site web affiche le chat %s"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "It already comes to the Inbox."
+msgstr "Il arrive déjà dans l'Inbox."
