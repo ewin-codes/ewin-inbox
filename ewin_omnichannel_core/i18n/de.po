@@ -3883,3 +3883,18 @@ msgstr "verbunden"
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 msgid "info@ewin.codes"
 msgstr "info@ewin.codes"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "The setup wizard works only with its own channels."
+msgstr "Der Einrichtungsassistent arbeitet nur mit seinen eigenen Kanälen."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"The setup wizard works only with the connections of the current company."
+msgstr ""
+"Der Einrichtungsassistent arbeitet nur mit den Verbindungen des aktuellen "
+"Unternehmens."
