@@ -316,3 +316,9 @@ msgstr "Le jeton est conservé uniquement dans votre Odoo."
 msgid "Write to %s in Telegram: the message appears in the Inbox."
 msgstr ""
 "Écrivez à %s dans Telegram : le message apparaît dans la Boîte de réception."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Telegram did not answer: %s"
+msgstr "Telegram n'a pas répondu : %s"

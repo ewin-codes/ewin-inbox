@@ -72,6 +72,17 @@ class TestSetupWizardTelegram(TransactionCase):
         self.assertNotIn("123:abc", str(state))
         self.assertEqual(wizard.account_id.state, "error")
 
+    def test_a_network_error_is_not_called_a_bad_token(self):
+        wizard = self._wizard()
+        down = TelegramApiError(0, "Network error: Max retries exceeded with url: /getMe", retriable=True)
+        with patch(f"{CLIENT}.get_me", side_effect=down):
+            wizard.wizard_write({"fields": {"token": "123:abc"}})
+            state = wizard.action_check()
+        self.assertFalse(state["check_ok"])
+        self.assertNotIn("token did not work", state["check_message"])
+        self.assertIn("Network error", state["check_message"])
+        self.assertNotIn("123:abc", state["check_message"])
+
     def test_no_token_asks_for_one(self):
         wizard = self._wizard()
         with patch(f"{CLIENT}.get_me") as get_me:

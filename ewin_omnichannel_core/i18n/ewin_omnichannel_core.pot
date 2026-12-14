@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:35+0000\n"
-"PO-Revision-Date: 2026-12-14 16:35+0000\n"
+"POT-Creation-Date: 2026-12-14 17:30+0000\n"
+"PO-Revision-Date: 2026-12-14 17:30+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -3265,6 +3265,19 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_message.py:0
 msgid "The scheduled send time must be in the future."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "The setup wizard works only with its own channels."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"The setup wizard works only with the connections of the current company."
 msgstr ""
 
 #. module: ewin_omnichannel_core

@@ -3832,3 +3832,18 @@ msgid "The channel's connection takes webhooks: set when its check passes."
 msgstr ""
 "La connexion du canal reçoit des webhooks : renseigné quand sa vérification "
 "réussit."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "The setup wizard works only with its own channels."
+msgstr "L'assistant de configuration ne travaille qu'avec ses propres canaux."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"The setup wizard works only with the connections of the current company."
+msgstr ""
+"L'assistant de configuration ne travaille qu'avec les connexions de la "
+"société actuelle."

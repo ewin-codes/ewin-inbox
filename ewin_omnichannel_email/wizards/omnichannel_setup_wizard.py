@@ -1,4 +1,4 @@
-from odoo import _, models
+from odoo import _, fields, models
 
 # Mailbox providers whose servers the wizard knows: domain -> (imap host, imap port, smtp host, smtp port, smtp
 # security, provider name, the page of app passwords). Each of them lets an app in only with an app password.
@@ -19,9 +19,9 @@ for _domains, _preset in (
 # Microsoft lets no app into IMAP and SMTP with a password; its sign-in (OAuth) is not there yet
 MICROSOFT_DOMAINS = ("outlook.com", "hotmail.com", "live.com", "msn.com")
 
-# What mail servers answer to a wrong address or password
-REFUSED_MARKERS = ("authenticationfailed", "invalid credentials", "authentication failed", "login failed",
-                   "auth failed", "incorrect password", "username and password not accepted")
+# What the connection check writes when a server answered and refused the login (the IMAP and the SMTP side); a
+# server that could not be reached reads "cannot reach" and is not a refused password
+REFUSED_MARKERS = ("imap login refused", "authentication failed")
 
 SERVER_FIELDS = ("imap_host", "imap_port", "smtp_host", "smtp_port", "smtp_security")
 
@@ -36,15 +36,21 @@ class OmnichannelSetupWizard(models.TransientModel):
 
     _inherit = "omnichannel.setup.wizard"
 
+    # An Outlook address stays here and makes no draft: such a mailbox cannot connect, its password is not kept
+    email_typed_address = fields.Char()
+
     def _omni_setup_draft_on_enter(self):
         return self.current_code != "email" and super()._omni_setup_draft_on_enter()
 
     def _omni_setup_microsoft_text(self):
         return _("Outlook and Microsoft 365 mailboxes are not supported yet; write to us: info@ewin.codes")
 
+    def _omni_setup_email_address(self):
+        return self.email_typed_address or self.account_id.sudo().email_address or ""
+
     def _omni_setup_step_email(self):
         account = self.account_id.sudo()
-        address = account.email_address or ""
+        address = self._omni_setup_email_address()
         domain = _domain(address)
         preset = EMAIL_PRESETS.get(domain)
         fields = [
@@ -90,6 +96,10 @@ class OmnichannelSetupWizard(models.TransientModel):
 
     def _omni_setup_write_email(self, fields):
         address = (fields.get("address") or "").strip()
+        if address:
+            self.email_typed_address = address if _domain(address) in MICROSOFT_DOMAINS else False
+        if self.email_typed_address:
+            return
         account = self.account_id or self._omni_setup_account(create=False)
         if not account and not address:
             return
@@ -123,7 +133,7 @@ class OmnichannelSetupWizard(models.TransientModel):
 
     def _omni_setup_check_email(self):
         account = self.account_id
-        address = account.sudo().email_address if account else ""
+        address = self._omni_setup_email_address()
         if not address:
             return _("Type the mailbox address")
         domain = _domain(address)

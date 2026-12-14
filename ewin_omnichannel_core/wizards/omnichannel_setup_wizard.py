@@ -44,6 +44,13 @@ class OmnichannelSetupWizard(models.TransientModel):
 
     # ---- state for the window
 
+    def write(self, vals):
+        if vals.get("current_line_id"):
+            line = self.env["omnichannel.setup.wizard.line"].browse(vals["current_line_id"])
+            if any(line.wizard_id != wizard for wizard in self):
+                raise AccessError(_("The setup wizard works only with its own channels."))
+        return super().write(vals)
+
     def wizard_state(self):
         self.ensure_one()
         is_system = self._omni_setup_is_system()
@@ -290,6 +297,27 @@ class OmnichannelSetupWizardLine(models.TransientModel):
     connected_count = fields.Integer(related="setup_channel_id.connected_count")
     image_url = fields.Char(related="setup_channel_id.image_url")
     apps_url = fields.Char(related="setup_channel_id.apps_url")
+
+    # The window never writes these models directly, but RPC reaches write and create: a line must not be pointed at
+    # a connection the wizard then fills under sudo (another company's, say).
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            self._omni_setup_check_account(vals.get("account_id"))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._omni_setup_check_account(vals.get("account_id"))
+        return super().write(vals)
+
+    @api.model
+    def _omni_setup_check_account(self, account_id):
+        if not account_id:
+            return
+        account = self.env["omnichannel.account"].browse(account_id)
+        if account.company_id != self.env.company:
+            raise AccessError(_("The setup wizard works only with the connections of the current company."))
+        account.check_access("write")
 
     def _omni_setup_selectable(self, is_system):
         self.ensure_one()
