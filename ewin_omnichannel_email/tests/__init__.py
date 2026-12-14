@@ -9,3 +9,4 @@ from . import test_button_failure
 from . import test_public_address
 from . import test_poll
 from . import test_reply
+from . import test_setup_wizard

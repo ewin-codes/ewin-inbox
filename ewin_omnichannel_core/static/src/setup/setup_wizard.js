@@ -39,10 +39,16 @@ export class InboxSetupWizard extends Component {
         return this.orm.call(MODEL, method, [[this.wizardId], ...args]);
     }
 
-    load(data) {
+    /** The step as the server sees it. ``keepSecrets``: a step redrawn while the person types keeps the secrets
+     * already typed, since the server never sends them back. */
+    load(data, keepSecrets = false) {
         const fields = (data.channel && data.channel.fields) || [];
+        const typed = this.state.values;
         this.state.data = data;
-        this.state.values = Object.fromEntries(fields.map((field) => [field.name, field.value ?? ""]));
+        this.state.values = Object.fromEntries(fields.map((field) => [
+            field.name,
+            keepSecrets && field.type === "secret" && typed[field.name] ? typed[field.name] : field.value ?? "",
+        ]));
     }
 
     /** One request at a time: a second press while one runs does nothing. */
@@ -125,6 +131,10 @@ export class InboxSetupWizard extends Component {
         return field.type === "number" ? "number" : field.type === "email" ? "email" : "text";
     }
 
+    isChosen(field, option) {
+        return `${option[0]}` === `${this.state.values[field.name]}`;
+    }
+
     eyeTitle(field) {
         return this.state.shown[field.name] ? _t("Hide") : _t("Show");
     }
@@ -137,7 +147,21 @@ export class InboxSetupWizard extends Component {
     onChange(field, ev) {
         this.state.values[field.name] = ev.target.value;
         if (field.refresh) {
-            return this.step("wizard_write", { fields: { ...this.state.values } });
+            return this.refresh();
+        }
+    }
+
+    /** Only what is not secret goes to the server here: a secret is sent with Check and continue. */
+    async refresh() {
+        const values = { ...this.state.values };
+        for (const field of this.state.data.channel.fields) {
+            if (field.type === "secret") {
+                delete values[field.name];
+            }
+        }
+        const data = await this.run("wizard_write", { fields: values });
+        if (data) {
+            this.load(data, true);
         }
     }
 

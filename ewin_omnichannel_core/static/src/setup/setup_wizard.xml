@@ -89,7 +89,7 @@
                     <div t-if="channel.instructions.length" class="o_omni_setup_box mb-4">
                         <div t-foreach="channel.instructions" t-as="item" t-key="item_index" class="o_omni_setup_box_row">
                             <div class="o_omni_setup_box_title">
-                                <span><t t-esc="item_index + 1"/>. <t t-esc="item.title"/></span>
+                                <span><t t-if="channel.instructions.length > 1"><t t-esc="item_index + 1"/>. </t><t t-esc="item.title"/></span>
                                 <a t-if="item.url" t-att-href="item.url" target="_blank" rel="noopener">
                                     <t t-esc="item.url_label or item.url"/> <OmniSetupIcon name="'external-link'" size="13"/>
                                 </a>
@@ -100,12 +100,14 @@
                             </OmniSetupDisclosure>
                         </div>
                     </div>
-                    <div t-foreach="channel.fields" t-as="field" t-key="field.name" class="o_omni_setup_field">
+                    <div class="o_inbox_setup_fields">
+                    <div t-foreach="channel.fields" t-as="field" t-key="field.name"
+                         t-attf-class="o_omni_setup_field {{ field.size ? 'is-' + field.size : '' }}">
                         <label class="o_omni_setup_label" t-att-for="'o_inbox_setup_' + field.name" t-esc="field.label"/>
                         <select t-if="field.type === 'select'" t-att-id="'o_inbox_setup_' + field.name" class="form-select"
                                 t-att-disabled="state.busy" t-on-change="(ev) => this.onChange(field, ev)">
                             <t t-foreach="field.options" t-as="option" t-key="option_index">
-                                <option t-att-value="option[0]" t-att-selected="String(option[0]) === String(state.values[field.name])"
+                                <option t-att-value="option[0]" t-att-selected="isChosen(field, option)"
                                         t-esc="option[1]"/>
                             </t>
                         </select>
@@ -130,6 +132,7 @@
                         <div t-elif="field.hint" class="o_omni_setup_hint">
                             <OmniSetupIcon t-if="field.type === 'secret'" name="'lock'" size="13"/> <t t-esc="field.hint"/>
                         </div>
+                    </div>
                     </div>
                     <div t-foreach="channel.copy" t-as="row" t-key="row_index" class="o_omni_setup_field">
                         <span class="o_omni_setup_label" t-esc="row.label"/>
