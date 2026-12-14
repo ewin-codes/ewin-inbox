@@ -292,7 +292,7 @@
         <field name="context">{}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_empty_folder">No conversations yet</p>
-            <p>Connect a channel under Configuration &gt; Accounts: every customer who writes in starts a conversation here.</p>
+            <p>Connect a channel under Configuration &gt; Connections: every customer who writes in starts a conversation here.</p>
         </field>
     </record>
 </odoo>

@@ -57,6 +57,13 @@ class OmnichannelSetupChannel(models.Model):
         for card in self:
             card.connected_count = count_of.get(card.code, 0)
 
+    def action_connect(self):
+        """The setup wizard, straight on this channel (or on installing its module first)."""
+        self.ensure_one()
+        action = self.env["ir.actions.actions"]._for_xml_id("ewin_omnichannel_core.action_setup_wizard")
+        action["context"] = {"footer": False, "dialog_size": "large", "setup_codes": [self.code]}
+        return action
+
     @api.depends("code")
     def _compute_image_url(self):
         for card in self:

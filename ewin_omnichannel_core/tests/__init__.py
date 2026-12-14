@@ -35,3 +35,4 @@ from . import test_episode
 from . import test_statistics
 from . import test_setup_catalog
 from . import test_setup_wizard
+from . import test_setup_offer
