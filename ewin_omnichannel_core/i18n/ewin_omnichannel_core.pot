@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:52+0000\n"
-"PO-Revision-Date: 2026-12-14 15:52+0000\n"
+"POT-Creation-Date: 2026-12-14 15:55+0000\n"
+"PO-Revision-Date: 2026-12-14 15:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -205,6 +205,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__account_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__account_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__account_id
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
@@ -502,6 +504,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__channel_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__channel_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__channel_id
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_wizard__step__channel
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_episode_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
@@ -511,6 +514,16 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__channel_icon
 msgid "Channel Icon"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_setup_wizard_line
+msgid "Channel Setup Wizard Line"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -541,7 +554,10 @@ msgid "Channel-aware heading for the reply composer."
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 #: model:ir.actions.act_window,name:ewin_omnichannel_core.action_channel
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_wizard__step__channels
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_channels
 msgid "Channels"
 msgstr ""
@@ -558,6 +574,16 @@ msgid ""
 "Chatter copies of this message on the customer records this conversation is "
 "linked to. Tracked so unlinking a contact or a lead removes exactly the "
 "copies that link created."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__check_message
+msgid "Check Message"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__check_ok
+msgid "Check Ok"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -683,6 +709,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__code
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__code
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__code
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__current_code
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__code
 msgid "Code"
 msgstr ""
 
@@ -749,10 +777,21 @@ msgid "Configuration"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Connect %s"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_all
 msgid ""
 "Connect a channel under Configuration &gt; Accounts: every customer who "
 "writes in starts a conversation here."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.client,name:ewin_omnichannel_core.action_setup_wizard
+msgid "Connect channels"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -762,6 +801,7 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__connected_count
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__connected_count
 msgid "Connected Count"
 msgstr ""
 
@@ -863,6 +903,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__create_uid
@@ -883,6 +925,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__create_date
@@ -898,6 +942,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
 msgid "Ctrl+Enter"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__current_line_id
+msgid "Current Line"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -1005,6 +1054,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__display_name
@@ -1022,7 +1073,10 @@ msgid "Document"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_job__state__done
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_wizard__step__done
 msgid "Done"
 msgstr ""
 
@@ -1330,6 +1384,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__id
@@ -1363,6 +1419,7 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__image_url
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__image_url
 msgid "Image Url"
 msgstr ""
 
@@ -1393,6 +1450,13 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_instagram
 msgid "Instagram"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_wizard__step__install
+msgid "Install"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -1513,6 +1577,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__write_uid
@@ -1534,6 +1600,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__write_date
@@ -1553,6 +1621,11 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_tag__company_id
 msgid "Leave empty to offer this tag to every company."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__line_ids
+msgid "Line"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -1681,11 +1754,13 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__module_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__module_name
 msgid "Module Name"
 msgstr ""
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__module_state
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__module_state
 msgid "Module State"
 msgstr ""
 
@@ -1719,6 +1794,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__name
@@ -1894,7 +1970,22 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__apps_url
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__apps_url
 msgid "Odoo Apps page"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Odoo is not reachable from the internet"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Odoo is not reachable from the internet: %s cannot deliver messages until it"
+" is."
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -2058,6 +2149,12 @@ msgid ""
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Only an Odoo administrator can install modules."
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_composer.js:0
 msgid "Only your colleagues see this note..."
@@ -2205,6 +2302,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_close_wizard.py:0
 msgid "Pick a reason or write a comment to close this conversation."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Pick at least one channel"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -2546,6 +2649,11 @@ msgid "Select a conversation"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__selected
+msgid "Selected"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
 msgid "Send"
@@ -2633,6 +2741,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__sequence
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__sequence
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__sequence
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__sequence
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__sequence
 msgid "Sequence"
 msgstr ""
@@ -2644,8 +2753,19 @@ msgid "Settings"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__setup_channel_id
+msgid "Setup Channel"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__setup_kind
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__setup_kind
 msgid "Setup Kind"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_setup_wizard
+msgid "Setup Wizard"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -2714,6 +2834,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
 msgid "Status"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__step
+msgid "Step"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -2804,6 +2929,7 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_channel__connector_module
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_setup_channel__module_name
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__module_name
 msgid "Technical name of the connector module."
 msgstr ""
 
@@ -2840,6 +2966,12 @@ msgid "The chat on your Odoo website (installs Website if needed)"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "The check did not pass."
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__customer_has_avatar
 msgid ""
 "The contact has a picture of their own; without one the card shows initials "
@@ -2868,6 +3000,12 @@ msgid ""
 "The message of the chat the next reply answers, picked with the reply arrow "
 "on it. Channels that can quote send the reply as an answer to it; the chat "
 "shows it above the reply either way."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "The module of %s is not installed."
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -3125,6 +3263,7 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__need
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__need
 msgid "What you need"
 msgstr ""
 
@@ -3192,6 +3331,17 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 msgid "With send errors"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Write to %s: the message appears in the Inbox."
 msgstr ""
 
 #. module: ewin_omnichannel_core

@@ -33,6 +33,8 @@
     <menuitem id="menu_omni_config" name="Configuration"
               parent="menu_omnichannel_root" sequence="90"
               groups="ewin_omnichannel_core.group_omni_admin"/>
+    <menuitem id="menu_omni_setup_wizard" name="Setup Wizard"
+              parent="menu_omni_config" action="action_setup_wizard" sequence="1"/>
     <menuitem id="menu_omni_settings" name="Settings"
               parent="menu_omni_config" action="action_omni_settings" sequence="5"
               groups="base.group_system"/>
