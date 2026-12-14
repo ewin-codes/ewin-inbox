@@ -45,7 +45,7 @@ class TestSetupWizardLivechat(TransactionCase):
 
     def test_the_chosen_user_answers_and_becomes_an_operator(self):
         user = self.env["res.users"].create({"name": "Olga", "login": "olga_setup_lc",
-                                             "groups_id": [(6, 0, self.env.ref("base.group_user").ids)]})
+                                             "group_ids": [(6, 0, self.env.ref("base.group_user").ids)]})
         wizard = self._wizard()
         options = [option[0] for option in self._field(wizard.wizard_state(), "user")["options"]]
         self.assertIn(str(user.id), options)

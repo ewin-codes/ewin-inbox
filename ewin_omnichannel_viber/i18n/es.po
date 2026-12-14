@@ -60,6 +60,7 @@ msgstr "Conectado como %s"
 #. module: ewin_omnichannel_viber
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_connector_viber__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_setup_wizard__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_attachment_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_normalizer__display_name
 msgid "Display Name"
@@ -73,6 +74,7 @@ msgstr "Descargar archivos"
 #. module: ewin_omnichannel_viber
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_connector_viber__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_setup_wizard__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_attachment_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_normalizer__id
 msgid "ID"

@@ -44,7 +44,7 @@ class TestSetupOffer(TransactionCase):
 
     def test_channel_types_are_for_developers(self):
         menu = self.env.ref("ewin_omnichannel_core.menu_omni_channel_types")
-        self.assertIn(self.env.ref("base.group_no_one"), menu.groups_id)
+        self.assertIn(self.env.ref("base.group_no_one"), menu.group_ids)
 
     def test_channels_show_the_catalog_and_accounts_become_connections(self):
         self.assertEqual(self.env.ref("ewin_omnichannel_core.menu_omni_channels").action,
