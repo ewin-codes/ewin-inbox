@@ -260,6 +260,7 @@ msgstr "Avatar-Anhang"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 msgid "Back"
 msgstr "Zurück"
@@ -3492,7 +3493,9 @@ msgid "Current Line"
 msgstr "Aktuelle Zeile"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
 #. odoo-python
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 #: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_wizard__step__install
 msgid "Install"
@@ -3504,7 +3507,9 @@ msgid "Line"
 msgstr "Zeile"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
 #. odoo-python
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 #: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 msgid "Odoo is not reachable from the internet"
 msgstr "Odoo ist aus dem Internet nicht erreichbar"
@@ -3573,3 +3578,165 @@ msgstr "Assistent"
 #: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 msgid "Write to %s: the message appears in the Inbox."
 msgstr "Schreiben Sie an %s: Die Nachricht erscheint im Posteingang."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "%s connected"
+msgstr "%s verbunden"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Ask your Odoo administrator to install it"
+msgstr "Bitten Sie Ihren Odoo-Administrator, es zu installieren"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Check and continue"
+msgstr "Prüfen und weiter"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Copied"
+msgstr "Kopiert"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Copy"
+msgstr "Kopieren"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Details"
+msgstr "Details"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Get it on Odoo Apps"
+msgstr "In Odoo Apps holen"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Hide"
+msgstr "Ausblenden"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Install the channel modules"
+msgstr "Installieren Sie die Kanalmodule"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Need your personal Telegram or WhatsApp account instead of a bot? Write to "
+"us:"
+msgstr ""
+"Sie möchten Ihr persönliches Telegram- oder WhatsApp-Konto statt eines Bots?"
+" Schreiben Sie uns:"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Next"
+msgstr "Weiter"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Not installed yet: the wizard installs it"
+msgstr "Noch nicht installiert: Der Assistent installiert es"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Odoo restarts and the wizard opens again."
+msgstr "Odoo startet neu und der Assistent öffnet sich wieder."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Open Inbox"
+msgstr "Posteingang öffnen"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Pick the channels to connect. You can add more later."
+msgstr ""
+"Wählen Sie die zu verbindenden Kanäle. Weitere können Sie später hinzufügen."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Saved: paste a new one only to change it"
+msgstr "Gespeichert: Fügen Sie nur zum Ändern einen neuen ein"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Show"
+msgstr "Anzeigen"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Step %(step)s of %(count)s"
+msgstr "Schritt %(step)s von %(count)s"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Telegram, Viber, WhatsApp, Messenger and Instagram deliver messages only "
+"once Odoo opens at an https address reachable from the internet. Email and "
+"the website chat work as they are."
+msgstr ""
+"Telegram, Viber, WhatsApp, Messenger und Instagram stellen Nachrichten erst "
+"zu, wenn Odoo unter einer aus dem Internet erreichbaren https-Adresse läuft."
+" E-Mail und der Website-Chat funktionieren so."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Where do your customers write?"
+msgstr "Wo schreiben Ihnen Ihre Kunden?"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Write to each one yourself: the message appears in the Inbox."
+msgstr ""
+"Schreiben Sie selbst an jeden: Die Nachricht erscheint im Posteingang."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Write to us"
+msgstr "Schreiben Sie uns"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Your channels are connected"
+msgstr "Ihre Kanäle sind verbunden"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "connected"
+msgstr "verbunden"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "info@ewin.codes"
+msgstr "info@ewin.codes"
