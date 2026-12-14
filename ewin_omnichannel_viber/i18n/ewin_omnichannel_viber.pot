@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 12:45+0000\n"
-"PO-Revision-Date: 2026-12-10 12:45+0000\n"
+"POT-Creation-Date: 2026-12-14 17:09+0000\n"
+"PO-Revision-Date: 2026-12-14 17:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -18,6 +18,12 @@ msgstr ""
 #. module: ewin_omnichannel_viber
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
 msgid "API Base URL"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Apply for a Viber bot"
 msgstr ""
 
 #. module: ewin_omnichannel_viber
@@ -46,6 +52,17 @@ msgid "Bot URI"
 msgstr ""
 
 #. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Bot token"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model,name:ewin_omnichannel_viber.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
 msgid "Check Connection"
 msgstr ""
@@ -59,6 +76,7 @@ msgstr ""
 #. module: ewin_omnichannel_viber
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_connector_viber__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_setup_wizard__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_attachment_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_normalizer__display_name
 msgid "Display Name"
@@ -77,6 +95,7 @@ msgstr ""
 #. module: ewin_omnichannel_viber
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_connector_viber__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_setup_wizard__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_attachment_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_viber_normalizer__id
 msgid "ID"
@@ -96,6 +115,18 @@ msgstr ""
 #. module: ewin_omnichannel_viber
 #: model:ir.model,name:ewin_omnichannel_viber.model_omnichannel_account
 msgid "Omnichannel Channel Account"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste the bot token"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste the token of the bot Viber issued"
 msgstr ""
 
 #. module: ewin_omnichannel_viber
@@ -236,8 +267,26 @@ msgstr ""
 
 #. module: ewin_omnichannel_viber
 #. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Viber for Business"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Viber issues a bot only after an application and a contract"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
 #: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
 msgid "Viber rejected the message data."
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "We can help: info@ewin.codes"
 msgstr ""
 
 #. module: ewin_omnichannel_viber

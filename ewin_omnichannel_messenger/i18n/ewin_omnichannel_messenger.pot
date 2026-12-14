@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 12:44+0000\n"
-"PO-Revision-Date: 2026-12-10 12:44+0000\n"
+"POT-Creation-Date: 2026-12-14 17:09+0000\n"
+"PO-Revision-Date: 2026-12-14 17:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -74,8 +74,19 @@ msgid "App Secret"
 msgstr ""
 
 #. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "App secret"
+msgstr ""
+
+#. module: ewin_omnichannel_messenger
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Auto-create Contacts"
+msgstr ""
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model,name:ewin_omnichannel_messenger.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
 msgstr ""
 
 #. module: ewin_omnichannel_messenger
@@ -103,6 +114,12 @@ msgid "Connected: %s"
 msgstr ""
 
 #. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Copy the values below from the app"
+msgstr ""
+
+#. module: ewin_omnichannel_messenger
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Credentials"
 msgstr ""
@@ -113,6 +130,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_conversation__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_messenger_attachment_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_messenger_normalizer__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_setup_wizard__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -154,6 +172,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_conversation__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_messenger_attachment_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_messenger_normalizer__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_setup_wizard__id
 msgid "ID"
 msgstr ""
 
@@ -180,6 +199,14 @@ msgstr ""
 #. module: ewin_omnichannel_messenger
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Messenger"
+msgstr ""
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Messenger > Settings has the page and its token; App settings > Basic has "
+"the app secret."
 msgstr ""
 
 #. module: ewin_omnichannel_messenger
@@ -291,6 +318,18 @@ msgid "Omnichannel Conversation"
 msgstr ""
 
 #. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Open Meta for Developers"
+msgstr ""
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Open your app in Meta for Developers"
+msgstr ""
+
+#. module: ewin_omnichannel_messenger
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Options"
 msgstr ""
@@ -301,6 +340,8 @@ msgid "Page Access Token"
 msgstr ""
 
 #. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_id
 msgid "Page ID"
 msgstr ""
@@ -308,6 +349,18 @@ msgstr ""
 #. module: ewin_omnichannel_messenger
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_name
 msgid "Page Name"
+msgstr ""
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Page access token"
+msgstr ""
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste this address and token into your Meta app's webhook settings."
 msgstr ""
 
 #. module: ewin_omnichannel_messenger
@@ -364,6 +417,12 @@ msgid "Token"
 msgstr ""
 
 #. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Verify token"
+msgstr ""
+
+#. module: ewin_omnichannel_messenger
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Webhook"
 msgstr ""
@@ -376,4 +435,10 @@ msgstr ""
 #. module: ewin_omnichannel_messenger
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Webhook Verify Token"
+msgstr ""
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Webhook address"
 msgstr ""

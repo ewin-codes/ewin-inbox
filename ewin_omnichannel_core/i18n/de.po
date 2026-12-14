@@ -189,17 +189,13 @@ msgstr "Eine geplante Nachricht braucht einen Sendezeitpunkt."
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__account_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__account_id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__account_id
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
 msgid "Account"
 msgstr "Konto"
-
-#. module: ewin_omnichannel_core
-#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_account
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_accounts
-msgid "Accounts"
-msgstr "Konten"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__state__acknowledged
@@ -415,6 +411,7 @@ msgstr "Avatar-Anhang"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 msgid "Back"
 msgstr "Zurück"
@@ -505,6 +502,7 @@ msgstr "Kategorie"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__channel_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__channel_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__channel_id
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_wizard__step__channel
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_episode_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
@@ -541,7 +539,10 @@ msgid "Channel-aware heading for the reply composer."
 msgstr "Kanalabhängige Überschrift für das Antwortfeld."
 
 #. module: ewin_omnichannel_core
-#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_channel
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_setup_channels
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_wizard__step__channels
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_channels
 msgid "Channels"
 msgstr "Kanäle"
@@ -688,6 +689,9 @@ msgstr "Abschlussgrund"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__channel_code
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__code
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__code
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__code
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__current_code
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__code
 msgid "Code"
 msgstr "Code"
 
@@ -754,15 +758,6 @@ msgstr "Konfigurationseinstellungen"
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_config
 msgid "Configuration"
 msgstr "Konfiguration"
-
-#. module: ewin_omnichannel_core
-#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_all
-msgid ""
-"Connect a channel under Configuration &gt; Accounts: every customer who "
-"writes in starts a conversation here."
-msgstr ""
-"Verbinden Sie einen Kanal unter Konfiguration &gt; Konten: Jeder Kunde, der "
-"schreibt, beginnt hier eine Unterhaltung."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_account__state__connected
@@ -879,6 +874,9 @@ msgstr "Erstellen Sie Ihre erste Schnellantwort"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__create_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__create_uid
@@ -898,6 +896,9 @@ msgstr "Erstellt von"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__create_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__create_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__create_date
@@ -1031,6 +1032,9 @@ msgstr "Diskussionskanal"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_routing_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_statistics__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__display_name
@@ -1051,7 +1055,10 @@ msgid "Document"
 msgstr "Dokument"
 
 #. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_job__state__done
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_wizard__step__done
 msgid "Done"
 msgstr "Erledigt"
 
@@ -1097,6 +1104,7 @@ msgstr "Eine geplante Antwort bearbeiten"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__email
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_email
 msgid "Email"
 msgstr "E-Mail"
 
@@ -1362,6 +1370,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_routing_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_statistics__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__id
@@ -1540,6 +1551,9 @@ msgstr "Zuletzt gesehen am"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__write_uid
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__write_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__write_uid
@@ -1560,6 +1574,9 @@ msgstr "Zuletzt aktualisiert von"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__write_date
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__write_date
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__write_date
@@ -1731,6 +1748,8 @@ msgstr "Meine Unterhaltungen"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_job__name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_tag__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_team__name
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__name
@@ -1867,6 +1886,7 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_message_patch.js:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
 msgid "Not delivered"
 msgstr "Nicht zugestellt"
 
@@ -2632,6 +2652,8 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__sequence
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__sequence
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__sequence
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__sequence
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__sequence
 msgid "Sequence"
 msgstr "Sequenz"
@@ -2789,6 +2811,8 @@ msgstr "Technische Details"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_channel__connector_module
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_setup_channel__module_name
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__module_name
 msgid "Technical name of the connector module."
 msgstr "Technischer Name des Connector-Moduls."
 
@@ -3295,3 +3319,567 @@ msgstr "morgen %s"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_list
 msgid "⏰ Scheduled"
 msgstr "⏰ Geplant"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"%s cannot deliver messages until Odoo opens at an https address reachable "
+"from the internet."
+msgstr ""
+"%s kann keine Nachrichten zustellen, bis Odoo unter einer aus dem Internet "
+"erreichbaren https-Adresse läuft."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "%s connected"
+msgstr "%s verbunden"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_messenger
+msgid "A Facebook page and a Meta app"
+msgstr "Eine Facebook-Seite und eine Meta-App"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_whatsapp
+msgid "A Meta business app with WhatsApp"
+msgstr "Eine Meta-Business-App mit WhatsApp"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_viber
+msgid "A bot approved by Viber, from 100 eur a month"
+msgstr "Ein von Viber freigegebener Bot, ab 100 eur im Monat"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_telegram
+msgid "A bot from @BotFather, free"
+msgstr "Ein Bot von @BotFather, kostenlos"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_email
+msgid "A mailbox address and its password"
+msgstr "Eine Postfachadresse und ihr Passwort"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_instagram
+msgid "A professional Instagram account and a Meta app"
+msgstr "Ein professionelles Instagram-Konto und eine Meta-App"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_account_form
+msgid "Advanced"
+msgstr "Erweitert"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
+msgid "Ask your Odoo administrator to install it"
+msgstr "Bitten Sie Ihren Odoo-Administrator, es zu installieren"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr "Assistent zum Verbinden von Kanälen"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_setup_wizard_line
+msgid "Channel Setup Wizard Line"
+msgstr "Zeile des Assistenten zum Verbinden von Kanälen"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_channel
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_channel_types
+msgid "Channel Types"
+msgstr "Kanaltypen"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model,name:ewin_omnichannel_core.model_omnichannel_setup_channel
+msgid "Channel to Connect"
+msgstr "Zu verbindender Kanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__check_message
+msgid "Check Message"
+msgstr "Prüfergebnis"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__check_ok
+msgid "Check Ok"
+msgstr "Prüfung bestanden"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Check and continue"
+msgstr "Prüfen und weiter"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
+msgid "Connect"
+msgstr "Verbinden"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Connect %s"
+msgstr "%s verbinden"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_setup_help.py:0
+msgid "Connect a channel"
+msgstr "Kanal verbinden"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_conversation_all
+msgid ""
+"Connect a channel under Configuration &gt; Connections: every customer who "
+"writes in starts a conversation here."
+msgstr ""
+"Verbinden Sie einen Kanal unter Konfiguration &gt; Verbindungen: Jeder "
+"Kunde, der schreibt, beginnt hier eine Unterhaltung."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
+msgid "Connect another"
+msgstr "Weiteren verbinden"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.client,name:ewin_omnichannel_core.action_setup_wizard
+msgid "Connect channels"
+msgstr "Kanäle verbinden"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_setup_help.py:0
+msgid "Connect your first channel"
+msgstr "Verbinden Sie Ihren ersten Kanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__connected_count
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__connected_count
+msgid "Connected Count"
+msgstr "Verbunden"
+
+#. module: ewin_omnichannel_core
+#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_account
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_accounts
+msgid "Connections"
+msgstr "Verbindungen"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Copied"
+msgstr "Kopiert"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Copy"
+msgstr "Kopieren"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__current_line_id
+msgid "Current Line"
+msgstr "Aktuelle Zeile"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_setup_help.py:0
+msgid ""
+"Customers write to Telegram, email, the website chat and other channels; all"
+" conversations land here."
+msgstr ""
+"Kunden schreiben über Telegram, E-Mail, den Website-Chat und andere Kanäle; "
+"alle Unterhaltungen landen hier."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Details"
+msgstr "Details"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Fill in: %s"
+msgstr "Bitte ausfüllen: %s"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
+msgid "Get it on Odoo Apps"
+msgstr "In Odoo Apps holen"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Hide"
+msgstr "Ausblenden"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__image_url
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__image_url
+msgid "Image Url"
+msgstr "Bild-URL"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_instagram
+msgid "Instagram"
+msgstr "Instagram"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_wizard__step__install
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
+msgid "Install"
+msgstr "Installieren"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Install the channel modules"
+msgstr "Installieren Sie die Kanalmodule"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__module_state__installed
+msgid "Installed"
+msgstr "Installiert"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "It is kept only in your Odoo."
+msgstr "Er wird nur in Ihrem Odoo gespeichert."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_setup_help.py:0
+msgid "It takes a few minutes"
+msgstr "Es dauert nur wenige Minuten"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__line_ids
+msgid "Line"
+msgstr "Zeile"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_livechat
+msgid "Live Chat"
+msgstr "Livechat"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_account__setup_pending
+msgid ""
+"Made by the setup wizard and not connected yet: the wizard continues it."
+msgstr ""
+"Vom Einrichtungsassistenten angelegt und noch nicht verbunden: Der Assistent"
+" setzt sie fort."
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_messenger
+msgid "Messenger"
+msgstr "Messenger"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__module_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__module_name
+msgid "Module Name"
+msgstr "Modul"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__module_state
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__module_state
+msgid "Module State"
+msgstr "Modulstatus"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Need your personal Telegram or WhatsApp account instead of a bot? Write to "
+"us:"
+msgstr ""
+"Sie möchten Ihr persönliches Telegram- oder WhatsApp-Konto statt eines Bots?"
+" Schreiben Sie uns:"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__needs_public_url
+msgid "Needs Public Url"
+msgstr "Braucht eine öffentliche Adresse"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Next"
+msgstr "Weiter"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__module_state__none
+msgid "No module"
+msgstr "Kein Modul"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
+msgid "Not connected"
+msgstr "Nicht verbunden"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__module_state__installable
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
+msgid "Not installed"
+msgstr "Nicht installiert"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Not installed yet: the wizard installs it"
+msgstr "Noch nicht installiert: Der Assistent installiert es"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__module_state__missing
+msgid "Not on this server"
+msgstr "Nicht auf diesem Server"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__apps_url
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__apps_url
+msgid "Odoo Apps page"
+msgstr "Seite in Odoo Apps"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Odoo is not reachable from the internet"
+msgstr "Odoo ist aus dem Internet nicht erreichbar"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Odoo restarts and the wizard opens again."
+msgstr "Odoo startet neu und der Assistent öffnet sich wieder."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__setup_kind__contact
+msgid "On request"
+msgstr "Auf Anfrage"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Only an Odoo administrator can install modules."
+msgstr "Nur ein Odoo-Administrator kann Module installieren."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Open Inbox"
+msgstr "Posteingang öffnen"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_telegram_personal
+msgid "Personal Telegram"
+msgstr "Persönliches Telegram"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_whatsapp_personal
+msgid "Personal WhatsApp"
+msgstr "Persönliches WhatsApp"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Pick at least one channel"
+msgstr "Wählen Sie mindestens einen Kanal"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Pick the channels to connect. You can add more later."
+msgstr ""
+"Wählen Sie die zu verbindenden Kanäle. Weitere können Sie später hinzufügen."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Saved: paste a new one only to change it"
+msgstr "Gespeichert: Fügen Sie nur zum Ändern einen neuen ein"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__selected
+msgid "Selected"
+msgstr "Ausgewählt"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__setup_channel_id
+msgid "Setup Channel"
+msgstr "Zu verbindender Kanal"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__setup_kind
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__setup_kind
+msgid "Setup Kind"
+msgstr "Einrichtungsart"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__setup_pending
+msgid "Setup Pending"
+msgstr "Einrichtung ausstehend"
+
+#. module: ewin_omnichannel_core
+#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_setup_wizard
+msgid "Setup Wizard"
+msgstr "Einrichtungsassistent"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__setup_kind__short
+msgid "Short window"
+msgstr "Kurzes Fenster"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Show"
+msgstr "Anzeigen"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__step
+msgid "Step"
+msgstr "Schritt"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Step %(step)s of %(count)s"
+msgstr "Schritt %(step)s von %(count)s"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__setup_kind__full
+msgid "Step by step"
+msgstr "Schritt für Schritt"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_telegram
+msgid "Telegram"
+msgstr "Telegram"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Telegram, Viber, WhatsApp, Messenger and Instagram deliver messages only "
+"once Odoo opens at an https address reachable from the internet. Email and "
+"the website chat work as they are."
+msgstr ""
+"Telegram, Viber, WhatsApp, Messenger und Instagram stellen Nachrichten erst "
+"zu, wenn Odoo unter einer aus dem Internet erreichbaren https-Adresse läuft."
+" E-Mail und der Website-Chat funktionieren so."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__needs_public_url
+msgid "The channel's connection takes webhooks: set when its check passes."
+msgstr ""
+"Die Verbindung des Kanals empfängt Webhooks: wird gesetzt, wenn ihre Prüfung"
+" besteht."
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_livechat
+msgid "The chat on your Odoo website (installs Website if needed)"
+msgstr "Der Chat auf Ihrer Odoo-Website (installiert bei Bedarf Website)"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "The check did not pass."
+msgstr "Die Prüfung ist fehlgeschlagen."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "The module of %s is not installed."
+msgstr "Das Modul für %s ist nicht installiert."
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_viber
+msgid "Viber"
+msgstr "Viber"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__need
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__need
+msgid "What you need"
+msgstr "Was Sie brauchen"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_whatsapp
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Where do your customers write?"
+msgstr "Wo schreiben Ihnen Ihre Kunden?"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Assistent"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Write to %s: the message appears in the Inbox."
+msgstr "Schreiben Sie an %s: Die Nachricht erscheint im Posteingang."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Write to each one yourself: the message appears in the Inbox."
+msgstr ""
+"Schreiben Sie selbst an jeden: Die Nachricht erscheint im Posteingang."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
+msgid "Write to us"
+msgstr "Schreiben Sie uns"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Your channels are connected"
+msgstr "Ihre Kanäle sind verbunden"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_telegram_personal
+msgid "Your own account instead of a bot, on request"
+msgstr "Ihr eigenes Konto statt eines Bots, auf Anfrage"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_whatsapp_personal
+msgid "Your own number instead of the API, on request"
+msgstr "Ihre eigene Nummer statt der API, auf Anfrage"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
+msgid "connected"
+msgstr "verbunden"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "info@ewin.codes"
+msgstr "info@ewin.codes"

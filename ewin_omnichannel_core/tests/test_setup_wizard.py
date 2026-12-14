@@ -156,7 +156,7 @@ class TestSetupWizard(TransactionCase):
         self.assertEqual(state["channel"]["code"], "telegram")
 
     def test_a_step_warns_when_odoo_is_not_reachable(self):
-        self.env["ir.config_parameter"].sudo().set_param("web.base.url", "http://localhost:8069")
+        self.env["ir.config_parameter"].sudo().set_str("web.base.url", "http://localhost:8069")
         wizard = self._wizard(codes=["telegram"])
         with patch.object(type(self.Wizard), "_omni_setup_step_telegram",
                           lambda self: {"needs_public_url": True}, create=True):
@@ -171,7 +171,7 @@ class TestSetupWizard(TransactionCase):
 
     def _finish(self, codes, public_url):
         """Pass the given channels with checks that connect; only Telegram says it needs webhooks."""
-        self.env["ir.config_parameter"].sudo().set_param("web.base.url", public_url)
+        self.env["ir.config_parameter"].sudo().set_str("web.base.url", public_url)
         wizard = self._wizard(codes=codes)
         cls = type(self.Wizard)
         with patch.object(cls, "_omni_setup_check_telegram", self._connects(), create=True), \

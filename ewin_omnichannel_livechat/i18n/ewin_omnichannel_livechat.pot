@@ -6,14 +6,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 14:36+0000\n"
-"PO-Revision-Date: 2026-12-13 14:36+0000\n"
+"POT-Creation-Date: 2026-12-14 17:09+0000\n"
+"PO-Revision-Date: 2026-12-14 17:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Answers in the chat"
+msgstr ""
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_account__livechat_bridge_user_id
@@ -26,8 +32,31 @@ msgid "Channel Member"
 msgstr ""
 
 #. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Chat"
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_livechat.view_account_form_livechat
 msgid "Check Connection"
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Connect the website chat"
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Create a new one"
 msgstr ""
 
 #. module: ewin_omnichannel_livechat
@@ -43,6 +72,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_connector_livechat__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_livechat_normalizer__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_setup_wizard__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -64,7 +94,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_connector_livechat__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_livechat_normalizer__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_setup_wizard__id
 msgid "ID"
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "It already comes to the Inbox."
 msgstr ""
 
 #. module: ewin_omnichannel_livechat
@@ -99,6 +136,11 @@ msgid "Live Chat bridge connected."
 msgstr ""
 
 #. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_setup_wizard__livechat_choice
+msgid "Livechat Choice"
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
 #: model:ir.model,name:ewin_omnichannel_livechat.model_mail_message
 msgid "Message"
 msgstr ""
@@ -116,6 +158,12 @@ msgstr ""
 #. module: ewin_omnichannel_livechat
 #: model:ir.model,name:ewin_omnichannel_livechat.model_omnichannel_conversation
 msgid "Omnichannel Conversation"
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Open your website and write in the chat."
 msgstr ""
 
 #. module: ewin_omnichannel_livechat
@@ -149,6 +197,23 @@ msgid "The bridge operator must be an operator of the Live Chat channel '%s'."
 msgstr ""
 
 #. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "The chat %s is connected"
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "The chat button appears on your website pages."
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,help:ewin_omnichannel_livechat.field_omnichannel_setup_wizard__livechat_choice
+msgid "The chat channel picked on the Live Chat step, or 'new'."
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
 #: model:ir.model.fields,help:ewin_omnichannel_livechat.field_omnichannel_conversation__livechat_channel_id
 msgid ""
 "The current livechat discuss.channel that transports this conversation to "
@@ -165,4 +230,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_livechat/models/omnichannel_conversation.py:0
 msgid "The operator has closed this conversation."
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"The wizard leaves it there. Pick it above to answer its visitors in the "
+"Inbox."
+msgstr ""
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Your website shows the chat %s"
 msgstr ""

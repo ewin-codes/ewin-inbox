@@ -1,6 +1,4 @@
-/** @odoo-module **/
-
-import { Component, markup } from "@odoo/owl";
+import { Component, markup, t, useProps } from "@odoo/owl";
 
 // Lucide icons (lucide.dev, lucide-static 1.82.0): the inner shapes of each 24x24 icon
 export const ICONS = {
@@ -26,12 +24,11 @@ export const ICONS = {
 /** A Lucide icon drawn inline: it takes the text colour and the given size in pixels. */
 export class OmniSetupIcon extends Component {
     static template = "ewin_omnichannel_core.OmniSetupIcon";
-    static props = {
-        name: String,
-        size: { type: Number, optional: true },
-        className: { type: String, optional: true },
-    };
-    static defaultProps = { size: 16, className: "" };
+    props = useProps({
+        name: t.string(),
+        size: t.number().optional(16),
+        className: t.string().optional(""),
+    });
 
     get svg() {
         const size = this.props.size;

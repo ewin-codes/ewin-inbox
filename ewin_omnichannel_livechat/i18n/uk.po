@@ -44,6 +44,7 @@ msgstr "Канал обговорення"
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_connector_livechat__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_livechat_normalizer__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_setup_wizard__display_name
 msgid "Display Name"
 msgstr "Назва для відображення"
 
@@ -65,6 +66,7 @@ msgstr "EWIN Inbox: пульс присутності мосту Live Chat"
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_connector_livechat__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_conversation__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_livechat_normalizer__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_setup_wizard__id
 msgid "ID"
 msgstr "ID"
 
@@ -170,3 +172,82 @@ msgstr "Сесія Live Chat більше недоступна."
 #: code:addons/ewin_omnichannel_livechat/models/omnichannel_conversation.py:0
 msgid "The operator has closed this conversation."
 msgstr "Оператор закрив цю розмову."
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Answers in the chat"
+msgstr "Відповідає в чаті"
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model,name:ewin_omnichannel_livechat.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr "Майстер підключення каналів"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Chat"
+msgstr "Чат"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Connect the website chat"
+msgstr "Підключити чат на сайті"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Create a new one"
+msgstr "Створити новий"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "It already comes to the Inbox."
+msgstr "Він уже надходить в Inbox."
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,field_description:ewin_omnichannel_livechat.field_omnichannel_setup_wizard__livechat_choice
+msgid "Livechat Choice"
+msgstr "Вибраний чат"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Open your website and write in the chat."
+msgstr "Відкрийте свій сайт і напишіть у чат."
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "The chat %s is connected"
+msgstr "Чат %s підключено"
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "The chat button appears on your website pages."
+msgstr "Кнопка чату з'явиться на сторінках вашого сайту."
+
+#. module: ewin_omnichannel_livechat
+#: model:ir.model.fields,help:ewin_omnichannel_livechat.field_omnichannel_setup_wizard__livechat_choice
+msgid "The chat channel picked on the Live Chat step, or 'new'."
+msgstr "Канал чату, вибраний на кроці Live Chat, або 'new'."
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"The wizard leaves it there. Pick it above to answer its visitors in the "
+"Inbox."
+msgstr ""
+"Майстер його не змінює. Виберіть його вище, щоб відповідати відвідувачам в "
+"Inbox."
+
+#. module: ewin_omnichannel_livechat
+#. odoo-python
+#: code:addons/ewin_omnichannel_livechat/wizards/omnichannel_setup_wizard.py:0
+msgid "Your website shows the chat %s"
+msgstr "На вашому сайті стоїть чат %s"

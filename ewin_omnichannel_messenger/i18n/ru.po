@@ -143,6 +143,7 @@ msgstr "Учётные данные"
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_conversation__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_messenger_attachment_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_messenger_normalizer__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_setup_wizard__display_name
 msgid "Display Name"
 msgstr "Отображаемое имя"
 
@@ -186,6 +187,7 @@ msgstr "Версия Graph API"
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_conversation__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_messenger_attachment_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_messenger_normalizer__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_setup_wizard__id
 msgid "ID"
 msgstr "ID"
 

@@ -2,14 +2,14 @@
 <templates xml:space="preserve">
     <t t-name="ewin_omnichannel_core.OmniSetupStepper">
         <ol class="o_omni_stepper">
-            <t t-foreach="props.steps" t-as="label" t-key="label_index">
-                <li t-if="label_index" t-attf-class="o_omni_stepper_line {{ label_index &lt;= props.current ? 'is-done' : '' }}"/>
-                <li t-attf-class="o_omni_stepper_step {{ stateOf(label_index) }}">
+            <t t-foreach="this.props.steps" t-as="label" t-key="label_index">
+                <li t-if="label_index" t-attf-class="o_omni_stepper_line {{ label_index &lt;= this.props.current ? 'is-done' : '' }}"/>
+                <li t-attf-class="o_omni_stepper_step {{ this.stateOf(label_index) }}">
                     <span class="o_omni_stepper_dot">
-                        <OmniSetupIcon t-if="label_index &lt; props.current" name="'check'" size="14"/>
-                        <t t-else="" t-esc="label_index + 1"/>
+                        <OmniSetupIcon t-if="label_index &lt; this.props.current" name="'check'" size="14"/>
+                        <t t-else="" t-out="label_index + 1"/>
                     </span>
-                    <span t-if="props.steps.length &lt;= 6 or label_index === props.current" class="o_omni_stepper_label" t-esc="label"/>
+                    <span t-if="this.props.steps.length &lt;= 6 or label_index === this.props.current" class="o_omni_stepper_label" t-out="label"/>
                 </li>
             </t>
         </ol>

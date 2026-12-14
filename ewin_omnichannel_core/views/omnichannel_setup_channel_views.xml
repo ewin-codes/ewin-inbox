@@ -23,7 +23,7 @@
                             <field name="need" class="text-muted"/>
                             <div class="small">
                                 <span t-if="record.connected_count.raw_value" class="text-success">
-                                    <t t-esc="record.connected_count.raw_value"/> connected
+                                    <t t-out="record.connected_count.raw_value"/> connected
                                 </span>
                                 <span t-elif="record.module_state.raw_value === 'installed'" class="text-muted">Not connected</span>
                                 <span t-elif="record.module_state.raw_value !== 'none'" class="text-muted">Not installed</span>

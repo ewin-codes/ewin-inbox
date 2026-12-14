@@ -50,6 +50,7 @@ msgstr "Не вдалося перевірити підключення: %s"
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_attachment_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_normalizer__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_reply__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_setup_wizard__display_name
 msgid "Display Name"
 msgstr "Назва для відображення"
 
@@ -148,6 +149,7 @@ msgstr "Отримати зараз"
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_attachment_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_normalizer__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_reply__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_setup_wizard__id
 msgid "ID"
 msgstr "ID"
 

@@ -8,7 +8,7 @@ class OmnichannelSetupWizard(models.TransientModel):
 
     def _omni_setup_step_messenger(self):
         account = self.account_id.sudo()
-        base = self.env["ir.config_parameter"].sudo().get_param("web.base.url") or ""
+        base = self.env["ir.config_parameter"].sudo().get_str("web.base.url") or ""
         return {
             "instructions": [
                 {"title": _("Open your app in Meta for Developers"), "url": "https://developers.facebook.com/apps",

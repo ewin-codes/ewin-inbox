@@ -51,7 +51,7 @@ class TestSetupCatalog(TransactionCase):
                          "/ewin_omnichannel_core/static/src/img/channel_email.png")
 
     def _public(self, url):
-        self.env["ir.config_parameter"].sudo().set_param("web.base.url", url)
+        self.env["ir.config_parameter"].sudo().set_str("web.base.url", url)
         return self.env["omnichannel.account"]._omni_public_url()
 
     def test_private_addresses_are_not_public(self):

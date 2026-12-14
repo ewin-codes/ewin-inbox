@@ -46,7 +46,7 @@ class TestSetupWizardViber(TransactionCase):
         self.assertEqual(state["step"], "done")
 
     def test_a_public_odoo_registers_the_webhook_after_the_check(self):
-        self.env["ir.config_parameter"].sudo().set_param("web.base.url", "https://65.109.224.44")
+        self.env["ir.config_parameter"].sudo().set_str("web.base.url", "https://65.109.224.44")
         wizard = self._wizard()
         wizard.wizard_write({"fields": {"viber_auth_token": "typed-secret-1"}})
         register = "odoo.addons.ewin_omnichannel_viber.models.omnichannel_account.OmnichannelAccount." \

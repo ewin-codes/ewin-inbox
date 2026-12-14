@@ -47,7 +47,7 @@ class OmnichannelAccount(models.Model):
     def _omni_public_url(self):
         """Whether Telegram, Viber and Meta can reach this Odoo's webhooks: not on localhost, a local name or a
         private address."""
-        url = self.env["ir.config_parameter"].sudo().get_param("web.base.url", "")
+        url = self.env["ir.config_parameter"].sudo().get_str("web.base.url") or ""
         host = (urlsplit(url).hostname or "").lower()
         if not host or host == "localhost" or host.endswith((".localhost", ".local")):
             return False

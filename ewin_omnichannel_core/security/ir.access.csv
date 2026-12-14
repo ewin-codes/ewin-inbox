@@ -40,3 +40,7 @@ rule_errorlog_company,Error log: company,omnichannel.error.log,,crud,"['|', ('co
 rule_close_reason_company,Close reason: company,omnichannel.close.reason,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 rule_template_company,Template: company,omnichannel.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 rule_tag_company,Tag: company,omnichannel.tag,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_setup_channel_admin,Channel to connect: administrator,omnichannel.setup.channel,ewin_omnichannel_core.group_omni_admin,r,
+access_setup_channel_system,Channel to connect: settings,omnichannel.setup.channel,base.group_system,crud,
+access_setup_wizard_admin,Setup wizard: administrator,omnichannel.setup.wizard,ewin_omnichannel_core.group_omni_admin,crud,
+access_setup_wizard_line_admin,Setup wizard line: administrator,omnichannel.setup.wizard.line,ewin_omnichannel_core.group_omni_admin,crud,

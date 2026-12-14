@@ -1,10 +1,9 @@
-/** @odoo-module **/
-
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { browser } from "@web/core/browser/browser";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { OmniSetupDisclosure } from "./disclosure";
 import { OmniSetupIcon } from "./icon";
 import { OmniSetupStepper } from "./stepper";
@@ -21,13 +20,13 @@ export const RESUME_KEY = "ewin_inbox_setup";
 export class InboxSetupWizard extends Component {
     static template = "ewin_omnichannel_core.InboxSetupWizard";
     static components = { OmniSetupDisclosure, OmniSetupIcon, OmniSetupStepper };
-    static props = ["*"];
+    props = useProps(standardActionServiceProps);
 
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
         this.notification = useService("notification");
-        this.state = useState({ data: null, busy: false, values: {}, shown: {} });
+        this.state = proxy({ data: null, busy: false, values: {}, shown: {} });
         onWillStart(async () => {
             const codes = this.props.action?.context?.setup_codes || null;
             this.wizardId = await this.orm.call(MODEL, "action_start", [codes]);

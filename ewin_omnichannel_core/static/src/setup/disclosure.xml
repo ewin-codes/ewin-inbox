@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="ewin_omnichannel_core.OmniSetupDisclosure">
-        <div t-attf-class="o_omni_disclosure o_omni_disclosure_{{ props.variant }} {{ state.open ? 'is-open' : '' }}">
-            <button type="button" class="o_omni_disclosure_toggle" t-att-aria-expanded="state.open ? 'true' : 'false'"
-                    t-on-click="toggle">
-                <OmniSetupIcon t-if="props.variant === 'link'" name="'chevron-down'" className="'o_omni_disclosure_chevron'"/>
-                <OmniSetupIcon t-if="props.icon" name="props.icon" className="'o_omni_disclosure_icon'"/>
+        <div t-attf-class="o_omni_disclosure o_omni_disclosure_{{ this.props.variant }} {{ this.state.open ? 'is-open' : '' }}">
+            <button type="button" class="o_omni_disclosure_toggle" t-att-aria-expanded="this.state.open ? 'true' : 'false'"
+                    t-on-click="() => this.toggle()">
+                <OmniSetupIcon t-if="this.props.variant === 'link'" name="'chevron-down'" className="'o_omni_disclosure_chevron'"/>
+                <OmniSetupIcon t-if="this.props.icon" name="this.props.icon" className="'o_omni_disclosure_icon'"/>
                 <span class="o_omni_disclosure_text">
-                    <span class="o_omni_disclosure_title" t-esc="props.title"/>
-                    <span t-if="props.subtitle" class="o_omni_disclosure_subtitle" t-esc="props.subtitle"/>
+                    <span class="o_omni_disclosure_title" t-out="this.props.title"/>
+                    <span t-if="this.props.subtitle" class="o_omni_disclosure_subtitle" t-out="this.props.subtitle"/>
                 </span>
-                <OmniSetupIcon t-if="props.variant !== 'link'" name="'chevron-down'" className="'o_omni_disclosure_chevron'"/>
+                <OmniSetupIcon t-if="this.props.variant !== 'link'" name="'chevron-down'" className="'o_omni_disclosure_chevron'"/>
             </button>
-            <div t-if="state.open" class="o_omni_disclosure_body">
+            <div t-if="this.state.open" class="o_omni_disclosure_body">
                 <t t-slot="default"/>
             </div>
         </div>

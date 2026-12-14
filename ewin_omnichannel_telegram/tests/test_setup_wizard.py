@@ -16,7 +16,7 @@ class TestSetupWizardTelegram(TransactionCase):
 
     def _public(self, public=True):
         url = "https://odoo.example.com" if public else "http://localhost:8069"
-        self.env["ir.config_parameter"].sudo().set_param("web.base.url", url)
+        self.env["ir.config_parameter"].sudo().set_str("web.base.url", url)
 
     def _wizard(self):
         Wizard = self.env["omnichannel.setup.wizard"]

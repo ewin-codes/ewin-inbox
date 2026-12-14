@@ -1,6 +1,4 @@
-/** @odoo-module **/
-
-import { Component, useState } from "@odoo/owl";
+import { Component, proxy, t, useProps } from "@odoo/owl";
 import { OmniSetupIcon } from "./icon";
 
 /**
@@ -10,17 +8,16 @@ import { OmniSetupIcon } from "./icon";
 export class OmniSetupDisclosure extends Component {
     static template = "ewin_omnichannel_core.OmniSetupDisclosure";
     static components = { OmniSetupIcon };
-    static props = {
-        title: String,
-        subtitle: { type: String, optional: true },
-        icon: { type: String, optional: true },
-        variant: { type: String, optional: true },
-        slots: Object,
-    };
-    static defaultProps = { variant: "link" };
+    props = useProps({
+        title: t.string(),
+        subtitle: t.string().optional(),
+        icon: t.string().optional(),
+        variant: t.string().optional("link"),
+        slots: t.object().optional(),
+    });
 
     setup() {
-        this.state = useState({ open: false });
+        this.state = proxy({ open: false });
     }
 
     toggle() {
