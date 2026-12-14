@@ -1,4 +1,5 @@
 from . import omnichannel_channel
+from . import omnichannel_setup_channel
 from . import omnichannel_team
 from . import omnichannel_connector
 from . import omnichannel_account
