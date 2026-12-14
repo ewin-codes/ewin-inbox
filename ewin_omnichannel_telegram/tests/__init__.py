@@ -10,3 +10,4 @@ from . import test_button_failure
 from . import test_public_address
 from . import test_reactions
 from . import test_webhook_refresh
+from . import test_setup_wizard

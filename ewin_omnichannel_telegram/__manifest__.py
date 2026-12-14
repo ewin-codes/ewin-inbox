@@ -1,7 +1,7 @@
 {
     "name": "EWIN Inbox: Telegram",
     "summary": "Telegram Bot connector for EWIN Inbox",
-    "version": "20.0.1.2.0",
+    "version": "20.0.1.3.0",
     "category": "Productivity/Discuss",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
