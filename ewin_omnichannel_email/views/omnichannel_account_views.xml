@@ -5,7 +5,7 @@
         <field name="model">omnichannel.account</field>
         <field name="inherit_id" ref="ewin_omnichannel_core.view_account_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//sheet" position="inside">
+            <xpath expr="//group[@name='omni_advanced']" position="before">
                 <group string="Email" invisible="channel_code != 'email'">
                     <field name="channel_code" invisible="1"/>
                     <field name="email_address" required="channel_code == 'email'"
@@ -23,10 +23,6 @@
                     <field name="email_smtp_host"/>
                     <field name="email_smtp_port"/>
                     <field name="email_smtp_security"/>
-                    <field name="email_folder"/>
-                    <field name="email_download_files" string="Download Files"/>
-                    <field name="email_max_file_size"
-                           string="Max File Size (MB)"/>
                     <field name="email_create_contacts"
                            string="Auto-create Contacts"/>
                 </group>
@@ -37,6 +33,13 @@
                            options="{'codeview': true}"
                            placeholder="e.g. company name, address, website"/>
                 </group>
+            </xpath>
+            <xpath expr="//group[@name='omni_advanced']" position="inside">
+                <field name="email_folder" invisible="channel_code != 'email'"/>
+                <field name="email_download_files" string="Download Files"
+                       invisible="channel_code != 'email'"/>
+                <field name="email_max_file_size" string="Max File Size (MB)"
+                       invisible="channel_code != 'email'"/>
             </xpath>
             <xpath expr="//header" position="inside">
                 <button name="action_email_check_connection" type="object"

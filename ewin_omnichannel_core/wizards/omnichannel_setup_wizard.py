@@ -105,7 +105,9 @@ class OmnichannelSetupWizard(models.TransientModel):
             "lead": line.need or "",
             "image_url": line.image_url or "",
             "instructions": [],  # {"title", "text", "url", "url_label", "details"}
-            "fields": [],  # {"name", "label", "type", "value", "saved", "placeholder", "hint", "required", "refresh", "options"}
+            # {"name", "label", "type", "value", "saved", "placeholder", "hint", "required", "refresh", "options", "size"};
+            # size "wide" and "small" put two fields side by side (a server and its port)
+            "fields": [],
             "copy": [],  # {"label", "value"}
             "notes": [],  # {"title", "text"}
             "check_label": False,
@@ -165,8 +167,8 @@ class OmnichannelSetupWizard(models.TransientModel):
         self.ensure_one()
         if self.step != "channel":
             return self.wizard_state()
-        account = self._omni_setup_account()
         message = getattr(self, f"_omni_setup_check_{self.current_code}")()
+        account = self.account_id
         ok = account.state == "connected"
         if ok:
             account.setup_pending = False
@@ -208,19 +210,19 @@ class OmnichannelSetupWizard(models.TransientModel):
 
     def _omni_setup_go_to(self, line):
         self.write({"step": "channel", "current_line_id": line.id, "check_ok": False, "check_message": False})
-        if self._omni_setup_draft_on_enter():
-            self._omni_setup_account()
+        self._omni_setup_account(create=self._omni_setup_draft_on_enter())
 
     def _omni_setup_draft_on_enter(self):
         """Whether the current channel's draft connection is made as soon as its step opens (a webhook address and
         token to copy need it). A connector whose connection cannot exist empty says False and makes it in its
-        write with ``_omni_setup_account(vals)``."""
+        write with ``_omni_setup_account(vals)``; a draft left before is still taken up on entering."""
         return True
 
-    def _omni_setup_account(self, vals=None):
+    def _omni_setup_account(self, vals=None, create=True):
         """The draft connection of the current channel in this company: the one this wizard made, else the last
         draft of the channel or the last one a wizard made and could not connect (a wizard left before), else a new
-        one, made with ``vals`` on top. A broken connection made elsewhere is not taken over."""
+        one, made with ``vals`` on top (or none without ``create``). A broken connection made elsewhere is not
+        taken over."""
         line = self.current_line_id
         if line.account_id:
             return line.account_id
@@ -229,6 +231,8 @@ class OmnichannelSetupWizard(models.TransientModel):
                                   "|", ("state", "=", "draft"),
                                   "&", ("setup_pending", "=", True), ("state", "!=", "connected")],
                                  order="id desc", limit=1)
+        if not account and not create:
+            return account
         if not account:
             channel = self.env["omnichannel.channel"].search([("code", "=", line.code)], limit=1)
             if not channel:

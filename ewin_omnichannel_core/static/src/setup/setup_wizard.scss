@@ -111,6 +111,31 @@
         color: $text-muted;
     }
 
+    // the fields of a channel: one a row, or a wide one and a small one side by side (a server and its port)
+    .o_inbox_setup_fields {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem 1rem;
+
+        .o_omni_setup_field {
+            flex: 1 1 100%;
+            min-width: 0;
+            margin-top: 0;
+
+            &.is-wide {
+                flex: 1 1 0;
+            }
+
+            &.is-small {
+                flex: 0 0 8rem;
+            }
+        }
+
+        & + .o_omni_setup_field {
+            margin-top: 1.25rem;
+        }
+    }
+
     // a secret: a text field whose letters are dots until the eye shows them (a password field makes the browser
     // offer a password of its own)
     .o_inbox_setup_secret {
