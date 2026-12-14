@@ -1,4 +1,6 @@
+import ipaddress
 import uuid
+from urllib.parse import urlsplit
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
@@ -38,6 +40,19 @@ class OmnichannelAccount(models.Model):
         "unique(webhook_uuid)",
         "Webhook UUID must be unique.",
     )
+
+    @api.model
+    def _omni_public_url(self):
+        """Whether Telegram, Viber and Meta can reach this Odoo's webhooks: not on localhost, a local name or a
+        private address."""
+        url = self.env["ir.config_parameter"].sudo().get_param("web.base.url", "")
+        host = (urlsplit(url).hostname or "").lower()
+        if not host or host == "localhost" or host.endswith((".localhost", ".local")):
+            return False
+        try:
+            return ipaddress.ip_address(host).is_global
+        except ValueError:
+            return "." in host
 
     def _get_connector(self, missing_ok=False):
         """Return the connector model for this account's channel code.
