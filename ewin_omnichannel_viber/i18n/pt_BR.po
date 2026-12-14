@@ -234,3 +234,50 @@ msgstr "Webhook registrado."
 #: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
 msgid "Webhook removed."
 msgstr "Webhook removido."
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Apply for a Viber bot"
+msgstr "Solicite um bot do Viber"
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Bot token"
+msgstr "Token do bot"
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model,name:ewin_omnichannel_viber.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr "Assistente de conexão de canais"
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste the bot token"
+msgstr "Cole o token do bot"
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste the token of the bot Viber issued"
+msgstr "Cole o token do bot emitido pelo Viber"
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Viber for Business"
+msgstr "Viber for Business"
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Viber issues a bot only after an application and a contract"
+msgstr "O Viber só emite um bot após uma solicitação e um contrato"
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "We can help: info@ewin.codes"
+msgstr "Podemos ajudar: info@ewin.codes"

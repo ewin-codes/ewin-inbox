@@ -119,6 +119,29 @@ class OmnichannelSetupWizard(models.TransientModel):
         address = account._get_public_address() or account.name
         return _("Write to %s: the message appears in the Inbox.", address)
 
+    def _omni_setup_text_field(self, name, label, secret=False, **extra):
+        """A required step field bound to the draft connection's field ``name``. A secret never travels back to
+        the window: the step only says that it is saved."""
+        value = self.account_id.sudo()[name] or ""
+        field = {"name": name, "label": label, "type": "secret" if secret else "text", "required": True,
+                 "value": "" if secret else value}
+        if secret:
+            field.update(saved=bool(value), hint=_("It is kept only in your Odoo."))
+        return {**field, **extra}
+
+    def _omni_setup_store(self, fields, names):
+        """Write the typed values of ``names`` into the draft connection; an empty one keeps what is saved."""
+        vals = {name: fields[name].strip() for name in names if (fields.get(name) or "").strip()}
+        if vals:
+            self._omni_setup_account().sudo().write(vals)
+
+    def _omni_setup_missing(self):
+        """A message naming the first required field of the current step that is still empty, else False."""
+        for field in self._omni_setup_step()["fields"]:
+            if field.get("required") and not (field.get("value") or field.get("saved")):
+                return _("Fill in: %s", field["label"])
+        return False
+
     # ---- what the window writes
 
     def wizard_write(self, vals):

@@ -311,6 +311,8 @@ msgid "Page Access Token"
 msgstr "Jeton d'accès de la Page"
 
 #. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_id
 msgid "Page ID"
 msgstr "ID de la Page"
@@ -397,3 +399,68 @@ msgstr "URL de rappel du webhook"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Webhook Verify Token"
 msgstr "Jeton de vérification du webhook"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "App secret"
+msgstr "Clé secrète de l'app"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model,name:ewin_omnichannel_messenger.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr "Assistant de connexion des canaux"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Copy the values below from the app"
+msgstr "Copiez les valeurs ci-dessous depuis l'app"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Messenger > Settings has the page and its token; App settings > Basic has "
+"the app secret."
+msgstr ""
+"Messenger > Settings contient la page et son jeton ; App settings > Basic "
+"contient la clé secrète de l'app."
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Open Meta for Developers"
+msgstr "Ouvrir Meta for Developers"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Open your app in Meta for Developers"
+msgstr "Ouvrez votre app dans Meta for Developers"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Page access token"
+msgstr "Jeton d'accès de la page"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste this address and token into your Meta app's webhook settings."
+msgstr ""
+"Collez cette adresse et ce jeton dans les réglages webhook de votre app "
+"Meta."
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Verify token"
+msgstr "Jeton de vérification"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Webhook address"
+msgstr "Adresse du webhook"

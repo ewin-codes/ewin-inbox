@@ -3780,3 +3780,15 @@ msgstr "Создано мастером настройки и ещё не под
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__setup_pending
 msgid "Setup Pending"
 msgstr "Настройка не завершена"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Fill in: %s"
+msgstr "Заполните: %s"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "It is kept only in your Odoo."
+msgstr "Хранится только в вашем Odoo."

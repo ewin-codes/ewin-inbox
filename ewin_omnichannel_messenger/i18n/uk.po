@@ -308,6 +308,8 @@ msgid "Page Access Token"
 msgstr "Токен доступу сторінки"
 
 #. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_messenger.field_omnichannel_account__mg_page_id
 msgid "Page ID"
 msgstr "ID сторінки"
@@ -392,3 +394,67 @@ msgstr "URL зворотного виклику вебхука"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_messenger.view_account_form_messenger
 msgid "Webhook Verify Token"
 msgstr "Токен перевірки вебхука"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "App secret"
+msgstr "Секрет застосунку"
+
+#. module: ewin_omnichannel_messenger
+#: model:ir.model,name:ewin_omnichannel_messenger.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr "Майстер підключення каналів"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Copy the values below from the app"
+msgstr "Скопіюйте із застосунку значення нижче"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Messenger > Settings has the page and its token; App settings > Basic has "
+"the app secret."
+msgstr ""
+"У Messenger > Settings є сторінка та її токен; в App settings > Basic є "
+"секрет застосунку."
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Open Meta for Developers"
+msgstr "Відкрити Meta for Developers"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Open your app in Meta for Developers"
+msgstr "Відкрийте свій застосунок у Meta for Developers"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Page access token"
+msgstr "Токен доступу сторінки"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste this address and token into your Meta app's webhook settings."
+msgstr ""
+"Вставте цю адресу й токен у налаштування вебхука свого застосунку Meta."
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Verify token"
+msgstr "Перевірочний токен"
+
+#. module: ewin_omnichannel_messenger
+#. odoo-python
+#: code:addons/ewin_omnichannel_messenger/wizards/omnichannel_setup_wizard.py:0
+msgid "Webhook address"
+msgstr "Адреса вебхука"
