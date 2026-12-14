@@ -344,3 +344,9 @@ msgstr "El token se guarda solo en su Odoo."
 msgid "Write to %s in Telegram: the message appears in the Inbox."
 msgstr ""
 "Escriba a %s en Telegram: el mensaje aparecerá en la Bandeja de entrada."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Telegram did not answer: %s"
+msgstr "Telegram no respondió: %s"

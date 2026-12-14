@@ -65,9 +65,14 @@ class EmailClient:
         except EmailError:
             self._safe_close(conn)
             raise
-        except (imaplib.IMAP4.error, OSError) as err:
+        except imaplib.IMAP4.error as err:
+            # the server answered and said no (to LOGIN, mostly): a wrong address or password
             self._safe_close(conn)
-            raise EmailError(f"IMAP connect/login failed: {err}", retriable=True)
+            raise EmailError(f"IMAP login refused: {err}", retriable=True)
+        except OSError as err:
+            # no answer: a wrong host or port, DNS, a timeout, a certificate
+            self._safe_close(conn)
+            raise EmailError(f"cannot reach the IMAP server ({err})", retriable=True)
         self._imap = conn
         return conn
 

@@ -198,3 +198,31 @@ class TestSetupWizard(TransactionCase):
         self.assertTrue(state["done_offline"])
         _wizard, state = self._finish(["telegram"], "https://65.109.224.44")
         self.assertFalse(state["done_offline"])
+
+    def _foreign_account(self):
+        other = self.env["res.company"].create({"name": "Other company"})
+        channel = self.env["omnichannel.channel"].search([("code", "=", "livechat")], limit=1)
+        return self.env["omnichannel.account"].create({"name": "Their chat", "channel_id": channel.id,
+                                                       "company_id": other.id, "state": "connected"})
+
+    def test_a_line_cannot_be_pointed_at_a_connection_of_another_company(self):
+        foreign = self._foreign_account()
+        wizard = self._wizard(codes=["livechat"], user=self.inbox_admin)
+        with self.assertRaises(AccessError):
+            wizard.line_ids.write({"account_id": foreign.id})
+        with self.assertRaises(AccessError):
+            wizard.write({"line_ids": [(0, 0, {"setup_channel_id": wizard.line_ids[0].setup_channel_id.id,
+                                               "account_id": foreign.id})]})
+
+    def test_the_current_line_is_one_of_the_wizard(self):
+        mine = self._wizard(codes=["livechat"], user=self.inbox_admin)
+        theirs = self._wizard(codes=["livechat"])
+        with self.assertRaises(AccessError):
+            mine.write({"current_line_id": theirs.line_ids[0].id})
+
+    def test_an_inbox_administrator_goes_through_a_channel(self):
+        wizard = self._wizard(codes=["livechat"], user=self.inbox_admin)
+        with patch.object(type(self.Wizard), "_omni_setup_check_livechat", self._connects(), create=True):
+            state = wizard.action_check()
+        self.assertEqual(state["step"], "done")
+        self.assertEqual(wizard.line_ids.account_id.company_id, self.env.company)

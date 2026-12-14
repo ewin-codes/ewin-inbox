@@ -1,6 +1,10 @@
 from odoo import _, models
 
 
+# What Telegram answers to a wrong or revoked bot token
+TOKEN_REFUSED = ("unauthorized", "not found")
+
+
 class OmnichannelSetupWizard(models.TransientModel):
     """The Telegram step of the setup wizard: a bot token from @BotFather."""
 
@@ -37,7 +41,12 @@ class OmnichannelSetupWizard(models.TransientModel):
             return _("Paste the bot token")
         account.action_tg_check_connection()
         if account.state != "connected":
-            return _("The token did not work, copy it again")
+            # Telegram answers a wrong token with 401 Unauthorized or 404 Not Found; anything else (no network,
+            # a timeout, Telegram down) is said as it is, the token may be fine
+            error = account.last_error or ""
+            if not error or any(marker in error.lower() for marker in TOKEN_REFUSED):
+                return _("The token did not work, copy it again")
+            return _("Telegram did not answer: %s", error)
         if self.env["omnichannel.account"]._omni_public_url():
             account.action_tg_register_webhook()
             if account.state != "connected":

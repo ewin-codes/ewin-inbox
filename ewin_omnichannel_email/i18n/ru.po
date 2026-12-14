@@ -498,3 +498,8 @@ msgstr "%s не принял пароль: нужен пароль прилож�
 #: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
 msgid "The mail server did not take the address and password"
 msgstr "Почтовый сервер не принял адрес и пароль"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_setup_wizard__email_typed_address
+msgid "Email Typed Address"
+msgstr "Введённый адрес почты"
