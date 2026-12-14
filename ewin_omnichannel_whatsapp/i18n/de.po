@@ -356,6 +356,8 @@ msgid "WhatsApp Auto-create Contacts"
 msgstr "WhatsApp: Kontakte automatisch erstellen"
 
 #. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_waba_id
 msgid "WhatsApp Business Account ID"
 msgstr "WhatsApp-Business-Konto-ID"
@@ -428,3 +430,74 @@ msgstr "WhatsApp-Fehler: %s"
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__wizard_id
 msgid "Wizard"
 msgstr "Assistent"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
+msgid "Access token"
+msgstr "Zugriffstoken"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
+msgid "App secret"
+msgstr "App-Geheimnis"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model,name:ewin_omnichannel_whatsapp.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr "Assistent zum Verbinden von Kanälen"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
+msgid "Copy the values below from the app"
+msgstr "Kopieren Sie die Werte unten aus der App"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
+msgid "Open Meta for Developers"
+msgstr "Meta for Developers öffnen"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
+msgid "Open your app in Meta for Developers"
+msgstr "Öffnen Sie Ihre App in Meta for Developers"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste this address and token into your Meta app's webhook settings."
+msgstr ""
+"Fügen Sie diese Adresse und dieses Token in die Webhook-Einstellungen Ihrer "
+"Meta-App ein."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
+msgid "Phone number ID"
+msgstr "Telefonnummer-ID"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
+msgid "Verify token"
+msgstr "Verifizierungstoken"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
+msgid "Webhook address"
+msgstr "Webhook-Adresse"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"WhatsApp > API Setup has the token, the phone number ID and the account ID; "
+"App settings > Basic has the app secret."
+msgstr ""
+"Unter WhatsApp > API Setup finden Sie das Token, die Telefonnummer-ID und "
+"die Konto-ID; unter App settings > Basic das App-Geheimnis."

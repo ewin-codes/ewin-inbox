@@ -472,3 +472,73 @@ msgid ""
 msgstr ""
 "Коли спливає термін дії поточного токена доступу. Щодня оновлюється "
 "автоматично заздалегідь."
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/wizards/omnichannel_setup_wizard.py:0
+msgid "Access token"
+msgstr "Токен доступу"
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/wizards/omnichannel_setup_wizard.py:0
+msgid "App secret"
+msgstr "Секрет застосунку"
+
+#. module: ewin_omnichannel_instagram
+#: model:ir.model,name:ewin_omnichannel_instagram.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr "Майстер підключення каналів"
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/wizards/omnichannel_setup_wizard.py:0
+msgid "Copy the values below from the app"
+msgstr "Скопіюйте із застосунку значення нижче"
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Instagram > API setup has the account ID and the token; App settings > Basic"
+" has the app secret."
+msgstr ""
+"В Instagram > API setup є ID акаунта й токен; в App settings > Basic є "
+"секрет застосунку."
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/wizards/omnichannel_setup_wizard.py:0
+msgid "Instagram account ID"
+msgstr "ID акаунта Instagram"
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/wizards/omnichannel_setup_wizard.py:0
+msgid "Open Meta for Developers"
+msgstr "Відкрити Meta for Developers"
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/wizards/omnichannel_setup_wizard.py:0
+msgid "Open your app in Meta for Developers"
+msgstr "Відкрийте свій застосунок у Meta for Developers"
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste this address and token into your Meta app's webhook settings."
+msgstr ""
+"Вставте цю адресу й токен у налаштування вебхука свого застосунку Meta."
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/wizards/omnichannel_setup_wizard.py:0
+msgid "Verify token"
+msgstr "Перевірочний токен"
+
+#. module: ewin_omnichannel_instagram
+#. odoo-python
+#: code:addons/ewin_omnichannel_instagram/wizards/omnichannel_setup_wizard.py:0
+msgid "Webhook address"
+msgstr "Адреса вебхука"

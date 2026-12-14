@@ -6,3 +6,4 @@ from . import test_webhook_registration
 from . import test_account_credentials
 from . import test_button_failure
 from . import test_public_address
+from . import test_setup_wizard
