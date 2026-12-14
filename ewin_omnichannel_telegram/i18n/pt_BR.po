@@ -214,3 +214,103 @@ msgstr "Webhook registrado."
 #: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
 msgid "Webhook removed."
 msgstr "Webhook removido."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Bot @%s is connected"
+msgstr "O bot @%s está conectado"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Bot token"
+msgstr "Token do bot"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model,name:ewin_omnichannel_telegram.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr "Assistente de conexão de canais"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Connect Telegram"
+msgstr "Conecte o Telegram"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Copy the token it sends"
+msgstr "Copie o token que ele envia"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Customers write to your bot, replies go from the Inbox."
+msgstr ""
+"Os clientes escrevem para o seu bot e as respostas saem da Caixa de entrada."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"It looks like 1234567890:AAH... and gives the Inbox the right to answer as "
+"the bot."
+msgstr ""
+"Ele se parece com 1234567890:AAH... e dá à Caixa de entrada o direito de "
+"responder como o bot."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Open @BotFather in Telegram"
+msgstr "Abra o @BotFather no Telegram"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Open BotFather"
+msgstr "Abrir o BotFather"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste the bot token"
+msgstr "Cole o token do bot"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste the token"
+msgstr "Cole o token"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Send /newbot, pick a name and an address"
+msgstr "Envie /newbot e escolha um nome e um endereço"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Telegram did not take the webhook: %s"
+msgstr "O Telegram não aceitou o webhook: %s"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "The token did not work, copy it again"
+msgstr "O token não funcionou, copie-o novamente"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "The token is kept only in your Odoo."
+msgstr "O token fica guardado apenas no seu Odoo."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Write to %s in Telegram: the message appears in the Inbox."
+msgstr "Escreva para %s no Telegram: a mensagem aparece na Caixa de entrada."

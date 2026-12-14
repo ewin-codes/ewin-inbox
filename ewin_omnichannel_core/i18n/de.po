@@ -3504,16 +3504,6 @@ msgstr "Odoo ist aus dem Internet nicht erreichbar"
 #. module: ewin_omnichannel_core
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
-msgid ""
-"Odoo is not reachable from the internet: %s cannot deliver messages until it"
-" is."
-msgstr ""
-"Odoo ist aus dem Internet nicht erreichbar: %s kann bis dahin keine "
-"Nachrichten zustellen."
-
-#. module: ewin_omnichannel_core
-#. odoo-python
-#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 msgid "Only an Odoo administrator can install modules."
 msgstr "Nur ein Odoo-Administrator kann Module installieren."
 
@@ -3800,3 +3790,26 @@ msgstr "Es dauert nur wenige Minuten"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
 msgid "Not connected"
 msgstr "Nicht verbunden"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"%s cannot deliver messages until Odoo opens at an https address reachable "
+"from the internet."
+msgstr ""
+"%s kann keine Nachrichten zustellen, bis Odoo unter einer aus dem Internet "
+"erreichbaren https-Adresse läuft."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_account__setup_pending
+msgid ""
+"Made by the setup wizard and not connected yet: the wizard continues it."
+msgstr ""
+"Vom Einrichtungsassistenten angelegt und noch nicht verbunden: Der Assistent"
+" setzt sie fort."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__setup_pending
+msgid "Setup Pending"
+msgstr "Einrichtung ausstehend"

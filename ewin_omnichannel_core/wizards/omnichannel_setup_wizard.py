@@ -92,8 +92,8 @@ class OmnichannelSetupWizard(models.TransientModel):
         if step.get("needs_public_url") and not self.env["omnichannel.account"]._omni_public_url():
             step["notes"] = [{
                 "title": _("Odoo is not reachable from the internet"),
-                "text": _("Odoo is not reachable from the internet: %s cannot deliver messages until it is.",
-                          self.current_line_id.name),
+                "text": _("%s cannot deliver messages until Odoo opens at an https address reachable from the "
+                          "internet.", self.current_line_id.name),
             }] + list(step.get("notes") or [])
         return step
 
@@ -169,6 +169,7 @@ class OmnichannelSetupWizard(models.TransientModel):
         message = getattr(self, f"_omni_setup_check_{self.current_code}")()
         ok = account.state == "connected"
         if ok:
+            account.setup_pending = False
             lines = list(self._omni_setup_channel_lines())
             index = lines.index(self.current_line_id)
             if index + 1 < len(lines):
@@ -218,18 +219,21 @@ class OmnichannelSetupWizard(models.TransientModel):
 
     def _omni_setup_account(self, vals=None):
         """The draft connection of the current channel in this company: the one this wizard made, else the last
-        draft of the channel (a wizard left before), else a new one, made with ``vals`` on top."""
+        draft of the channel or the last one a wizard made and could not connect (a wizard left before), else a new
+        one, made with ``vals`` on top. A broken connection made elsewhere is not taken over."""
         line = self.current_line_id
         if line.account_id:
             return line.account_id
         Account = self.env["omnichannel.account"]
-        account = Account.search([("channel_code", "=", line.code), ("state", "=", "draft"),
-                                  ("company_id", "=", self.env.company.id)], order="id desc", limit=1)
+        account = Account.search([("channel_code", "=", line.code), ("company_id", "=", self.env.company.id),
+                                  "|", ("state", "=", "draft"),
+                                  "&", ("setup_pending", "=", True), ("state", "!=", "connected")],
+                                 order="id desc", limit=1)
         if not account:
             channel = self.env["omnichannel.channel"].search([("code", "=", line.code)], limit=1)
             if not channel:
                 raise UserError(_("The module of %s is not installed.", line.name))
-            account = Account.create({"name": line.name, "channel_id": channel.id,
+            account = Account.create({"name": line.name, "channel_id": channel.id, "setup_pending": True,
                                       "company_id": self.env.company.id, **(vals or {})})
         line.account_id = account
         return account

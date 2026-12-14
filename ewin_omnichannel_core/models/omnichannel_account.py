@@ -34,6 +34,8 @@ class OmnichannelAccount(models.Model):
     last_webhook_at = fields.Datetime(readonly=True)
     last_error = fields.Text(readonly=True)
     connector_config = fields.Json(default=dict)
+    setup_pending = fields.Boolean(
+        copy=False, help="Made by the setup wizard and not connected yet: the wizard continues it.")
     sequence = fields.Integer(default=10)
 
     _sql_constraints = [

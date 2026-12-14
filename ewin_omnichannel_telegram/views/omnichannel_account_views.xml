@@ -5,7 +5,7 @@
         <field name="model">omnichannel.account</field>
         <field name="inherit_id" ref="ewin_omnichannel_core.view_account_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//sheet" position="inside">
+            <xpath expr="//group[@name='omni_advanced']" position="before">
                 <group string="Telegram"
                        invisible="channel_code != 'telegram'">
                     <field name="channel_code" invisible="1"/>
@@ -15,16 +15,21 @@
                     <field name="tg_bot_token_masked" string="Token"
                            groups="!ewin_omnichannel_core.group_omni_admin"/>
                     <field name="tg_bot_username"/>
-                    <field name="tg_bot_external_id" string="Bot ID"
-                           readonly="1"/>
-                    <field name="tg_webhook_status" string="Webhook Status"
-                           readonly="1"/>
-                    <field name="tg_api_base_url" string="API Base URL"/>
-                    <field name="tg_download_files" string="Download Files"/>
-                    <field name="tg_max_file_size" string="Max File Size (MB)"/>
                     <field name="tg_create_contacts"
                            string="Auto-create Contacts"/>
                 </group>
+            </xpath>
+            <xpath expr="//group[@name='omni_advanced']" position="inside">
+                <field name="tg_bot_external_id" string="Bot ID" readonly="1"
+                       invisible="channel_code != 'telegram'"/>
+                <field name="tg_webhook_status" string="Webhook Status" readonly="1"
+                       invisible="channel_code != 'telegram'"/>
+                <field name="tg_api_base_url" string="API Base URL"
+                       invisible="channel_code != 'telegram'"/>
+                <field name="tg_download_files" string="Download Files"
+                       invisible="channel_code != 'telegram'"/>
+                <field name="tg_max_file_size" string="Max File Size (MB)"
+                       invisible="channel_code != 'telegram'"/>
             </xpath>
             <xpath expr="//header" position="inside">
                 <button name="action_tg_check_connection" type="object"

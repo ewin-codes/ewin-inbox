@@ -3492,16 +3492,6 @@ msgstr "Odoo no es accesible desde internet"
 #. module: ewin_omnichannel_core
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
-msgid ""
-"Odoo is not reachable from the internet: %s cannot deliver messages until it"
-" is."
-msgstr ""
-"Odoo no es accesible desde internet: %s no podrá entregar mensajes hasta que"
-" lo sea."
-
-#. module: ewin_omnichannel_core
-#. odoo-python
-#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 msgid "Only an Odoo administrator can install modules."
 msgstr "Solo un administrador de Odoo puede instalar módulos."
 
@@ -3788,3 +3778,26 @@ msgstr "Lleva unos minutos"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
 msgid "Not connected"
 msgstr "No conectado"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"%s cannot deliver messages until Odoo opens at an https address reachable "
+"from the internet."
+msgstr ""
+"%s no podrá entregar mensajes hasta que Odoo se abra en una dirección https "
+"accesible desde internet."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_account__setup_pending
+msgid ""
+"Made by the setup wizard and not connected yet: the wizard continues it."
+msgstr ""
+"Creada por el asistente de configuración y aún sin conectar: el asistente la"
+" retoma."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__setup_pending
+msgid "Setup Pending"
+msgstr "Configuración pendiente"

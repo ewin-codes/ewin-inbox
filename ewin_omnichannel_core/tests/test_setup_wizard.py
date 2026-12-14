@@ -122,6 +122,19 @@ class TestSetupWizard(TransactionCase):
         account = self._wizard(codes=["telegram"]).account_id
         self.assertEqual(self._wizard(codes=["telegram"]).account_id, account)
 
+    def test_reopening_continues_a_connection_whose_check_failed(self):
+        wizard = self._wizard(codes=["telegram"])
+        with patch.object(type(self.Wizard), "_omni_setup_check_telegram", self._connects(ok=False), create=True):
+            wizard.action_check()
+        self.assertEqual(wizard.account_id.state, "error")
+        self.assertEqual(self._wizard(codes=["telegram"]).account_id, wizard.account_id)
+
+    def test_a_broken_connection_made_elsewhere_is_left_alone(self):
+        broken = self.env["omnichannel.account"].create({
+            "name": "Old bot", "state": "error",
+            "channel_id": self.env["omnichannel.channel"].search([("code", "=", "telegram")]).id})
+        self.assertNotEqual(self._wizard(codes=["telegram"]).account_id, broken)
+
     def test_a_connected_channel_gets_another_connection(self):
         first = self._wizard(codes=["telegram"]).account_id
         first.state = "connected"
@@ -148,7 +161,8 @@ class TestSetupWizard(TransactionCase):
         with patch.object(type(self.Wizard), "_omni_setup_step_telegram",
                           lambda self: {"needs_public_url": True}, create=True):
             notes = wizard.wizard_state()["channel"]["notes"]
-        self.assertIn("Odoo is not reachable from the internet", notes[0]["text"])
+        self.assertEqual(notes[0]["title"], "Odoo is not reachable from the internet")
+        self.assertIn("Telegram cannot deliver messages", notes[0]["text"])
 
     def test_the_menu_opens_the_client_action(self):
         action = self.env.ref("ewin_omnichannel_core.action_setup_wizard")

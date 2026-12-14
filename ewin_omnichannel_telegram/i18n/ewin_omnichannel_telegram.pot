@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 14:01+0000\n"
-"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"POT-Creation-Date: 2026-12-14 16:08+0000\n"
+"PO-Revision-Date: 2026-12-14 16:08+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -26,6 +26,12 @@ msgid "Auto-create Contacts"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Bot @%s is connected"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
 msgid "Bot ID"
 msgstr ""
@@ -41,8 +47,25 @@ msgid "Bot Username"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Bot token"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model,name:ewin_omnichannel_telegram.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
 msgid "Check Connection"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Connect Telegram"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
@@ -53,13 +76,33 @@ msgstr ""
 
 #. module: ewin_omnichannel_telegram
 #. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Copy the token it sends"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
 #: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
 msgid "Could not show typing in Telegram"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Customers write to your bot, replies go from the Inbox."
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
 msgid "Download Files"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"It looks like 1234567890:AAH... and gives the Inbox the right to answer as "
+"the bot."
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
@@ -74,9 +117,33 @@ msgstr ""
 
 #. module: ewin_omnichannel_telegram
 #. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Open @BotFather in Telegram"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Open BotFather"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
 #: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
 msgid ""
 "Open a conversation to send a message; test send requires a known chat id."
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste the bot token"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste the token"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
@@ -87,6 +154,12 @@ msgstr ""
 #. module: ewin_omnichannel_telegram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
 msgid "Remove Webhook"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Send /newbot, pick a name and an address"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
@@ -157,6 +230,12 @@ msgstr ""
 
 #. module: ewin_omnichannel_telegram
 #. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Telegram did not take the webhook: %s"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
 #: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
 msgid "Telegram error: %s"
 msgstr ""
@@ -177,6 +256,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
 msgid "The bot lacks the required permissions."
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "The token did not work, copy it again"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "The token is kept only in your Odoo."
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
@@ -210,4 +301,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
 msgid "Webhook removed."
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid "Write to %s in Telegram: the message appears in the Inbox."
 msgstr ""
