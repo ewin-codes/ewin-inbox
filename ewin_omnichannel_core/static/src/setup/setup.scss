@@ -1,0 +1,297 @@
+// A setup window of EWIN (steps on top, the step's content, a footer that stays at the bottom). The parts carry no
+// module's logic: another EWIN module builds its own setup window from them.
+
+$o-omni-setup-tint: rgba($primary, 0.12);
+
+.modal-body:has(> .o_omni_setup) {
+    padding: 0;
+}
+
+.o_omni_setup {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+
+    .o_omni_setup_body {
+        flex: 1 1 auto;
+        padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .o_omni_setup_footer {
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.9rem 1.5rem;
+        border-top: 1px solid $border-color;
+        background-color: $white;
+
+        .o_omni_setup_footer_end {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: auto;
+        }
+    }
+
+    .o_omni_setup_count {
+        color: $text-muted;
+        white-space: nowrap;
+    }
+
+    .btn .o_omni_icon {
+        margin: 0 0.15rem;
+    }
+
+    h3.o_omni_setup_title {
+        margin: 0 0 0.35rem;
+        font-size: 1.15rem;
+        font-weight: 600;
+    }
+
+    .o_omni_setup_lead {
+        margin-bottom: 1rem;
+        color: $text-muted;
+    }
+
+    .o_omni_setup_label {
+        display: block;
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+    }
+
+    .o_omni_setup_hint {
+        margin-top: 0.35rem;
+        font-size: 0.875rem;
+        color: $text-muted;
+    }
+
+    .o_omni_setup_field + .o_omni_setup_field {
+        margin-top: 1.25rem;
+    }
+}
+
+.o_omni_icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    vertical-align: -0.125em;
+
+    svg {
+        display: block;
+    }
+}
+
+// the icon in a tinted square in front of a title and a line under it
+.o_omni_setup_head {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+
+}
+
+// an icon in a tinted square (in front of a title, or of a card's text)
+.o_omni_setup_head_icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.6rem;
+    background-color: $o-omni-setup-tint;
+    color: $primary;
+}
+
+// the steps: a numbered dot each, a check once done, lines between them
+.o_omni_stepper {
+    display: flex;
+    align-items: flex-start;
+    margin: 0 0 1.25rem;
+    padding: 0 0 1.25rem;
+    list-style: none;
+    border-bottom: 1px solid $border-color;
+
+    .o_omni_stepper_step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+        flex: 0 0 auto;
+        min-width: 4.5rem;
+    }
+
+    .o_omni_stepper_dot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        background-color: $gray-200;
+        color: $text-muted;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .o_omni_stepper_label {
+        font-size: 0.8rem;
+        color: $text-muted;
+        white-space: nowrap;
+    }
+
+    .o_omni_stepper_line {
+        flex: 1 1 auto;
+        height: 2px;
+        margin-top: calc(0.875rem - 1px);
+        background-color: $gray-300;
+
+        &.is-done {
+            background-color: $primary;
+        }
+    }
+
+    .is-done,
+    .is-current {
+        .o_omni_stepper_dot {
+            background-color: $primary;
+            color: $white;
+        }
+
+        .o_omni_stepper_label {
+            color: $primary;
+        }
+    }
+}
+
+// a grey block of rows (the steps outside Odoo)
+.o_omni_setup_box {
+    border-radius: 0.5rem;
+    background-color: $gray-100;
+
+    .o_omni_setup_box_row {
+        padding: 0.9rem 1rem;
+
+        & + .o_omni_setup_box_row {
+            border-top: 1px solid $border-color;
+        }
+    }
+
+    .o_omni_setup_box_title {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-weight: 600;
+
+        a {
+            margin-left: auto;
+            font-weight: normal;
+            white-space: nowrap;
+        }
+    }
+
+    .o_omni_setup_box_text {
+        margin-top: 0.5rem;
+        color: $text-muted;
+    }
+}
+
+// a bordered card, its content centred or in a row
+.o_omni_setup_card {
+    padding: 1rem 1.25rem;
+    border: 1px solid $border-color;
+    border-radius: 0.6rem;
+    background-color: $white;
+
+    & + .o_omni_setup_card,
+    & + .o_omni_setup_note,
+    .o_omni_setup_note + & {
+        margin-top: 1rem;
+    }
+}
+
+// a warning: a yellow block with its title
+.o_omni_setup_note {
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 0.6rem;
+    background-color: rgba($warning, 0.14);
+
+    .o_omni_setup_note_title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.25rem;
+        font-weight: 600;
+        color: shade-color($warning, 55%);
+    }
+}
+
+// a block that opens on a click
+.o_omni_disclosure {
+    .o_omni_disclosure_toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        text-align: left;
+        color: inherit;
+    }
+
+    .o_omni_disclosure_chevron {
+        transition: transform 0.15s;
+    }
+
+    &.is-open .o_omni_disclosure_chevron {
+        transform: rotate(180deg);
+    }
+
+    .o_omni_disclosure_text {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+    }
+
+    &.o_omni_disclosure_link {
+        .o_omni_disclosure_toggle {
+            color: $link-color;
+        }
+
+        .o_omni_disclosure_body {
+            margin-top: 0.75rem;
+        }
+    }
+
+    &.o_omni_disclosure_card {
+        padding: 0.9rem 1rem;
+        border-radius: 0.6rem;
+        background-color: $gray-100;
+
+        .o_omni_disclosure_toggle {
+            gap: 0.75rem;
+        }
+
+        .o_omni_disclosure_title {
+            font-weight: 600;
+        }
+
+        .o_omni_disclosure_subtitle {
+            color: $text-muted;
+        }
+
+        .o_omni_disclosure_icon {
+            align-self: flex-start;
+            margin-top: 0.2rem;
+            color: $primary;
+        }
+
+        .o_omni_disclosure_body {
+            margin-top: 0.9rem;
+        }
+    }
+}

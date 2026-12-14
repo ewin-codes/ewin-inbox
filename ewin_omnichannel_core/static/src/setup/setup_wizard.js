@@ -1,0 +1,173 @@
+/** @odoo-module **/
+
+import { Component, onWillStart, useState } from "@odoo/owl";
+import { _t } from "@web/core/l10n/translation";
+import { browser } from "@web/core/browser/browser";
+import { registry } from "@web/core/registry";
+import { useService } from "@web/core/utils/hooks";
+import { OmniSetupDisclosure } from "./disclosure";
+import { OmniSetupIcon } from "./icon";
+import { OmniSetupStepper } from "./stepper";
+
+const MODEL = "omnichannel.setup.wizard";
+export const RESUME_KEY = "ewin_inbox_setup";
+
+/**
+ * The setup window of EWIN Inbox: pick the channels, install their modules, connect each, see how to try them.
+ * The wizard record on the server keeps the state and does the work; the window writes what was typed, calls the
+ * step's action and shows the state it gets back. A channel step is drawn from what its connector describes, so a
+ * connector has no code here. A secret typed here never comes back from the server.
+ */
+export class InboxSetupWizard extends Component {
+    static template = "ewin_omnichannel_core.InboxSetupWizard";
+    static components = { OmniSetupDisclosure, OmniSetupIcon, OmniSetupStepper };
+    static props = ["*"];
+
+    setup() {
+        this.orm = useService("orm");
+        this.action = useService("action");
+        this.notification = useService("notification");
+        this.state = useState({ data: null, busy: false, values: {}, shown: {} });
+        onWillStart(async () => {
+            const codes = this.props.action?.context?.setup_codes || null;
+            this.wizardId = await this.orm.call(MODEL, "action_start", [codes]);
+            this.load(await this.call("wizard_state"));
+        });
+    }
+
+    call(method, ...args) {
+        return this.orm.call(MODEL, method, [[this.wizardId], ...args]);
+    }
+
+    load(data) {
+        const fields = (data.channel && data.channel.fields) || [];
+        this.state.data = data;
+        this.state.values = Object.fromEntries(fields.map((field) => [field.name, field.value ?? ""]));
+    }
+
+    /** One request at a time: a second press while one runs does nothing. */
+    async run(method, ...args) {
+        if (this.state.busy) {
+            return;
+        }
+        this.state.busy = true;
+        try {
+            return await this.call(method, ...args);
+        } finally {
+            this.state.busy = false;
+        }
+    }
+
+    async step(method, ...args) {
+        const data = await this.run(method, ...args);
+        if (data) {
+            this.load(data);
+        }
+    }
+
+    get stepCount() {
+        const { steps, current } = this.state.data;
+        return _t("Step %(step)s of %(count)s", { step: Math.min(current + 1, steps.length), count: steps.length });
+    }
+
+    // ---- channels
+
+    get selectedCount() {
+        return this.state.data.cards.filter((card) => card.selected).length;
+    }
+
+    toggle(card) {
+        if (!card.selectable) {
+            return;
+        }
+        const codes = this.state.data.cards
+            .filter((other) => (other.code === card.code ? !other.selected : other.selected))
+            .map((other) => other.code);
+        return this.step("wizard_write", { selected: codes });
+    }
+
+    connectedLabel(card) {
+        return card.connected_count > 1
+            ? _t("%s connected", card.connected_count)
+            : _t("connected");
+    }
+
+    next() {
+        return this.step("action_next");
+    }
+
+    // ---- install
+
+    /** Odoo installs the modules; the page reloads and the window opens again on the first channel. */
+    async install() {
+        const result = await this.run("action_install");
+        if (result && result.reload) {
+            browser.sessionStorage.setItem(RESUME_KEY, JSON.stringify({ codes: result.codes }));
+            browser.location.reload();
+        }
+    }
+
+    // ---- a channel
+
+    get checkLabel() {
+        return this.state.data.channel.check_label || _t("Check and continue");
+    }
+
+    get savedHint() {
+        return _t("Saved: paste a new one only to change it");
+    }
+
+    get detailsTitle() {
+        return _t("Details");
+    }
+
+    inputType(field) {
+        return field.type === "number" ? "number" : field.type === "email" ? "email" : "text";
+    }
+
+    eyeTitle(field) {
+        return this.state.shown[field.name] ? _t("Hide") : _t("Show");
+    }
+
+    onInput(field, ev) {
+        this.state.values[field.name] = ev.target.value;
+    }
+
+    /** A field that changes the step (an address that brings its servers) is saved at once and the step redrawn. */
+    onChange(field, ev) {
+        this.state.values[field.name] = ev.target.value;
+        if (field.refresh) {
+            return this.step("wizard_write", { fields: { ...this.state.values } });
+        }
+    }
+
+    async copy(value) {
+        await browser.navigator.clipboard.writeText(value);
+        this.notification.add(_t("Copied"), { type: "success" });
+    }
+
+    async check() {
+        if (this.state.busy) {
+            return;
+        }
+        this.state.busy = true;
+        try {
+            await this.call("wizard_write", { fields: { ...this.state.values } });
+            this.load(await this.call("action_check"));
+        } finally {
+            this.state.busy = false;
+        }
+    }
+
+    back() {
+        return this.step("action_back");
+    }
+
+    // ---- done
+
+    openInbox() {
+        return this.action.doAction("ewin_omnichannel_core.action_conversation_inbox", { clearBreadcrumbs: true });
+    }
+}
+
+registry.category("actions").add("ewin_omnichannel_core.setup_wizard", InboxSetupWizard);
