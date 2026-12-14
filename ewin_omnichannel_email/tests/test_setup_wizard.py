@@ -61,7 +61,7 @@ class TestSetupWizardEmail(TransactionCase):
         self.assertIn("anna@googlemail.com", state["done"][0]["hint"])
         self.assertNotIn("typed-app-pass", str(state))
 
-    def test_a_failed_login_says_which_side_without_the_password(self):
+    def test_a_refused_login_is_said_plainly_without_the_password(self):
         wizard = self._wizard()
         with patch(f"{CLIENT}.connect_imap", side_effect=EmailError("AUTHENTICATIONFAILED")), \
                 patch(f"{CLIENT}.check_smtp"), patch(f"{CLIENT}.logout"):
@@ -70,7 +70,8 @@ class TestSetupWizardEmail(TransactionCase):
                                             "smtp_host": "mail.company.example"}})
             state = wizard.action_check()
         self.assertFalse(state["check_ok"])
-        self.assertIn("IMAP", state["check_message"])
+        self.assertIn("The mail server did not take the address and password", state["check_message"])
+        self.assertNotIn("AUTHENTICATIONFAILED", state["check_message"])
         self.assertIn("Microsoft 365", state["check_message"])
         self.assertNotIn("typed-app-pass", state["check_message"])
 
@@ -96,3 +97,14 @@ class TestSetupWizardEmail(TransactionCase):
         self.assertEqual(again.account_id, first.account_id)
         password = next(f for f in again.wizard_state()["channel"]["fields"] if f["name"] == "password")
         self.assertEqual((password["value"], password["saved"]), ("", True))
+
+    def test_a_refused_password_of_a_known_provider_asks_for_an_app_password(self):
+        wizard = self._wizard()
+        refused = EmailError("IMAP connect/login failed: b'[AUTHENTICATIONFAILED] Invalid credentials (Failure)'")
+        with patch(f"{CLIENT}.connect_imap", side_effect=refused), \
+                patch(f"{CLIENT}.check_smtp"), patch(f"{CLIENT}.logout"):
+            wizard.wizard_write({"fields": {"address": "anna@googlemail.com", "password": "typed-app-pass"}})
+            state = wizard.action_check()
+        self.assertEqual(state["check_message"],
+                         "Gmail did not take the password: it needs an app password, not your usual one")
+        self.assertIn("AUTHENTICATIONFAILED", wizard.line_ids.account_id.last_error)

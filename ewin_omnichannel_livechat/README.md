@@ -37,6 +37,15 @@ Outbound replies from Inbox are posted back into L by
 
 ## Setting up a Live Chat account
 
+The setup wizard (**EWIN Inbox → Configuration → Setup Wizard**) asks for the
+same values and checks them; the steps below do it by hand. The wizard does
+not create a technical user, which would take a paid seat in Odoo Enterprise:
+the person picked in *Answers in the chat* (by default whoever runs the
+wizard) becomes the bridge operator and the channel's operator. Visitors see
+their name and avatar, and the presence heartbeat below keeps them online.
+A new chat goes on the company's first website when that website has none; a
+website showing another chat is left as it is.
+
 1. In **Live Chat → Configuration → Live Chat Channels**, create an
    `im_livechat.channel` for the site (or reuse an existing one) and add
    **exactly one** operator to it: a dedicated technical user (the "bridge
@@ -49,7 +58,7 @@ Outbound replies from Inbox are posted back into L by
    answering inside L would compete with it and its scripted messages would
    be ingested as if they were operator replies.
 3. In Odoo, as an **EWIN Inbox / Administrator**, go to **EWIN Inbox →
-   Configuration → Accounts** and create a new record:
+   Configuration → Connections** and create a new record:
    - **Channel:** Live Chat
    - **Live Chat Channel:** the `im_livechat.channel` from step 1
    - **Bridge Operator:** the same technical user added as its operator
@@ -135,7 +144,7 @@ because the mirror channel (M) subscribes the assigned operator, not every
 user. There are two ways to get there:
 
 - Set a **Default Operator** and/or **Default Team** on the account
-  (**Configuration → Accounts**). New conversations are then created already
+  (**Configuration → Connections**). New conversations are then created already
   assigned and **open**, and the operator is notified immediately.
 - Leave it unset and let conversations land in the **New / Unassigned**
   queue; an operator picks one up with **Take** on the conversation. Until a

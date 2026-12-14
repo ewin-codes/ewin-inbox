@@ -52,6 +52,7 @@ class OmnichannelSetupWizard(models.TransientModel):
             steps.append(_("Install"))
         channel_lines = self._omni_setup_channel_lines()
         steps += channel_lines.mapped("name") + [_("Done")]
+        public_url = self.env["omnichannel.account"]._omni_public_url()
         if self.step == "channels":
             current = 0
         elif self.step == "install":
@@ -72,7 +73,7 @@ class OmnichannelSetupWizard(models.TransientModel):
             } for line in self.line_ids],
             "can_install": is_system,
             "install": [{"module": line.module_name, "name": line.name} for line in self._omni_setup_to_install()],
-            "public_url": self.env["omnichannel.account"]._omni_public_url(),
+            "public_url": public_url,
             "check_ok": self.check_ok,
             "check_message": self.check_message or "",
             "channel": self.step == "channel" and self._omni_setup_step(),
@@ -80,6 +81,8 @@ class OmnichannelSetupWizard(models.TransientModel):
                 "name": line.account_id.name, "image_url": line.image_url or "",
                 "hint": self._omni_setup_hint(line.account_id),
             } for line in channel_lines if line.account_id.state == "connected"],
+            "done_offline": self.step == "done" and not public_url and any(
+                line.needs_public_url for line in channel_lines if line.account_id.state == "connected"),
         }
 
     def _omni_setup_step(self):
@@ -195,6 +198,7 @@ class OmnichannelSetupWizard(models.TransientModel):
         ok = account.state == "connected"
         if ok:
             account.setup_pending = False
+            self.current_line_id.needs_public_url = bool(self._omni_setup_step().get("needs_public_url"))
             lines = list(self._omni_setup_channel_lines())
             index = lines.index(self.current_line_id)
             if index + 1 < len(lines):
@@ -275,6 +279,7 @@ class OmnichannelSetupWizardLine(models.TransientModel):
     setup_channel_id = fields.Many2one("omnichannel.setup.channel", required=True, ondelete="cascade")
     selected = fields.Boolean()
     account_id = fields.Many2one("omnichannel.account", ondelete="set null")
+    needs_public_url = fields.Boolean(help="The channel's connection takes webhooks: set when its check passes.")
     code = fields.Char(related="setup_channel_id.code")
     name = fields.Char(related="setup_channel_id.name")
     need = fields.Char(related="setup_channel_id.need")

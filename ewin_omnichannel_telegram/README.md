@@ -43,10 +43,13 @@ Depends on `ewin_omnichannel_core`.
 
 ## Connecting a bot
 
+The setup wizard (**EWIN Inbox → Configuration → Setup Wizard**) asks for the
+same values and checks them; the steps below do it by hand.
+
 1. Create a bot with [@BotFather](https://t.me/BotFather) and copy the token it
    gives you.
 2. In Odoo, as an **EWIN Inbox / Administrator**, go to
-   **EWIN Inbox → Configuration → Accounts** and create a record:
+   **EWIN Inbox → Configuration → Connections** and create a record:
    - **Channel:** Telegram
    - **Bot Token:** the BotFather token (admin-only — other roles see a masked
      value)

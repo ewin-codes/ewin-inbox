@@ -52,10 +52,13 @@ the public internet.
 
 ## Connecting a bot
 
+The setup wizard (**EWIN Inbox → Configuration → Setup Wizard**) asks for the
+same values and checks them; the steps below do it by hand.
+
 1. Create a **Public Account** or bot in the
    [Viber admin panel](https://partners.viber.com/) and copy its auth token.
 2. In Odoo, as an **EWIN Inbox / Administrator**, go to
-   **EWIN Inbox → Configuration → Accounts** and create a record:
+   **EWIN Inbox → Configuration → Connections** and create a record:
    - **Channel:** Viber
    - **Auth Token:** the token from Viber (admin-only — other roles see a
      masked value)
