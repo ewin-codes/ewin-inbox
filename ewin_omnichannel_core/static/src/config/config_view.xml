@@ -90,10 +90,10 @@
         </xpath>
     </t>
 
-    <!-- Odoo fills the slot of this button twice and draws the second one -->
+    <!-- The last one: Odoo 18 fills the slot of this button twice and draws the second -->
     <t t-name="ewin_omnichannel_core.ConfigFormView" t-inherit="web.FormView" t-inherit-mode="primary">
         <xpath expr="(//button[hasclass('o_form_button_create')])[last()]" position="replace">
-            <button type="button" class="btn btn-secondary o_form_button_create" data-hotkey="c" t-on-click.stop="create">
+            <button t-if="canCreate" type="button" class="btn btn-secondary o_form_button_create" data-hotkey="c" t-on-click.stop="create">
                 <OmniSetupIcon name="'plus'" size="16"/> <t t-esc="createLabel"/>
             </button>
         </xpath>
@@ -101,7 +101,7 @@
 
     <t t-name="ewin_omnichannel_core.ConfigListView" t-inherit="web.ListView" t-inherit-mode="primary">
         <xpath expr="//button[hasclass('o_list_button_add')]" position="replace">
-            <button type="button" class="btn btn-primary o_list_button_add" data-hotkey="c" t-on-click="onClickCreate" data-bounce-button="">
+            <button t-if="!editedRecord and activeActions.create and props.showButtons" type="button" class="btn btn-primary o_list_button_add" data-hotkey="c" t-on-click="onClickCreate" data-bounce-button="">
                 <OmniSetupIcon name="'plus'" size="16"/> <t t-esc="createLabel"/>
             </button>
         </xpath>
