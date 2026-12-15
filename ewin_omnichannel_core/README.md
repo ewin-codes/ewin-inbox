@@ -132,10 +132,10 @@ Inbox administrators.
 
 **More features**, the button in the top bar, opens the page of what EWIN sets
 up on request: an AI consultant, personal accounts, other channels. Only Inbox
-administrators see it, and Configuration → Settings can hide it. The links open
-ewin.codes in the reader's language and carry only the topic. A module that
-brings one of these features extends `omnichannel.extras.overview()` and fills
-the item's `status` and `action`.
+administrators see it, and Configuration → Settings can hide it. The links go
+to `ewin.codes/go/inbox/` and carry only the topic and the reader's language;
+the site picks the page. A module that brings one of these features extends
+`omnichannel.extras.overview()` and fills the item's `status` and `action`.
 
 ### The configuration pages
 

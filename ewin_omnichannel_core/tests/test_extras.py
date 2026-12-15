@@ -13,8 +13,8 @@ class TestExtras(TransactionCase):
 
     def test_the_link_opens_the_site_in_the_readers_language(self):
         self.env["res.lang"]._activate_lang("ru_RU")
-        for lang, url in (("ru_RU", "https://ewin.codes/ru/home-ru/?from=inbox&topic=ai#contacts"),
-                          ("en_US", "https://ewin.codes/?from=inbox&topic=ai#contacts")):
+        for lang, url in (("ru_RU", "https://ewin.codes/go/inbox/?topic=ai&lang=ru_RU"),
+                          ("en_US", "https://ewin.codes/go/inbox/?topic=ai&lang=en_US")):
             self.assertEqual(self.Extras.with_context(lang=lang)._contact_url("ai"), url)
 
     def test_the_page_offers_the_consultant_personal_accounts_and_another_channel(self):
