@@ -12,10 +12,10 @@ class TestSetupCatalog(TransactionCase):
         cls.telegram = cls.env["omnichannel.channel"].search([("code", "=", "telegram")], limit=1) or \
             cls.env["omnichannel.channel"].create({"name": "Telegram", "code": "telegram"})
 
-    def test_the_catalog_lists_nine_channels_in_order(self):
+    def test_the_catalog_lists_ten_channels_in_order(self):
         self.assertEqual(self.Catalog.search([]).mapped("code"), [
             "telegram", "email", "livechat", "whatsapp", "messenger", "instagram",
-            "viber", "telegram_personal", "whatsapp_personal"])
+            "viber", "telegram_personal", "whatsapp_personal", "other"])
 
     def test_module_state_follows_the_module(self):
         card = self.env.ref("ewin_omnichannel_core.setup_channel_telegram")
@@ -46,7 +46,7 @@ class TestSetupCatalog(TransactionCase):
 
     def _telegram_card(self, *states):
         """The Telegram card of a new company with a connection in each of ``states``."""
-        company = self.env["res.company"].create({"name": "Fresh"})
+        company = self.env["res.company"].create({"name": f"Fresh {self.env['res.company'].search_count([])}"})
         self.env.user.company_ids += company
         Account = self.env["omnichannel.account"].with_company(company)
         accounts = Account.browse()
@@ -67,6 +67,11 @@ class TestSetupCatalog(TransactionCase):
         action = card.action_open_connections()
         self.assertEqual((card.connection_count, card.connected_count, card.error_count), (2, 1, 1))
         self.assertEqual(self.env["omnichannel.account"].search(action["domain"]), accounts)
+
+    def test_the_label_says_how_many_connections_there_are(self):
+        self.assertEqual(self._telegram_card()[0].connected_label, "")
+        self.assertEqual(self._telegram_card("connected")[0].connected_label, "1 connection")
+        self.assertEqual(self._telegram_card("connected", "connected")[0].connected_label, "2 connections")
 
     def test_what_the_wizard_has_not_finished_is_not_a_connection_to_open(self):
         card, accounts = self._telegram_card("draft", "error")

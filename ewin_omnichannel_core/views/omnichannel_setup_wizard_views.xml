@@ -7,4 +7,11 @@
         <field name="target">new</field>
         <field name="context">{'footer': False, 'dialog_size': 'large'}</field>
     </record>
+
+    <!-- What EWIN can add to the Inbox -->
+    <record id="action_extras" model="ir.actions.client">
+        <field name="name">More features</field>
+        <field name="tag">ewin_omnichannel_core.extras</field>
+        <field name="path">inbox-features</field>
+    </record>
 </odoo>

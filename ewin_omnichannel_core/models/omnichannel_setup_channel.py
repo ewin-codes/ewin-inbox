@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 from .omnichannel_conversation import CHANNEL_AVATAR_CODES, CHANNEL_AVATAR_URL
 
@@ -27,9 +27,11 @@ class OmnichannelSetupChannel(models.Model):
         [("installed", "Installed"), ("installable", "Not installed"), ("missing", "Not on this server"),
          ("none", "No module")], compute="_compute_module_state")
     connected_count = fields.Integer(compute="_compute_connection_counts")
+    connected_label = fields.Char(compute="_compute_connection_counts")
     error_count = fields.Integer(compute="_compute_connection_counts")
     connection_count = fields.Integer(compute="_compute_connection_counts")
     image_url = fields.Char(compute="_compute_image_url")
+    contact_url = fields.Char(compute="_compute_contact_url")
 
     _sql_constraints = [("code_uniq", "unique(code)", "The channel code must be unique.")]
 
@@ -56,12 +58,15 @@ class OmnichannelSetupChannel(models.Model):
         return [("company_id", "=", self.env.company.id), ("channel_code", "in", self.mapped("code")),
                 "|", ("state", "=", "connected"), "&", ("state", "=", "error"), ("setup_pending", "=", False)]
 
+    @api.depends_context("lang", "company")
     def _compute_connection_counts(self):
         groups = self.env["omnichannel.account"].sudo()._read_group(
             self._connection_domain(), ["channel_code", "state"], ["__count"])
         count_of = {(code, state): count for code, state, count in groups}
         for card in self:
             card.connected_count = count_of.get((card.code, "connected"), 0)
+            card.connected_label = "" if not card.connected_count else (
+                _("1 connection") if card.connected_count == 1 else _("%s connections", card.connected_count))
             card.error_count = count_of.get((card.code, "error"), 0)
             card.connection_count = card.connected_count + card.error_count
 
@@ -88,3 +93,11 @@ class OmnichannelSetupChannel(models.Model):
         for card in self:
             code = LOGO_OF.get(card.code, card.code)
             card.image_url = CHANNEL_AVATAR_URL % code if code in CHANNEL_AVATAR_CODES else False
+            if card.code == "other":
+                card.image_url = "/ewin_omnichannel_core/static/src/img/channel_other.svg"
+
+    @api.depends("code", "setup_kind")
+    @api.depends_context("lang")
+    def _compute_contact_url(self):
+        for card in self:
+            card.contact_url = card.setup_kind == "contact" and self.env["omnichannel.extras"]._contact_url(card.code)

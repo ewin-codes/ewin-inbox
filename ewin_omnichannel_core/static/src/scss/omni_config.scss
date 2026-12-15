@@ -1,0 +1,160 @@
+// The Configuration pages of EWIN Inbox: the menu's groups, the settings, the channel cards.
+
+// Lucide icons (lucide.dev) for places a view draws: a mask, so the icon takes the text's colour
+@mixin o-omni-lucide($shapes) {
+    $icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E#{$shapes}%3C/svg%3E");
+    -webkit-mask: $icon center / contain no-repeat;
+    mask: $icon center / contain no-repeat;
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+}
+
+// ---- the Configuration menu: a line before the channels, the team's work and the log
+[data-menu-xmlid="ewin_omnichannel_core.menu_omni_channels"],
+[data-menu-xmlid="ewin_omnichannel_core.menu_omni_teams"],
+[data-menu-xmlid="ewin_omnichannel_core.menu_omni_errorlogs"] {
+    position: relative;
+    margin-top: 1.05rem;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: -0.55rem;
+        left: 0;
+        right: 0;
+        border-top: 1px solid $border-color;
+    }
+}
+
+// ---- the settings: the text in line with the title of its block, an option on one line
+.app_settings_block[data-key="ewin_omnichannel_core"] {
+    .o_setting_box {
+        padding-left: 0;
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .o_setting_left_pane {
+        display: none;
+    }
+
+    .o_setting_right_pane {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: 0;
+
+        > .o_form_label {
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+    }
+
+    .mt16 {
+        margin-top: 0.5rem !important;
+    }
+
+    .o_field_radio {
+        width: 100%;
+        margin-bottom: 0.25rem;
+
+        .o_form_label {
+            font-weight: normal;
+        }
+    }
+
+    .o_omni_settings_link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding-left: 0;
+        font-weight: normal;
+
+        &::before {
+            content: "";
+            @include o-omni-lucide("%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E");
+        }
+    }
+}
+
+// ---- the channel cards: the buttons of a row at one height, at the bottom
+.o_kanban_view.o_omni_setup_channels .o_kanban_renderer.o_kanban_ungrouped {
+    display: grid !important; // over Odoo's d-flex
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 20rem)"}, 1fr));
+    gap: 0.75rem;
+    align-content: start;
+    padding: 1rem;
+
+    .o_kanban_ghost {
+        display: none;
+    }
+
+    .o_kanban_record {
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        border-radius: 0.4rem;
+    }
+}
+
+.o_omni_setup_channels .o_kanban_renderer .o_kanban_record.o_omni_channel_card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1rem;
+
+    .o_omni_channel_card_head {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.9rem;
+    }
+
+    .o_omni_setup_channel_logo {
+        flex: 0 0 auto;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+    }
+
+    .o_omni_channel_card_name {
+        display: block;
+        margin-bottom: 0.15rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: $gray-900;
+    }
+
+    .o_omni_channel_card_ok {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: $success;
+
+        &::before {
+            content: "";
+            @include o-omni-lucide("%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m16 9-5.5 5.5L8 12'/%3E");
+        }
+    }
+
+    .o_omni_channel_card_buttons {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
+        margin-top: auto;
+
+        .o_omni_channel_card_add {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+
+            &::before {
+                content: "";
+                @include o-omni-lucide("%3Cpath d='M5 12h14'/%3E%3Cpath d='M12 5v14'/%3E");
+            }
+        }
+    }
+}

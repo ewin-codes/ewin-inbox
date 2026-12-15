@@ -11,52 +11,51 @@
                 <field name="need"/>
                 <field name="setup_kind"/>
                 <field name="module_state"/>
-                <field name="connected_count"/>
+                <field name="connected_label"/>
                 <field name="error_count"/>
                 <field name="connection_count"/>
                 <field name="image_url"/>
                 <field name="apps_url"/>
+                <field name="contact_url"/>
                 <templates>
-                    <t t-name="card" class="flex-row align-items-start gap-3 p-3">
-                        <img t-if="record.image_url.raw_value" t-att-src="record.image_url.raw_value" alt=""
-                             class="o_omni_setup_channel_logo"/>
-                        <div class="flex-grow-1 d-flex flex-column gap-1">
-                            <field name="name" class="fw-bold fs-5"/>
-                            <field name="need" class="text-muted"/>
-                            <div class="small">
-                                <span t-if="record.connected_count.raw_value" class="text-success">
-                                    <t t-esc="record.connected_count.raw_value"/> connected
-                                </span>
-                                <span t-elif="record.module_state.raw_value === 'installed' and !record.error_count.raw_value" class="text-muted">Not connected</span>
-                                <span t-elif="record.module_state.raw_value !== 'none' and record.module_state.raw_value !== 'installed'" class="text-muted">Not installed</span>
-                                <span t-if="record.error_count.raw_value" t-attf-class="text-danger {{ record.connected_count.raw_value ? 'ms-2' : '' }}">
+                    <t t-name="card" class="o_omni_channel_card">
+                        <div class="o_omni_channel_card_head">
+                            <img t-if="record.image_url.raw_value" t-att-src="record.image_url.raw_value" alt=""
+                                 class="o_omni_setup_channel_logo"/>
+                            <div>
+                                <field name="name" class="o_omni_channel_card_name"/>
+                                <field name="need" class="d-block text-muted"/>
+                                <div t-if="record.connected_label.raw_value" class="o_omni_channel_card_ok">
+                                    <field name="connected_label"/>
+                                </div>
+                                <div t-elif="record.setup_kind.raw_value === 'contact'" class="text-muted">On request</div>
+                                <div t-elif="!record.error_count.raw_value" class="text-muted">Not connected</div>
+                                <div t-if="record.error_count.raw_value" class="text-danger">
                                     <t t-esc="record.error_count.raw_value"/> with an error
-                                </span>
+                                </div>
                             </div>
-                            <div class="mt-2 d-flex flex-wrap gap-2">
-                                <t t-if="record.setup_kind.raw_value === 'contact'">
-                                    <a class="btn btn-secondary btn-sm" href="mailto:info@ewin.codes">Write to us</a>
-                                </t>
-                                <t t-elif="record.module_state.raw_value === 'missing'">
-                                    <a class="btn btn-secondary btn-sm" t-att-href="record.apps_url.raw_value" target="_blank"
-                                       rel="noopener">Get it on Odoo Apps</a>
-                                </t>
-                                <t t-elif="record.module_state.raw_value === 'installable'">
-                                    <button name="action_connect" type="object" class="btn btn-primary btn-sm"
-                                            groups="base.group_system">Install</button>
-                                    <span class="text-muted small" groups="!base.group_system">Ask your Odoo administrator to install it</span>
-                                </t>
-                                <t t-elif="record.connection_count.raw_value">
-                                    <button name="action_open_connections" type="object" class="btn btn-secondary btn-sm">
-                                        <t t-if="record.connection_count.raw_value === 1">Open connection</t>
-                                        <t t-else="">Open connections</t>
-                                    </button>
-                                    <button name="action_connect" type="object" class="btn btn-secondary btn-sm">Connect another</button>
-                                </t>
-                                <t t-else="">
-                                    <button name="action_connect" type="object" class="btn btn-primary btn-sm">Connect</button>
-                                </t>
-                            </div>
+                        </div>
+                        <div class="o_omni_channel_card_buttons">
+                            <t t-if="record.setup_kind.raw_value === 'contact'">
+                                <a class="btn btn-secondary" t-att-href="record.contact_url.raw_value" target="_blank"
+                                   rel="noopener">Contact us</a>
+                            </t>
+                            <t t-elif="record.module_state.raw_value === 'missing'">
+                                <a class="btn btn-secondary" t-att-href="record.apps_url.raw_value" target="_blank"
+                                   rel="noopener">Get it on Odoo Apps</a>
+                            </t>
+                            <t t-elif="record.connection_count.raw_value">
+                                <button name="action_open_connections" type="object" class="btn btn-secondary">Connections</button>
+                                <button name="action_connect" type="object" class="btn btn-link o_omni_channel_card_add">Add</button>
+                            </t>
+                            <t t-elif="record.module_state.raw_value === 'installable'">
+                                <button name="action_connect" type="object" class="btn btn-primary"
+                                        groups="base.group_system">Connect</button>
+                                <span class="text-muted" groups="!base.group_system">Ask your Odoo administrator to install it</span>
+                            </t>
+                            <t t-else="">
+                                <button name="action_connect" type="object" class="btn btn-primary">Connect</button>
+                            </t>
                         </div>
                     </t>
                 </templates>

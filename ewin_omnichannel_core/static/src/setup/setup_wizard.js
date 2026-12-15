@@ -93,7 +93,7 @@ export class InboxSetupWizard extends Component {
         return _t("Channels selected: %s", this.selectedCount);
     }
 
-    /** The channels the wizard connects; a personal account is connected on request and stands apart. */
+    /** The channels the wizard connects; what is connected on request stands apart. */
     get channelCards() {
         return this.state.data.cards.filter((card) => card.kind !== "contact");
     }
@@ -114,12 +114,6 @@ export class InboxSetupWizard extends Component {
             .filter((other) => (other.code === card.code ? !other.selected : other.selected))
             .map((other) => other.code);
         return this.step("wizard_write", { selected: codes });
-    }
-
-    connectedLabel(card) {
-        return card.connected_count > 1
-            ? _t("%s connected", card.connected_count)
-            : _t("connected");
     }
 
     next() {
@@ -227,6 +221,11 @@ export class InboxSetupWizard extends Component {
     openInbox() {
         this.connected = false; // the Inbox opens anew
         return this.action.doAction("ewin_omnichannel_core.action_conversation_inbox", { clearBreadcrumbs: true });
+    }
+
+    openExtras() {
+        this.connected = false;
+        return this.action.doAction("ewin_omnichannel_core.action_extras", { clearBreadcrumbs: true });
     }
 }
 
