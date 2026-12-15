@@ -13,22 +13,23 @@
             <xpath expr="//form" position="inside">
                 <app data-string="EWIN Inbox" string="EWIN Inbox"
                      name="ewin_omnichannel_core">
-                    <block title="Composer" name="omni_composer_setting_container">
+                    <block title="Sending messages" name="omni_composer_setting_container">
                         <setting id="omni_send_shortcut_setting"
-                                 string="Send message with"
-                                 help="With Ctrl+Enter, plain Enter inserts a newline.">
+                                 string="Message sending keys"
+                                 help="Choose the keys that send a reply to the customer.">
                             <field name="omni_send_shortcut" widget="radio"/>
+                            <div class="text-muted">With Ctrl + Enter, plain Enter adds a new line.</div>
                         </setting>
                     </block>
-                    <block title="Closing" name="omni_closing_setting_container">
+                    <block title="Closing conversations" name="omni_closing_setting_container">
                         <setting id="omni_close_reason_setting"
-                                 string="Closing reason"
-                                 help="Ask the operator why a conversation is being closed.">
+                                 string="Reason for closing"
+                                 help="Does the operator have to give a reason when closing a conversation?">
                             <field name="omni_close_reason_policy" widget="radio"/>
-                            <div class="mt8">
+                            <div class="mt-2">
                                 <button name="%(action_close_reason)d" type="action"
-                                        string="Close Reasons" icon="oi-arrow-right"
-                                        class="btn-link"/>
+                                        string="Set up close reasons"
+                                        class="btn-link o_omni_settings_link"/>
                             </div>
                         </setting>
                     </block>

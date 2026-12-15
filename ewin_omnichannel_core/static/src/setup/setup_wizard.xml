@@ -24,7 +24,7 @@
                                 <div class="o_inbox_setup_pick_text">
                                     <div class="o_inbox_setup_pick_name">
                                         <t t-out="card.name"/>
-                                        <span t-if="card.connected_count" class="o_inbox_setup_tag text-success" t-out="this.connectedLabel(card)"/>
+                                        <span t-if="card.connected_label" class="o_inbox_setup_tag text-success" t-out="card.connected_label"/>
                                         <span t-elif="card.module_state === 'installable' and !card.selectable" class="o_inbox_setup_tag text-muted">Not installed</span>
                                     </div>
                                     <div class="o_inbox_setup_pick_need" t-out="card.need"/>
@@ -44,15 +44,17 @@
                         <span t-if="data.can_install">The modules they need are installed automatically.</span>
                         <span t-else="">A channel that is not installed is added by your Odoo administrator.</span>
                     </div>
+                    <!-- on request: a personal account, or a channel that is not above -->
                     <div t-if="this.personalCards.length" class="o_inbox_setup_personal">
-                        <div class="o_inbox_setup_personal_title">Personal accounts</div>
-                        <div class="text-muted">Use your own account instead of a bot or the business API. Connected on request.</div>
+                        <div class="o_inbox_setup_personal_title">We connect on request</div>
                         <div class="o_inbox_setup_personal_row">
-                            <span t-foreach="this.personalCards" t-as="card" t-key="card.code" class="o_inbox_setup_personal_item">
-                                <img t-if="card.image_url" t-att-src="card.image_url" alt=""/> <t t-out="card.name"/>
-                            </span>
-                            <a href="mailto:info@ewin.codes" title="info@ewin.codes">
-                                Contact us <OmniSetupIcon name="'arrow-up-right'" size="14"/>
+                            <a t-foreach="this.personalCards" t-as="card" t-key="card.code" class="o_inbox_setup_personal_item"
+                               t-att-href="card.contact_url" target="_blank" rel="noopener" t-att-title="card.need">
+                                <img t-if="card.image_url" t-att-src="card.image_url" alt=""/>
+                                <span class="o_inbox_setup_personal_name" t-out="card.name"/>
+                                <span class="o_inbox_setup_personal_link">
+                                    Contact us <OmniSetupIcon name="'arrow-up-right'" size="14"/>
+                                </span>
                             </a>
                         </div>
                     </div>
@@ -193,6 +195,14 @@
                             </OmniSetupDisclosure>
                         </div>
                     </div>
+                    <button type="button" class="o_inbox_setup_extras" t-on-click="() => this.openExtras()">
+                        <span class="o_omni_setup_head_icon"><OmniSetupIcon name="'sparkles'" size="20"/></span>
+                        <span class="o_inbox_setup_extras_text">
+                            <span class="fw-bold">What else the Inbox can do</span>
+                            <span class="text-muted">An AI consultant, personal accounts, other channels</span>
+                        </span>
+                        <OmniSetupIcon name="'arrow-right'" size="16"/>
+                    </button>
                 </t>
             </div>
 
@@ -206,7 +216,7 @@
                     <span t-if="data.step !== 'done'" class="o_omni_setup_count" t-out="this.stepCount"/>
                     <button t-if="data.step === 'channels'" type="button" class="btn btn-primary"
                             t-att-disabled="this.state.busy or !this.selectedCount" t-on-click="() => this.next()">
-                        Next <OmniSetupIcon name="'arrow-right'" size="14"/>
+                        Next step <OmniSetupIcon name="'arrow-right'" size="14"/>
                     </button>
                     <button t-if="data.step === 'install'" type="button" class="btn btn-primary"
                             t-att-disabled="this.state.busy" t-on-click="() => this.install()">
