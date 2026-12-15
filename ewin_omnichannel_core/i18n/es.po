@@ -3692,18 +3692,6 @@ msgid "Telegram"
 msgstr "Telegram"
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
-msgid ""
-"Telegram, Viber, WhatsApp, Messenger and Instagram deliver messages only "
-"once Odoo opens at an https address reachable from the internet. Email and "
-"the website chat work as they are."
-msgstr ""
-"Telegram, Viber, WhatsApp, Messenger e Instagram entregan mensajes solo "
-"cuando Odoo se abre en una dirección https accesible desde internet. El "
-"correo y el chat del sitio web funcionan tal cual."
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__needs_public_url
 msgid "The channel's connection takes webhooks: set when its check passes."
 msgstr ""
@@ -3890,18 +3878,6 @@ msgstr "Chat en línea en un sitio web de Odoo"
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
-msgid ""
-"Open the connection in Configuration, Connections. For Telegram and Viber "
-"press Register Webhook; for WhatsApp, Messenger and Instagram paste the new "
-"webhook address into the Meta app."
-msgstr ""
-"Abra la conexión en Configuración > Conexiones. Para Telegram y Viber pulse "
-"Registrar webhook; para WhatsApp, Messenger e Instagram pegue la nueva "
-"dirección del webhook en la app de Meta."
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 msgid "Personal accounts"
 msgstr "Cuentas personales"
 
@@ -3945,3 +3921,52 @@ msgid ""
 msgstr ""
 "Puede configurar la conexión ahora, pero los mensajes solo llegarán cuando "
 "Odoo se abra en una dirección https pública."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__connection_count
+msgid "Connection Count"
+msgstr "Conexiones"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__error_count
+msgid "Error Count"
+msgstr "Con error"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
+msgid "Open connection"
+msgstr "Abrir conexión"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
+msgid "Open connections"
+msgstr "Abrir conexiones"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Open the connection in Configuration, Connections. For Viber press Register "
+"Webhook; for WhatsApp, Messenger and Instagram paste the new webhook address"
+" into the Meta app."
+msgstr ""
+"Abra la conexión en Configuración > Conexiones. Para Viber pulse Registrar "
+"webhook; para WhatsApp, Messenger e Instagram pegue la nueva dirección del "
+"webhook en la app de Meta."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Viber, WhatsApp, Messenger and Instagram deliver messages only once Odoo "
+"opens at an https address reachable from the internet. Telegram, email and "
+"the website chat work as they are."
+msgstr ""
+"Viber, WhatsApp, Messenger e Instagram entregan mensajes solo cuando Odoo se"
+" abre en una dirección https accesible desde internet. Telegram, el correo y"
+" el chat del sitio web funcionan tal cual."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
+msgid "with an error"
+msgstr "con error"
