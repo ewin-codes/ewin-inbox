@@ -153,9 +153,9 @@
                             </button>
                         </div>
                     </div>
-                    <div t-foreach="channel.notes" t-as="note" t-key="note_index" class="o_omni_setup_note">
+                    <div t-foreach="channel.notes" t-as="note" t-key="note_index" t-attf-class="o_omni_setup_note {{ note.info ? 'is-info' : '' }}">
                         <div t-if="note.title" class="o_omni_setup_note_title">
-                            <OmniSetupIcon name="'triangle-alert'" size="16"/> <t t-out="note.title"/>
+                            <OmniSetupIcon name="note.info ? 'info' : 'triangle-alert'" size="16"/> <t t-out="note.title"/>
                         </div>
                         <div class="o_omni_setup_note_text">
                             <t t-out="note.text"/>
@@ -187,7 +187,7 @@
                             <OmniSetupIcon name="'triangle-alert'" size="16"/> Odoo is not reachable from the internet
                         </div>
                         <div class="o_omni_setup_note_text">
-                            Telegram, Viber, WhatsApp, Messenger and Instagram deliver messages only once Odoo opens at an https address reachable from the internet. Email and the website chat work as they are.
+                            Viber, WhatsApp, Messenger and Instagram deliver messages only once Odoo opens at an https address reachable from the internet. Telegram, email and the website chat work as they are.
                             <OmniSetupDisclosure title="this.offlineHelpTitle">
                                 <t t-call="ewin_omnichannel_core.InboxSetupOfflineHelp"/>
                             </OmniSetupDisclosure>
@@ -229,7 +229,7 @@
         <ol class="o_inbox_setup_offline">
             <li>Give Odoo a domain name with an https certificate: whoever runs your server can do it.</li>
             <li>Sign in to Odoo at the new address as an administrator: Odoo remembers it.</li>
-            <li>Open the connection in Configuration, Connections. For Telegram and Viber press Register Webhook; for WhatsApp, Messenger and Instagram paste the new webhook address into the Meta app.</li>
+            <li>Open the connection in Configuration, Connections. For Viber press Register Webhook; for WhatsApp, Messenger and Instagram paste the new webhook address into the Meta app.</li>
         </ol>
     </t>
 </templates>

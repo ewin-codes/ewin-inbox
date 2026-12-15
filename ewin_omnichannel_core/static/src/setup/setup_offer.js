@@ -1,30 +1,20 @@
+import { markup } from "@odoo/owl";
+import { rpc } from "@web/core/network/rpc";
 import { patch } from "@web/core/utils/patch";
-import { useService } from "@web/core/utils/hooks";
 import { View } from "@web/views/view";
 
 /**
- * The setup window opened from the card on an empty list: once it is closed the page reloads, so the card (read
- * once with the action) gives way to the conversations. A window left for another page closes with noReload.
+ * The offer to connect the first channel is the empty-list text of an action, and the web client keeps an action
+ * once loaded: the offer would stay until the page is reloaded. So a view about to show it asks for the text again;
+ * once a channel is connected (here, in another tab or by someone else) the answer carries no offer.
  */
 patch(View.prototype, {
-    setup() {
-        super.setup(...arguments);
-        const action = useService("action");
-        const handleActionLinks = this.handleActionLinks;
-        this.handleActionLinks = (ev) => {
-            const link = ev.target.closest("a[data-omni-setup]");
-            if (!link) {
-                return handleActionLinks(ev);
-            }
-            ev.preventDefault();
-            ev.stopPropagation();
-            return action.doAction(link.getAttribute("name"), {
-                onClose: (info) => {
-                    if (!info || !info.noReload) {
-                        action.doAction({ type: "ir.actions.client", tag: "reload" });
-                    }
-                },
-            });
-        };
+    async loadView(props) {
+        const { actionId } = this.env.config;
+        if (actionId && String(props.noContentHelp || "").includes("o_omni_setup_offer")) {
+            const { help } = await rpc("/web/action/load", { action_id: actionId, context: props.context || {} });
+            props = { ...props, noContentHelp: help ? markup(help) : undefined };
+        }
+        return super.loadView(props);
     },
 });

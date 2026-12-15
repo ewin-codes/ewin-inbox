@@ -14,6 +14,7 @@
     ],
     "data": [
         "data/telegram_channel_data.xml",
+        "data/telegram_cron.xml",
         "views/omnichannel_account_views.xml",
     ],
     "application": False,

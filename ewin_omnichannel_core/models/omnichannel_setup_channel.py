@@ -26,7 +26,9 @@ class OmnichannelSetupChannel(models.Model):
     module_state = fields.Selection(
         [("installed", "Installed"), ("installable", "Not installed"), ("missing", "Not on this server"),
          ("none", "No module")], compute="_compute_module_state")
-    connected_count = fields.Integer(compute="_compute_connected_count")
+    connected_count = fields.Integer(compute="_compute_connection_counts")
+    error_count = fields.Integer(compute="_compute_connection_counts")
+    connection_count = fields.Integer(compute="_compute_connection_counts")
     image_url = fields.Char(compute="_compute_image_url")
 
     _sql_constraints = [("code_uniq", "unique(code)", "The channel code must be unique.")]
@@ -48,14 +50,31 @@ class OmnichannelSetupChannel(models.Model):
             else:
                 card.module_state = "missing"
 
-    def _compute_connected_count(self):
+    def _connection_domain(self):
+        """The connections to open from a card: connected ones and those that broke. What the wizard has not finished
+        is not among them, Connect goes on with it."""
+        return [("company_id", "=", self.env.company.id), ("channel_code", "in", self.mapped("code")),
+                "|", ("state", "=", "connected"), "&", ("state", "=", "error"), ("setup_pending", "=", False)]
+
+    def _compute_connection_counts(self):
         groups = self.env["omnichannel.account"].sudo()._read_group(
-            [("state", "=", "connected"), ("company_id", "=", self.env.company.id),
-             ("channel_code", "in", self.mapped("code"))],
-            ["channel_code"], ["__count"])
-        count_of = dict(groups)
+            self._connection_domain(), ["channel_code", "state"], ["__count"])
+        count_of = {(code, state): count for code, state, count in groups}
         for card in self:
-            card.connected_count = count_of.get(card.code, 0)
+            card.connected_count = count_of.get((card.code, "connected"), 0)
+            card.error_count = count_of.get((card.code, "error"), 0)
+            card.connection_count = card.connected_count + card.error_count
+
+    def action_open_connections(self):
+        """The connection of this channel to look at or change, or their list when there are several."""
+        self.ensure_one()
+        action = self.env["ir.actions.actions"]._for_xml_id("ewin_omnichannel_core.action_account")
+        accounts = self.env["omnichannel.account"].search(self._connection_domain())
+        if len(accounts) == 1:
+            action.update(res_id=accounts.id, views=[(False, "form")], view_mode="form")
+        else:
+            action["domain"] = [("id", "in", accounts.ids)]
+        return action
 
     def action_connect(self):
         """The setup wizard, straight on this channel (or on installing its module first)."""

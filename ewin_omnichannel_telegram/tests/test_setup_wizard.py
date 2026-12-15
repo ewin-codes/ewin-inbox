@@ -60,17 +60,43 @@ class TestSetupWizardTelegram(TransactionCase):
         self._public(False)
         wizard = self._wizard()
         with patch(f"{CLIENT}.get_me", return_value={"id": 7, "username": "lumen_bot"}), \
+                patch(f"{CLIENT}.get_webhook_info", return_value={"url": ""}), \
                 patch(f"{CLIENT}.set_webhook") as set_webhook:
             wizard.wizard_write({"fields": {"token": "123:abc"}})
             account = wizard.account_id
             wizard.action_check()
-        self.assertEqual(account.state, "connected")
+        self.assertEqual((account.state, account.tg_polling), ("connected", True))
         self.assertFalse(set_webhook.called)
 
-    def test_without_a_public_address_the_step_warns(self):
+    def test_a_refused_webhook_falls_back_to_fetching_the_messages(self):
+        self._public()
+        wizard = self._wizard()
+        refusal = TelegramApiError(400, "Bad Request: bad webhook: An HTTPS URL must be provided", retriable=False)
+        with patch(f"{CLIENT}.get_me", return_value={"id": 7, "username": "lumen_bot"}), \
+                patch(f"{CLIENT}.get_webhook_info", return_value={"url": ""}), \
+                patch(f"{CLIENT}.set_webhook", side_effect=refusal):
+            wizard.wizard_write({"fields": {"token": "123:abc"}})
+            account = wizard.account_id
+            state = wizard.action_check()
+        self.assertEqual((account.state, account.tg_polling, account.last_error), ("connected", True, False))
+        self.assertEqual(state["step"], "done")
+        self.assertIn("within a minute", state["done"][0]["hint"])
+
+    def test_a_bot_of_another_service_is_not_connected(self):
+        self._public(False)
+        wizard = self._wizard()
+        with patch(f"{CLIENT}.get_me", return_value={"id": 7, "username": "lumen_bot"}), \
+                patch(f"{CLIENT}.get_webhook_info", return_value={"url": "https://shop.example.com/hook"}):
+            wizard.wizard_write({"fields": {"token": "123:abc"}})
+            state = wizard.action_check()
+        self.assertFalse(state["check_ok"])
+        self.assertEqual(state["check_message"], "The bot already sends its messages to shop.example.com. "
+                                                 "Disconnect it there or make a new bot.")
+
+    def test_without_a_public_address_the_step_says_messages_come_once_a_minute(self):
         self._public(False)
         notes = self._wizard().wizard_state()["channel"]["notes"]
-        self.assertEqual(notes[0]["title"], "Odoo is not reachable from the internet")
+        self.assertEqual([(note["title"], note["info"]) for note in notes], [("Messages arrive once a minute", True)])
 
     def test_a_bad_token_says_so_without_the_token(self):
         wizard = self._wizard()

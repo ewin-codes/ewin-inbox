@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_telegram_poll" model="ir.cron">
+        <field name="name">EWIN Telegram Poll</field>
+        <field name="model_id" ref="model_omnichannel_connector_telegram"/>
+        <field name="state">code</field>
+        <field name="code">model.poll_all()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

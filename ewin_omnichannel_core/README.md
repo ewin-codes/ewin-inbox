@@ -112,7 +112,8 @@ channels one after another.
    Viber has issued. **Check and continue** checks the connection with the
    service and moves on once it is connected.
 3. **Done** lists each connection with how to try it, and warns when Odoo is
-   not reachable from the internet and a connected channel takes webhooks; the
+   not reachable from the internet and a connected channel needs it to be
+   (Viber and the Meta channels do, Telegram fetches its messages itself); the
    warning opens a short list of what to do about it.
 
 The window writes into a draft connection. Leaving half way keeps the draft,
@@ -120,7 +121,8 @@ and the next wizard picks it up. Secrets typed in the window go to the
 connection and never come back to the browser.
 
 **Configuration → Channels** shows the same cards as a kanban with Install,
-Connect and Connect another. **Configuration → Connections** lists the
+Connect, Connect another and Open connection for what is connected already.
+**Configuration → Connections** lists the
 connections themselves, with the technical settings in the form's *Advanced*
 group. **Channel Types** (developer mode) keeps the technical channel records.
 An Inbox without a connected channel offers the wizard on its empty screens to

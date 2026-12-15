@@ -44,6 +44,36 @@ class TestSetupCatalog(TransactionCase):
         self.assertEqual(card.connected_count, before)
         self.assertGreaterEqual(before, 1)
 
+    def _telegram_card(self, *states):
+        """The Telegram card of a new company with a connection in each of ``states``."""
+        company = self.env["res.company"].create({"name": "Fresh"})
+        self.env.user.company_ids += company
+        Account = self.env["omnichannel.account"].with_company(company)
+        accounts = Account.browse()
+        for state in states:
+            accounts += Account.create({"name": f"Bot {state}", "channel_id": self.telegram.id, "state": state,
+                                        "company_id": company.id})
+        card = self.env.ref("ewin_omnichannel_core.setup_channel_telegram").with_company(company)
+        card.invalidate_recordset()
+        return card, accounts
+
+    def test_one_connection_opens_as_a_form(self):
+        card, account = self._telegram_card("connected")
+        action = card.action_open_connections()
+        self.assertEqual((card.connection_count, action["res_id"], action["views"]), (1, account.id, [(False, "form")]))
+
+    def test_several_connections_open_as_a_list_of_the_channel(self):
+        card, accounts = self._telegram_card("connected", "error")
+        action = card.action_open_connections()
+        self.assertEqual((card.connection_count, card.connected_count, card.error_count), (2, 1, 1))
+        self.assertEqual(self.env["omnichannel.account"].search(action["domain"]), accounts)
+
+    def test_what_the_wizard_has_not_finished_is_not_a_connection_to_open(self):
+        card, accounts = self._telegram_card("draft", "error")
+        accounts[1].setup_pending = True
+        card.invalidate_recordset()
+        self.assertEqual((card.connection_count, card.error_count), (0, 0))
+
     def test_a_personal_card_shows_the_logo_of_its_messenger(self):
         self.assertEqual(self.env.ref("ewin_omnichannel_core.setup_channel_whatsapp_personal").image_url,
                          "/ewin_omnichannel_core/static/src/img/channel_whatsapp.png")

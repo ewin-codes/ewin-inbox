@@ -26,7 +26,7 @@ def setup_offer(env, help_message):
         '<div class="o_omni_setup_offer_icon">%s</div>'
         '<h3 class="o_omni_setup_offer_title">%s</h3>'
         '<p class="o_omni_setup_offer_text">%s</p>'
-        '<a type="action" name="ewin_omnichannel_core.action_setup_wizard" data-omni-setup="1" '
+        '<a type="action" name="ewin_omnichannel_core.action_setup_wizard" '
         'class="btn btn-primary btn-lg o_omni_setup_offer_button">%s<span>%s</span></a>'
         '<p class="o_omni_setup_offer_note">%s</p></div>') % (
         ICON_MESSAGE,
