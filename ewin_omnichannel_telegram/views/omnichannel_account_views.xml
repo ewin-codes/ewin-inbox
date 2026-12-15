@@ -24,6 +24,8 @@
                        invisible="channel_code != 'telegram'"/>
                 <field name="tg_webhook_status" string="Webhook Status" readonly="1"
                        invisible="channel_code != 'telegram'"/>
+                <field name="tg_polling" string="Fetches Messages Every Minute"
+                       invisible="channel_code != 'telegram'"/>
                 <field name="tg_api_base_url" string="API Base URL"
                        invisible="channel_code != 'telegram'"/>
                 <field name="tg_download_files" string="Download Files"

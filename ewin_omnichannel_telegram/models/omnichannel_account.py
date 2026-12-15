@@ -16,6 +16,12 @@ class OmnichannelAccount(models.Model):
         copy=False)
     tg_webhook_status = fields.Char(
         string="Telegram Webhook Status", readonly=True)
+    tg_polling = fields.Boolean(
+        string="Telegram Fetches Messages", readonly=True, copy=False,
+        help="Odoo is not reachable from the internet, so it asks Telegram for new messages every minute. "
+             "Registering a webhook ends this.")
+    tg_update_offset = fields.Integer(
+        string="Telegram Next Update", readonly=True, copy=False)
     tg_api_base_url = fields.Char(
         string="Telegram API Base URL", default="https://api.telegram.org")
     tg_download_files = fields.Boolean(
@@ -53,6 +59,14 @@ class OmnichannelAccount(models.Model):
         return records
 
     def write(self, vals):
+        if "tg_bot_token" in vals:
+            # another bot numbers its updates its own way
+            changed = self.filtered(lambda acc: acc.sudo().tg_bot_token != vals["tg_bot_token"])
+            if changed and changed != self:
+                (self - changed).write(vals)
+                return changed.write(vals)
+            if changed:
+                vals = dict(vals, tg_update_offset=0)
         res = super().write(vals)
         if "tg_create_contacts" in vals:
             self._tg_sync_config()

@@ -19,7 +19,7 @@ class TestSetupOffer(TransactionCase):
     def test_an_admin_without_a_connected_channel_is_offered_the_wizard(self):
         help = self._help()
         self.assertIn("ewin_omnichannel_core.action_setup_wizard", help)
-        self.assertIn("data-omni-setup", help)
+        self.assertIn("o_omni_setup_offer", help)
         self.assertIn("Connect your first channel", help)
 
     def test_a_connected_channel_takes_the_offer_away(self):

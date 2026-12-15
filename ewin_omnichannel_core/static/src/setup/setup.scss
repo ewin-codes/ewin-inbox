@@ -228,6 +228,14 @@ $o-omni-setup-tint: rgba($primary, 0.12);
         color: shade-color($warning, 55%);
     }
 
+    &.is-info {
+        background-color: $gray-100;
+
+        .o_omni_setup_note_title {
+            color: $body-color;
+        }
+    }
+
     // under the title, past its icon
     .o_omni_setup_note_text {
         padding-left: 1.5rem;

@@ -33,11 +33,6 @@ export const omniSetupResumeService = {
             env.bus.removeEventListener("ACTION_MANAGER:UI-UPDATED", open);
             action.doAction("ewin_omnichannel_core.action_setup_wizard", {
                 additionalContext: { setup_codes: codes },
-                onClose: (info) => {
-                    if (!info || !info.noReload) {
-                        action.doAction({ type: "ir.actions.client", tag: "reload" });
-                    }
-                },
             });
         };
         env.bus.addEventListener("ACTION_MANAGER:UI-UPDATED", open);

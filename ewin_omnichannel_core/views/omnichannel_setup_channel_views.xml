@@ -12,6 +12,8 @@
                 <field name="setup_kind"/>
                 <field name="module_state"/>
                 <field name="connected_count"/>
+                <field name="error_count"/>
+                <field name="connection_count"/>
                 <field name="image_url"/>
                 <field name="apps_url"/>
                 <templates>
@@ -25,10 +27,13 @@
                                 <span t-if="record.connected_count.raw_value" class="text-success">
                                     <t t-esc="record.connected_count.raw_value"/> connected
                                 </span>
-                                <span t-elif="record.module_state.raw_value === 'installed'" class="text-muted">Not connected</span>
-                                <span t-elif="record.module_state.raw_value !== 'none'" class="text-muted">Not installed</span>
+                                <span t-elif="record.module_state.raw_value === 'installed' and !record.error_count.raw_value" class="text-muted">Not connected</span>
+                                <span t-elif="record.module_state.raw_value !== 'none' and record.module_state.raw_value !== 'installed'" class="text-muted">Not installed</span>
+                                <span t-if="record.error_count.raw_value" t-attf-class="text-danger {{ record.connected_count.raw_value ? 'ms-2' : '' }}">
+                                    <t t-esc="record.error_count.raw_value"/> with an error
+                                </span>
                             </div>
-                            <div class="mt-2">
+                            <div class="mt-2 d-flex flex-wrap gap-2">
                                 <t t-if="record.setup_kind.raw_value === 'contact'">
                                     <a class="btn btn-secondary btn-sm" href="mailto:info@ewin.codes">Write to us</a>
                                 </t>
@@ -41,7 +46,11 @@
                                             groups="base.group_system">Install</button>
                                     <span class="text-muted small" groups="!base.group_system">Ask your Odoo administrator to install it</span>
                                 </t>
-                                <t t-elif="record.connected_count.raw_value">
+                                <t t-elif="record.connection_count.raw_value">
+                                    <button name="action_open_connections" type="object" class="btn btn-secondary btn-sm">
+                                        <t t-if="record.connection_count.raw_value === 1">Open connection</t>
+                                        <t t-else="">Open connections</t>
+                                    </button>
                                     <button name="action_connect" type="object" class="btn btn-secondary btn-sm">Connect another</button>
                                 </t>
                                 <t t-else="">

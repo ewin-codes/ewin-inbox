@@ -283,12 +283,6 @@ msgstr "Вставте токен"
 #. module: ewin_omnichannel_telegram
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
-msgid "Telegram did not take the webhook: %s"
-msgstr "Telegram не прийняв вебхук: %s"
-
-#. module: ewin_omnichannel_telegram
-#. odoo-python
-#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
 msgid "The token did not work, copy it again"
 msgstr "Токен не підійшов, скопіюйте його ще раз"
 
@@ -351,17 +345,82 @@ msgstr "Він виглядає приблизно так: 1234567890:AAH..."
 #. module: ewin_omnichannel_telegram
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
-msgid ""
-"Send /mybots to @BotFather, pick the bot and press API Token. If the bot "
-"already works with another service, its messages will come to the Inbox "
-"instead."
-msgstr ""
-"Надішліть @BotFather команду /mybots, виберіть бота і натисніть API Token. "
-"Якщо бот уже працює з іншим сервісом, повідомлення почнуть надходити у "
-"Вхідні, а той сервіс перестане їх отримувати."
+msgid "Send the command /newbot"
+msgstr "Надішліть команду /newbot"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.actions.server,name:ewin_omnichannel_telegram.cron_telegram_poll_ir_actions_server
+msgid "EWIN Telegram Poll"
+msgstr "EWIN: опитування Telegram"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
+msgid "Fetches Messages Every Minute"
+msgstr "Забирає повідомлення щохвилини"
 
 #. module: ewin_omnichannel_telegram
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
-msgid "Send the command /newbot"
-msgstr "Надішліть команду /newbot"
+msgid "Messages arrive once a minute"
+msgstr "Повідомлення надходять раз на хвилину"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,help:ewin_omnichannel_telegram.field_omnichannel_account__tg_polling
+msgid ""
+"Odoo is not reachable from the internet, so it asks Telegram for new "
+"messages every minute. Registering a webhook ends this."
+msgstr ""
+"Odoo недоступний з інтернету, тому щохвилини сам запитує в Telegram нові "
+"повідомлення. Реєстрація вебхука це вимикає."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Odoo is not reachable from the internet, so it asks Telegram for new "
+"messages itself. Once Odoo opens at a public https address, press Register "
+"Webhook in the connection: messages will arrive at once."
+msgstr ""
+"Odoo недоступний з інтернету, тому сам забирає нові повідомлення в Telegram."
+" Коли Odoo відкриється за публічною HTTPS-адресою, натисніть у підключенні "
+"Зареєструвати вебхук: повідомлення надходитимуть одразу."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Send /mybots to @BotFather, pick the bot and press API Token. If the bot "
+"works with another service, disconnect it there first: a bot delivers its "
+"messages to one place only."
+msgstr ""
+"Надішліть @BotFather команду /mybots, виберіть бота і натисніть API Token. "
+"Якщо бот працює з іншим сервісом, спочатку вимкніть його там: бот віддає "
+"повідомлення лише в одне місце."
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_polling
+msgid "Telegram Fetches Messages"
+msgstr "Telegram: забирати повідомлення"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_account__tg_update_offset
+msgid "Telegram Next Update"
+msgstr "Telegram: наступне оновлення"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+msgid ""
+"The bot already sends its messages to %s. Disconnect it there or make a new "
+"bot."
+msgstr ""
+"Бот уже надсилає повідомлення на %s. Вимкніть його там або створіть нового "
+"бота."
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Write to %s in Telegram: the message appears in the Inbox within a minute."
+msgstr ""
+"Напишіть %s у Telegram: повідомлення з'явиться у Вхідних протягом хвилини."
