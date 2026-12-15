@@ -247,12 +247,20 @@ class WhatsAppConnector(models.AbstractModel):
 
     @api.model
     def sync_templates(self, account):
+        count, refused = self._load_templates(account)
+        if refused:
+            return self._notify_ui(refused, kind="danger")
+        return self._notify_ui(_("Synced %s template(s).", count))
+
+    @api.model
+    def _load_templates(self, account):
+        """Bring the approved templates of this number from Meta. Returns their count and the message of a refusal."""
         Template = self.env["omnichannel.whatsapp.template"]
         try:
             remote = self._client(account).list_templates()
         except WhatsAppApiError as err:
             account._set_error(err.message)
-            return self._notify_ui(self._friendly(err), kind="danger")
+            return 0, self._friendly(err)
         seen = Template
         for tpl in remote:
             if tpl.get("status") != "APPROVED":
@@ -284,7 +292,7 @@ class WhatsAppConnector(models.AbstractModel):
             ("account_id", "=", account.id), ("id", "not in", seen.ids),
             ("active", "=", True)])
         stale.write({"active": False})
-        return self._notify_ui(_("Synced %s template(s).", len(seen)))
+        return len(seen), False
 
     @api.model
     def send_template(self, account, conversation, template, variables):

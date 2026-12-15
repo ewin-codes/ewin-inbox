@@ -1,7 +1,6 @@
 from urllib.parse import urlencode
 
 from odoo import _, api, models
-from odoo.exceptions import AccessError
 
 SITE = "https://ewin.codes"
 # The site's home page in each language it speaks; any other language gets the English one
@@ -29,15 +28,8 @@ class OmnichannelExtras(models.AbstractModel):
 
     @api.model
     def button_visible(self):
-        """Whether the top bar shows the button: to those who decide what the Inbox has, unless they hid it."""
+        """Whether the top bar shows the button: to those who decide what the Inbox has, unless the settings hide it."""
         return self._is_admin() and not self.env["ir.config_parameter"].sudo().get_str(BUTTON_HIDDEN)
-
-    @api.model
-    def set_button_visible(self, visible):
-        if not self._is_admin():
-            raise AccessError(_("Only Inbox administrators can change this."))
-        self.env["ir.config_parameter"].sudo().set_str(BUTTON_HIDDEN, "" if visible else "1")
-        return self.button_visible()
 
     @api.model
     def overview(self):
@@ -56,5 +48,4 @@ class OmnichannelExtras(models.AbstractModel):
                      _("Need a channel that is not on the list? Tell us which one, and we will connect it."),
                      lucide="circle-plus"),
             ],
-            "button_visible": self.button_visible(),
         }

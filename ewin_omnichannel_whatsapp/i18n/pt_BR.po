@@ -28,7 +28,6 @@ msgstr "Token de acesso"
 
 #. module: ewin_omnichannel_whatsapp
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__account_id
-#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__account_id
 msgid "Account"
 msgstr "Conta"
 
@@ -46,11 +45,6 @@ msgstr "Chave secreta do app"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
 msgid "Auto-create Contacts"
 msgstr "Criar contatos automaticamente"
-
-#. module: ewin_omnichannel_whatsapp
-#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__body_preview
-msgid "Body Preview"
-msgstr "Prévia do corpo"
 
 #. module: ewin_omnichannel_whatsapp
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_business_phone
@@ -513,3 +507,100 @@ msgid ""
 msgstr ""
 "Em WhatsApp > API Setup ficam o token, o ID do número e o ID da conta; em "
 "App settings > Basic, a chave secreta do app."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_template.py:0
+msgid ""
+"Connect WhatsApp first: the templates belong to your WhatsApp Business "
+"number."
+msgstr ""
+"Conecte primeiro o WhatsApp: os modelos pertencem ao seu número do WhatsApp "
+"Business."
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__account_id
+msgid "Connection"
+msgstr "Conexão"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid "Create a template in WhatsApp Manager and wait until Meta approves it."
+msgstr "Crie um modelo no WhatsApp Manager e aguarde a aprovação da Meta."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid ""
+"In a WhatsApp conversation, press Send WhatsApp Template, choose a template "
+"and fill in its values, for example the order number."
+msgstr ""
+"Em uma conversa do WhatsApp, clique em Enviar modelo do WhatsApp, escolha um"
+" modelo e preencha os valores, por exemplo o número do pedido."
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_wa_template_list
+msgid "Load from Meta"
+msgstr "Carregar da Meta"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_template.py:0
+msgid "Meta has no approved templates for this number yet."
+msgstr "A Meta ainda não tem modelos aprovados para este número."
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_whatsapp.action_wa_template
+msgid "No templates loaded yet"
+msgstr "Nenhum modelo carregado ainda"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid "Open WhatsApp Manager"
+msgstr "Abrir o WhatsApp Manager"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_template.py:0
+msgid "Open channels"
+msgstr "Abrir canais"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid "Press Load from Meta: the approved templates will appear in this list."
+msgstr ""
+"Clique em Carregar da Meta: os modelos aprovados aparecerão nesta lista."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_template.py:0
+msgid "Templates loaded from Meta: %s"
+msgstr "Modelos carregados da Meta: %s"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__body_preview
+msgid "Text"
+msgstr "Texto"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid "What WhatsApp templates are for"
+msgstr "Para que servem os modelos do WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid ""
+"WhatsApp lets a business write freely only within 24 hours of the customer's"
+" last message. After that only a template gets through: a text Meta has "
+"approved in advance. Templates are written in Meta, and here you see those "
+"you can send."
+msgstr ""
+"O WhatsApp permite que a empresa escreva livremente só nas 24 horas após a "
+"última mensagem do cliente. Depois disso só chega um modelo: um texto "
+"aprovado antes pela Meta. Os modelos são escritos na Meta, e aqui você vê os"
+" que pode enviar."

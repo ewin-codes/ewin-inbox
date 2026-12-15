@@ -214,11 +214,6 @@ class TelegramConnector(models.AbstractModel):
         return self._notify_ui(str(info))
 
     @api.model
-    def tg_send_test(self, account):
-        raise UserError(_("Open a conversation to send a message; "
-                          "test send requires a known chat id."))
-
-    @api.model
     def parse_webhook(self, account, payload, headers):
         secret = account.sudo().tg_webhook_secret or ""
         got = headers.get("X-Telegram-Bot-Api-Secret-Token") or ""

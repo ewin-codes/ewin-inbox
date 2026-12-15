@@ -4,7 +4,7 @@
         <field name="name">omnichannel.error.log.list</field>
         <field name="model">omnichannel.error.log</field>
         <field name="arch" type="xml">
-            <list create="0">
+            <list create="0" js_class="omni_config_list">
                 <field name="create_date"/>
                 <field name="account_id"/>
                 <field name="channel_id"/>
@@ -20,7 +20,7 @@
         <field name="name">omnichannel.error.log.form</field>
         <field name="model">omnichannel.error.log</field>
         <field name="arch" type="xml">
-            <form create="0">
+            <form create="0" js_class="omni_config_form">
                 <header>
                     <field name="state" widget="statusbar"/>
                 </header>
@@ -80,5 +80,8 @@
         <field name="name">Error Logs</field>
         <field name="res_model">omnichannel.error.log</field>
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No errors</p>
+        </field>
     </record>
 </odoo>

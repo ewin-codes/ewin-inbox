@@ -6,7 +6,7 @@
         <div class="o_omni_qr_dropdown" t-if="this.state.templates.length">
             <button type="button"
                     class="btn o_omni_icon_btn o_omni_qr_toggle"
-                    title="Templates" aria-label="Templates"
+                    title="Quick Replies" aria-label="Quick Replies"
                     t-on-click="this.toggleMenu">
                 <t t-call="ewin_omnichannel_core.Lucide" lucide="'message-square-text'" lucideSize="18"/>
             </button>

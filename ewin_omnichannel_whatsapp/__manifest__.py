@@ -20,6 +20,11 @@
         "views/whatsapp_send_template_views.xml",
         "views/omnichannel_conversation_views.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "ewin_omnichannel_whatsapp/static/src/template_section.js",
+        ],
+    },
     "application": False,
     "installable": True,
 }

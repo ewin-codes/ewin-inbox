@@ -4,7 +4,7 @@
         <field name="name">omnichannel.account.form</field>
         <field name="model">omnichannel.account</field>
         <field name="arch" type="xml">
-            <form>
+            <form js_class="omni_config_form">
                 <header>
                     <field name="state" widget="statusbar"/>
                 </header>
@@ -33,7 +33,7 @@
         <field name="name">omnichannel.account.list</field>
         <field name="model">omnichannel.account</field>
         <field name="arch" type="xml">
-            <list>
+            <list js_class="omni_config_list">
                 <field name="name"/><field name="channel_id"/>
                 <field name="state" widget="badge" decoration-success="state == 'connected'"
                        decoration-danger="state == 'error'" decoration-info="state == 'draft'"/>

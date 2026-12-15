@@ -1,4 +1,3 @@
-from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, new_test_user, tagged
 
 
@@ -23,14 +22,15 @@ class TestExtras(TransactionCase):
         self.assertEqual([item["code"] for item in items], ["ai", "personal", "other"])
         self.assertTrue(all(item["url"].startswith("https://ewin.codes/") and not item["status"] for item in items))
 
-    def test_only_an_inbox_admin_sees_and_hides_the_button(self):
+    def test_only_an_inbox_admin_sees_the_button_and_the_settings_hide_it(self):
         self.assertTrue(self.Extras.with_user(self.admin).button_visible())
         self.assertFalse(self.Extras.with_user(self.operator).button_visible())
-        with self.assertRaises(AccessError):
-            self.Extras.with_user(self.operator).set_button_visible(False)
-        self.Extras.with_user(self.admin).set_button_visible(False)
+        Settings = self.env["res.config.settings"]
+        self.assertTrue(Settings.create({}).omni_extras_button)
+        Settings.create({"omni_extras_button": False}).execute()
         self.assertFalse(self.Extras.with_user(self.admin).button_visible())
-        self.Extras.with_user(self.admin).set_button_visible(True)
+        self.assertFalse(Settings.create({}).omni_extras_button)
+        Settings.create({"omni_extras_button": True}).execute()
         self.assertTrue(self.Extras.with_user(self.admin).button_visible())
 
     def test_only_a_channel_on_request_has_a_link(self):

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ewin_omnichannel_core.ConfigPanel">
+        <div class="o_control_panel o_omni_config_panel" t-ref="this.root" data-command-category="actions">
+            <div class="o_omni_config_bar">
+                <div class="o_omni_config_head">
+                    <button t-if="this.parent" type="button" class="btn btn-secondary o_omni_config_back" t-on-click="() => this.parent.onSelected()"
+                            aria-label="Back to the list" data-tooltip="Back to the list">
+                        <OmniSetupIcon name="'arrow-left'" size="18"/>
+                    </button>
+                    <div class="o_omni_config_titles">
+                        <a t-if="this.parent" class="o_omni_config_parent" t-att-href="this.parent.url" t-on-click.prevent="() => this.parent.onSelected()" t-out="this.parent.name"/>
+                        <h1 class="o_omni_config_title" t-out="this.title"/>
+                    </div>
+                </div>
+                <div class="o_omni_config_buttons d-print-none">
+                    <t t-call-slot="control-panel-buttons"/>
+                    <t t-call-slot="control-panel-status-indicator"/>
+                    <t t-call-slot="control-panel-additional-actions"/>
+                </div>
+                <button t-if="this.section.title and !this.guide.open" type="button" class="btn btn-link o_omni_config_help" t-on-click="() => this.toggleGuide()">
+                    <OmniSetupIcon name="'info'" size="16"/> How it works
+                </button>
+                <div class="o_omni_config_search">
+                    <t t-if="this.isList" t-call-slot="control-panel-actions"/>
+                    <t t-call-slot="control-panel-navigation-additional"/>
+                    <t t-call-slot="control-panel-selection-actions"/>
+                </div>
+                <div t-if="this.pagerProps and this.pagerProps.total > 0" class="o_cp_pager text-nowrap" role="search">
+                    <Pager t-props="this.pagerProps"/>
+                </div>
+            </div>
+            <OmniConfigGuide t-if="this.guide.open" section="this.section" onHide.bind="this.toggleGuide"/>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigGuide">
+        <div class="o_omni_guide">
+            <div class="o_omni_guide_head">
+                <span class="o_omni_guide_icon"><OmniSetupIcon name="this.props.section.icon" size="22"/></span>
+                <div class="o_omni_guide_what">
+                    <div class="o_omni_guide_title" t-out="this.props.section.title"/>
+                    <div t-out="this.props.section.text"/>
+                </div>
+                <button type="button" class="btn btn-link o_omni_guide_hide" t-on-click="() => this.props.onHide()">
+                    <OmniSetupIcon name="'x'" size="16"/> Hide
+                </button>
+            </div>
+            <ol class="o_omni_guide_steps">
+                <li t-foreach="this.props.section.steps" t-as="step" t-key="step_index">
+                    <span class="o_omni_guide_number" t-out="step_index + 1"/>
+                    <div>
+                        <t t-out="step.text"/>
+                        <OmniSetupIcon t-if="step.icon" name="step.icon" size="16" className="'o_omni_guide_mark'"/>
+                        <a t-if="step.link" class="o_omni_guide_link" t-att-href="step.link.url" target="_blank" rel="noopener">
+                            <t t-out="step.link.label"/> <OmniSetupIcon name="'arrow-up-right'" size="14"/>
+                        </a>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigFormButtons">
+        <div class="o_form_status_indicator o_omni_form_buttons" t-att-class="{ o_omni_form_pending: this.props.isNew or this.displayButtons }">
+            <button type="button" class="btn btn-primary o_form_button_save" data-hotkey="s" t-on-click.stop="() => this.save()" t-att-disabled="!this.props.isNew and this.indicatorMode === 'invalid'">Save</button>
+            <button type="button" class="btn btn-secondary o_form_button_cancel" data-hotkey="j" t-on-click.stop="() => this.discard()">
+                <t t-if="this.props.isNew">Cancel</t>
+                <t t-else="">Discard changes</t>
+            </button>
+            <span t-if="!this.props.isNew and this.indicatorMode === 'invalid'" class="text-danger">Fill in the highlighted fields</span>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigFormActions" t-inherit="web.FormCogMenu" t-inherit-mode="primary">
+        <xpath expr="//button[@data-hotkey='u']" position="replace">
+            <button type="button" class="btn btn-secondary d-print-none o_omni_actions_button" data-hotkey="u">
+                Actions <OmniSetupIcon name="'chevron-down'" size="14"/>
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigListActions" t-inherit="web.ListCogMenu" t-inherit-mode="primary">
+        <xpath expr="//button[@data-hotkey='u']" position="replace">
+            <button type="button" class="btn btn-secondary d-print-none o_omni_actions_button" data-hotkey="u">
+                Actions <OmniSetupIcon name="'chevron-down'" size="14"/>
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigFormCreate">
+        <button t-if="this.canCreate" type="button" class="btn btn-secondary o_form_button_create" data-hotkey="c" t-on-click.stop="() => this.create()">
+            <OmniSetupIcon name="'plus'" size="16"/> <t t-out="this.createLabel"/>
+        </button>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigListButtons" t-inherit="web.ListView.Buttons" t-inherit-mode="primary">
+        <xpath expr="//button[hasclass('o_list_button_add')]" position="replace">
+            <button t-if="!this.env.inDialog and !this.editedRecord and this.activeActions.create" type="button" class="btn btn-primary o_list_button_add"
+                    data-hotkey="c" t-on-click="() => this.onClickCreate()" data-bounce-button="">
+                <OmniSetupIcon name="'plus'" size="16"/> <t t-out="this.createLabel"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

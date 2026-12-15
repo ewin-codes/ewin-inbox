@@ -79,10 +79,9 @@ must not take the messages of the real one.
 Use **Remove Webhook** to disconnect; it ends the fetching too. The account's **state** and **last error**
 fields are the at-a-glance health check.
 
-> **Send Test** is deliberately not a smoke test: Telegram cannot be messaged
-> without a known chat id, so the button raises an explanatory error until a
-> real conversation exists. Verify outbound delivery by replying to an actual
-> conversation.
+**Send Test** asks who gets the message and sends it at once. Telegram lets a bot
+write only to those who wrote to it first, so the list holds the chats of this
+bot; while it is empty, the window says to write to the bot and gives its link.
 
 ## Security
 
