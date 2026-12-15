@@ -13,7 +13,7 @@
                 <OmniSetupIcon t-if="this.props.variant !== 'link'" name="'chevron-down'" className="'o_omni_disclosure_chevron'"/>
             </button>
             <div t-if="this.state.open" class="o_omni_disclosure_body">
-                <t t-slot="default"/>
+                <t t-call-slot="default"/>
             </div>
         </div>
     </t>
