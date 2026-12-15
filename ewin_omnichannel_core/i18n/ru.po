@@ -103,6 +103,7 @@ msgstr "Требуются действия"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 msgid "Actions"
@@ -166,7 +167,12 @@ msgstr ""
 "продолжают на неё ссылаться."
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_reason_form
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_reason_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_team_form
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_team_search
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_template_form
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_template_search
 msgid "Archived"
 msgstr "Архивировано"
 
@@ -256,6 +262,8 @@ msgid "Bot"
 msgstr "Бот"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_link_wizard_form
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_scheduled_list
@@ -1445,6 +1453,8 @@ msgid "Network"
 msgstr "Сеть"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.js:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_conversation__state__new
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__state__new
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
@@ -1714,12 +1724,6 @@ msgid "Optional"
 msgstr "Необязательно"
 
 #. module: ewin_omnichannel_core
-#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_template__shortcut
-msgid "Optional short code (e.g. 'hello') to find the template quickly."
-msgstr ""
-"Необязательный короткий код (например, 'hello') для быстрого поиска шаблона."
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_close_reason__sequence
 msgid ""
 "Order the reasons appear in when an operator closes a conversation. Put the "
@@ -1830,19 +1834,12 @@ msgid "Queued"
 msgstr "В очереди"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_quick_replies.xml:0
 #: model:ir.actions.act_window,name:ewin_omnichannel_core.action_template
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_templates
 msgid "Quick Replies"
 msgstr "Быстрые ответы"
-
-#. module: ewin_omnichannel_core
-#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_template
-msgid ""
-"Quick replies let operators insert canned messages into the composer.\n"
-"               Use <b>{{name}}</b> to auto-fill the customer's name."
-msgstr ""
-"Быстрые ответы позволяют операторам вставлять готовые сообщения в поле "
-"ответа. Используйте <b>{{name}}</b>, чтобы подставить имя клиента."
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__quote_edited
@@ -2168,11 +2165,6 @@ msgid "Settings"
 msgstr "Настройки"
 
 #. module: ewin_omnichannel_core
-#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__shortcut
-msgid "Shortcut"
-msgstr "Сочетание клавиш"
-
-#. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_composer.xml:0
 msgid "Show or hide what is sent with this reply"
@@ -2296,12 +2288,6 @@ msgid "Technical name of the connector module."
 msgstr "Техническое имя модуля коннектора."
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_quick_replies.xml:0
-msgid "Templates"
-msgstr "Шаблоны"
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__text
 msgid "Text"
 msgstr "Текст"
@@ -2379,16 +2365,6 @@ msgstr ""
 "Ожидающий ответ, который сейчас загружен в поле ответа, если есть. "
 "Устанавливается, пока оператор его редактирует, и сбрасывается при "
 "сохранении или выходе."
-
-#. module: ewin_omnichannel_core
-#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_close_reason
-msgid ""
-"These are the answers an operator picks from when closing a\n"
-"                conversation. Whether they are asked at all — and whether an\n"
-"                answer is mandatory — is set under Configuration → Settings."
-msgstr ""
-"Из этих ответов оператор выбирает при закрытии разговора. Спрашивать ли их "
-"вообще и обязателен ли ответ, задаётся в Конфигурация → Настройки."
 
 #. module: ewin_omnichannel_core
 #. odoo-python
@@ -2784,6 +2760,7 @@ msgstr "7 дней"
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_template_form
 msgid "All channels"
 msgstr "Все каналы"
 
@@ -3493,6 +3470,7 @@ msgstr "Скачать в Odoo Apps"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
 msgid "Hide"
 msgstr "Скрыть"
@@ -3848,7 +3826,7 @@ msgstr "Возможности Inbox"
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/setup/extras.xml:0
 #: model:ir.actions.client,name:ewin_omnichannel_core.action_extras
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_extras
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
 msgid "More features"
 msgstr "Возможности"
 
@@ -3869,12 +3847,6 @@ msgstr "Нет в списке? Мы его подключим"
 #. module: ewin_omnichannel_core
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_extras.py:0
-msgid "Only Inbox administrators can change this."
-msgstr "Это могут менять только администраторы Inbox."
-
-#. module: ewin_omnichannel_core
-#. odoo-python
-#: code:addons/ewin_omnichannel_core/models/omnichannel_extras.py:0
 msgid "Personal Telegram and WhatsApp"
 msgstr "Личный Telegram и WhatsApp"
 
@@ -3890,14 +3862,6 @@ msgstr "Принимайте сообщения из личного аккаун
 #: code:addons/ewin_omnichannel_core/static/src/setup/extras.xml:0
 msgid "Set up"
 msgstr "Настроить"
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/extras.xml:0
-msgid "Show the button in the top bar. This page is always in Configuration."
-msgstr ""
-"Показывать кнопку в верхней панели. Эта страница всегда есть в меню "
-"Конфигурация."
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
@@ -4015,3 +3979,404 @@ msgstr "Добавить"
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 msgid "Next step"
 msgstr "Далее"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"A connection is one bot, number, page or mailbox your customers write to. "
+"Here you see whether it works and change its settings."
+msgstr ""
+"У каждого бота, номера, страницы или почтового ящика, куда пишут клиенты, "
+"есть своё подключение. Здесь видно, работает ли оно, и меняются его "
+"настройки."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"A tag says what a conversation is about: an order, a complaint, delivery. "
+"Statistics then shows how many requests each topic brings."
+msgstr ""
+"Тег показывает, о чём разговор: заказ, жалоба, доставка. В Статистике видно,"
+" сколько обращений приносит каждая тема."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "Add the topics your customers write about and give each one a color."
+msgstr "Добавьте темы, с которыми пишут клиенты, и выберите каждой цвет."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_tag
+msgid "Add your first tag"
+msgstr "Добавьте первый тег"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "Add your reasons here and drag them into the order operators will see."
+msgstr ""
+"Добавьте здесь свои причины и перетащите их в том порядке, в каком их увидят"
+" операторы."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"An operator sees their own conversations and those nobody has taken yet. "
+"Members of one team also see each other's conversations, so a colleague can "
+"step in. Managers see all conversations anyway."
+msgstr ""
+"Оператор видит свои разговоры и те, которые ещё никто не взял. Участники "
+"одной команды видят и разговоры друг друга, поэтому коллега может подхватить"
+" клиента. Менеджеры видят все разговоры и без команды."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
+msgid "Back to the list"
+msgstr "Назад к списку"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
+msgid "Button in the top bar"
+msgstr "Кнопка в верхней строке"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"Choose a channel if the answer is for that channel only. Without a channel "
+"it is offered everywhere."
+msgstr ""
+"Выберите канал, если ответ нужен только в нём. Без канала ответ доступен "
+"везде."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "Create a team, for example Sales or Support, and add its operators."
+msgstr ""
+"Создайте команду, например Продажи или Поддержка, и добавьте в неё "
+"операторов."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_team
+msgid "Create your first team"
+msgstr "Создайте первую команду"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
+msgid "Discard changes"
+msgstr "Отменить изменения"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"Everything that went wrong while receiving or sending messages: a refused "
+"token, a customer who blocked the bot, a file that did not load."
+msgstr ""
+"Всё, что не получилось при приёме и отправке сообщений: отклонённый токен, "
+"клиент заблокировал бота, файл не загрузился."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
+msgid "Fill in the highlighted fields"
+msgstr "Заполните выделенные поля"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_tag_form
+msgid "For example, Delivery"
+msgstr "Например, Доставка"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_template_form
+msgid "For example, Delivery terms"
+msgstr "Например, Условия доставки"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_team_form
+msgid "For example, Sales"
+msgstr "Например, Продажи"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_reason_form
+msgid "For example, Solved"
+msgstr "Например, Решено"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_template_form
+msgid "For example, delivery"
+msgstr "Например, доставка"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
+msgid "How it works"
+msgstr "Как это работает"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"If one connection repeats the same error, open that connection and check its"
+" settings."
+msgstr ""
+"Если одна и та же ошибка повторяется у одного подключения, откройте его и "
+"проверьте настройки."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"In a conversation, open Customer and routing and choose one or more tags."
+msgstr ""
+"В разговоре откройте блок Клиент и маршрутизация и выберите один или "
+"несколько тегов."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"In a conversation, press this button at the message field and pick an "
+"answer:"
+msgstr "В разговоре нажмите у поля сообщения эту кнопку и выберите ответ:"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "New connection"
+msgstr "Новое подключение"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "New quick reply"
+msgstr "Новый быстрый ответ"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "New reason"
+msgstr "Новая причина"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "New tag"
+msgstr "Новый тег"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "New team"
+msgstr "Новая команда"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "Open Statistics to see how the requests split by tag."
+msgstr "Откройте Статистику: там видно, как обращения делятся по тегам."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"Open a connection and choose the team and the operator who get its new "
+"conversations."
+msgstr ""
+"Откройте подключение и выберите команду и оператора, которым будут приходить"
+" новые разговоры."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"Open a connection and set this team as its default team: new conversations "
+"of the channel will go to it."
+msgstr ""
+"Откройте подключение и укажите эту команду в поле Команда по умолчанию: "
+"новые разговоры канала попадут к ней."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"Open a record: the summary says what happened, next to it are the connection"
+" and the conversation."
+msgstr ""
+"Откройте запись: в сводке написано, что случилось, рядом указаны подключение"
+" и разговор."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
+msgid ""
+"Opens the page with the AI consultant, personal accounts and other channels."
+" Only Inbox administrators see it."
+msgstr ""
+"Открывает страницу с AI-консультантом, личными аккаунтами и другими "
+"каналами. Видят её только администраторы Inbox."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_template__shortcut
+msgid ""
+"Optional. Shown next to the name in the list of quick replies, for example "
+"/delivery."
+msgstr ""
+"Необязательно. Показывается рядом с названием в списке быстрых ответов, "
+"например /доставка."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"Ready answers to frequent questions: the address, prices, delivery terms. An"
+" operator inserts one in two clicks and edits it before sending."
+msgstr ""
+"Готовые ответы на частые вопросы: адрес, цены, условия доставки. Оператор "
+"вставляет ответ в два клика и правит его перед отправкой."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
+msgid "Save"
+msgstr "Сохранить"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_template__shortcut
+msgid "Short code"
+msgstr "Короткий код"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_config_settings__omni_extras_button
+msgid "Show the More features button"
+msgstr "Показывать кнопку Возможности"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
+msgid "Show the button"
+msgstr "Показывать кнопку"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"The Error state means the channel does not work: open the connection, the "
+"reason is written there."
+msgstr ""
+"Состояние Ошибка значит, что канал не работает: откройте подключение, "
+"причина написана внутри."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "The operator presses Close in a conversation and picks a reason."
+msgstr "Оператор нажимает в разговоре Закрыть и выбирает причину."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"To connect a channel, open the Setup Wizard in Configuration: it leads you "
+"step by step."
+msgstr ""
+"Чтобы подключить канал, откройте Мастер настройки в меню Конфигурация: он "
+"проведёт по шагам."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"To hand a conversation over, change the team in it, under Customer and "
+"routing."
+msgstr ""
+"Чтобы передать разговор другой команде, смените команду в самом разговоре, в"
+" блоке Клиент и маршрутизация."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"Turn the question on in Configuration, Settings: until then operators are "
+"not asked."
+msgstr ""
+"Включите вопрос о причине: Конфигурация, Настройки. Пока он выключен, "
+"операторов не спрашивают."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "What close reasons are for"
+msgstr "Зачем нужны причины закрытия"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "What connections are"
+msgstr "Что такое подключения"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "What quick replies are for"
+msgstr "Зачем нужны быстрые ответы"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "What tags are for"
+msgstr "Зачем нужны теги"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "What teams are for"
+msgstr "Зачем нужны команды"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "What the error log is for"
+msgstr "Зачем нужен журнал ошибок"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"When closing a conversation, the operator says how it ended: solved, no "
+"reply, spam. Statistics shows how often each reason comes up."
+msgstr ""
+"Закрывая разговор, оператор отмечает, чем он закончился: решено, клиент не "
+"ответил, спам. В Статистике видно, как часто встречается каждая причина."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "When you write to support, copy the technical details from the record."
+msgstr ""
+"Когда пишете в поддержку, скопируйте из записи технические подробности."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_team_form
+msgid "Who answers customers in this team"
+msgstr "Кто в этой команде отвечает клиентам"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_team_form
+msgid "Who is in charge of the team"
+msgstr "Кто руководит командой"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid "Write the answer. {{name}} in the text turns into the customer's name."
+msgstr "Напишите ответ. На месте {{name}} в тексте появится имя клиента."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_error_log
+msgid "No errors"
+msgstr "Ошибок нет"

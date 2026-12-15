@@ -130,12 +130,22 @@ group. **Channel Types** (developer mode) keeps the technical channel records.
 An Inbox without a connected channel offers the wizard on its empty screens to
 Inbox administrators.
 
-**Configuration → More features** lists what EWIN sets up on request: an AI
-consultant, personal accounts, other channels. The button in the top bar leads
-there; only Inbox administrators see it, and a check box on the page hides it
-for everyone. The links open ewin.codes in the reader's language and carry only
-the topic. A module that brings one of these features extends
-`omnichannel.extras.overview()` and fills the item's `status` and `action`.
+**More features**, the button in the top bar, opens the page of what EWIN sets
+up on request: an AI consultant, personal accounts, other channels. Only Inbox
+administrators see it, and Configuration → Settings can hide it. The links open
+ewin.codes in the reader's language and carry only the topic. A module that
+brings one of these features extends `omnichannel.extras.overview()` and fills
+the item's `status` and `action`.
+
+### The configuration pages
+
+The sections under Configuration share one header (`static/src/config`): the
+title, Save and Cancel as buttons with words, an Actions button, and a guide
+that says what the section is for and how to use it. *Hide* folds the guide
+away in that browser, *How it works* brings it back. A view gets the header
+with `js_class="omni_config_list"` or `js_class="omni_config_form"`; the texts
+of its guide go into `configSections`, by model, and a connector adds its own
+the same way (see `ewin_omnichannel_whatsapp/static/src/template_section.js`).
 
 ## Data model
 

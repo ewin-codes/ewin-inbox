@@ -48,7 +48,7 @@
                         invisible="channel_code != 'telegram'"/>
                 <button name="action_tg_send_test" type="object"
                         string="Send Test"
-                        invisible="channel_code != 'telegram'"/>
+                        invisible="channel_code != 'telegram' or state != 'connected'"/>
             </xpath>
         </field>
     </record>

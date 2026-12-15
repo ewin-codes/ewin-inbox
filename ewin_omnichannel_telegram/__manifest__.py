@@ -17,6 +17,7 @@
         "data/telegram_cron.xml",
         "security/ir.model.access.csv",
         "views/omnichannel_account_views.xml",
+        "views/telegram_test_wizard_views.xml",
     ],
     "application": False,
     "installable": True,

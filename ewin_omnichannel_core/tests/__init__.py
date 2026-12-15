@@ -37,3 +37,4 @@ from . import test_setup_catalog
 from . import test_setup_wizard
 from . import test_setup_offer
 from . import test_extras
+from . import test_config_sections

@@ -28,7 +28,6 @@ msgstr "Токен доступу"
 
 #. module: ewin_omnichannel_whatsapp
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__account_id
-#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__account_id
 msgid "Account"
 msgstr "Акаунт"
 
@@ -46,11 +45,6 @@ msgstr "App Secret"
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
 msgid "Auto-create Contacts"
 msgstr "Автоматично створювати контакти"
-
-#. module: ewin_omnichannel_whatsapp
-#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__body_preview
-msgid "Body Preview"
-msgstr "Попередній перегляд тексту"
 
 #. module: ewin_omnichannel_whatsapp
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_account__wa_business_phone
@@ -489,3 +483,101 @@ msgid ""
 msgstr ""
 "У WhatsApp > API Setup є токен, ID номера та ID акаунта; в App settings > "
 "Basic є секрет застосунку."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_template.py:0
+msgid ""
+"Connect WhatsApp first: the templates belong to your WhatsApp Business "
+"number."
+msgstr ""
+"Спочатку підключіть WhatsApp: шаблони належать вашому номеру WhatsApp "
+"Business."
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__account_id
+msgid "Connection"
+msgstr "Підключення"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid "Create a template in WhatsApp Manager and wait until Meta approves it."
+msgstr ""
+"Створіть шаблон у WhatsApp Manager і дочекайтеся, поки Meta його схвалить."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid ""
+"In a WhatsApp conversation, press Send WhatsApp Template, choose a template "
+"and fill in its values, for example the order number."
+msgstr ""
+"У розмові WhatsApp натисніть Надіслати шаблон WhatsApp, виберіть шаблон і "
+"заповніть його значення, наприклад номер замовлення."
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_wa_template_list
+msgid "Load from Meta"
+msgstr "Завантажити з Meta"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_template.py:0
+msgid "Meta has no approved templates for this number yet."
+msgstr "У Meta поки немає схвалених шаблонів для цього номера."
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_whatsapp.action_wa_template
+msgid "No templates loaded yet"
+msgstr "Шаблони ще не завантажено"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid "Open WhatsApp Manager"
+msgstr "Відкрити WhatsApp Manager"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_template.py:0
+msgid "Open channels"
+msgstr "Відкрити канали"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid "Press Load from Meta: the approved templates will appear in this list."
+msgstr ""
+"Натисніть Завантажити з Meta: схвалені шаблони з'являться в цьому списку."
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_template.py:0
+msgid "Templates loaded from Meta: %s"
+msgstr "Завантажено шаблонів з Meta: %s"
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__body_preview
+msgid "Text"
+msgstr "Текст"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid "What WhatsApp templates are for"
+msgstr "Навіщо потрібні шаблони WhatsApp"
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid ""
+"WhatsApp lets a business write freely only within 24 hours of the customer's"
+" last message. After that only a template gets through: a text Meta has "
+"approved in advance. Templates are written in Meta, and here you see those "
+"you can send."
+msgstr ""
+"WhatsApp дозволяє компанії писати вільним текстом лише 24 години після "
+"останнього повідомлення клієнта. Пізніше доходить тільки шаблон: текст, який"
+" Meta схвалила заздалегідь. Шаблони складають у Meta, а тут видно ті, що "
+"можна надсилати."

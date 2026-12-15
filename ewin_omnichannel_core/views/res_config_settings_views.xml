@@ -33,6 +33,16 @@
                             </div>
                         </setting>
                     </block>
+                    <block title="More features" name="omni_extras_setting_container">
+                        <setting id="omni_extras_setting"
+                                 string="Button in the top bar"
+                                 help="Opens the page with the AI consultant, personal accounts and other channels. Only Inbox administrators see it.">
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="omni_extras_button"/>
+                                <label for="omni_extras_button" string="Show the button"/>
+                            </div>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>

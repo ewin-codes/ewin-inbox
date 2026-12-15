@@ -101,16 +101,4 @@
         font-weight: 600;
         color: $success;
     }
-
-    .o_omni_extras_toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        color: $text-muted;
-        cursor: pointer;
-
-        input {
-            margin: 0;
-        }
-    }
 }

@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 
 class OmnichannelAccount(models.Model):
@@ -93,4 +93,11 @@ class OmnichannelAccount(models.Model):
         return self._run_connector_action("tg_webhook_info")
 
     def action_tg_send_test(self):
-        return self._run_connector_action("tg_send_test")
+        """Ask who gets the test: a bot writes only to those who wrote to it first."""
+        self.ensure_one()
+        self.check_access("write")
+        wizard = self.env["omnichannel.telegram.test.wizard"].create({"account_id": self.id})
+        return {
+            "type": "ir.actions.act_window", "name": _("Send a Test Message"), "res_model": wizard._name,
+            "res_id": wizard.id, "view_mode": "form", "views": [(False, "form")], "target": "new",
+        }
