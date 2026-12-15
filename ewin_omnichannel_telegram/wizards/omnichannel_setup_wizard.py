@@ -14,14 +14,19 @@ class OmnichannelSetupWizard(models.TransientModel):
         account = self.account_id.sudo()
         return {
             "title": _("Connect Telegram"),
-            "lead": _("Customers write to your bot, replies go from the Inbox."),
+            "lead": _("Customers write to your bot; you get the messages and answer them right in Odoo."),
             "instructions": [
                 {"title": _("Open @BotFather in Telegram"), "url": "https://t.me/BotFather",
                  "url_label": _("Open BotFather")},
-                {"title": _("Send /newbot, pick a name and an address")},
-                {"title": _("Copy the token it sends"),
-                 "text": _("It looks like 1234567890:AAH... and gives the Inbox the right to answer as the bot.")},
+                {"title": _("Send the command /newbot"),
+                 "text": _("Give the bot a name and a username that ends in bot, for example mycompany_bot.")},
+                {"title": _("Copy the token you get"), "text": _("It looks like 1234567890:AAH...")},
             ],
+            "more": {
+                "title": _("Already have a Telegram bot? Use its token."),
+                "text": _("Send /mybots to @BotFather, pick the bot and press API Token. If the bot already works with "
+                          "another service, its messages will come to the Inbox instead."),
+            },
             "fields": [{
                 "name": "token", "label": _("Bot token"), "type": "secret", "value": "",
                 "saved": bool(account.tg_bot_token), "placeholder": _("Paste the token"),

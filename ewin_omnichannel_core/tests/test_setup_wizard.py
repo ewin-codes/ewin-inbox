@@ -155,6 +155,10 @@ class TestSetupWizard(TransactionCase):
         state = self._wizard(codes=["telegram"], user=self.inbox_admin).wizard_state()
         self.assertEqual(state["channel"]["code"], "telegram")
 
+    def test_a_step_does_not_repeat_the_text_of_the_card(self):
+        self.assertEqual(self._wizard(codes=["telegram"])._omni_setup_step_default()["lead"],
+                         "Answer customers right in Odoo.")
+
     def test_a_step_warns_when_odoo_is_not_reachable(self):
         self.env["ir.config_parameter"].sudo().set_param("web.base.url", "http://localhost:8069")
         wizard = self._wizard(codes=["telegram"])
@@ -162,7 +166,26 @@ class TestSetupWizard(TransactionCase):
                           lambda self: {"needs_public_url": True}, create=True):
             notes = wizard.wizard_state()["channel"]["notes"]
         self.assertEqual(notes[0]["title"], "Odoo is not reachable from the internet")
-        self.assertIn("Telegram cannot deliver messages", notes[0]["text"])
+        self.assertIn("You can set up the connection now", notes[0]["text"])
+        self.assertEqual(notes[0]["help"], "public_url")
+
+    def test_the_install_step_names_the_apps_that_come_along(self):
+        card = self.env.ref("ewin_omnichannel_core.setup_channel_viber")
+        card.module_name = "mrp_account"  # needs Manufacturing and Inventory, not installed in a test database
+        wizard = self._wizard()
+        wizard.wizard_write({"selected": ["viber"]})
+        row = wizard.action_next()["install"][0]
+        self.assertIn("Manufacturing", row["apps"])
+        self.assertIn("Inventory", row["apps"])
+
+    def test_the_install_step_names_no_apps_when_none_come_along(self):
+        card = self.env.ref("ewin_omnichannel_core.setup_channel_viber")
+        card.module_name = "mrp"
+        self.env["ir.module.module"].search([("name", "in", ("stock", "mrp"))]).filtered(
+            lambda module: module.name == "stock").state = "installed"
+        wizard = self._wizard()
+        wizard.wizard_write({"selected": ["viber"]})
+        self.assertEqual(wizard.action_next()["install"][0]["apps"], "")
 
     def test_the_menu_opens_the_client_action(self):
         action = self.env.ref("ewin_omnichannel_core.action_setup_wizard")

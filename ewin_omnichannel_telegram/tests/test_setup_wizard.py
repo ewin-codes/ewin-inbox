@@ -32,6 +32,16 @@ class TestSetupWizardTelegram(TransactionCase):
         self.assertEqual([field["name"] for field in step["fields"]], ["token"])
         self.assertEqual(step["fields"][0]["type"], "secret")
 
+    def test_the_step_says_how_the_bot_username_ends(self):
+        step = self._wizard().wizard_state()["channel"]
+        self.assertIn("/newbot", step["instructions"][1]["title"])
+        self.assertIn("ends in bot", step["instructions"][1]["text"])
+
+    def test_the_step_helps_one_who_already_has_a_bot(self):
+        more = self._wizard().wizard_state()["channel"]["more"]
+        self.assertIn("Already have a Telegram bot?", more["title"])
+        self.assertIn("/mybots", more["text"])
+
     def test_a_good_token_connects_the_bot_and_registers_the_webhook(self):
         self._public()
         wizard = self._wizard()
@@ -60,7 +70,7 @@ class TestSetupWizardTelegram(TransactionCase):
     def test_without_a_public_address_the_step_warns(self):
         self._public(False)
         notes = self._wizard().wizard_state()["channel"]["notes"]
-        self.assertIn("Telegram cannot deliver messages", notes[0]["text"])
+        self.assertEqual(notes[0]["title"], "Odoo is not reachable from the internet")
 
     def test_a_bad_token_says_so_without_the_token(self):
         wizard = self._wizard()
