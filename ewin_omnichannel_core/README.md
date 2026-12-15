@@ -95,12 +95,14 @@ Depends on `base`, `mail`, `contacts`.
 **EWIN Inbox → Configuration → Setup Wizard** opens a window that connects
 channels one after another.
 
-1. **Channels.** Pick the channels; each card says what it needs. A channel
+1. **Channels.** Pick the channels; each card says what it needs. Personal
+   Telegram and WhatsApp accounts stand apart: they are connected on request. A channel
    whose module is missing links to Odoo Apps. A system administrator can
    install an available connector from the window: the page reloads and the
    window comes back on the next step. Other Inbox administrators are asked to
    turn to their Odoo administrator.
-2. **One step per channel.** Telegram asks for the bot token. Email asks for
+2. **One step per channel.** Telegram asks for the token of a new or an existing
+   bot. Email asks for
    the address and password; the servers of Gmail, Yandex, Mail.ru and iCloud
    are filled in, other domains get the IMAP and SMTP fields, Microsoft 365 is
    not supported yet. Live Chat asks for the chat and who answers in it, and
@@ -110,7 +112,8 @@ channels one after another.
    Viber has issued. **Check and continue** checks the connection with the
    service and moves on once it is connected.
 3. **Done** lists each connection with how to try it, and warns when Odoo is
-   not reachable from the internet and a connected channel takes webhooks.
+   not reachable from the internet and a connected channel takes webhooks; the
+   warning opens a short list of what to do about it.
 
 The window writes into a draft connection. Leaving half way keeps the draft,
 and the next wizard picks it up. Secrets typed in the window go to the
