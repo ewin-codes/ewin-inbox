@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, onWillUnmount, useState } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { browser } from "@web/core/browser/browser";
 import { registry } from "@web/core/registry";
@@ -32,6 +32,13 @@ export class InboxSetupWizard extends Component {
             const codes = this.props.action?.context?.setup_codes || null;
             this.wizardId = await this.orm.call(MODEL, "action_start", [codes]);
             this.load(await this.call("wizard_state"));
+        });
+        // the page under the window (an empty Inbox with its offer, the Channels cards) shows what was connected
+        this.connected = false;
+        onWillUnmount(() => {
+            if (this.connected) {
+                this.action.doAction({ type: "ir.actions.client", tag: "soft_reload" });
+            }
         });
     }
 
@@ -202,7 +209,10 @@ export class InboxSetupWizard extends Component {
         this.state.busy = true;
         try {
             await this.call("wizard_write", { fields: { ...this.state.values } });
+            const { code } = this.state.data.channel;
             this.load(await this.call("action_check"));
+            const { step, channel } = this.state.data;
+            this.connected = this.connected || step !== "channel" || channel.code !== code;
         } finally {
             this.state.busy = false;
         }
@@ -215,6 +225,7 @@ export class InboxSetupWizard extends Component {
     // ---- done
 
     openInbox() {
+        this.connected = false; // the Inbox opens anew
         return this.action.doAction("ewin_omnichannel_core.action_conversation_inbox", { clearBreadcrumbs: true });
     }
 }
