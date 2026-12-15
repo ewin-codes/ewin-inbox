@@ -978,6 +978,8 @@ msgid "Disabled"
 msgstr "Deaktiviert"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_wizard_form
 msgid "Discard"
 msgstr "Verwerfen"
@@ -3356,6 +3358,7 @@ msgstr "Verbindungen"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_chat_head.js:0
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
 msgid "Copied"
 msgstr "Kopiert"
@@ -3363,6 +3366,7 @@ msgstr "Kopiert"
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 msgid "Copy"
 msgstr "Kopieren"
 
@@ -4471,3 +4475,20 @@ msgstr "Wer das Team leitet"
 msgid "Write the answer. {{name}} in the text turns into the customer's name."
 msgstr ""
 "Schreiben Sie die Antwort. {{name}} im Text wird zum Namen des Kunden."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
+msgid "Main actions"
+msgstr "Hauptaktionen"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
+msgid "Saving..."
+msgstr "Wird gespeichert..."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Username or address"
+msgstr "Benutzername oder Adresse"
