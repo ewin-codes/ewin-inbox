@@ -1,9 +1,10 @@
 /** @odoo-module **/
 
-import { Component, useState } from "@odoo/owl";
+import { Component, reactive, useState } from "@odoo/owl";
 import { browser } from "@web/core/browser/browser";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
+import { useBus } from "@web/core/utils/hooks";
 import { ControlPanel } from "@web/search/control_panel/control_panel";
 import { FormCogMenu } from "@web/views/form/form_cog_menu/form_cog_menu";
 import { FormController } from "@web/views/form/form_controller";
@@ -17,6 +18,17 @@ import { configSections } from "./config_sections";
 
 const sectionOf = (resModel) => configSections.get(resModel, null)?.() || {};
 
+/** Saves under way on the page, whoever started them: the button, a row left for another one, the page being left. */
+const saves = reactive({ count: 0 });
+
+/** Show on the Save button that ``model`` saves, at least half a second: a save is often quicker than an eye. */
+async function showSaving(model) {
+    saves.count++;
+    const seen = new Promise((resolve) => browser.setTimeout(resolve, 500));
+    await Promise.all([model.mutex.getUnlockedDef(), seen]);
+    saves.count--;
+}
+
 /** What the section is for and how to use it. */
 export class OmniConfigGuide extends Component {
     static template = "ewin_omnichannel_core.ConfigGuide";
@@ -25,8 +37,8 @@ export class OmniConfigGuide extends Component {
 }
 
 /**
- * The header of the Configuration pages: the title on the left, the buttons on the right, and under them the guide of
- * the section. A list opens with the guide until the user hides it; a form has it behind the "How it works" button.
+ * The header of the Configuration pages: the title, the buttons and the search in one line, and under them the guide
+ * of the section, opened and closed with "How it works".
  */
 export class OmniConfigPanel extends ControlPanel {
     static template = "ewin_omnichannel_core.ConfigPanel";
@@ -34,13 +46,9 @@ export class OmniConfigPanel extends ControlPanel {
 
     setup() {
         super.setup();
-        const resModel = this.env.searchModel?.resModel;
-        this.section = sectionOf(resModel);
-        this.guideKey = `ewin_omnichannel.guide_hidden.${resModel}`;
+        this.section = sectionOf(this.env.searchModel?.resModel);
         this.isList = this.env.config.viewType === "list";
-        this.guide = useState({
-            open: Boolean(this.section.title) && this.isList && !browser.localStorage.getItem(this.guideKey),
-        });
+        this.guide = useState({ open: false });
     }
 
     get title() {
@@ -53,20 +61,24 @@ export class OmniConfigPanel extends ControlPanel {
 
     toggleGuide() {
         this.guide.open = !this.guide.open;
-        if (!this.isList) {
-            return;
-        }
-        if (this.guide.open) {
-            browser.localStorage.removeItem(this.guideKey);
-        } else {
-            browser.localStorage.setItem(this.guideKey, "1");
-        }
     }
 }
 
-/** Save and cancel as buttons with words, there while the record has something to save. */
+/** Save as a button that is always there, inactive while there is nothing to save; cancel comes with a change. */
 export class OmniFormButtons extends FormStatusIndicator {
     static template = "ewin_omnichannel_core.ConfigFormButtons";
+    static components = { OmniSetupIcon };
+
+    // not super.setup(): it switches the button on and off by itself, past the template
+    setup() {
+        this.state = useState({ fieldIsDirty: false });
+        this.saves = useState(saves);
+        useBus(this.props.model.bus, "FIELD_IS_DIRTY", (ev) => (this.state.fieldIsDirty = ev.detail));
+    }
+
+    get canSave() {
+        return !this.saves.count && (this.props.model.root.isNew || this.indicatorMode === "dirty");
+    }
 }
 
 export class OmniFormActions extends FormCogMenu {
@@ -95,14 +107,37 @@ export class OmniConfigFormController extends FormController {
     displayName() {
         return this.model.root.isNew ? this.createLabel : super.displayName();
     }
+
+    onWillSaveRecord() {
+        showSaving(this.model);
+        return super.onWillSaveRecord(...arguments);
+    }
 }
 
 export class OmniConfigListController extends ListController {
     static template = "ewin_omnichannel_core.ConfigListView";
     static components = { ...ListController.components, CogMenu: OmniListActions, OmniSetupIcon };
 
+    setup() {
+        super.setup();
+        this.saves = useState(saves);
+        this.row = useState({ fieldIsDirty: false });
+        useBus(this.model.bus, "FIELD_IS_DIRTY", (ev) => (this.row.fieldIsDirty = ev.detail));
+    }
+
     get createLabel() {
         return sectionOf(this.props.resModel).create || _t("New");
+    }
+
+    /** A row is saved with the button or by itself, once the user goes to another one. */
+    get canSaveRow() {
+        const row = this.editedRecord;
+        return Boolean(row) && !this.saves.count && (row.isNew || row.dirty || this.row.fieldIsDirty);
+    }
+
+    onWillSaveRecord() {
+        showSaving(this.model);
+        return super.onWillSaveRecord(...arguments);
     }
 }
 
@@ -114,5 +149,6 @@ registry.category("views").add("omni_config_form", {
 registry.category("views").add("omni_config_list", {
     ...listView,
     Controller: OmniConfigListController,
+    buttonTemplate: "ewin_omnichannel_core.ConfigListButtons",
     ControlPanel: OmniConfigPanel,
 });

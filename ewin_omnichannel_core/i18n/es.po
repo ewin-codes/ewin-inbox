@@ -785,6 +785,8 @@ msgid "Disabled"
 msgstr "Desactivado"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_close_wizard_form
 msgid "Discard"
 msgstr "Descartar"
@@ -3458,6 +3460,7 @@ msgstr "Comprobar y continuar"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_chat_head.js:0
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
 msgid "Copied"
 msgstr "Copiado"
@@ -3465,6 +3468,7 @@ msgstr "Copiado"
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 msgid "Copy"
 msgstr "Copiar"
 
@@ -4407,3 +4411,20 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_error_log
 msgid "No errors"
 msgstr "Sin errores"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
+msgid "Main actions"
+msgstr "Acciones principales"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
+msgid "Saving..."
+msgstr "Guardando..."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Username or address"
+msgstr "Usuario o dirección"

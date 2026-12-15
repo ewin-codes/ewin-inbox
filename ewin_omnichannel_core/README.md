@@ -18,8 +18,9 @@ Depends on `base`, `mail`, `contacts`.
   `omnichannel.identity` (the customer as the provider knows them) and, from
   there, to a `res.partner`. The same person writing again reuses the existing
   identity, contact and open conversation — no duplicates. The conversation
-  header shows the identity's channel address beside the contact name, so a
-  display name shared by two people is never ambiguous.
+  header shows the channel's logo, the contact name and the identity's channel
+  address, so a display name shared by two people is never ambiguous; the
+  block under the name has the whole address with a button that copies it.
 - **Replying takes the conversation.** Answering an unassigned conversation
   assigns it to you — there is no separate Take click on the normal path. An
   internal note does not take it (writing a note is not answering the
@@ -141,8 +142,10 @@ the site picks the page. A module that brings one of these features extends
 
 The sections under Configuration share one header (`static/src/config`): the
 title, Save and Cancel as buttons with words, an Actions button, and a guide
-that says what the section is for and how to use it. *Hide* folds the guide
-away in that browser, *How it works* brings it back. A view gets the header
+that says what the section is for and how to use it, opened and closed with
+*How it works*. A record is saved with the button, and by itself when the user
+leaves the page or, in a list, goes to another row; *Save* is inactive while
+there is nothing to save and says *Saving...* while a save runs. A view gets the header
 with `js_class="omni_config_list"` or `js_class="omni_config_form"`; the texts
 of its guide go into `configSections`, by model, and a connector adds its own
 the same way (see `ewin_omnichannel_whatsapp/static/src/template_section.js`).

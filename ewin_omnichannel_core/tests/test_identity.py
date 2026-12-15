@@ -1,3 +1,5 @@
+from lxml import etree
+
 from odoo.tests import tagged
 from psycopg2 import IntegrityError
 from odoo.tools import mute_logger
@@ -61,3 +63,10 @@ class TestIdentity(OmnichannelCase):
             {"name": "Lena", "account_id": self.account.id,
              "identity_id": ident.id})
         self.assertEqual(conv.identity_handle, "lena@example.com")
+
+    def test_the_customer_block_shows_the_whole_address(self):
+        """The header may cut a long one; the block that opens under it never does."""
+        arch = etree.fromstring(self.env["omnichannel.conversation"].get_view(view_type="form")["arch"])
+        fields = arch.xpath("//details//group//field[@name='identity_handle']")
+        self.assertEqual([field.get("widget") for field in fields], ["omni_handle"])
+        self.assertEqual(fields[0].get("invisible"), "not identity_handle")

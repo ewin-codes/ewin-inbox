@@ -12,8 +12,6 @@
                 <field name="customer_name" column_invisible="1"/>
                 <field name="customer_has_avatar" column_invisible="1"/>
                 <field name="channel_icon" column_invisible="1"/>
-                <!-- Not column_invisible: a field never shown is read without its name, and the
-                     phone's header shows the channel by name. -->
                 <field name="channel_id" optional="hide"/>
                 <field name="last_message_preview" column_invisible="1"/>
                 <field name="customer_label" widget="html" string="Customer"/>
@@ -113,6 +111,8 @@
                                 <field name="partner_id"
                                        domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
                                 <field name="identity_id"/>
+                                <field name="identity_handle" string="Username or address" widget="omni_handle"
+                                       readonly="1" invisible="not identity_handle"/>
                                 <field name="channel_id"/>
                                 <field name="account_id"/>
                             </group>
