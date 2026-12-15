@@ -486,10 +486,10 @@ class OmnichannelConversation(models.Model):
             conv.customer_has_avatar = bool(
                 conv.partner_id.with_context(bin_size=True).image_128)
 
-    @api.depends("partner_id.name", "identity_id.display_name")
+    @api.depends("partner_id.name", "identity_id.name")
     def _compute_identity_name(self):
         for conv in self:
-            name = conv.identity_id.display_name
+            name = conv.identity_id.name
             conv.identity_name = name if name != conv.partner_id.name else False
 
     @api.depends("channel_id", "company_id")

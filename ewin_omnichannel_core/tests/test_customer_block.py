@@ -15,7 +15,7 @@ class TestCustomerBlock(OmnichannelCase):
         super().setUp()
         self.account = self._account("First bot")
         self.identity = self.env["omnichannel.identity"].create(
-            {"account_id": self.account.id, "external_id": "1", "display_name": "Lena", "username": "lena"})
+            {"account_id": self.account.id, "external_id": "1", "name": "Lena", "username": "lena"})
         self.conv = self._conversation(self.identity)
 
     def _account(self, name, **vals):
