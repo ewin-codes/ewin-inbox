@@ -2,9 +2,8 @@ from urllib.parse import urlencode
 
 from odoo import _, api, models
 
-SITE = "https://ewin.codes"
-# The site's home page in each language it speaks; any other language gets the English one
-SITE_HOME = {"ru": "/ru/home-ru/", "uk": "/uk/golovna/", "es": "/es/principal/", "de": "/de/startseite/"}
+# The site picks the page by topic and language, so an installed module never holds an outdated address
+SITE_LINK = "https://ewin.codes/go/inbox/"
 BUTTON_HIDDEN = "ewin_omnichannel_core.extras_button_hidden"
 IMAGES = "/ewin_omnichannel_core/static/src/img/channel_%s.png"
 
@@ -18,9 +17,8 @@ class OmnichannelExtras(models.AbstractModel):
 
     @api.model
     def _contact_url(self, topic):
-        """Where to reach EWIN about ``topic``. The link says only that it comes from the Inbox and what it is about."""
-        home = SITE_HOME.get((self.env.lang or "en")[:2], "/")
-        return f"{SITE}{home}?{urlencode({'from': 'inbox', 'topic': topic})}#contacts"
+        """Where to reach EWIN about ``topic``. The link carries only the topic and the reader's language."""
+        return f"{SITE_LINK}?{urlencode({'topic': topic, 'lang': self.env.lang or 'en_US'})}"
 
     @api.model
     def _is_admin(self):
