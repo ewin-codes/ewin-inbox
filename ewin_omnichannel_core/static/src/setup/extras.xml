@@ -17,7 +17,7 @@
                 <div class="o_omni_extras_cards">
                     <div t-foreach="state.items" t-as="item" t-key="item.code" class="o_omni_extras_card" t-att-data-code="item.code">
                         <div class="o_omni_extras_icons">
-                            <span t-if="item.icon" class="o_omni_setup_head_icon"><OmniSetupIcon name="item.icon" size="24"/></span>
+                            <span t-if="item.lucide" class="o_omni_setup_head_icon"><OmniSetupIcon name="item.lucide" size="24"/></span>
                             <img t-foreach="item.images" t-as="image" t-key="image" t-att-src="image" alt=""/>
                         </div>
                         <h3 class="o_omni_extras_name" t-esc="item.name"/>
