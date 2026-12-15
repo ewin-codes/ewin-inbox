@@ -227,6 +227,22 @@ $o-omni-setup-tint: rgba($primary, 0.12);
         font-weight: 600;
         color: shade-color($warning, 55%);
     }
+
+    // under the title, past its icon
+    .o_omni_setup_note_text {
+        padding-left: 1.5rem;
+    }
+
+    .o_omni_disclosure.o_omni_disclosure_link {
+        margin-top: 0.5rem;
+
+        .o_omni_disclosure_toggle {
+            width: auto;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+            color: shade-color($warning, 55%);
+        }
+    }
 }
 
 // a block that opens on a click

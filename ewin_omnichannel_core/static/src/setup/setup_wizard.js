@@ -81,6 +81,23 @@ export class InboxSetupWizard extends Component {
         return this.state.data.cards.filter((card) => card.selected).length;
     }
 
+    get selectedLabel() {
+        return _t("Channels selected: %s", this.selectedCount);
+    }
+
+    /** The channels the wizard connects; a personal account is connected on request and stands apart. */
+    get channelCards() {
+        return this.state.data.cards.filter((card) => card.kind !== "contact");
+    }
+
+    get personalCards() {
+        return this.state.data.cards.filter((card) => card.kind === "contact");
+    }
+
+    get hasInstallable() {
+        return this.channelCards.some((card) => card.module_state === "installable");
+    }
+
     toggle(card) {
         if (!card.selectable) {
             return;
@@ -120,6 +137,14 @@ export class InboxSetupWizard extends Component {
 
     get savedHint() {
         return _t("Saved: paste a new one only to change it");
+    }
+
+    get offlineHelpTitle() {
+        return _t("How to fix it");
+    }
+
+    appsLabel(row) {
+        return _t("Installs these Odoo apps too: %s", row.apps);
     }
 
     get detailsTitle() {

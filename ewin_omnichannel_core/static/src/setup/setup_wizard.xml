@@ -8,15 +8,12 @@
 
                 <!-- 1. the channels -->
                 <t t-if="data.step === 'channels'">
-                    <div class="o_omni_setup_head">
-                        <span class="o_omni_setup_head_icon"><OmniSetupIcon name="'message-circle'" size="22"/></span>
-                        <div>
-                            <h3 class="o_omni_setup_title">Where do your customers write?</h3>
-                            <div class="text-muted">Pick the channels to connect. You can add more later.</div>
-                        </div>
+                    <div class="o_inbox_setup_intro">
+                        <h3 class="o_omni_setup_title">Where do your customers write?</h3>
+                        <div class="text-muted">Pick one or more channels. The others can be connected later.</div>
                     </div>
                     <div class="o_inbox_setup_cards">
-                        <t t-foreach="data.cards" t-as="card" t-key="card.code">
+                        <t t-foreach="this.channelCards" t-as="card" t-key="card.code">
                             <div t-attf-class="o_inbox_setup_pick {{ card.selected ? 'is-selected' : '' }} {{ card.selectable ? '' : 'is-off' }}"
                                  t-att-role="card.selectable ? 'checkbox' : undefined"
                                  t-att-aria-checked="card.selectable ? (card.selected ? 'true' : 'false') : undefined"
@@ -28,18 +25,12 @@
                                     <div class="o_inbox_setup_pick_name">
                                         <t t-out="card.name"/>
                                         <span t-if="card.connected_count" class="o_inbox_setup_tag text-success" t-out="this.connectedLabel(card)"/>
+                                        <span t-elif="card.module_state === 'installable' and !card.selectable" class="o_inbox_setup_tag text-muted">Not installed</span>
                                     </div>
                                     <div class="o_inbox_setup_pick_need" t-out="card.need"/>
-                                    <div t-if="card.module_state === 'installable' and !data.can_install" class="o_inbox_setup_pick_need">
-                                        Ask your Odoo administrator to install it
-                                    </div>
-                                    <div t-elif="card.module_state === 'installable'" class="o_inbox_setup_pick_need">
-                                        Not installed yet: the wizard installs it
-                                    </div>
                                 </div>
                                 <div class="o_inbox_setup_pick_end">
-                                    <a t-if="card.kind === 'contact'" href="mailto:info@ewin.codes" t-on-click.stop="">Write to us</a>
-                                    <a t-elif="card.module_state === 'missing'" t-att-href="card.apps_url" target="_blank" rel="noopener"
+                                    <a t-if="card.module_state === 'missing'" t-att-href="card.apps_url" target="_blank" rel="noopener"
                                        t-on-click.stop="">Get it on Odoo Apps <OmniSetupIcon name="'external-link'" size="13"/></a>
                                     <span t-elif="card.selectable" class="o_inbox_setup_check">
                                         <OmniSetupIcon t-if="card.selected" name="'check'" size="14"/>
@@ -48,9 +39,22 @@
                             </div>
                         </t>
                     </div>
-                    <div class="o_omni_setup_hint mt-3">
-                        Need your personal Telegram or WhatsApp account instead of a bot? Write to us:
-                        <a href="mailto:info@ewin.codes">info@ewin.codes</a>
+                    <div t-if="this.hasInstallable" class="o_inbox_setup_info">
+                        <OmniSetupIcon name="'info'" size="14"/>
+                        <span t-if="data.can_install">The modules they need are installed automatically.</span>
+                        <span t-else="">A channel that is not installed is added by your Odoo administrator.</span>
+                    </div>
+                    <div t-if="this.personalCards.length" class="o_inbox_setup_personal">
+                        <div class="o_inbox_setup_personal_title">Personal accounts</div>
+                        <div class="text-muted">Use your own account instead of a bot or the business API. Connected on request.</div>
+                        <div class="o_inbox_setup_personal_row">
+                            <span t-foreach="this.personalCards" t-as="card" t-key="card.code" class="o_inbox_setup_personal_item">
+                                <img t-if="card.image_url" t-att-src="card.image_url" alt=""/> <t t-out="card.name"/>
+                            </span>
+                            <a href="mailto:info@ewin.codes" title="info@ewin.codes">
+                                Contact us <OmniSetupIcon name="'arrow-up-right'" size="14"/>
+                            </a>
+                        </div>
                     </div>
                 </t>
 
@@ -69,6 +73,7 @@
                                 <span t-out="row.name"/>
                                 <span class="o_inbox_setup_module" t-out="row.module"/>
                             </div>
+                            <div t-if="row.apps" class="o_omni_setup_box_text" t-out="this.appsLabel(row)"/>
                         </div>
                     </div>
                 </t>
@@ -86,7 +91,7 @@
                             <div class="text-muted" t-out="channel.lead"/>
                         </div>
                     </div>
-                    <div t-if="channel.instructions.length" class="o_omni_setup_box mb-4">
+                    <div t-if="channel.instructions.length" class="o_omni_setup_box">
                         <div t-foreach="channel.instructions" t-as="item" t-key="item_index" class="o_omni_setup_box_row">
                             <div class="o_omni_setup_box_title">
                                 <span><t t-if="channel.instructions.length > 1"><t t-out="item_index + 1"/>. </t><t t-out="item.title"/></span>
@@ -99,6 +104,11 @@
                                 <div class="o_omni_setup_hint mt-0" t-out="item.details"/>
                             </OmniSetupDisclosure>
                         </div>
+                    </div>
+                    <div t-if="channel.more" class="o_inbox_setup_more">
+                        <OmniSetupDisclosure title="channel.more.title">
+                            <div class="text-muted" t-out="channel.more.text"/>
+                        </OmniSetupDisclosure>
                     </div>
                     <div class="o_inbox_setup_fields">
                     <div t-foreach="channel.fields" t-as="field" t-key="field.name"
@@ -147,7 +157,12 @@
                         <div t-if="note.title" class="o_omni_setup_note_title">
                             <OmniSetupIcon name="'triangle-alert'" size="16"/> <t t-out="note.title"/>
                         </div>
-                        <div t-out="note.text"/>
+                        <div class="o_omni_setup_note_text">
+                            <t t-out="note.text"/>
+                            <OmniSetupDisclosure t-if="note.help === 'public_url'" title="this.offlineHelpTitle">
+                                <t t-call="ewin_omnichannel_core.InboxSetupOfflineHelp"/>
+                            </OmniSetupDisclosure>
+                        </div>
                     </div>
                     <div t-if="data.check_message" t-attf-class="mt-3 {{ data.check_ok ? 'text-success' : 'text-danger' }} o_inbox_setup_result"
                          t-out="data.check_message"/>
@@ -171,7 +186,12 @@
                         <div class="o_omni_setup_note_title">
                             <OmniSetupIcon name="'triangle-alert'" size="16"/> Odoo is not reachable from the internet
                         </div>
-                        <div>Telegram, Viber, WhatsApp, Messenger and Instagram deliver messages only once Odoo opens at an https address reachable from the internet. Email and the website chat work as they are.</div>
+                        <div class="o_omni_setup_note_text">
+                            Telegram, Viber, WhatsApp, Messenger and Instagram deliver messages only once Odoo opens at an https address reachable from the internet. Email and the website chat work as they are.
+                            <OmniSetupDisclosure title="this.offlineHelpTitle">
+                                <t t-call="ewin_omnichannel_core.InboxSetupOfflineHelp"/>
+                            </OmniSetupDisclosure>
+                        </div>
                     </div>
                 </t>
             </div>
@@ -181,6 +201,7 @@
                         t-att-disabled="this.state.busy" t-on-click="() => this.back()">
                     <OmniSetupIcon name="'arrow-left'" size="14"/> Back
                 </button>
+                <span t-elif="this.selectedCount" class="o_inbox_setup_selected" t-out="this.selectedLabel"/>
                 <div class="o_omni_setup_footer_end">
                     <span t-if="data.step !== 'done'" class="o_omni_setup_count" t-out="this.stepCount"/>
                     <button t-if="data.step === 'channels'" type="button" class="btn btn-primary"
@@ -201,5 +222,14 @@
                 </div>
             </div>
         </div>
+    </t>
+
+    <!-- what to do when the channels cannot reach Odoo -->
+    <t t-name="ewin_omnichannel_core.InboxSetupOfflineHelp">
+        <ol class="o_inbox_setup_offline">
+            <li>Give Odoo a domain name with an https certificate: whoever runs your server can do it.</li>
+            <li>Sign in to Odoo at the new address as an administrator: Odoo remembers it.</li>
+            <li>Open the connection in Configuration, Connections. For Telegram and Viber press Register Webhook; for WhatsApp, Messenger and Instagram paste the new webhook address into the Meta app.</li>
+        </ol>
     </t>
 </templates>

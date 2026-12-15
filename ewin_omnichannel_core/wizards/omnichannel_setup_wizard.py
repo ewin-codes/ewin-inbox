@@ -79,7 +79,8 @@ class OmnichannelSetupWizard(models.TransientModel):
                 "selectable": line._omni_setup_selectable(is_system),
             } for line in self.line_ids],
             "can_install": is_system,
-            "install": [{"module": line.module_name, "name": line.name} for line in self._omni_setup_to_install()],
+            "install": [{"module": line.module_name, "name": line.name, "apps": line._omni_setup_extra_apps()}
+                        for line in self._omni_setup_to_install()],
             "public_url": public_url,
             "check_ok": self.check_ok,
             "check_message": self.check_message or "",
@@ -102,8 +103,9 @@ class OmnichannelSetupWizard(models.TransientModel):
         if step.get("needs_public_url") and not self.env["omnichannel.account"]._omni_public_url():
             step["notes"] = [{
                 "title": _("Odoo is not reachable from the internet"),
-                "text": _("%s cannot deliver messages until Odoo opens at an https address reachable from the "
-                          "internet.", self.current_line_id.name),
+                "text": _("You can set up the connection now, but messages arrive only once Odoo opens at a public "
+                          "https address."),
+                "help": "public_url",
             }] + list(step.get("notes") or [])
         return step
 
@@ -112,14 +114,15 @@ class OmnichannelSetupWizard(models.TransientModel):
         return {
             "code": line.code,
             "title": _("Connect %s", line.name),
-            "lead": line.need or "",
+            "lead": _("Answer customers right in Odoo."),
             "image_url": line.image_url or "",
             "instructions": [],  # {"title", "text", "url", "url_label", "details"}
+            "more": False,  # {"title", "text"}: a line under the instructions that opens on a click
             # {"name", "label", "type", "value", "saved", "placeholder", "hint", "required", "refresh", "options", "size"};
             # size "wide" and "small" put two fields side by side (a server and its port)
             "fields": [],
             "copy": [],  # {"label", "value"}
-            "notes": [],  # {"title", "text"}
+            "notes": [],  # {"title", "text", "help"}; help "public_url" adds how to open Odoo to the internet
             "check_label": False,
             "needs_public_url": False,
         }
@@ -318,6 +321,12 @@ class OmnichannelSetupWizardLine(models.TransientModel):
         if account.company_id != self.env.company:
             raise AccessError(_("The setup wizard works only with the connections of the current company."))
         account.check_access("write")
+
+    def _omni_setup_extra_apps(self):
+        """The Odoo apps that installing this channel's module brings along (Website for Live Chat, say)."""
+        self.ensure_one()
+        module = self.env["ir.module.module"].sudo().search([("name", "=", self.module_name)], limit=1)
+        return ", ".join(module.upstream_dependencies().filtered("application").sorted("shortdesc").mapped("shortdesc"))
 
     def _omni_setup_selectable(self, is_system):
         self.ensure_one()
