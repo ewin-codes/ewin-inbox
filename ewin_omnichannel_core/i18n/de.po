@@ -3321,16 +3321,6 @@ msgid "⏰ Scheduled"
 msgstr "⏰ Geplant"
 
 #. module: ewin_omnichannel_core
-#. odoo-python
-#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
-msgid ""
-"%s cannot deliver messages until Odoo opens at an https address reachable "
-"from the internet."
-msgstr ""
-"%s kann keine Nachrichten zustellen, bis Odoo unter einer aus dem Internet "
-"erreichbaren https-Adresse läuft."
-
-#. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
 msgid "%s connected"
@@ -3342,38 +3332,11 @@ msgid "A Facebook page and a Meta app"
 msgstr "Eine Facebook-Seite und eine Meta-App"
 
 #. module: ewin_omnichannel_core
-#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_whatsapp
-msgid "A Meta business app with WhatsApp"
-msgstr "Eine Meta-Business-App mit WhatsApp"
-
-#. module: ewin_omnichannel_core
-#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_viber
-msgid "A bot approved by Viber, from 100 eur a month"
-msgstr "Ein von Viber freigegebener Bot, ab 100 eur im Monat"
-
-#. module: ewin_omnichannel_core
-#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_telegram
-msgid "A bot from @BotFather, free"
-msgstr "Ein Bot von @BotFather, kostenlos"
-
-#. module: ewin_omnichannel_core
-#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_email
-msgid "A mailbox address and its password"
-msgstr "Eine Postfachadresse und ihr Passwort"
-
-#. module: ewin_omnichannel_core
-#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_instagram
-msgid "A professional Instagram account and a Meta app"
-msgstr "Ein professionelles Instagram-Konto und eine Meta-App"
-
-#. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_account_form
 msgid "Advanced"
 msgstr "Erweitert"
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
 msgid "Ask your Odoo administrator to install it"
 msgstr "Bitten Sie Ihren Odoo-Administrator, es zu installieren"
@@ -3601,16 +3564,6 @@ msgid "Module State"
 msgstr "Modulstatus"
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
-msgid ""
-"Need your personal Telegram or WhatsApp account instead of a bot? Write to "
-"us:"
-msgstr ""
-"Sie möchten Ihr persönliches Telegram- oder WhatsApp-Konto statt eines Bots?"
-" Schreiben Sie uns:"
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__needs_public_url
 msgid "Needs Public Url"
 msgstr "Braucht eine öffentliche Adresse"
@@ -3632,16 +3585,12 @@ msgid "Not connected"
 msgstr "Nicht verbunden"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__module_state__installable
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
 msgid "Not installed"
 msgstr "Nicht installiert"
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
-msgid "Not installed yet: the wizard installs it"
-msgstr "Noch nicht installiert: Der Assistent installiert es"
 
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__module_state__missing
@@ -3700,13 +3649,6 @@ msgstr "Persönliches WhatsApp"
 #: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 msgid "Pick at least one channel"
 msgstr "Wählen Sie mindestens einen Kanal"
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
-msgid "Pick the channels to connect. You can add more later."
-msgstr ""
-"Wählen Sie die zu verbindenden Kanäle. Weitere können Sie später hinzufügen."
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
@@ -3792,11 +3734,6 @@ msgstr ""
 " besteht."
 
 #. module: ewin_omnichannel_core
-#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_livechat
-msgid "The chat on your Odoo website (installs Website if needed)"
-msgstr "Der Chat auf Ihrer Odoo-Website (installiert bei Bedarf Website)"
-
-#. module: ewin_omnichannel_core
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 msgid "The check did not pass."
@@ -3849,8 +3786,6 @@ msgstr ""
 "Schreiben Sie selbst an jeden: Die Nachricht erscheint im Posteingang."
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
 msgid "Write to us"
 msgstr "Schreiben Sie uns"
@@ -3860,16 +3795,6 @@ msgstr "Schreiben Sie uns"
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 msgid "Your channels are connected"
 msgstr "Ihre Kanäle sind verbunden"
-
-#. module: ewin_omnichannel_core
-#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_telegram_personal
-msgid "Your own account instead of a bot, on request"
-msgstr "Ihr eigenes Konto statt eines Bots, auf Anfrage"
-
-#. module: ewin_omnichannel_core
-#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_whatsapp_personal
-msgid "Your own number instead of the API, on request"
-msgstr "Ihre eigene Nummer statt der API, auf Anfrage"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
@@ -3898,3 +3823,150 @@ msgid ""
 msgstr ""
 "Der Einrichtungsassistent arbeitet nur mit den Verbindungen des aktuellen "
 "Unternehmens."
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_whatsapp
+msgid "A WhatsApp business account and a Meta app"
+msgstr "Ein WhatsApp-Unternehmenskonto und eine Meta-App"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_viber
+msgid "A bot approved by Viber, from 100 eur/month"
+msgstr "Ein von Viber genehmigter Bot, ab 100 eur/Monat"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "A channel that is not installed is added by your Odoo administrator."
+msgstr "Nicht installierte Kanäle fügt Ihr Odoo-Administrator hinzu."
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_telegram
+msgid "A free bot from @BotFather"
+msgstr "Ein kostenloser Bot von @BotFather"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_instagram
+msgid "A professional account and a Meta app"
+msgstr "Ein professionelles Konto und eine Meta-App"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_email
+msgid "Access to the mailbox"
+msgstr "Zugang zum Postfach"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid "Answer customers right in Odoo."
+msgstr "Antworten Sie Kunden direkt in Odoo."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Channels selected: %s"
+msgstr "Ausgewählte Kanäle: %s"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_telegram_personal
+msgid "Connect your own account instead of a bot"
+msgstr "Ihr eigenes Konto statt eines Bots verbinden"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_whatsapp_personal
+msgid "Connect your own number instead of the business API"
+msgstr "Ihre eigene Nummer statt der Business-API verbinden"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Contact us"
+msgstr "Kontakt aufnehmen"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Give Odoo a domain name with an https certificate: whoever runs your server "
+"can do it."
+msgstr ""
+"Geben Sie Odoo eine Domain mit https-Zertifikat: Das erledigt, wer Ihren "
+"Server betreut."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "How to fix it"
+msgstr "So beheben Sie es"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Installs these Odoo apps too: %s"
+msgstr "Installiert auch diese Odoo-Apps: %s"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_livechat
+msgid "Online chat on an Odoo website"
+msgstr "Online-Chat auf einer Odoo-Website"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Open the connection in Configuration, Connections. For Telegram and Viber "
+"press Register Webhook; for WhatsApp, Messenger and Instagram paste the new "
+"webhook address into the Meta app."
+msgstr ""
+"Öffnen Sie die Verbindung unter Konfiguration > Verbindungen. Für Telegram "
+"und Viber drücken Sie Webhook registrieren; für WhatsApp, Messenger und "
+"Instagram fügen Sie die neue Webhook-Adresse in die Meta-App ein."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Personal accounts"
+msgstr "Persönliche Konten"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Pick one or more channels. The others can be connected later."
+msgstr ""
+"Wählen Sie einen oder mehrere Kanäle. Die übrigen lassen sich später "
+"verbinden."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Sign in to Odoo at the new address as an administrator: Odoo remembers it."
+msgstr ""
+"Melden Sie sich unter der neuen Adresse als Administrator bei Odoo an: Odoo "
+"merkt sie sich."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "The modules they need are installed automatically."
+msgstr "Die benötigten Module werden automatisch installiert."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Use your own account instead of a bot or the business API. Connected on "
+"request."
+msgstr ""
+"Nutzen Sie Ihr eigenes Konto statt eines Bots oder der Business-API. "
+"Verbindung auf Anfrage."
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"You can set up the connection now, but messages arrive only once Odoo opens "
+"at a public https address."
+msgstr ""
+"Sie können die Verbindung jetzt einrichten, aber Nachrichten kommen erst an,"
+" wenn Odoo unter einer öffentlichen https-Adresse erreichbar ist."
