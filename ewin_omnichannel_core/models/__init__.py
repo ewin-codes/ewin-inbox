@@ -10,6 +10,7 @@ from . import omnichannel_close_reason
 from . import omnichannel_template
 from . import omnichannel_conversation
 from . import omnichannel_setup_help
+from . import omnichannel_extras
 from . import omnichannel_conversation_seen
 from . import omnichannel_episode
 from . import omnichannel_statistics

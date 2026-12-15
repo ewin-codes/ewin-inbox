@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ewin_omnichannel_core.ExtrasButton">
+        <div class="o_omni_extras_bar">
+            <button t-if="state.inInbox and state.visible" type="button" class="o_omni_extras_button" t-on-click="open">
+                <OmniSetupIcon name="'sparkles'" size="15"/>
+                <span>More features</span>
+            </button>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.Extras">
+        <div class="o_action o_omni_extras">
+            <div class="o_omni_extras_page">
+                <h2 class="o_omni_extras_title">What else your Inbox can do</h2>
+                <div class="text-muted">We set it up for you: pick what you need and contact us on our site.</div>
+                <div class="o_omni_extras_cards">
+                    <div t-foreach="state.items" t-as="item" t-key="item.code" class="o_omni_extras_card" t-att-data-code="item.code">
+                        <div class="o_omni_extras_icons">
+                            <span t-if="item.icon" class="o_omni_setup_head_icon"><OmniSetupIcon name="item.icon" size="24"/></span>
+                            <img t-foreach="item.images" t-as="image" t-key="image" t-att-src="image" alt=""/>
+                        </div>
+                        <h3 class="o_omni_extras_name" t-esc="item.name"/>
+                        <div class="o_omni_extras_text" t-esc="item.text"/>
+                        <div t-if="item.status" class="o_omni_extras_status">
+                            <OmniSetupIcon name="'circle-check'" size="16"/> <t t-esc="item.status"/>
+                        </div>
+                        <button t-if="item.action" type="button" class="btn btn-secondary" t-on-click="() => this.action.doAction(item.action)">Set up</button>
+                        <a t-else="" class="btn btn-primary" t-att-href="item.url" target="_blank" rel="noopener">
+                            Contact us <OmniSetupIcon name="'arrow-up-right'" size="14"/>
+                        </a>
+                    </div>
+                </div>
+                <label class="o_omni_extras_toggle">
+                    <input type="checkbox" class="form-check-input" t-att-checked="state.buttonVisible" t-on-change="toggleButton"/>
+                    Show the button in the top bar. This page is always in Configuration.
+                </label>
+            </div>
+        </div>
+    </t>
+</templates>

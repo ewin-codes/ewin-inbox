@@ -14,8 +14,8 @@ class ResConfigSettings(models.TransientModel):
 
     omni_close_reason_policy = fields.Selection(
         [("off", "Do not ask"),
-         ("optional", "Ask, may be skipped"),
-         ("required", "Ask, an answer is required")],
+         ("optional", "Ask, but do not require an answer"),
+         ("required", "Require a reason")],
         string="Closing reason",
         default="off",
         config_parameter="ewin_omnichannel.close_reason_policy",

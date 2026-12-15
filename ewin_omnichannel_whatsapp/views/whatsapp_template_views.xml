@@ -45,5 +45,5 @@
               name="WhatsApp Templates"
               parent="ewin_omnichannel_core.menu_omni_config"
               action="action_wa_template"
-              sequence="50"/>
+              sequence="22"/>
 </odoo>

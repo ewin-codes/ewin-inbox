@@ -96,7 +96,8 @@ Depends on `base`, `mail`, `contacts`.
 channels one after another.
 
 1. **Channels.** Pick the channels; each card says what it needs. Personal
-   Telegram and WhatsApp accounts stand apart: they are connected on request. A channel
+   Telegram and WhatsApp accounts and a channel that is not on the list stand
+   apart: EWIN connects them on request, the cards lead to the site. A channel
    whose module is missing links to Odoo Apps. A system administrator can
    install an available connector from the window: the page reloads and the
    window comes back on the next step. Other Inbox administrators are asked to
@@ -120,13 +121,21 @@ The window writes into a draft connection. Leaving half way keeps the draft,
 and the next wizard picks it up. Secrets typed in the window go to the
 connection and never come back to the browser.
 
-**Configuration → Channels** shows the same cards as a kanban with Install,
-Connect, Connect another and Open connection for what is connected already.
+**Configuration → Channels** shows the same cards as a kanban: Connect for
+what is not connected yet (it installs the connector when needed), Connections
+and Add for what is. One connection opens as its form, several as a list.
 **Configuration → Connections** lists the
 connections themselves, with the technical settings in the form's *Advanced*
 group. **Channel Types** (developer mode) keeps the technical channel records.
 An Inbox without a connected channel offers the wizard on its empty screens to
 Inbox administrators.
+
+**Configuration → More features** lists what EWIN sets up on request: an AI
+consultant, personal accounts, other channels. The button in the top bar leads
+there; only Inbox administrators see it, and a check box on the page hides it
+for everyone. The links open ewin.codes in the reader's language and carry only
+the topic. A module that brings one of these features extends
+`omnichannel.extras.overview()` and fills the item's `status` and `action`.
 
 ## Data model
 

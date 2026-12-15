@@ -74,8 +74,9 @@ class OmnichannelSetupWizard(models.TransientModel):
             "current": current,
             "cards": [{
                 "code": line.code, "name": line.name, "need": line.need or "", "image_url": line.image_url or "",
-                "kind": line.setup_kind, "module_state": line.module_state, "connected_count": line.connected_count,
+                "kind": line.setup_kind, "module_state": line.module_state, "connected_label": line.setup_channel_id.connected_label,
                 "selected": line.selected, "apps_url": line.apps_url or "",
+                "contact_url": line.setup_channel_id.contact_url or "",
                 "selectable": line._omni_setup_selectable(is_system),
             } for line in self.line_ids],
             "can_install": is_system,
@@ -299,7 +300,6 @@ class OmnichannelSetupWizardLine(models.TransientModel):
     module_name = fields.Char(related="setup_channel_id.module_name")
     module_state = fields.Selection(related="setup_channel_id.module_state")
     setup_kind = fields.Selection(related="setup_channel_id.setup_kind")
-    connected_count = fields.Integer(related="setup_channel_id.connected_count")
     image_url = fields.Char(related="setup_channel_id.image_url")
     apps_url = fields.Char(related="setup_channel_id.apps_url")
 

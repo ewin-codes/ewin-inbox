@@ -54,6 +54,8 @@
               sequence="42"/>
     <menuitem id="menu_omni_templates" name="Quick Replies"
               parent="menu_omni_config" action="action_template" sequence="45"/>
+    <menuitem id="menu_omni_extras" name="More features"
+              parent="menu_omni_config" action="action_extras" sequence="7"/>
     <menuitem id="menu_omni_errorlogs" name="Error Logs"
               parent="menu_omni_config" action="action_error_log" sequence="50"/>
 </odoo>
