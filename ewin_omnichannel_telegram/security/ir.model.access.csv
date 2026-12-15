@@ -1,1 +1,2 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_telegram_test_wizard_admin,telegram.test.wizard.admin,model_omnichannel_telegram_test_wizard,ewin_omnichannel_core.group_omni_admin,1,1,1,1

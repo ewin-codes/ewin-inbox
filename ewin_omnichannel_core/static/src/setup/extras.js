@@ -8,7 +8,6 @@ import { OmniSetupIcon } from "./icon";
 
 const MODEL = "omnichannel.extras";
 const INBOX_APP = "ewin_omnichannel_core.menu_omnichannel_root";
-const BUTTON_CHANGED = "OMNI-EXTRAS:BUTTON-CHANGED";
 
 /** The page of what EWIN can add to the Inbox: each item leads to the site, or to its settings once it is here. */
 export class OmniExtras extends Component {
@@ -19,22 +18,16 @@ export class OmniExtras extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
-        this.state = useState({ items: [], buttonVisible: true });
+        this.state = useState({ items: [] });
         onWillStart(async () => {
-            const { items, button_visible } = await this.orm.call(MODEL, "overview", []);
-            Object.assign(this.state, { items, buttonVisible: button_visible });
+            this.state.items = (await this.orm.call(MODEL, "overview", [])).items;
         });
-    }
-
-    async toggleButton(ev) {
-        this.state.buttonVisible = await this.orm.call(MODEL, "set_button_visible", [ev.target.checked]);
-        this.env.bus.trigger(BUTTON_CHANGED, this.state.buttonVisible);
     }
 }
 
 registry.category("actions").add("ewin_omnichannel_core.extras", OmniExtras);
 
-/** The way to that page, in the top bar of the Inbox app; Inbox administrators see it until one of them hides it. */
+/** The way to that page, in the top bar of the Inbox app; Inbox administrators see it unless the settings hide it. */
 export class OmniExtrasButton extends Component {
     static template = "ewin_omnichannel_core.ExtrasButton";
     static components = { OmniSetupIcon };
@@ -47,9 +40,6 @@ export class OmniExtrasButton extends Component {
         this.state = useState({ inInbox: this.inInbox(), visible: false });
         useBus(this.env.bus, "MENUS:APP-CHANGED", () => {
             this.state.inInbox = this.inInbox();
-        });
-        useBus(this.env.bus, BUTTON_CHANGED, (ev) => {
-            this.state.visible = ev.detail;
         });
         onWillStart(async () => {
             this.state.visible = await orm.call(MODEL, "button_visible", []);

@@ -12,3 +12,4 @@ from . import test_reactions
 from . import test_webhook_refresh
 from . import test_setup_wizard
 from . import test_polling
+from . import test_send_test

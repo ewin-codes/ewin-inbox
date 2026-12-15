@@ -92,15 +92,6 @@ msgid "Omnichannel Channel Account"
 msgstr "Cuenta de canal omnicanal"
 
 #. module: ewin_omnichannel_telegram
-#. odoo-python
-#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
-msgid ""
-"Open a conversation to send a message; test send requires a known chat id."
-msgstr ""
-"Abra una conversación para enviar un mensaje; el envío de prueba requiere un"
-" ID de chat conocido."
-
-#. module: ewin_omnichannel_telegram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
 msgid "Register Webhook"
 msgstr "Registrar webhook"
@@ -424,3 +415,132 @@ msgid ""
 "Write to %s in Telegram: the message appears in the Inbox within a minute."
 msgstr ""
 "Escriba a %s en Telegram: el mensaje aparece en Inbox en menos de un minuto."
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_telegram_test_wizard_form
+msgid ""
+"A bot writes only to those who wrote to it first. Choose yourself, so that "
+"the test does not go to a customer."
+msgstr ""
+"Un bot solo escribe a quienes le escribieron primero. Elíjase a sí mismo "
+"para que la prueba no llegue a un cliente."
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__account_id
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__available_ids
+msgid "Available"
+msgstr "Disponibles"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_telegram_test_wizard.py:0
+msgid "Choose who gets the test message."
+msgstr "Elija quién recibe el mensaje de prueba."
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_telegram_test_wizard_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_telegram_test_wizard_form
+msgid "Nobody has written to this bot yet, and a bot cannot write first."
+msgstr ""
+"Nadie ha escrito todavía a este bot, y un bot no puede escribir primero."
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_telegram_test_wizard_form
+msgid ""
+"Open the bot in Telegram, press Start and send it any message. In a minute "
+"press Send Test again."
+msgstr ""
+"Abra el bot en Telegram, pulse Iniciar y envíele cualquier mensaje. Al cabo "
+"de un minuto, pulse de nuevo Enviar prueba."
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_telegram_test_wizard_form
+msgid "Send"
+msgstr "Enviar"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model,name:ewin_omnichannel_telegram.model_omnichannel_telegram_test_wizard
+msgid "Send a Telegram Test Message"
+msgstr "Enviar un mensaje de prueba de Telegram"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/omnichannel_account.py:0
+msgid "Send a Test Message"
+msgstr "Mensaje de prueba"
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__identity_id
+msgid "Send to"
+msgstr "Enviar a"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_telegram_test_wizard.py:0
+msgid "Test message from Odoo: the bot works."
+msgstr "Mensaje de prueba desde Odoo: el bot funciona."
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__body
+msgid "Text"
+msgstr "Texto"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_telegram_test_wizard.py:0
+msgid "The test message is sent: %s"
+msgstr "Mensaje de prueba enviado: %s"
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_telegram_test_wizard_form
+msgid "Who gets the message"
+msgstr "Quién recibe el mensaje"
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_telegram_test_wizard.py:0
+msgid "Write the text of the test message."
+msgstr "Escriba el texto del mensaje de prueba."
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__bot_url
+msgid "Your bot"
+msgstr "Su bot"

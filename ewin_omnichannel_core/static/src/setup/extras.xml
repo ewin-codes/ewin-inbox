@@ -31,10 +31,6 @@
                         </a>
                     </div>
                 </div>
-                <label class="o_omni_extras_toggle">
-                    <input type="checkbox" class="form-check-input" t-att-checked="state.buttonVisible" t-on-change="toggleButton"/>
-                    Show the button in the top bar. This page is always in Configuration.
-                </label>
             </div>
         </div>
     </t>

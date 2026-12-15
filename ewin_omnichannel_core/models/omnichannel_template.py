@@ -8,7 +8,7 @@ class OmnichannelTemplate(models.Model):
 
     name = fields.Char(required=True, translate=True)
     shortcut = fields.Char(
-        help="Optional short code (e.g. 'hello') to find the template quickly.")
+        string="Short code", help="Optional. Shown next to the name in the list of quick replies, for example /delivery.")
     body = fields.Text(
         required=True,
         help="Message text. Use {{name}} to insert the customer's name.")

@@ -4,7 +4,7 @@
         <field name="name">omnichannel.tag.list</field>
         <field name="model">omnichannel.tag</field>
         <field name="arch" type="xml">
-            <list editable="bottom">
+            <list editable="bottom" js_class="omni_config_list">
                 <field name="name"/>
                 <field name="color" widget="color_picker"/>
                 <field name="company_id" groups="base.group_multi_company"/>
@@ -15,8 +15,8 @@
         <field name="name">omnichannel.tag.form</field>
         <field name="model">omnichannel.tag</field>
         <field name="arch" type="xml">
-            <form><sheet><group>
-                <field name="name"/>
+            <form js_class="omni_config_form"><sheet><group>
+                <field name="name" placeholder="For example, Delivery"/>
                 <field name="color" widget="color_picker"/>
                 <field name="company_id" groups="base.group_multi_company"/>
             </group></sheet></form>
@@ -26,5 +26,8 @@
         <field name="name">Tags</field>
         <field name="res_model">omnichannel.tag</field>
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first tag</p>
+        </field>
     </record>
 </odoo>

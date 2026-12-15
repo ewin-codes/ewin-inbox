@@ -105,7 +105,8 @@ Back in Odoo, on the account form:
 
 1. Click **Check Connection** — confirms the access token and phone number
    ID are valid and populates **Business Phone**.
-2. Click **Sync Templates** — fetches every `APPROVED` template from Meta
+2. Click **Sync Templates**, or **Load from Meta** in Configuration → WhatsApp
+   Templates (every connected number at once) — fetches every `APPROVED` template from Meta
    into **Configuration → WhatsApp Templates** (templates no longer
    approved or present remotely are archived, not deleted).
 
@@ -168,9 +169,8 @@ These are intentionally not implemented in this version:
 - **Embedded Signup** — accounts are configured manually with a permanent
   token; there's no guided in-app onboarding flow for connecting a WABA.
 - **Template authoring** — Odoo does not create or submit templates to Meta;
-  sync is one-way and pull-only. Admins can still edit the locally cached
-  template records, but any such edits are overwritten (or the record is
-  archived) on the next **Sync Templates** run.
+  sync is one-way and pull-only, and the template pages have no way to add or
+  edit a record.
 - **Live window countdown** — the 24-hour window is enforced by Meta and
   surfaced as an error on send; there's no per-conversation countdown shown
   in the UI.
