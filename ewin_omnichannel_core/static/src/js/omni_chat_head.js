@@ -4,6 +4,7 @@ import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { Many2ManyTagsField, many2ManyTagsField } from "@web/views/fields/many2many_tags/many2many_tags_field";
+import { PriorityField, priorityField } from "@web/views/fields/priority/priority_field";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
 import { StatusBarButtons } from "@web/views/form/status_bar_buttons/status_bar_buttons";
@@ -70,6 +71,20 @@ export class OmniHandleField extends Component {
 }
 
 registry.category("fields").add("omni_handle", { component: OmniHandleField, supportedTypes: ["char"] });
+
+/** Odoo 20 keeps a star until the form is left; here it is saved at once, as before, and the card shows it. */
+export class OmniPriorityField extends PriorityField {
+    async updateRecord(value) {
+        await super.updateRecord(value);
+        await this.props.record.save();
+    }
+}
+
+registry.category("fields").add("omni_priority", {
+    ...priorityField,
+    component: OmniPriorityField,
+    additionalClasses: ["o_field_priority"],
+});
 
 /** Tags in a box of the whole width: a click anywhere in it opens the list, the cross takes a tag away. */
 export class OmniTagsField extends Many2ManyTagsField {
