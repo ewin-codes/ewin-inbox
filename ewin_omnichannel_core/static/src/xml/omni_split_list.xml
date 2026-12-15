@@ -81,6 +81,22 @@
             <attribute name="menuClass">'o_search_bar_menu d-flex flex-wrap flex-lg-nowrap align-items-stretch w-100 w-md-auto mt-2 p-0'</attribute>
             <attribute name="position">'bottom-start'</attribute>
         </xpath>
+        <xpath expr="//div[hasclass('o_group_by_menu')]/.." position="before">
+            <OmniTagFilters/>
+        </xpath>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.OmniTagFilters">
+        <div t-if="this.tags.length" class="o_dropdown_container o_omni_tag_filters w-100 w-lg-auto border-end p-3">
+            <div class="fs-5 mb-2">
+                <span class="me-2 text-primary"><t t-call="ewin_omnichannel_core.Lucide" lucide="'tag'"/></span>
+                <h5 class="o_dropdown_title d-inline">Tags</h5>
+            </div>
+            <CheckboxItem t-foreach="this.tags" t-as="tag" t-key="tag.id" class="{ 'o_menu_item text-truncate': true, selected: this.isChosen(tag) }"
+                          checked="this.isChosen(tag)" closingMode="'none'" onSelected="() => this.toggle(tag)">
+                <t t-out="tag.name"/>
+            </CheckboxItem>
+        </div>
     </t>
 
     <t t-name="ewin_omnichannel_core.OmniListSearch">
@@ -124,6 +140,11 @@
             <div class="o_omni_card_main">
                 <div class="o_omni_card_row">
                     <span class="o_omni_card_name" t-out="this.name"/>
+                    <span t-if="this.stars.length" class="o_omni_card_stars" t-att-class="{ o_omni_card_urgent: this.stars.length > 1 }" t-att-title="this.priorityLabel">
+                        <t t-foreach="this.stars" t-as="star" t-key="star">
+                            <t t-call="ewin_omnichannel_core.Lucide" lucide="'star'" lucideSize="13"/>
+                        </t>
+                    </span>
                     <span class="o_omni_card_time" t-out="this.time"/>
                 </div>
                 <div class="o_omni_card_row">

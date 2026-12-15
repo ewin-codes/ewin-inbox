@@ -25,6 +25,15 @@
         </span>
     </t>
 
+    <t t-name="ewin_omnichannel_core.OmniTagsField" t-inherit="web.Many2ManyTagsField" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_field_tags')]" position="attributes">
+            <attribute name="t-on-click">(ev) => this.openList(ev)</attribute>
+        </xpath>
+        <xpath expr="//Many2XAutocomplete" position="attributes">
+            <attribute name="placeholder" t-translation="off">this.props.placeholder</attribute>
+        </xpath>
+    </t>
+
     <t t-name="ewin_omnichannel_core.OmniStatusBarButtons">
         <div class="o_statusbar_buttons o_omni_sbb d-flex align-items-center gap-1">
             <div class="o_omni_sbb_row" t-ref="this.rowRef">

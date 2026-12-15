@@ -44,7 +44,7 @@ configSections.add("omnichannel.tag", () => ({
     steps: [
         { text: _t("Add the topics your customers write about and give each one a color.") },
         { text: _t("In a conversation, open Customer and routing and choose one or more tags.") },
-        { text: _t("Open Statistics to see how the requests split by tag.") },
+        { text: _t("Find conversations by tag with the filter icon over the list. Statistics shows how the requests split by tag.") },
     ],
 }));
 

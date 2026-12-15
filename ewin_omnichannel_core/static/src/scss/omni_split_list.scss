@@ -213,6 +213,22 @@ $omni-brand: #714B67;
     color: $body-color;
 }
 
+.o_omni_card_stars {
+    flex: 0 0 auto;
+    display: inline-flex;
+    gap: 1px;
+    color: #d97706;
+
+    &.o_omni_card_urgent {
+        color: #dc2626;
+    }
+}
+
+.o_omni_tag_filters {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
 .o_omni_card_time {
     flex: 0 0 auto;
     font-size: 12px;
