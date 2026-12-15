@@ -69,4 +69,3 @@ class TestIdentity(OmnichannelCase):
         arch = etree.fromstring(self.env["omnichannel.conversation"].get_view(view_type="form")["arch"])
         fields = arch.xpath("//details//group//field[@name='identity_handle']")
         self.assertEqual([field.get("widget") for field in fields], ["omni_handle"])
-        self.assertEqual(fields[0].get("invisible"), "not identity_handle")

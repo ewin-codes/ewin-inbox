@@ -5,6 +5,7 @@ import { browser } from "@web/core/browser/browser";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+import { Many2ManyTagsField, many2ManyTagsField } from "@web/views/fields/many2many_tags/many2many_tags_field";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
 import { StatusBarButtons } from "@web/views/form/status_bar_buttons/status_bar_buttons";
@@ -69,6 +70,26 @@ export class OmniHandleField extends Component {
 }
 
 registry.category("fields").add("omni_handle", { component: OmniHandleField, supportedTypes: ["char"] });
+
+/** Tags in a box of the whole width: a click anywhere in it opens the list, the cross takes a tag away. */
+export class OmniTagsField extends Many2ManyTagsField {
+    static template = "ewin_omnichannel_core.OmniTagsField";
+
+    openList(ev) {
+        if (ev.target.closest("input, a, button, .o-autocomplete--dropdown-menu")) {
+            return;
+        }
+        const input = ev.currentTarget.querySelector("input");
+        input?.focus();
+        input?.click();
+    }
+}
+
+registry.category("fields").add("omni_tags", {
+    ...many2ManyTagsField,
+    component: OmniTagsField,
+    additionalClasses: ["o_field_many2many_tags"],
+});
 
 /**
  * The form's buttons on one line, whatever the width: those that do not fit
