@@ -970,6 +970,65 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     }
 }
 
+// "Telegram  @lena": the channel is the label of the line
+.o_omni_address_label .o_field_widget {
+    margin: 0;
+    font-weight: 500;
+    color: $o-gray-900;
+
+    @include media-breakpoint-down(md) {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-normal;
+        color: $text-muted;
+    }
+}
+
+.o_omni_address {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 10px;
+
+    .o_field_widget {
+        width: auto;
+        margin: 0;
+    }
+
+    .o_omni_address_name {
+        color: $text-muted;
+    }
+}
+
+.o_omni_info[open] {
+    // the arrow that opens the contact is there without a hover
+    .o_field_many2one[name="partner_id"] .o_external_button {
+        visibility: visible;
+    }
+
+    .o_field_omni_tags {
+        width: 100%;
+
+        .o_field_tags {
+            width: 100%;
+            align-items: center;
+            padding: 4px 8px !important;
+            border: 1px solid $border-color !important;
+            border-radius: 6px;
+            cursor: text;
+
+            &:hover,
+            &:focus-within {
+                border-color: $primary !important;
+            }
+        }
+
+        .o_field_many2many_selection {
+            flex: 1 1 90px;
+            width: auto !important;
+        }
+    }
+}
+
 // The buttons that fit stay on the line; the rest wait in the menu after it.
 .o_omni_sbb_row {
     position: relative;

@@ -86,7 +86,6 @@ msgstr "Un mensaje programado debe tener una hora de envío."
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__account_id
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
 msgid "Account"
@@ -578,6 +577,7 @@ msgstr "Módulo del conector"
 #: model:ir.model,name:ewin_omnichannel_core.model_res_partner
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__partner_id
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__contact
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
 msgid "Contact"
 msgstr "Contacto"
 
@@ -708,6 +708,7 @@ msgstr "Ctrl+Enter"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__customer_label
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__partner_id
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__customer
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_list
 msgid "Customer"
 msgstr "Cliente"
@@ -2248,6 +2249,8 @@ msgid "Tag name must be unique per company."
 msgstr "El nombre de la etiqueta debe ser único por compañía."
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 #: model:ir.actions.act_window,name:ewin_omnichannel_core.action_tag
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__tag_ids
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_tags
@@ -4207,13 +4210,6 @@ msgstr "Nuevo equipo"
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
-msgid "Open Statistics to see how the requests split by tag."
-msgstr ""
-"Abra Estadísticas para ver cómo se reparten las solicitudes por etiqueta."
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
 msgid ""
 "Open a connection and choose the team and the operator who get its new "
 "conversations."
@@ -4426,5 +4422,80 @@ msgstr "Guardando..."
 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
-msgid "Username or address"
-msgstr "Usuario o dirección"
+msgid "Add a tag"
+msgstr "Añadir etiqueta"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Choose a contact"
+msgstr "Elija un contacto"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Choose a team"
+msgstr "Elija un equipo"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_list
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Connection"
+msgstr "Conexión"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"Find conversations by tag with the filter icon over the list. Statistics "
+"shows how the requests split by tag."
+msgstr ""
+"Busque conversaciones por etiqueta con el icono de filtro sobre la lista. "
+"Estadísticas muestra cómo se reparten las solicitudes por etiqueta."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Handling"
+msgstr "Gestión"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__has_other_accounts
+msgid "Has Other Accounts"
+msgstr "Tiene otras conexiones"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Important"
+msgstr "Importantes"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__identity_name
+msgid "Name on the Channel"
+msgstr "Nombre en el canal"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Nobody yet"
+msgstr "Nadie todavía"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Tag"
+msgstr "Etiqueta"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__has_other_accounts
+msgid ""
+"The channel has more than one connection, so it matters which one the "
+"customer wrote to."
+msgstr ""
+"El canal tiene más de una conexión, así que importa a cuál escribió el "
+"cliente."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__identity_name
+msgid ""
+"What the customer calls themselves on the channel, when the contact goes by "
+"another name. Empty when the two are the same."
+msgstr ""
+"Cómo se llama el cliente en el canal, cuando el contacto tiene otro nombre. "
+"Vacío si ambos coinciden."

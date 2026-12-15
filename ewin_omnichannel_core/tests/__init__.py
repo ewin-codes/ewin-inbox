@@ -2,6 +2,7 @@ from . import test_channel_team
 from . import test_account
 from . import test_identity
 from . import test_conversation
+from . import test_customer_block
 from . import test_message
 from . import test_connector_contract
 from . import test_inbound_flow

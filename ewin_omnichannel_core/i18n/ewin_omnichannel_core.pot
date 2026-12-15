@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 16:50+0000\n"
-"PO-Revision-Date: 2026-12-15 16:50+0000\n"
+"POT-Creation-Date: 2026-12-15 17:26+0000\n"
+"PO-Revision-Date: 2026-12-15 17:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -247,7 +247,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard__account_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__account_id
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_error_log_search
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
 msgid "Account"
@@ -302,6 +301,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_message_patch.xml:0
 msgid "Add a reaction"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Add a tag"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -726,6 +730,16 @@ msgid ""
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Choose a contact"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Choose a team"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
 msgid "Choose the keys that send a reply to the customer."
 msgstr ""
@@ -974,6 +988,13 @@ msgid "Connected Label"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_list
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Connection"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__connection_count
 msgid "Connection Count"
 msgstr ""
@@ -1001,6 +1022,7 @@ msgstr ""
 #: model:ir.model,name:ewin_omnichannel_core.model_res_partner
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__partner_id
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__message_type__contact
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
 msgid "Contact"
 msgstr ""
 
@@ -1171,6 +1193,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__customer_label
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__partner_id
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__sender_type__customer
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_list
 msgid "Customer"
 msgstr ""
@@ -1509,6 +1532,14 @@ msgid "Filters"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"Find conversations by tag with the filter icon over the list. Statistics "
+"shows how the requests split by tag."
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_first_contact
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_users__omni_first_contact
 msgid "First Contact"
@@ -1651,6 +1682,11 @@ msgid "Handled elsewhere"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Handling"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__has_attachments
 msgid "Has Attachments"
 msgstr ""
@@ -1658,6 +1694,11 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__has_message
 msgid "Has Message"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__has_other_accounts
+msgid "Has Other Accounts"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -1758,6 +1799,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_channel__image_url
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_setup_wizard_line__image_url
 msgid "Image Url"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Important"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -2210,6 +2256,11 @@ msgid "Name"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__identity_name
+msgid "Name on the Channel"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
 msgid "Name or message"
 msgstr ""
@@ -2369,6 +2420,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
 msgid "Nobody answered in this period."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Nobody yet"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -2654,12 +2710,6 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 msgid "Open Inbox"
-msgstr ""
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
-msgid "Open Statistics to see how the requests split by tag."
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -3511,12 +3561,19 @@ msgid "System"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_search
+msgid "Tag"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/models/omnichannel_tag.py:0
 msgid "Tag name must be unique per company."
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 #: model:ir.actions.act_window,name:ewin_omnichannel_core.action_tag
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__tag_ids
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_tags
@@ -3595,6 +3652,13 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model:ir.model.constraint,message:ewin_omnichannel_core.constraint_omnichannel_setup_channel_code_uniq
 msgid "The channel code must be unique."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__has_other_accounts
+msgid ""
+"The channel has more than one connection, so it matters which one the "
+"customer wrote to."
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -3864,11 +3928,6 @@ msgid "Username"
 msgstr ""
 
 #. module: ewin_omnichannel_core
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
-msgid "Username or address"
-msgstr ""
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_error_log__category__validation
 msgid "Validation"
 msgstr ""
@@ -3999,6 +4058,13 @@ msgstr ""
 msgid ""
 "What the chat offers for this conversation's channel: answering a particular"
 " message, reactions. See chat_features on the connector."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__identity_name
+msgid ""
+"What the customer calls themselves on the channel, when the contact goes by "
+"another name. Empty when the two are the same."
 msgstr ""
 
 #. module: ewin_omnichannel_core

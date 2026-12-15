@@ -21,6 +21,11 @@ Depends on `base`, `mail`, `contacts`.
   header shows the channel's logo, the contact name and the identity's channel
   address, so a display name shared by two people is never ambiguous; the
   block under the name has the whole address with a button that copies it.
+  The connection a customer wrote to is read only there, and shown only when
+  the channel has more than one: a reply through another would not reach them.
+- **Tags and priority.** Both are set in that block. The filter menu over the
+  list has the tags and an *Important* filter, and a card carries one star for
+  a high priority, two for an urgent one.
 - **Replying takes the conversation.** Answering an unassigned conversation
   assigns it to you — there is no separate Take click on the normal path. An
   internal note does not take it (writing a note is not answering the

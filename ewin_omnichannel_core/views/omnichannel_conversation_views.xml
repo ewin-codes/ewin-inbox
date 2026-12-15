@@ -18,7 +18,7 @@
                 <field name="scheduled_badge" widget="html" string="⏰ Scheduled"
                        optional="show"/>
                 <field name="subject" string="Subject" optional="show"/>
-                <field name="account_id"/>
+                <field name="account_id" string="Connection"/>
                 <field name="last_message_at"/>
                 <field name="operator_id"/>
                 <field name="team_id"/>
@@ -105,22 +105,35 @@
                                 </svg>
                             </span>
                         </summary>
-                        <group class="mt-2">
-                            <group>
+                        <group>
+                            <group string="Customer">
                                 <field name="company_id" invisible="1"/>
-                                <field name="partner_id"
+                                <field name="partner_id" string="Contact" placeholder="Choose a contact"
                                        domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
-                                <field name="identity_id"/>
-                                <field name="identity_handle" string="Username or address" widget="omni_handle"
-                                       readonly="1" invisible="not identity_handle"/>
-                                <field name="channel_id"/>
-                                <field name="account_id"/>
+                                <!-- The channel names the line: Telegram @lena. A name of their own
+                                     on the channel follows when the contact goes by another. -->
+                                <div class="o_td_label o_omni_address_label"
+                                     invisible="not identity_handle and not identity_name">
+                                    <field name="channel_id" nolabel="1" readonly="1" options="{'no_open': True}"/>
+                                </div>
+                                <div class="o_omni_address" invisible="not identity_handle and not identity_name">
+                                    <field name="identity_handle" nolabel="1" widget="omni_handle" readonly="1"
+                                           invisible="not identity_handle"/>
+                                    <field name="identity_name" nolabel="1" readonly="1" class="o_omni_address_name"
+                                           invisible="not identity_name"/>
+                                </div>
+                                <!-- Read only: a reply leaves through the connection the customer wrote to,
+                                     another one does not know them. -->
+                                <field name="has_other_accounts" invisible="1"/>
+                                <field name="account_id" string="Connection" readonly="1" options="{'no_open': True}"
+                                       invisible="not has_other_accounts"/>
                             </group>
-                            <group>
-                                <field name="operator_id"/>
-                                <field name="team_id"/>
+                            <group string="Handling">
+                                <field name="operator_id" placeholder="Nobody yet"/>
+                                <field name="team_id" placeholder="Choose a team"/>
                                 <field name="priority" widget="priority"/>
-                                <field name="tag_ids" widget="many2many_tags"/>
+                                <field name="tag_ids" widget="omni_tags" placeholder="Add a tag"
+                                       options="{'color_field': 'color', 'no_create_edit': True}"/>
                                 <field name="close_reason_id"
                                        invisible="state != 'closed'"/>
                                 <field name="close_note"
@@ -227,13 +240,16 @@
                 <field name="omni_message_ids" string="Message"
                        filter_domain="[('omni_message_ids.body', 'ilike', self)]"/>
                 <field name="subject"/>
-                <field name="account_id"/>
+                <field name="account_id" string="Connection"/>
                 <field name="close_reason_id"/>
+                <field name="tag_ids" string="Tag"/>
                 <filter name="my" string="My" domain="[('operator_id','=',uid)]"/>
                 <filter name="unassigned" string="Unassigned"
                         domain="[('operator_id','=',False)]"/>
                 <filter name="no_contact" string="No contact"
                         domain="[('partner_id','=',False)]"/>
+                <filter name="important" string="Important"
+                        domain="[('priority','in',['1','2'])]"/>
                 <separator/>
                 <filter name="new" string="New" domain="[('state','=','new')]"/>
                 <filter name="open" string="Open" domain="[('state','=','open')]"/>
@@ -252,10 +268,12 @@
                             context="{'group_by':'channel_id'}"/>
                     <filter name="g_operator" string="Operator"
                             context="{'group_by':'operator_id'}"/>
-                    <filter name="g_account" string="Account"
+                    <filter name="g_account" string="Connection"
                             context="{'group_by':'account_id'}"/>
                     <filter name="g_close_reason" string="Close Reason"
                             context="{'group_by':'close_reason_id'}"/>
+                    <filter name="g_tag" string="Tag"
+                            context="{'group_by':'tag_ids'}"/>
                 </group>
             </search>
         </field>

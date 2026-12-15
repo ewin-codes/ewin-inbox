@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, onMounted, onWillUnmount, onWillUpdateProps, status, useEffect, useRef, useState, useSubEnv } from "@odoo/owl";
+import { Component, onMounted, onWillStart, onWillUnmount, onWillUpdateProps, status, useEffect, useRef, useState, useSubEnv } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { listView } from "@web/views/list/list_view";
 import { formView } from "@web/views/form/form_view";
@@ -9,6 +9,7 @@ import { FormCompiler } from "@web/views/form/form_compiler";
 import { View } from "@web/views/view";
 import { CallbackRecorder, useSetupAction } from "@web/search/action_hook";
 import { SearchBarMenu } from "@web/search/search_bar_menu/search_bar_menu";
+import { CheckboxItem } from "@web/core/dropdown/checkbox_item";
 import { useDropdownState } from "@web/core/dropdown/dropdown_hooks";
 import { useBus } from "@web/core/utils/hooks";
 import { useDebounced } from "@web/core/utils/timing";
@@ -89,6 +90,16 @@ export class OmniConversationCard extends Component {
         return this.data.unread_count ? 0 : badgeCount(this.data.unanswered_count);
     }
 
+    /** One star for a high priority, two for an urgent one, as in the conversation. */
+    get stars() {
+        return Array.from({ length: Number(this.data.priority) || 0 }, (_, index) => index);
+    }
+
+    get priorityLabel() {
+        const options = this.props.record.fields.priority?.selection || [];
+        return options.find(([value]) => value === this.data.priority)?.[1] || "";
+    }
+
     get hasScheduled() {
         return String(this.data.scheduled_badge || "").length > 0;
     }
@@ -106,6 +117,67 @@ export class OmniSplitCards extends Component {
     }
 }
 
+/** The tags in the menu of filters: several of them find the conversations that have any. */
+export class OmniTagFilters extends Component {
+    static template = "ewin_omnichannel_core.OmniTagFilters";
+    static components = { CheckboxItem };
+    static props = {};
+
+    setup() {
+        const orm = useService("orm");
+        // the menu makes this component each time it opens, so a tag just added is there
+        onWillStart(async () => {
+            this.tags = this.item ? await orm.searchRead("omnichannel.tag", [], ["name"]) : [];
+        });
+        useBus(this.env.searchModel, "update", () => this.render());
+    }
+
+    /** The search view's "Tag" field. */
+    get item() {
+        return this.env.searchModel.getSearchItems((item) => item.type === "field" && item.fieldName === "tag_ids")[0];
+    }
+
+    get chosen() {
+        const id = this.item.id;
+        return this.env.searchModel.query
+            .filter((element) => element.searchItemId === id && element.autocompleteValue)
+            .map((element) => element.autocompleteValue);
+    }
+
+    isChosen(tag) {
+        return this.chosen.some((value) => value.value === tag.id);
+    }
+
+    toggle(tag) {
+        const model = this.env.searchModel;
+        const { id, groupId } = this.item;
+        if (!this.isChosen(tag)) {
+            model.addAutoCompletionValues(id, { label: tag.name, operator: "=", value: tag.id });
+            return;
+        }
+        // Odoo's search drops a field's values only together: the others come back, in one load
+        const [last, ...others] = this.chosen.filter((value) => value.value !== tag.id).reverse();
+        if (!last) {
+            model.deactivateGroup(groupId);
+            return;
+        }
+        model.blockNotification = true;
+        try {
+            model.deactivateGroup(groupId);
+            others.reverse().forEach((value) => model.addAutoCompletionValues(id, value));
+        } finally {
+            model.blockNotification = false;
+        }
+        model.addAutoCompletionValues(id, last);
+    }
+}
+
+/** Odoo's menu of filters and groupings with the tags beside the filters. */
+export class OmniSearchBarMenu extends SearchBarMenu {
+    static template = "ewin_omnichannel_core.OmniSearchBarMenu";
+    static components = { ...SearchBarMenu.components, OmniTagFilters };
+}
+
 /**
  * The search over the cards, as Discuss's: one round field. What is typed finds a customer
  * or a word of the conversation; the filters and groupings of Odoo's search wait behind the
@@ -113,7 +185,7 @@ export class OmniSplitCards extends Component {
  */
 export class OmniListSearch extends Component {
     static template = "ewin_omnichannel_core.OmniListSearch";
-    static components = { SearchBarMenu };
+    static components = { SearchBarMenu: OmniSearchBarMenu };
     static props = {};
 
     setup() {
@@ -522,6 +594,16 @@ export class OmniConversationFormController extends FormController {
         // the button may have opened another screen in place of this one
         if (status(this) !== "destroyed") {
             await this.env.omniSplitReload?.();
+        }
+        return result;
+    }
+
+    /** The star and the contact's name stand on the card too: it follows a change at once. */
+    async onRecordSaved(record, changes) {
+        const result = await super.onRecordSaved(...arguments);
+        if ("priority" in changes || "partner_id" in changes) {
+            // not awaited: the save need not wait for the list
+            this.env.omniSplitReload?.();
         }
         return result;
     }
