@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:46+0000\n"
-"PO-Revision-Date: 2026-12-15 11:46+0000\n"
+"POT-Creation-Date: 2026-12-15 15:14+0000\n"
+"PO-Revision-Date: 2026-12-15 15:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,8 +16,20 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_telegram_test_wizard_form
+msgid ""
+"A bot writes only to those who wrote to it first. Choose yourself, so that "
+"the test does not go to a customer."
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
 msgid "API Base URL"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__account_id
+msgid "Account"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
@@ -29,6 +41,11 @@ msgstr ""
 #. module: ewin_omnichannel_telegram
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_account_form_telegram
 msgid "Auto-create Contacts"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__available_ids
+msgid "Available"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
@@ -70,6 +87,17 @@ msgstr ""
 
 #. module: ewin_omnichannel_telegram
 #. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_telegram_test_wizard.py:0
+msgid "Choose who gets the test message."
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_telegram_test_wizard_form
+msgid "Close"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
 #: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
 msgid "Connect Telegram"
 msgstr ""
@@ -93,6 +121,16 @@ msgid "Could not show typing in Telegram"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
 msgid ""
@@ -106,6 +144,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_setup_wizard__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_attachment_service__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_normalizer__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -143,6 +182,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_setup_wizard__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_attachment_service__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_normalizer__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__id
 msgid "ID"
 msgstr ""
 
@@ -150,6 +190,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
 msgid "It looks like 1234567890:AAH..."
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__write_date
+msgid "Last Updated on"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
@@ -161,6 +211,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
 msgid "Messages arrive once a minute"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_telegram_test_wizard_form
+msgid "Nobody has written to this bot yet, and a bot cannot write first."
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
@@ -197,10 +252,10 @@ msgid "Open BotFather"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
-#. odoo-python
-#: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_telegram_test_wizard_form
 msgid ""
-"Open a conversation to send a message; test send requires a known chat id."
+"Open the bot in Telegram, press Start and send it any message. In a minute "
+"press Send Test again."
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
@@ -226,6 +281,11 @@ msgid "Remove Webhook"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_telegram_test_wizard_form
+msgid "Send"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
 msgid ""
@@ -240,9 +300,25 @@ msgid "Send Test"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
+#: model:ir.model,name:ewin_omnichannel_telegram.model_omnichannel_telegram_test_wizard
+msgid "Send a Telegram Test Message"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/models/omnichannel_account.py:0
+msgid "Send a Test Message"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
 msgid "Send the command /newbot"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__identity_id
+msgid "Send to"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
@@ -335,6 +411,17 @@ msgstr ""
 
 #. module: ewin_omnichannel_telegram
 #. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_telegram_test_wizard.py:0
+msgid "Test message from Odoo: the bot works."
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__body
+msgid "Text"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
 #: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
 msgid "The Telegram bot token is invalid."
 msgstr ""
@@ -357,6 +444,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/models/telegram_connector.py:0
 msgid "The bot lacks the required permissions."
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_telegram_test_wizard.py:0
+msgid "The test message is sent: %s"
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
@@ -405,6 +498,17 @@ msgid "Webhook removed."
 msgstr ""
 
 #. module: ewin_omnichannel_telegram
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_telegram.view_telegram_test_wizard_form
+msgid "Who gets the message"
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#. odoo-python
+#: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_telegram_test_wizard.py:0
+msgid "Write the text of the test message."
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
 msgid ""
@@ -415,4 +519,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_telegram/wizards/omnichannel_setup_wizard.py:0
 msgid "Write to %s in Telegram: the message appears in the Inbox."
+msgstr ""
+
+#. module: ewin_omnichannel_telegram
+#: model:ir.model.fields,field_description:ewin_omnichannel_telegram.field_omnichannel_telegram_test_wizard__bot_url
+msgid "Your bot"
 msgstr ""

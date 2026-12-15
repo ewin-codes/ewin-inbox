@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 17:09+0000\n"
-"PO-Revision-Date: 2026-12-14 17:09+0000\n"
+"POT-Creation-Date: 2026-12-15 15:14+0000\n"
+"PO-Revision-Date: 2026-12-15 15:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -33,7 +33,6 @@ msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__account_id
-#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__account_id
 msgid "Account"
 msgstr ""
 
@@ -56,11 +55,6 @@ msgstr ""
 #. module: ewin_omnichannel_whatsapp
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
 msgid "Auto-create Contacts"
-msgstr ""
-
-#. module: ewin_omnichannel_whatsapp
-#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__body_preview
-msgid "Body Preview"
 msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
@@ -95,8 +89,21 @@ msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
 #. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_template.py:0
+msgid ""
+"Connect WhatsApp first: the templates belong to your WhatsApp Business "
+"number."
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
 #: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_connector.py:0
 msgid "Connected: %s"
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__account_id
+msgid "Connection"
 msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
@@ -108,6 +115,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
 msgid "Copy the values below from the app"
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid "Create a template in WhatsApp Manager and wait until Meta approves it."
 msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
@@ -172,6 +185,14 @@ msgid "ID"
 msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid ""
+"In a WhatsApp conversation, press Send WhatsApp Template, choose a template "
+"and fill in its values, for example the order number."
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__language
 msgid "Language"
 msgstr ""
@@ -191,13 +212,29 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_wa_template_list
+msgid "Load from Meta"
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_whatsapp.view_account_form_whatsapp
 msgid "Max File Size (MB)"
 msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_template.py:0
+msgid "Meta has no approved templates for this number yet."
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__name
 msgid "Name"
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
+#: model_terms:ir.actions.act_window,help:ewin_omnichannel_whatsapp.action_wa_template
+msgid "No templates loaded yet"
 msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
@@ -214,6 +251,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
 msgid "Open Meta for Developers"
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid "Open WhatsApp Manager"
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_template.py:0
+msgid "Open channels"
 msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
@@ -242,6 +291,12 @@ msgstr ""
 #. module: ewin_omnichannel_whatsapp
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard_line__name
 msgid "Placeholder"
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid "Press Load from Meta: the approved templates will appear in this list."
 msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
@@ -298,6 +353,17 @@ msgstr ""
 #. module: ewin_omnichannel_whatsapp
 #: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_send_template_wizard__template_id
 msgid "Template"
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-python
+#: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_template.py:0
+msgid "Templates loaded from Meta: %s"
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
+#: model:ir.model.fields,field_description:ewin_omnichannel_whatsapp.field_omnichannel_whatsapp_template__body_preview
+msgid "Text"
 msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
@@ -386,6 +452,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_whatsapp/wizards/omnichannel_setup_wizard.py:0
 msgid "Webhook address"
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid "What WhatsApp templates are for"
 msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
@@ -495,6 +567,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_whatsapp/models/whatsapp_connector.py:0
 msgid "WhatsApp error: %s"
+msgstr ""
+
+#. module: ewin_omnichannel_whatsapp
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_whatsapp/static/src/template_section.js:0
+msgid ""
+"WhatsApp lets a business write freely only within 24 hours of the customer's"
+" last message. After that only a template gets through: a text Meta has "
+"approved in advance. Templates are written in Meta, and here you see those "
+"you can send."
 msgstr ""
 
 #. module: ewin_omnichannel_whatsapp
