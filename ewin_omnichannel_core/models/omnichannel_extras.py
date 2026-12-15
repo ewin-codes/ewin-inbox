@@ -41,20 +41,20 @@ class OmnichannelExtras(models.AbstractModel):
 
     @api.model
     def overview(self):
-        def item(code, name, text, icon="", images=()):
-            return {"code": code, "name": name, "text": text, "icon": icon, "images": [IMAGES % i for i in images],
+        def item(code, name, text, lucide="", images=()):
+            return {"code": code, "name": name, "text": text, "lucide": lucide, "images": [IMAGES % i for i in images],
                     "url": self._contact_url(code), "status": False, "action": False}
         return {
             "items": [
                 item("ai", _("AI consultant EWIN AI"),
                      _("Answers customers by itself or prepares drafts for your team, in every connected channel."),
-                     icon="bot"),
+                     lucide="bot"),
                 item("personal", _("Personal Telegram and WhatsApp"),
                      _("Receive messages from your own account instead of a bot or the business API."),
                      images=("telegram", "whatsapp")),
                 item("other", _("Another channel"),
                      _("Need a channel that is not on the list? Tell us which one, and we will connect it."),
-                     icon="circle-plus"),
+                     lucide="circle-plus"),
             ],
             "button_visible": self.button_visible(),
         }
