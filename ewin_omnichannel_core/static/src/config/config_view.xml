@@ -20,8 +20,9 @@
                     <t t-slot="control-panel-status-indicator"/>
                     <t t-slot="control-panel-additional-actions"/>
                 </div>
-                <button t-if="section.title and !guide.open" type="button" class="btn btn-link o_omni_config_help" t-on-click="toggleGuide">
-                    <OmniSetupIcon name="'info'" size="16"/> How it works
+                <button t-if="section.title" type="button" class="btn btn-link o_omni_config_help" t-att-class="{ o_omni_config_help_open: guide.open }"
+                        t-att-aria-expanded="guide.open ? 'true' : 'false'" t-on-click="toggleGuide">
+                    <OmniSetupIcon name="'info'" size="16"/> How it works <OmniSetupIcon name="'chevron-down'" size="14" className="'o_omni_config_chevron'"/>
                 </button>
                 <div class="o_omni_config_search">
                     <t t-if="isList" t-slot="layout-actions"/>
@@ -65,12 +66,30 @@
 
     <t t-name="ewin_omnichannel_core.ConfigFormButtons">
         <div class="o_form_status_indicator o_omni_form_buttons" t-att-class="{ o_omni_form_pending: props.model.root.isNew or displayButtons }">
-            <button type="button" class="btn btn-primary o_form_button_save" data-hotkey="s" t-on-click.stop="save" t-ref="save">Save</button>
-            <button type="button" class="btn btn-secondary o_form_button_cancel" data-hotkey="j" t-on-click.stop="discard">
+            <button type="button" class="btn btn-primary o_form_button_save" data-hotkey="s" t-att-disabled="!canSave" t-on-click.stop="save">
+                <t t-call="ewin_omnichannel_core.ConfigSaveLabel"/>
+            </button>
+            <button t-if="props.model.root.isNew or displayButtons" type="button" class="btn btn-secondary o_form_button_cancel" data-hotkey="j" t-on-click.stop="discard">
                 <t t-if="props.model.root.isNew">Cancel</t>
                 <t t-else="">Discard changes</t>
             </button>
             <span t-if="!props.model.root.isNew and indicatorMode === 'invalid'" class="text-danger">Fill in the highlighted fields</span>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigSaveLabel">
+        <t t-if="saves.count"><OmniSetupIcon name="'loader-circle'" size="16" className="'o_omni_config_loader'"/> Saving...</t>
+        <t t-else="">Save</t>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigListButtons">
+        <div t-if="props.showButtons and (editedRecord or saves.count)" class="o_list_buttons" role="toolbar" aria-label="Main actions">
+            <button type="button" class="btn btn-primary o_list_button_save" data-hotkey="s" t-att-disabled="!canSaveRow" t-on-click.stop="onClickSave">
+                <t t-call="ewin_omnichannel_core.ConfigSaveLabel"/>
+            </button>
+            <button t-if="editedRecord" type="button" class="btn btn-secondary o_list_button_discard" data-hotkey="j" t-on-click.stop="onClickDiscard" t-on-mousedown="onMouseDownDiscard">
+                Discard
+            </button>
         </div>
     </t>
 
@@ -100,8 +119,11 @@
     </t>
 
     <t t-name="ewin_omnichannel_core.ConfigListView" t-inherit="web.ListView" t-inherit-mode="primary">
+        <!-- Odoo 19 has the buttons of an edited row apart from the list's own: ConfigListButtons draws them -->
+        <xpath expr="//t[@t-call='web.ListView.EditableButtons']" position="replace"/>
+        <xpath expr="//t[@t-call='web.ListView.EditableButtons']" position="replace"/>
         <xpath expr="//button[hasclass('o_list_button_add')]" position="replace">
-            <button t-if="!editedRecord and activeActions.create and props.showButtons" type="button" class="btn btn-primary o_list_button_add" data-hotkey="c" t-on-click="onClickCreate" data-bounce-button="">
+            <button t-if="!editedRecord and !saves.count and activeActions.create and props.showButtons" type="button" class="btn btn-primary o_list_button_add" data-hotkey="c" t-on-click="onClickCreate" data-bounce-button="">
                 <OmniSetupIcon name="'plus'" size="16"/> <t t-esc="createLabel"/>
             </button>
         </xpath>

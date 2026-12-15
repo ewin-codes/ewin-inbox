@@ -1,15 +1,21 @@
 /** @odoo-module **/
 
 import { Component, onMounted, onWillUnmount, useEffect, useRef, useState } from "@odoo/owl";
+import { browser } from "@web/core/browser/browser";
+import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
+import { useService } from "@web/core/utils/hooks";
+import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
 import { StatusBarButtons } from "@web/views/form/status_bar_buttons/status_bar_buttons";
 import { FormRenderer } from "@web/views/form/form_renderer";
+import { OmniSetupIcon } from "../setup/icon";
 
 /**
  * Who the conversation is with, at the left end of the form's own status bar:
- * the name and a chip with the channel. A click opens the customer and routing
- * block under the bar, the same block a phone opens from its header name.
+ * the channel's logo, the name and the address on the channel (@username, phone,
+ * email). A click opens the customer and routing block under the bar, the same
+ * block a phone opens from its header name.
  */
 export class OmniChatHead extends Component {
     static template = "ewin_omnichannel_core.OmniChatHead";
@@ -21,11 +27,6 @@ export class OmniChatHead extends Component {
 
     get data() {
         return this.props.record.data;
-    }
-
-    get channel() {
-        const channel = this.data.channel_id;
-        return (channel && (channel.display_name || channel[1])) || "";
     }
 
     _details(ev) {
@@ -44,6 +45,30 @@ export class OmniChatHead extends Component {
 }
 
 registry.category("view_widgets").add("omni_chat_head", { component: OmniChatHead });
+
+/** The customer's address on the channel, whole, with a button that copies it. */
+export class OmniHandleField extends Component {
+    static template = "ewin_omnichannel_core.OmniHandleField";
+    static components = { OmniSetupIcon };
+    static props = { ...standardFieldProps };
+
+    setup() {
+        this.notification = useService("notification");
+        // a browser gives the clipboard to https pages only; elsewhere the text can still be selected
+        this.canCopy = Boolean(browser.navigator.clipboard);
+    }
+
+    get value() {
+        return this.props.record.data[this.props.name] || "";
+    }
+
+    async copy() {
+        await browser.navigator.clipboard.writeText(this.value);
+        this.notification.add(_t("Copied"), { type: "success" });
+    }
+}
+
+registry.category("fields").add("omni_handle", { component: OmniHandleField, supportedTypes: ["char"] });
 
 /**
  * The form's buttons on one line, whatever the width: those that do not fit

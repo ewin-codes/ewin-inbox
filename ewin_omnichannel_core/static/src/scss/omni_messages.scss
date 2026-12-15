@@ -847,11 +847,11 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         min-width: 0;
     }
 
-    // a long name ends in "…" at 260 px: the line's other parts keep their place
+    // room for a name and its address; past it they end in "…" and the line's other parts keep their place
     .o_widget_omni_chat_head {
         flex: 0 1 auto;
         min-width: 120px;
-        max-width: 260px;
+        max-width: 440px;
     }
 
     .o_widget_omni_thread_search,
@@ -860,10 +860,16 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     }
 }
 
-// Tight lines keep the essentials: first the login and the subject go from
-// the name, then the bot's mode keeps only its icon.
+// Tight lines keep the essentials: the bot's mode keeps only its icon, then the
+// subject goes, then the address, which the block under the name shows anyway.
 @container (max-width: 900px) {
     .o_omni_statusbar .o_omni_head .o_omni_head_extra {
+        display: none !important;
+    }
+}
+
+@container (max-width: 680px) {
+    .o_omni_statusbar .o_omni_head .o_omni_head_handle {
         display: none !important;
     }
 }
@@ -887,7 +893,7 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 }
 
 // One block, as tall as the buttons beside it (it is a .btn too), on a light
-// grey of its own so the name, the channel and the chevron read as one thing.
+// grey of its own so the logo, the name and the chevron read as one thing.
 .o_omni_head {
     @include omni-vrow(8px);
     // the buttons' own line height, so the block is exactly as tall as they are
@@ -904,7 +910,6 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         border-color: #d9dbe0;
     }
 
-    // the name is what the line is for: the chip and the rest give way first
     // a block, not the row's inline-flex: an ellipsis needs a block to end in
     .o_omni_head_name {
         display: block !important;
@@ -915,25 +920,17 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         font-weight: 700;
     }
 
-    .o_omni_chip {
+    // a cut address is of no use: the subject gives way first, then the name
+    .o_omni_head_handle {
         flex: 0 1 auto;
-        min-width: 26px;
+        min-width: 0;
         overflow: hidden;
-        padding-top: 0;
-        padding-bottom: 0;
-
-        img {
-            width: 14px;
-            height: 14px;
-        }
-    }
-
-    .o_omni_chip_logo {
-        display: inline-flex;
+        text-overflow: ellipsis;
+        font-size: 13px;
     }
 
     .o_omni_head_extra {
-        flex: 0 8 auto;
+        flex: 0 24 auto;
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -951,6 +948,29 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 
     &.o_omni_head_open .o_omni_head_chevron svg {
         transform: rotate(180deg);
+    }
+}
+
+// the channel's logo before the customer's name, on a phone too
+.o_omni_head_logo {
+    display: inline-flex;
+    flex: 0 0 auto;
+}
+
+.o_omni_handle_field {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+
+    .o_omni_handle_value {
+        overflow-wrap: anywhere;
+        user-select: all;
+    }
+
+    .o_omni_handle_copy {
+        display: inline-flex;
+        padding: 2px;
     }
 }
 
