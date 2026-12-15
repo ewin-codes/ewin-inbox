@@ -57,6 +57,26 @@
         padding: 0.25rem 0;
     }
 
+    .o_omni_config_chevron svg,
+    .o_omni_config_chevron {
+        transition: transform 0.15s;
+    }
+
+    .o_omni_config_help_open .o_omni_config_chevron svg {
+        transform: rotate(180deg);
+    }
+
+    // one width for Save and Saving..., so the buttons after it keep their place
+    .o_form_button_save,
+    .o_list_button_save {
+        justify-content: center;
+        min-width: 8.5rem;
+    }
+
+    .o_omni_config_loader svg {
+        animation: o_omni_config_spin 1s linear infinite;
+    }
+
     .o_omni_config_search {
         display: flex;
         flex: 0 1 30rem;
@@ -115,13 +135,16 @@
     }
 
     .o_omni_form_buttons {
-        display: none;
+        order: -1; // Save keeps its place when the other buttons come and go
+        display: flex;
         align-items: center;
         gap: 0.5rem;
+    }
+}
 
-        &.o_omni_form_pending {
-            display: flex;
-        }
+@keyframes o_omni_config_spin {
+    to {
+        transform: rotate(360deg);
     }
 }
 

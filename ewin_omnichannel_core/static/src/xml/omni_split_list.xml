@@ -143,7 +143,7 @@
     <t t-name="ewin_omnichannel_core.SplitPanel">
         <div class="o_omni_split_panel_inner" t-att-class="{'o_omni_phone_menu_open': this.state.menuOpen}"
              t-on-click.capture="this.onPanelClick">
-            <!-- A phone: one line on top, as in a messenger: back, who, the channel, and a menu
+            <!-- A phone: one line on top, as in a messenger: back, the channel's logo, who, and a menu
                  with the conversation's buttons (Take, Close...) and its status. -->
             <div t-if="this.props.isSmall" class="o_omni_phone_head">
                 <button type="button" class="btn o_omni_icon_btn o_omni_split_back" title="Back" aria-label="Back"
@@ -152,11 +152,8 @@
                 </button>
                 <button type="button" class="btn o_omni_phone_title" title="Customer and routing"
                         t-on-click="this.toggleInfo">
+                    <span t-if="this.props.title?.icon" class="o_omni_head_logo" t-out="this.props.title.icon"/>
                     <span class="o_omni_phone_name" t-out="this.props.title?.name or ''"/>
-                    <span t-if="this.props.title?.channel" class="o_omni_chip">
-                        <span class="o_omni_chip_logo" t-out="this.props.title.icon"/>
-                        <span t-out="this.props.title.channel"/>
-                    </span>
                 </button>
                 <button type="button" class="btn o_omni_icon_btn o_omni_phone_search" title="Search messages"
                         aria-label="Search messages" t-on-click="this.toggleSearch">

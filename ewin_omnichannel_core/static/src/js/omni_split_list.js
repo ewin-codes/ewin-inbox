@@ -342,11 +342,9 @@ export class OmniSplitListController extends OmniConversationListController {
         const record = this.model.root.records.find((r) => r.resId === this.split.resId);
         if (record) {
             const data = record.data;
-            const channel = data.channel_id;
             this.titleCache.title = {
                 resId: record.resId,
                 name: data.customer_name || "",
-                channel: (channel && (channel.display_name || channel[1])) || "",
                 icon: data.channel_icon || "",
             };
         }

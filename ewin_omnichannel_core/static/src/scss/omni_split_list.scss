@@ -343,7 +343,7 @@ $omni-brand: #714B67;
 }
 
 // ---- a conversation on a phone ----
-// One header line (back, who, the channel, a menu), the thread, the reply card:
+// One header line (back, the channel's logo, who, a menu), the thread, the reply card:
 // nothing else takes a line. The form's buttons and status wait behind the menu,
 // the customer block opens from the name.
 
@@ -376,22 +376,6 @@ $omni-brand: #714B67;
         text-overflow: ellipsis;
         font-weight: 700;
         font-size: 15px;
-    }
-
-    .o_omni_chip {
-        flex: 0 0 auto;
-        max-width: 45%;
-        overflow: hidden;
-        white-space: nowrap;
-
-        img {
-            width: 14px;
-            height: 14px;
-        }
-    }
-
-    .o_omni_chip_logo {
-        display: inline-flex;
     }
 }
 

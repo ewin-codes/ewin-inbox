@@ -18,8 +18,9 @@
                     <t t-call-slot="control-panel-status-indicator"/>
                     <t t-call-slot="control-panel-additional-actions"/>
                 </div>
-                <button t-if="this.section.title and !this.guide.open" type="button" class="btn btn-link o_omni_config_help" t-on-click="() => this.toggleGuide()">
-                    <OmniSetupIcon name="'info'" size="16"/> How it works
+                <button t-if="this.section.title" type="button" class="btn btn-link o_omni_config_help" t-att-class="{ o_omni_config_help_open: this.guide.open }"
+                        t-att-aria-expanded="this.guide.open ? 'true' : 'false'" t-on-click="() => this.toggleGuide()">
+                    <OmniSetupIcon name="'info'" size="16"/> How it works <OmniSetupIcon name="'chevron-down'" size="14" className="'o_omni_config_chevron'"/>
                 </button>
                 <div class="o_omni_config_search">
                     <t t-if="this.isList" t-call-slot="control-panel-actions"/>
@@ -63,13 +64,20 @@
 
     <t t-name="ewin_omnichannel_core.ConfigFormButtons">
         <div class="o_form_status_indicator o_omni_form_buttons" t-att-class="{ o_omni_form_pending: this.props.isNew or this.displayButtons }">
-            <button type="button" class="btn btn-primary o_form_button_save" data-hotkey="s" t-on-click.stop="() => this.save()" t-att-disabled="!this.props.isNew and this.indicatorMode === 'invalid'">Save</button>
-            <button type="button" class="btn btn-secondary o_form_button_cancel" data-hotkey="j" t-on-click.stop="() => this.discard()">
+            <button type="button" class="btn btn-primary o_form_button_save" data-hotkey="s" t-att-disabled="!this.canSave" t-on-click.stop="() => this.save()">
+                <t t-call="ewin_omnichannel_core.ConfigSaveLabel"/>
+            </button>
+            <button t-if="this.props.isNew or this.displayButtons" type="button" class="btn btn-secondary o_form_button_cancel" data-hotkey="j" t-on-click.stop="() => this.discard()">
                 <t t-if="this.props.isNew">Cancel</t>
                 <t t-else="">Discard changes</t>
             </button>
             <span t-if="!this.props.isNew and this.indicatorMode === 'invalid'" class="text-danger">Fill in the highlighted fields</span>
         </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigSaveLabel">
+        <t t-if="this.saves.count"><OmniSetupIcon name="'loader-circle'" size="16" className="'o_omni_config_loader'"/> Saving...</t>
+        <t t-else="">Save</t>
     </t>
 
     <t t-name="ewin_omnichannel_core.ConfigFormActions" t-inherit="web.FormCogMenu" t-inherit-mode="primary">
@@ -96,9 +104,15 @@
 
     <t t-name="ewin_omnichannel_core.ConfigListButtons" t-inherit="web.ListView.Buttons" t-inherit-mode="primary">
         <xpath expr="//button[hasclass('o_list_button_add')]" position="replace">
-            <button t-if="!this.env.inDialog and !this.editedRecord and this.activeActions.create" type="button" class="btn btn-primary o_list_button_add"
+            <button t-if="!this.env.inDialog and !this.editedRecord and !this.saves.count and this.activeActions.create" type="button" class="btn btn-primary o_list_button_add"
                     data-hotkey="c" t-on-click="() => this.onClickCreate()" data-bounce-button="">
                 <OmniSetupIcon name="'plus'" size="16"/> <t t-out="this.createLabel"/>
+            </button>
+        </xpath>
+        <xpath expr="//button[hasclass('o_list_button_save')]" position="replace">
+            <button t-if="this.editedRecord or this.saves.count" type="button" class="btn btn-primary o_list_button_save" data-hotkey="s"
+                    t-att-disabled="!this.canSaveRow" t-on-click.stop="() => this.onClickSave()">
+                <t t-call="ewin_omnichannel_core.ConfigSaveLabel"/>
             </button>
         </xpath>
     </t>

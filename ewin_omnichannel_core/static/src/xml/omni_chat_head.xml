@@ -6,17 +6,23 @@
                 t-att-class="{ 'o_omni_head_open': this.state.open }"
                 t-att-aria-expanded="this.state.open ? 'true' : 'false'"
                 t-on-click="this.toggleInfo">
-            <span class="o_omni_head_name" t-out="this.data.customer_name or ''"/>
-            <span t-if="this.channel" class="o_omni_chip">
-                <span class="o_omni_chip_logo" t-out="this.data.channel_icon"/>
-                <span t-out="this.channel"/>
-            </span>
-            <span t-if="this.data.identity_handle" class="o_omni_head_extra text-muted" t-out="this.data.identity_handle"/>
-            <span t-if="this.data.subject" class="o_omni_head_extra fw-bold" t-out="this.data.subject"/>
+            <span t-if="this.data.channel_icon" class="o_omni_head_logo" t-out="this.data.channel_icon"/>
+            <span class="o_omni_head_name" t-att-title="this.data.customer_name" t-out="this.data.customer_name or ''"/>
+            <span t-if="this.data.identity_handle" class="o_omni_head_handle text-muted" t-att-title="this.data.identity_handle" t-out="this.data.identity_handle"/>
+            <span t-if="this.data.subject" class="o_omni_head_extra fw-bold" t-att-title="this.data.subject" t-out="this.data.subject"/>
             <span class="o_omni_head_chevron text-muted">
                 <t t-call="ewin_omnichannel_core.Lucide" lucide="'chevron-down'" lucideSize="14"/>
             </span>
         </button>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.OmniHandleField">
+        <span class="o_omni_handle_field">
+            <span class="o_omni_handle_value" t-out="this.value"/>
+            <button t-if="this.canCopy" type="button" class="btn btn-link o_omni_handle_copy" title="Copy" aria-label="Copy" t-on-click="() => this.copy()">
+                <OmniSetupIcon name="'copy'" size="14"/>
+            </button>
+        </span>
     </t>
 
     <t t-name="ewin_omnichannel_core.OmniStatusBarButtons">
