@@ -836,7 +836,7 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     // over the menu and the status off the line. The menu always fits.
     .o_omni_sbb {
         flex: 1 1 0;
-        min-width: 34px;
+        min-width: 34px; // OmniStatusBarButtons sets its own
         flex-wrap: nowrap !important;
     }
 
@@ -849,8 +849,9 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 
     // room for a name and its address; past it they end in "…" and the line's other parts keep their place
     .o_widget_omni_chat_head {
-        flex: 0 1 auto;
-        min-width: 120px;
+        // narrows alone while it can: a hair taken from the status would fold its steps
+        flex: 0 100000 auto;
+        min-width: 100px;
         max-width: 440px;
     }
 
@@ -861,17 +862,24 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 }
 
 // Tight lines keep the essentials: the bot's mode keeps only its icon, then the
-// subject goes, then the address, which the block under the name shows anyway.
+// subject goes. The buttons, the tags and the address give way by the room there is
+// (OmniStatusBarButtons); the block under the name shows the address anyway.
 @container (max-width: 900px) {
     .o_omni_statusbar .o_omni_head .o_omni_head_extra {
         display: none !important;
     }
 }
 
-@container (max-width: 680px) {
-    .o_omni_statusbar .o_omni_head .o_omni_head_handle {
-        display: none !important;
-    }
+// hidden, still measured: the address comes back as soon as it has room
+.o_omni_statusbar.o_omni_tight .o_omni_head .o_omni_head_handle {
+    position: absolute;
+    width: max-content;
+    visibility: hidden;
+}
+
+.o_omni_statusbar.o_omni_tight .o_omni_head .o_omni_head_extra,
+.o_omni_statusbar.o_omni_tiny .o_omni_sbb_more_label {
+    display: none !important;
 }
 
 @container (max-width: 980px) {
@@ -914,7 +922,7 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     .o_omni_head_name {
         display: block !important;
         flex: 0 4 auto;
-        min-width: 56px;
+        min-width: 30px;
         overflow: hidden;
         text-overflow: ellipsis;
         font-weight: 700;
@@ -1064,6 +1072,189 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     align-items: center;
     gap: 4px;
     white-space: nowrap;
+}
+
+// ---- the priority and the tags after the buttons ----
+.o_omni_marks {
+    @include omni-vrow(8px);
+    position: relative;
+    flex: 0 0 auto;
+
+    .o_omni_menu_label {
+        display: none;
+    }
+}
+
+.o_omni_marks_priority {
+    display: inline-flex;
+    flex: 0 0 auto;
+}
+
+.o_omni_marks_tags {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 4px;
+}
+
+.o_omni_stars {
+    display: inline-flex !important;
+    align-items: center;
+}
+
+.o_omni_star {
+    display: inline-flex;
+    padding: 3px 2px;
+    border: 0;
+    background: none;
+    color: $o-gray-500;
+    line-height: 1;
+
+    svg path {
+        fill: none;
+    }
+
+    &.o_omni_star_on {
+        color: $o-main-favorite-color;
+
+        svg path {
+            fill: currentColor;
+        }
+    }
+}
+
+.o_omni_mark_tag.badge {
+    display: inline-flex;
+    max-width: none; // the name has its own limit: Odoo's 100% would cut a hidden one and mislead the measuring
+    align-items: center;
+    gap: 3px;
+    height: 24px;
+    padding: 0 6px 0 9px;
+    line-height: 1;
+    white-space: nowrap;
+
+    .o_omni_mark_name {
+        max-width: 130px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.4;
+    }
+}
+
+.o_omni_mark_remove {
+    display: inline-flex;
+    padding: 2px;
+    border: 0;
+    background: none;
+    color: inherit;
+    opacity: 0.7;
+
+    &:hover,
+    &:focus-visible {
+        opacity: 1;
+    }
+}
+
+.o_omni_mark_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 5px;
+    border: 0;
+    border-radius: 13px;
+    background: none;
+    color: $o-gray-700;
+    font-size: 13px;
+    font-weight: 500;
+
+    &:hover,
+    &:focus-visible {
+        background: $o-gray-200;
+    }
+
+    &.o_omni_tags_rest {
+        background: $o-gray-200;
+    }
+}
+
+// no room for it: still measured, but it holds none (after the rules above it must win over)
+.o_omni_marks .o_omni_mark_off {
+    position: absolute;
+    width: max-content; // the width it has in the line, whatever is left beside it
+    visibility: hidden;
+}
+
+.o_omni_tag_menu {
+    display: flex;
+    flex-direction: column;
+    width: 260px;
+    max-width: 90vw;
+
+    .o_omni_tag_search {
+        width: auto;
+        min-width: 0;
+        margin: 8px 8px 4px;
+        padding: 5px 10px;
+        border: 1px solid $border-color;
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+        outline: none;
+
+        &:focus {
+            border-color: $primary;
+        }
+    }
+
+    .o_omni_tag_list {
+        display: flex;
+        flex-direction: column;
+        max-height: 264px;
+        padding: 4px;
+        overflow-y: auto;
+    }
+
+    .o_omni_tag_item {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 8px;
+        min-height: 32px;
+        padding: 4px 8px;
+        border: 0;
+        border-radius: 6px;
+        background: none;
+        color: inherit;
+        text-align: left;
+
+        &:hover,
+        &.o_omni_tag_active {
+            background: $o-gray-200;
+        }
+
+        .badge {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    .o_omni_tag_new {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .o_omni_tag_check {
+        display: inline-flex;
+        margin-left: auto;
+        color: $primary;
+    }
+
+    .o_omni_tag_none {
+        padding: 6px 8px;
+    }
 }
 
 .o_omni_sbb_menu .o_omni_sbb_menu_item {

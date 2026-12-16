@@ -23,7 +23,11 @@ Depends on `base`, `mail`, `contacts`.
   block under the name has the whole address with a button that copies it.
   The connection a customer wrote to is read only there, and shown only when
   the channel has more than one: a reply through another would not reach them.
-- **Tags and priority.** Both are set in that block. The filter menu over the
+- **Tags and priority.** Both stand on the line above the conversation, between
+  the buttons and the status, and change there without opening the block (which
+  has them too). As the line narrows the buttons go into *Actions* one by one,
+  then the tags are counted (*+3*), then they become one button with their
+  number. On a phone both are in the conversation's menu. The filter menu over the
   list has the tags and an *Important* filter, and a card carries one star for
   a high priority, two for an urgent one.
 - **Replying takes the conversation.** Answering an unassigned conversation

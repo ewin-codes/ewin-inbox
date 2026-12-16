@@ -33,6 +33,12 @@ class TestCustomerBlock(OmnichannelCase):
     def test_the_technical_profile_is_not_offered(self):
         self.assertNotIn("identity_id", self._block())
 
+    def test_the_line_above_the_conversation_reads_the_block_fields(self):
+        """The stars and the tags of the line are the block's own fields: without them it has nothing to show."""
+        block = self._block()
+        self.assertEqual(block["priority"].get("widget"), "omni_priority")
+        self.assertEqual(literal_eval(block["tag_ids"].get("options"))["color_field"], "color")
+
     def test_the_connection_cannot_be_changed(self):
         """Another connection would send the replies to an address it does not know."""
         field = self._block()["account_id"]
