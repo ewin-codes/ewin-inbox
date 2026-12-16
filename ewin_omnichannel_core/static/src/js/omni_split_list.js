@@ -305,7 +305,7 @@ export class OmniSplitPanel extends Component {
             return;
         }
         const inMenu = ev.target.closest(".o_form_statusbar");
-        if (inMenu && !ev.target.closest(".o_statusbar_buttons .btn")) {
+        if (inMenu && !ev.target.closest(".o_omni_sbb_row .btn")) {
             return;
         }
         this.state.menuOpen = false;
@@ -606,10 +606,10 @@ export class OmniConversationFormController extends FormController {
         return result;
     }
 
-    /** The star and the contact's name stand on the card too: it follows a change at once. */
+    /** The star and the contact's name stand on the card, and a filter may ask for a tag: the list follows at once. */
     async onRecordSaved(record, changes) {
         const result = await super.onRecordSaved(...arguments);
-        if ("priority" in changes || "partner_id" in changes) {
+        if ("priority" in changes || "partner_id" in changes || "tag_ids" in changes) {
             // not awaited: the save need not wait for the list
             this.env.omniSplitReload?.();
         }
@@ -648,6 +648,7 @@ export class OmniConversationFormCompiler extends FormCompiler {
             for (const attr of buttons.attributes) {
                 own.setAttribute(attr.name, attr.value);
             }
+            own.setAttribute("record", "__comp__.props.record"); // the stars and the tags after the buttons
             own.append(...buttons.childNodes);
             buttons.replaceWith(own);
         }

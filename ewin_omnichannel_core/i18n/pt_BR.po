@@ -2190,6 +2190,8 @@ msgid "Policy"
 msgstr "Política"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__priority
 msgid "Priority"
 msgstr "Prioridade"
@@ -2716,6 +2718,7 @@ msgstr "O nome da etiqueta deve ser único por empresa."
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 #: model:ir.actions.act_window,name:ewin_omnichannel_core.action_tag
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__tag_ids
@@ -4199,14 +4202,6 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
 msgid ""
-"In a conversation, open Customer and routing and choose one or more tags."
-msgstr ""
-"Em uma conversa, abra Cliente e roteamento e escolha uma ou mais etiquetas."
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
-msgid ""
 "In a conversation, press this button at the message field and pick an "
 "answer:"
 msgstr ""
@@ -4448,6 +4443,8 @@ msgid "Saving..."
 msgstr "Salvando..."
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
 msgid "Add a tag"
 msgstr "Adicionar etiqueta"
@@ -4526,3 +4523,43 @@ msgid ""
 msgstr ""
 "Como o cliente se chama no canal, quando o contato tem outro nome. Vazio "
 "quando os dois são iguais."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "All tags"
+msgstr "Todas as etiquetas"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "Create:"
+msgstr "Criar:"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "Find a tag"
+msgstr "Buscar etiqueta"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"In a conversation, press the plus beside the stars and choose one or more "
+"tags."
+msgstr ""
+"Em uma conversa, clique no mais ao lado das estrelas e escolha uma ou mais "
+"etiquetas."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "No tags found"
+msgstr "Nenhuma etiqueta encontrada"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "Remove"
+msgstr "Remover"

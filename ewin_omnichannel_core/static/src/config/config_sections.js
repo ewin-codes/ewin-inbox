@@ -43,7 +43,7 @@ configSections.add("omnichannel.tag", () => ({
     text: _t("A tag says what a conversation is about: an order, a complaint, delivery. Statistics then shows how many requests each topic brings."),
     steps: [
         { text: _t("Add the topics your customers write about and give each one a color.") },
-        { text: _t("In a conversation, open Customer and routing and choose one or more tags.") },
+        { text: _t("In a conversation, press the plus beside the stars and choose one or more tags.") },
         { text: _t("Find conversations by tag with the filter icon over the list. Statistics shows how the requests split by tag.") },
     ],
 }));

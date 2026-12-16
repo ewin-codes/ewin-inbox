@@ -45,7 +45,7 @@
             </div>
             <Dropdown t-if="this.overflow.length" position="'bottom-end'" menuClass="'o_omni_sbb_menu'">
                 <button type="button" class="btn btn-secondary o_omni_sbb_more" title="More actions">
-                    <span>Actions</span>
+                    <span class="o_omni_sbb_more_label">Actions</span>
                     <t t-call="ewin_omnichannel_core.Lucide" lucide="'chevron-down'" lucideSize="14"/>
                 </button>
                 <t t-set-slot="content">
@@ -56,6 +56,84 @@
                     </t>
                 </t>
             </Dropdown>
+            <OmniMarks t-if="this.line.record" record="this.line.record" shown="this.state.shown" onChange="this.measure"/>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.OmniPriorityField">
+        <div class="o_priority o_omni_stars" role="radiogroup" name="priority" aria-label="Priority">
+            <t t-foreach="this.options" t-as="value" t-key="value[0]">
+                <button t-if="!value_first" type="button" class="o_omni_star" role="radio"
+                        t-att-class="{ o_omni_star_on: value_index &lt;= this.index }"
+                        t-att-disabled="this.props.readonly"
+                        t-att-data-tooltip="this.getTooltip(value[0], value[1])"
+                        t-att-aria-label="value[1]"
+                        t-att-aria-checked="value_index === this.index ? 'true' : 'false'"
+                        t-on-click.prevent.stop="() => this.onStarClicked(value[0])"
+                        t-on-mouseenter="() => this.state.index = value_index"
+                        t-on-mouseleave="() => this.state.index = -1">
+                    <t t-call="ewin_omnichannel_core.Lucide" lucide="'star'" lucideSize="18"/>
+                </button>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.OmniMarks">
+        <div class="o_omni_marks">
+            <div class="o_omni_marks_priority">
+                <span class="o_omni_menu_label">Priority</span>
+                <OmniPriorityField name="'priority'" record="this.props.record"/>
+            </div>
+            <div class="o_omni_marks_tags" t-ref="this.tagsRef">
+                <span class="o_omni_menu_label">Tags</span>
+                <span t-foreach="this.tags" t-as="tag" t-key="tag.id" t-attf-class="o_omni_mark_tag o_tag badge rounded-pill o_tag_color_{{ tag.color }}"
+                      t-att-class="{ o_omni_mark_off: tag_index >= this.props.shown }" t-att-title="tag.name">
+                    <span class="o_omni_mark_name" t-out="tag.name"/>
+                    <button type="button" class="o_omni_mark_remove" title="Remove" aria-label="Remove"
+                            t-on-click="() => this.setTag(tag.id, false)">
+                        <t t-call="ewin_omnichannel_core.Lucide" lucide="'x'" lucideSize="12"/>
+                    </button>
+                </span>
+                <button type="button" class="o_omni_mark_btn o_omni_tags_rest" title="All tags"
+                        t-att-class="{ o_omni_mark_off: this.folded or !this.rest }" t-on-click="() => this.openMenu()">
+                    <t t-out="'+' + (this.rest or this.tags.length)"/>
+                </button>
+                <button type="button" class="o_omni_mark_btn o_omni_tags_count" title="Tags" aria-label="Tags"
+                        t-att-class="{ o_omni_mark_off: !this.folded }" t-on-click="() => this.openMenu()">
+                    <t t-call="ewin_omnichannel_core.Lucide" lucide="'tag'"/>
+                    <span t-out="this.tags.length"/>
+                </button>
+                <button type="button" class="o_omni_mark_btn o_omni_tags_add" title="Add a tag" aria-label="Add a tag"
+                        t-att-class="{ o_omni_mark_off: this.folded }" t-on-click="() => this.openMenu()">
+                    <t t-if="!this.tags.length" t-call="ewin_omnichannel_core.Lucide" lucide="'tag'"/>
+                    <t t-call="ewin_omnichannel_core.Lucide" lucide="'plus'"/>
+                </button>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.OmniTagMenu">
+        <div class="o_omni_tag_menu">
+            <input type="text" class="o_omni_tag_search" t-ref="this.inputRef" placeholder="Find a tag" aria-label="Find a tag"
+                   t-model="this.text" t-on-input="() => this.onInput()" t-on-keydown="(ev) => this.onKeydown(ev)"/>
+            <div class="o_omni_tag_list" role="listbox" aria-multiselectable="true">
+                <button t-foreach="this.items" t-as="item" t-key="item.id" type="button" class="o_omni_tag_item" role="option"
+                        t-att-class="{ o_omni_tag_active: item_index === this.state.active }"
+                        t-att-aria-selected="item.tag and this.isChosen(item.tag) ? 'true' : 'false'"
+                        t-on-click="() => this.choose(item)">
+                    <t t-if="item.tag">
+                        <span t-attf-class="o_tag badge rounded-pill o_tag_color_{{ item.tag.color or 0 }}" t-out="item.tag.name"/>
+                        <span t-if="this.isChosen(item.tag)" class="o_omni_tag_check">
+                            <t t-call="ewin_omnichannel_core.Lucide" lucide="'check'"/>
+                        </span>
+                    </t>
+                    <t t-else="">
+                        <t t-call="ewin_omnichannel_core.Lucide" lucide="'plus'"/>
+                        <span class="o_omni_tag_new">Create: <t t-out="item.create"/></span>
+                    </t>
+                </button>
+                <div t-if="!this.items.length" class="o_omni_tag_none text-muted">No tags found</div>
+            </div>
         </div>
     </t>
 
