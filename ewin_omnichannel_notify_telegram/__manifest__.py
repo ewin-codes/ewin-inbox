@@ -1,7 +1,7 @@
 {
     "name": "EWIN Inbox: Alerts",
     "summary": "Notify operators in Telegram when a customer writes",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Productivity/Discuss",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",

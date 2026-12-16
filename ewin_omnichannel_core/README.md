@@ -278,13 +278,13 @@ would not, because a commit releases every lock a transaction holds at once,
 not one row at a time. `SKIP LOCKED` is what keeps two overlapping cron runs
 off each other's rows instead of one blocking on the other.
 
-- **Visible, without taking the chat's room.** A **Scheduled *n*** tab appears
-  above the thread as soon as a reply is waiting and disappears when none is —
+- **Visible, without taking the chat's room.** A **Scheduled *n*** button appears
+  on the reply card as soon as a reply is waiting and disappears when none is —
   the chat itself is never shortened. Opening it swaps the thread for the
   waiting replies drawn the same way: a bubble each, with the avatar and name
   of whoever scheduled it, grouped under the day it is due. Its count follows
   the same `omni.inbox` bus signal the thread does, so a reply the cron has
-  just released leaves the tab on its own rather than at the next page reload.
+  just released leaves the list on its own rather than at the next page reload.
   The pane reads its rows straight from the server rather than through a
   one2many of the conversation, because a one2many can only be refreshed by
   reloading the whole record — which would throw away whatever is half-typed in

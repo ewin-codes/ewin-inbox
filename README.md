@@ -6,7 +6,7 @@ Receive and answer customer messages from Telegram, Email, Live Chat,
 WhatsApp, Messenger, Instagram and Viber in one Odoo-native interface.
 
 Messages are linked to Odoo contacts and mirrored into Discuss, with agent
-assignment, delivery statuses, canned replies, retries and reporting.
+assignment, delivery statuses, canned replies, retries and statistics.
 
 Developed and maintained by [EWIN.codes](https://ewin.codes).
 
@@ -16,6 +16,8 @@ Developed and maintained by [EWIN.codes](https://ewin.codes).
 
 ## Features
 
+- A setup wizard: pick the channels, follow the short steps, and each
+  connection is checked with the service before the next one
 - One inbox for Telegram, Email, Live Chat, WhatsApp, Messenger, Instagram and
   Viber, with the same tools whatever the channel
 - Conversations as cards beside the open one, like a messenger: the
@@ -31,6 +33,8 @@ Developed and maintained by [EWIN.codes](https://ewin.codes).
 - One reply card: a reply tab named after the customer's channel (**Reply in
   Telegram**) and an **Internal note** tab, attachments and quick replies at
   hand, Send on Enter or Ctrl+Enter as set in the settings
+- Priority stars and tags in the conversation's header, changed there with a
+  click; the list is filtered by either
 - Unread like a messenger, for each operator: a red count on the card until
   you have read the new messages, a grey one while they wait for an answer;
   the menu badges count conversations the same way
@@ -40,7 +44,7 @@ Developed and maintained by [EWIN.codes](https://ewin.codes).
 - Replying to an unassigned conversation takes it; **Take** claims one without
   writing
 - Scheduled replies: the arrow beside Send picks a moment, the reply waits in
-  a counted **Scheduled** tab above the chat and can be rewritten, rescheduled,
+  a counted **Scheduled** list of its own and can be rewritten, rescheduled,
   sent early or cancelled until it leaves
 - Email replies that read like email: the conversation so far quoted under
   each reply, and the operator's and the company's signatures
@@ -57,8 +61,9 @@ Developed and maintained by [EWIN.codes](https://ewin.codes).
   its buttons behind one menu
 - Delivery and read statuses where the channel reports them, a retry queue
   and an error log
-- Reporting: conversations by channel, operator, state and close reason,
-  first response time, message volume
+- Statistics on one page: requests, answers, first response, time to resolve,
+  messages by day, channels, operators and tags; a click on a number opens
+  what it counts
 - Interface in English, Spanish, French, German, Brazilian Portuguese,
   Russian and Ukrainian
 
@@ -66,14 +71,15 @@ Developed and maintained by [EWIN.codes](https://ewin.codes).
 
 The data below is fictional, a furniture store with four operators.
 
-**A conversation.** Noah writes from Telegram: his messages on the left, the
+**A conversation.** Noah writes from Telegram; the priority and the tags stand
+in the header beside the buttons. His messages are on the left, the
 operator's reply and an internal note on the right, the next answer being
 typed in the reply card.
 
 ![A conversation](screenshots/conversation.png)
 
-**Scheduled replies.** A reply waiting for tomorrow morning, in a tab of its
-own above the chat. It can be edited, sent now or cancelled.
+**Scheduled replies.** A reply waiting for tomorrow morning, opened from the
+Scheduled button on the reply card. It can be edited, sent now or cancelled.
 
 ![Scheduled replies](screenshots/scheduled-replies.png)
 
@@ -92,14 +98,17 @@ its width.
 
 <img src="screenshots/phone.png" alt="A conversation on a phone" width="320">
 
-**Reporting.** Message volume per channel, inbound against outbound.
+**Statistics.** A week on one page: requests, messages and the first response by
+day, channels, operators and tags. Every number opens the list behind it.
 
-![Message volume](screenshots/reporting.png)
+![Statistics](screenshots/statistics.png)
 
-**Channel setup.** A Telegram account: connection checks, webhook registration
-and a test send, run from the form.
+**Connecting channels.** The setup wizard: pick the channels, then go through a
+short step for each.
 
-![Telegram account](screenshots/channel-setup.png)
+![The setup wizard](screenshots/setup-wizard.png)
+
+![Connecting a Telegram bot](screenshots/channel-setup.png)
 
 ## Channel status
 
@@ -145,7 +154,8 @@ odoo -d <db> -i ewin_omnichannel_core,ewin_omnichannel_telegram --stop-after-ini
 ## Requirements
 
 - Odoo 20 (Odoo 19: branch `19.0`, Odoo 18: branch `18.0`)
-- Public HTTPS endpoint for webhook-based connectors
+- Public HTTPS endpoint for WhatsApp, Messenger, Instagram and Viber;
+  Telegram, Email and Live Chat work without one
 - Provider accounts and API credentials for selected channels
 - IMAP and SMTP credentials for Email
 
