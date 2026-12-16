@@ -399,7 +399,8 @@ export class OmniStatusBarButtons extends StatusBarButtons {
         let chosen = found || steps.at(-1);
         let minimum = need(chosen);
         // A tablet held upright: the status is one button already and the line is still too
-        // long, so Take goes into the menu as well, then the menu's button loses its word.
+        // long, so Take goes into the menu as well, then the menu's button loses its word
+        // and the customer keeps the logo alone.
         let tiny = false;
         if (!found && statusFolded && minimum + HEAD_MIN > room) {
             chosen = { fit: least === count && count < 2 ? count : 0, shown: 0 };
@@ -413,7 +414,7 @@ export class OmniStatusBarButtons extends StatusBarButtons {
             head.style.maxWidth = `${Math.min(HEAD_MAX, Math.max(found ? name.whole : name.short, Math.floor(room - need(chosen))))}px`;
         }
         // the line's other parts narrow before the least that always stays
-        slot.style.minWidth = tiny ? "0" : `${Math.ceil(found ? Math.min(...steps.map(need)) : minimum)}px`;
+        slot.style.minWidth = tiny ? "max-content" : `${Math.ceil(found ? Math.min(...steps.map(need)) : minimum)}px`;
         this.setFit(chosen);
     }
 
