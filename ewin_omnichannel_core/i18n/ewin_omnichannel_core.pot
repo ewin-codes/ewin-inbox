@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 13:37+0000\n"
-"PO-Revision-Date: 2026-12-16 13:37+0000\n"
+"POT-Creation-Date: 2026-12-16 15:02+0000\n"
+"PO-Revision-Date: 2026-12-16 15:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -3734,6 +3734,11 @@ msgstr ""
 msgid ""
 "The Error state means the channel does not work: open the connection, the "
 "reason is written there."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.constraint,message:ewin_omnichannel_core.constraint_omnichannel_setup_channel_code_uniq
+msgid "The channel code must be unique."
 msgstr ""
 
 #. module: ewin_omnichannel_core

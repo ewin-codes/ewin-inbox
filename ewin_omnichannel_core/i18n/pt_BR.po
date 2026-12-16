@@ -4584,3 +4584,8 @@ msgstr "Mensagens por semana"
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
 msgid "No messages in this period."
 msgstr "Nenhuma mensagem neste período."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.constraint,message:ewin_omnichannel_core.constraint_omnichannel_setup_channel_code_uniq
+msgid "The channel code must be unique."
+msgstr "O código do canal deve ser único."
