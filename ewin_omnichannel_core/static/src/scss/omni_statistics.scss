@@ -1,6 +1,8 @@
 // Statistics: a light page of white cards, the Inbox's purple for the data.
 $o-omni-stats-ink: #714b67;
 $o-omni-stats-ink-hover: #5a3b52;
+$o-omni-stats-in: #2a9d8f; // what customers wrote, beside the purple of the replies
+$o-omni-stats-in-hover: #1f7a6f;
 $o-omni-stats-border: #e3e5e8;
 $o-omni-stats-muted: #666;
 
@@ -118,6 +120,54 @@ $o-omni-stats-muted: #666;
     margin-bottom: 12px;
 }
 
+.o_omni_stats_row_even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+// a card left alone in its row takes all of it
+.o_omni_stats_row > :only-child {
+    grid-column: 1 / -1;
+}
+
+.o_omni_stats_card_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0 14px;
+
+    h2 {
+        margin-right: auto;
+    }
+}
+
+.o_omni_stats_legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 17px; // the title's line, so the cards of a row keep one baseline
+    font-size: 12px;
+    color: $o-omni-stats-muted;
+}
+
+.o_omni_stats_swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: $o-omni-stats-ink;
+
+    &[data-tone="in"] {
+        background: $o-omni-stats-in;
+    }
+}
+
+// the line the tallest column reaches, and its value
+.o_omni_stats_top {
+    border-bottom: 1px solid #eceef1;
+    font-size: 11px;
+    line-height: 16px;
+    color: $o-omni-stats-muted;
+}
+
 .o_omni_stats_card {
     // a table wider than a phone scrolls inside its card, not the page
     min-width: 0;
@@ -128,7 +178,7 @@ $o-omni-stats-muted: #666;
     background: #fff;
 }
 
-// columns: one series, 4px rounded tops on the baseline, 2px apart
+// columns: one or two series, 4px rounded tops on the baseline, 2px apart
 .o_omni_stats_columns {
     display: flex;
     align-items: flex-end;
@@ -142,6 +192,8 @@ $o-omni-stats-muted: #666;
     display: flex;
     flex: 1 1 0;
     align-items: flex-end;
+    gap: 2px;
+    min-width: 0;
     height: 100%;
     padding: 0;
     border: 0;
@@ -149,6 +201,10 @@ $o-omni-stats-muted: #666;
 
     &:hover .o_omni_stats_column_bar {
         background: $o-omni-stats-ink-hover;
+
+        &[data-tone="in"] {
+            background: $o-omni-stats-in-hover;
+        }
     }
 
     &:hover .o_omni_stats_tip {
@@ -161,6 +217,19 @@ $o-omni-stats-muted: #666;
     min-height: 0;
     border-radius: 4px 4px 0 0;
     background: $o-omni-stats-ink;
+
+    &[data-tone="in"] {
+        background: $o-omni-stats-in;
+    }
+}
+
+// two columns a day stand together, apart from the next day's
+.o_omni_stats_columns_two .o_omni_stats_column {
+    justify-content: center;
+
+    .o_omni_stats_column_bar {
+        width: 42%;
+    }
 }
 
 .o_omni_stats_tip {
@@ -177,6 +246,18 @@ $o-omni-stats-muted: #666;
     white-space: nowrap;
     transform: translateX(-50%);
     pointer-events: none;
+
+    // over the first and the last columns it opens inwards: the card would cut it
+    &[data-side="start"] {
+        left: 0;
+        transform: none;
+    }
+
+    &[data-side="end"] {
+        right: 0;
+        left: auto;
+        transform: none;
+    }
 }
 
 .o_omni_stats_axis {
@@ -276,7 +357,8 @@ $o-omni-stats-muted: #666;
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .o_omni_stats_row {
+    .o_omni_stats_row,
+    .o_omni_stats_row_even {
         grid-template-columns: minmax(0, 1fr);
     }
 }

@@ -1,4 +1,4 @@
-import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
+import { Component, onWillStart, proxy, t, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
@@ -36,15 +36,44 @@ export function formatDuration(seconds) {
 }
 
 /**
+ * Columns over the hours, days or weeks of a period, one or two in each, and
+ * the value of the tallest on the line it reaches.
+ *
+ * A row is { key, label, showLabel, side, domain, bars: [{ height, tone }],
+ * tip: [{ name, value }] }; ``legend`` names the columns when there are two.
+ * Without ``top`` there is nothing to draw: the text of ``empty`` instead.
+ */
+export class OmniStatsChart extends Component {
+    static template = "ewin_omnichannel_core.OmniStatsChart";
+
+    props = useProps({
+        title: t.string(),
+        empty: t.string(),
+        top: t.string(),
+        rows: t.array(),
+        legend: t.array().optional(),
+        onOpen: t.function(),
+    });
+
+    /** What a column says to a screen reader. */
+    describe(row) {
+        const parts = row.tip.map((part) => (part.name ? `${part.name} ${part.value}` : part.value));
+        return `${row.label}: ${parts.join(", ")}`;
+    }
+}
+
+/**
  * Statistics: how the Inbox did over a period, for the person who runs it.
  *
- * Six numbers on top, then requests by day, where they come from, who
- * answered them and what they were about. Every number comes from
+ * Six numbers on top, then requests by day, where they come from, messages
+ * and the first response by day, who answered and what the requests were
+ * about. Every number comes from
  * ``omnichannel.statistics.get_overview`` together with the domain of the
  * records it counts, and a click opens exactly that list.
  */
 export class OmniStatistics extends Component {
     static template = "ewin_omnichannel_core.OmniStatistics";
+    static components = { OmniStatsChart };
 
     props = useProps(standardActionServiceProps);
 
@@ -216,16 +245,84 @@ export class OmniStatistics extends Component {
         };
     }
 
-    get series() {
-        const { series, period } = this.state.data;
-        const max = Math.max(1, ...series.map((row) => row.value));
-        const every = Math.ceil(series.length / 12);
-        return series.map((row, index) => ({
-            ...row,
-            height: (row.value / max) * 100,
-            label: this.bucketLabel(row.key, period.bucket),
+    /** What the charts share: the hour, day or week of each column and where its note opens. */
+    chartRows(rows, draw) {
+        const every = Math.ceil(rows.length / 12);
+        return rows.map((row, index) => ({
+            key: row.key,
+            label: this.bucketLabel(row.key, this.state.data.period.bucket),
             showLabel: index % every === 0,
+            side: index < rows.length / 4 ? "start" : index >= (rows.length * 3) / 4 ? "end" : "middle",
+            ...draw(row),
         }));
+    }
+
+    get requestsChart() {
+        const { series } = this.state.data;
+        const max = Math.max(0, ...series.map((row) => row.value));
+        return {
+            title: this.byBucket(_t("New requests by hour"), _t("New requests by day"), _t("New requests by week")),
+            empty: _t("No requests in this period."),
+            top: max ? String(max) : "",
+            rows: this.chartRows(series, (row) => ({
+                bars: [{ height: (row.value / max) * 100 }],
+                tip: [{ value: String(row.value) }],
+                domain: row.domain,
+            })),
+            onOpen: (row) => this.open(row.label, row.domain),
+        };
+    }
+
+    get messagesChart() {
+        const { messages } = this.state.data;
+        const max = Math.max(0, ...messages.map((row) => Math.max(row.inbound, row.outbound)));
+        const received = _t("Received");
+        const sent = _t("Sent");
+        return {
+            title: this.byBucket(_t("Messages by hour"), _t("Messages by day"), _t("Messages by week")),
+            empty: _t("No messages in this period."),
+            top: max ? String(max) : "",
+            legend: [{ tone: "in", name: received }, { tone: "out", name: sent }],
+            rows: this.chartRows(messages, (row) => ({
+                bars: [
+                    { tone: "in", height: (row.inbound / max) * 100 },
+                    { tone: "out", height: (row.outbound / max) * 100 },
+                ],
+                tip: [
+                    { name: received, value: String(row.inbound) },
+                    { name: sent, value: String(row.outbound) },
+                ],
+                domain: row.domain,
+            })),
+            onOpen: (row) => this.open(row.label, row.domain, "omnichannel.message"),
+        };
+    }
+
+    get responseChart() {
+        const { series } = this.state.data;
+        const answered = series.filter((row) => row.first_response !== null);
+        // a second at least: everyone answered at once is still a chart
+        const max = Math.max(1, ...answered.map((row) => row.first_response));
+        return {
+            title: this.byBucket(
+                _t("First response by hour, median"),
+                _t("First response by day, median"),
+                _t("First response by week, median")
+            ),
+            empty: _t("Nobody answered in this period."),
+            top: answered.length ? formatDuration(max) : "",
+            rows: this.chartRows(series, (row) => ({
+                bars: [{ height: ((row.first_response || 0) / max) * 100 }],
+                tip: [{ value: formatDuration(row.first_response) }],
+                domain: row.answered_domain,
+            })),
+            onOpen: (row) =>
+                this.open(row.label, row.domain, undefined, [{ name: "first_response_seconds", asc: false }]),
+        };
+    }
+
+    byBucket(hour, day, week) {
+        return { hour, day, week }[this.state.data.period.bucket];
     }
 
     bucketLabel(key, bucket) {
@@ -237,15 +334,6 @@ export class OmniStatistics extends Component {
             return day.toFormat("d LLL");
         }
         return this.state.data.series.length <= 7 ? day.toFormat("ccc d") : day.toFormat("d.LL");
-    }
-
-    get seriesTitle() {
-        const bucket = this.state.data.period.bucket;
-        return bucket === "hour"
-            ? _t("New requests by hour")
-            : bucket === "week"
-            ? _t("New requests by week")
-            : _t("New requests by day");
     }
 
     bars(rows) {
