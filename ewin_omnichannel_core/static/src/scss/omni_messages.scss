@@ -845,6 +845,12 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     .o_field_statusbar {
         flex: 0 1 auto;
         min-width: 0;
+
+        // folded into one button it is no taller than the buttons beside it, its frame included
+        .o_statusbar_status > .dropdown-toggle:not(.o_arrow_button) {
+            padding-top: 2px;
+            padding-bottom: 2px;
+        }
     }
 
     // room for a name and its address; past it they end in "…" and the line's other parts keep their place
@@ -880,6 +886,14 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 .o_omni_statusbar.o_omni_tight .o_omni_head .o_omni_head_extra,
 .o_omni_statusbar.o_omni_tiny .o_omni_sbb_more_label {
     display: none !important;
+}
+
+.o_omni_statusbar.o_omni_tiny .o_widget_omni_chat_head {
+    min-width: 62px;
+
+    .o_omni_head_name {
+        min-width: 0;
+    }
 }
 
 @container (max-width: 980px) {
