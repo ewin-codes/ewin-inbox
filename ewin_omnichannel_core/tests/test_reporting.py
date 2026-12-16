@@ -59,9 +59,9 @@ class TestReporting(OmnichannelCase):
 
 
 @tagged("post_install", "-at_install")
-class TestConversationsAnalysis(OmnichannelCase):
-    """Conversations Analysis reads the average first response in minutes,
-    over the conversations somebody answered (a filter on by default)."""
+class TestFirstResponseMeasure(OmnichannelCase):
+    """The average first response in minutes of the conversations somebody
+    answered (the Answered filter)."""
 
     def setUp(self):
         super().setUp()
@@ -105,16 +105,8 @@ class TestConversationsAnalysis(OmnichannelCase):
         [(average,)] = Conversation._read_group(domain, [], ["first_response_minutes:avg"])
         self.assertEqual(average, 2.0)
 
-    def test_the_average_skips_the_unanswered_by_default(self):
-        action = self.env.ref("ewin_omnichannel_core.action_report_conversations")
-        self.assertIn("search_default_answered", action.context)
-        domain = [("id", "in", self.convs.ids)] + self._answered_filter()
-        [(average,)] = self.env["omnichannel.conversation"]._read_group(
-            domain, [], ["first_response_minutes:avg"])
-        self.assertEqual(average, 2.0)
-
     def test_the_reply_target_id_is_not_offered_as_a_measure(self):
-        # a message id summed up means nothing in Conversations Analysis
+        # a message id summed up means nothing
         info = self.env["omnichannel.conversation"].fields_get(
             ["composer_reply_mail_id"], ["aggregator"])
         self.assertFalse(info["composer_reply_mail_id"].get("aggregator"))

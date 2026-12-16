@@ -1027,14 +1027,18 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         .o_field_tags {
             width: 100%;
             align-items: center;
-            padding: 4px 8px !important;
-            border: 1px solid $border-color !important;
-            border-radius: 6px;
+            border: 0;
             cursor: text;
+        }
 
-            &:hover,
-            &:focus-within {
-                border-color: $primary !important;
+        // the cross stands on the tag's middle line, as far from its edge as the name is from the other
+        .o_tag .o_delete {
+            margin-right: -3px;
+            line-height: 1;
+
+            .oi {
+                display: block;
+                line-height: 1;
             }
         }
 

@@ -95,10 +95,10 @@ Depends on `base`, `mail`, `contacts`.
   wait by itself, arriving unread: the conversation goes back to *Open* if it has an operator,
   and back to *New* — the queue the Inbox shows to whoever is free — if it
   does not.
-- **Statistics.** An overview page counts requests (each "the customer wrote,
+- **Statistics.** One page counts requests (each "the customer wrote,
   the question was closed"): how many came in, got an answer, how fast, through
-  which channel and who answered. Graph and pivot views over conversations and
-  message volume stay beside it. See [Statistics](#statistics).
+  which channel and who answered, with the messages and the first response by
+  day. See [Statistics](#statistics).
 
 ## Connecting channels
 
@@ -290,12 +290,8 @@ off each other's rows instead of one blocking on the other.
   reloading the whole record — which would throw away whatever is half-typed in
   the composer. The conversation list carries a clock badge, and
   **EWIN Inbox → Scheduled** shows every pending send across all conversations.
-  The Message Volume report
-  excludes the `scheduled` and `cancelled` states by default — a removable
-  "Real Volume" filter, not a hard domain, so a reply that has not gone out —
-  or never will — does not inflate outbound volume, and the Scheduled and
-  Cancelled filters on the same search view stay reachable for a reader who
-  wants to see them.
+  Statistics counts a reply once it has gone out, so a scheduled or a cancelled
+  one is in none of its numbers.
 - **Editable until it leaves.** Wording and send time can both be changed, and
   the reply can be sent early or cancelled, while the message is `scheduled`;
   afterwards `write` refuses. The rule lives in the model, not in the view,
@@ -482,7 +478,7 @@ pass, over the same conversations, once its own override is in force — see
 
 ## Statistics
 
-**Statistics → Overview** answers the questions an owner or a manager comes
+**Statistics** is one page. It answers the questions an owner or a manager comes
 with: how many people wrote, how many got an answer, how fast, through which
 channels, and who did the answering. Every number is a link: a click opens
 the list of what it counts.
@@ -534,7 +530,9 @@ length right before it; a time going down is shown as good.
 Times are medians, so one conversation left overnight does not move the
 number, and they are calendar time: a request that came in at night counts
 the night. Below the tiles: new requests by hour, day or week (weeks past 60
-days), requests per channel with each channel's first response, a table per
+days), requests per channel with each channel's first response, messages
+received and sent, the median first response over the same hours, days or
+weeks, a table per
 operator (requests answered first, first response, closed, time to resolve,
 plus a Bot row) and the top five tags, or close reasons when there are no
 tags, the rest gathered as Other. On the days the clocks change, Today has 23
@@ -545,10 +543,11 @@ number: the page counts within `omnichannel.conversation._omni_queue_domain()`,
 which the add-on that makes them extends. Record rules apply as everywhere
 else, so a manager sees their companies only.
 
-**Conversations Analysis** and **Message Volume** stay under the same menu for
-the questions the overview does not ask. Both are line charts by day; the
-first one measures the average first response in minutes over the answered
-conversations.
+The messages chart counts what customers wrote and what reached them (sent,
+delivered or read), by the time it arrived or went out. Internal notes and
+replies still scheduled, queued, cancelled or failed are in neither column.
+With an operator chosen it counts the conversations assigned to them. A click
+on a column opens those messages.
 
 ## The connector contract
 

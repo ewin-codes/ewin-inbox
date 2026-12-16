@@ -616,17 +616,9 @@ msgstr "Разговор прочитан оператором"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__conversation_ids
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_conversation_ids
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_users__omni_conversation_ids
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_graph
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_pivot
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_partner_form_omni
 msgid "Conversations"
 msgstr "Разговоры"
-
-#. module: ewin_omnichannel_core
-#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_report_conversations
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_report_conversations
-msgid "Conversations Analysis"
-msgstr "Анализ разговоров"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
@@ -1367,12 +1359,6 @@ msgid "Message Type"
 msgstr "Тип сообщения"
 
 #. module: ewin_omnichannel_core
-#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_report_messages
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_report_messages
-msgid "Message Volume"
-msgstr "Объём сообщений"
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_template__body
 msgid "Message text. Use {{name}} to insert the customer's name."
 msgstr "Текст сообщения. Используйте {{name}}, чтобы вставить имя клиента."
@@ -1380,8 +1366,6 @@ msgstr "Текст сообщения. Используйте {{name}}, чтоб
 #. module: ewin_omnichannel_core
 #: model:ir.actions.act_window,name:ewin_omnichannel_core.action_message
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__message_ids
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_graph
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_pivot
 msgid "Messages"
 msgstr "Сообщения"
 
@@ -1884,16 +1868,13 @@ msgid "Read At"
 msgstr "Время прочтения"
 
 #. module: ewin_omnichannel_core
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
-msgid "Real Volume"
-msgstr "Реальный объём"
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__reason_id
 msgid "Reason"
 msgstr "Причина"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__received
 msgid "Received"
 msgstr "Получено"
@@ -2140,6 +2121,7 @@ msgstr "Отправится"
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_message_patch.js:0
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__sent
 msgid "Sent"
 msgstr "Отправлено"
@@ -2881,12 +2863,14 @@ msgstr "Новые обращения по неделям"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
 msgid "No requests in this period."
 msgstr "За этот период обращений не было."
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
 msgid "Nobody answered in this period."
 msgstr "За этот период никто не отвечал."
@@ -2900,12 +2884,6 @@ msgstr "Возможности чата"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_episode__operator_replied
 msgid "Operator Replied"
 msgstr "Ответил человек"
-
-#. module: ewin_omnichannel_core
-#: model:ir.actions.client,name:ewin_omnichannel_core.action_statistics_overview
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_statistics_overview
-msgid "Overview"
-msgstr "Обзор"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
@@ -2959,6 +2937,7 @@ msgstr "Начало"
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+#: model:ir.actions.client,name:ewin_omnichannel_core.action_statistics
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_reporting
 msgid "Statistics"
 msgstr "Статистика"
@@ -4509,3 +4488,45 @@ msgstr "Теги не найдены"
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 msgid "Remove"
 msgstr "Убрать"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "First response by day, median"
+msgstr "Первый ответ по дням, медиана"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "First response by hour, median"
+msgstr "Первый ответ по часам, медиана"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "First response by week, median"
+msgstr "Первый ответ по неделям, медиана"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Messages by day"
+msgstr "Сообщения по дням"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Messages by hour"
+msgstr "Сообщения по часам"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Messages by week"
+msgstr "Сообщения по неделям"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "No messages in this period."
+msgstr "За этот период сообщений нет."

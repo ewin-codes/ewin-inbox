@@ -1,71 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Statistics → Overview: the period's numbers on one page
+    <!-- Statistics: the period's numbers on one page
          (static/src/js/omni_statistics.js). -->
-    <record id="action_statistics_overview" model="ir.actions.client">
-        <field name="name">Overview</field>
+    <record id="action_statistics" model="ir.actions.client">
+        <field name="name">Statistics</field>
         <field name="tag">ewin_omnichannel_core.statistics</field>
     </record>
 
-    <!-- Conversation analysis: volume, statuses, operators, response time. -->
-    <record id="view_conversation_graph" model="ir.ui.view">
-        <field name="name">omnichannel.conversation.graph</field>
-        <field name="model">omnichannel.conversation</field>
-        <field name="arch" type="xml">
-            <!-- the average first response by day of the customer's first
-                 message; the action's default filter leaves out the
-                 conversations nobody answered, which would count as 0 -->
-            <graph string="Conversations" type="line" sample="1">
-                <field name="first_customer_message_at" interval="day"/>
-                <field name="first_response_minutes" type="measure"/>
-            </graph>
-        </field>
-    </record>
-
-    <record id="view_conversation_pivot" model="ir.ui.view">
-        <field name="name">omnichannel.conversation.pivot</field>
-        <field name="model">omnichannel.conversation</field>
-        <field name="arch" type="xml">
-            <pivot string="Conversations" sample="1">
-                <field name="channel_id" type="row"/>
-                <field name="operator_id" type="row"/>
-                <field name="state" type="col"/>
-                <field name="first_response_minutes" type="measure"/>
-            </pivot>
-        </field>
-    </record>
-
-    <record id="action_report_conversations" model="ir.actions.act_window">
-        <field name="name">Conversations Analysis</field>
-        <field name="res_model">omnichannel.conversation</field>
-        <field name="view_mode">graph,pivot</field>
-        <field name="context">{'search_default_answered': 1}</field>
-    </record>
-
-    <!-- Message volume: inbound vs outbound over time, by channel/account. -->
-    <record id="view_message_graph" model="ir.ui.view">
-        <field name="name">omnichannel.message.graph</field>
-        <field name="model">omnichannel.message</field>
-        <field name="arch" type="xml">
-            <graph string="Messages" type="line" sample="1">
-                <field name="create_date" interval="day"/>
-                <field name="direction"/>
-            </graph>
-        </field>
-    </record>
-
-    <record id="view_message_pivot" model="ir.ui.view">
-        <field name="name">omnichannel.message.pivot</field>
-        <field name="model">omnichannel.message</field>
-        <field name="arch" type="xml">
-            <pivot string="Messages" sample="1">
-                <field name="channel_id" type="row"/>
-                <field name="account_id" type="row"/>
-                <field name="direction" type="col"/>
-            </pivot>
-        </field>
-    </record>
-
+    <!-- The messages behind a column of the page's chart. -->
     <record id="view_message_search" model="ir.ui.view">
         <field name="name">omnichannel.message.search</field>
         <field name="model">omnichannel.message</field>
@@ -81,13 +23,6 @@
                         domain="[('state','=','scheduled')]"/>
                 <filter name="cancelled" string="Cancelled"
                         domain="[('state','=','cancelled')]"/>
-                <!-- Volume means messages that actually moved: a scheduled
-                     one has not gone out yet and a cancelled one never will.
-                     A removable default rather than a hard domain on the
-                     action, so Message Volume excludes them out of the box
-                     while a reader can still lift the filter to see them. -->
-                <filter name="real_volume" string="Real Volume"
-                        domain="[('state', 'not in', ['scheduled', 'cancelled'])]"/>
                 <group expand="0" string="Group By">
                     <filter name="g_channel" string="Channel"
                             context="{'group_by':'channel_id'}"/>
@@ -102,19 +37,5 @@
                 </group>
             </search>
         </field>
-    </record>
-
-    <record id="action_report_messages" model="ir.actions.act_window">
-        <field name="name">Message Volume</field>
-        <field name="res_model">omnichannel.message</field>
-        <field name="view_mode">graph,pivot</field>
-        <!-- A removable default rather than a hard domain: see the
-             "Real Volume" filter on view_message_search above. domain is
-             cleared explicitly — an upgrade from an earlier version of this
-             feature, which set it, would otherwise keep the old value: Odoo
-             only writes fields a record still mentions, it does not reset
-             ones a later revision dropped. -->
-        <field name="domain" eval="False"/>
-        <field name="context">{'search_default_real_volume': 1}</field>
     </record>
 </odoo>
