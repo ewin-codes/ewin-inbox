@@ -882,6 +882,14 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     display: none !important;
 }
 
+.o_omni_statusbar.o_omni_tiny .o_widget_omni_chat_head {
+    min-width: 62px;
+
+    .o_omni_head_name {
+        min-width: 0;
+    }
+}
+
 @container (max-width: 980px) {
     .o_omni_statusbar .o_omni_mode_label {
         display: none !important;
