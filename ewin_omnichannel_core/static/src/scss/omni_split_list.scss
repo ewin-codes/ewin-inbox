@@ -477,6 +477,51 @@ $omni-brand: #714B67;
                 display: none;
             }
 
+            // the priority and the tags: two rows under the actions
+            .o_omni_marks {
+                display: block;
+                margin: 0;
+                padding: 10px 6px 4px;
+                border-top: 1px solid $border-color;
+
+                .o_omni_menu_label {
+                    display: block;
+                    flex: 1 0 100%;
+                }
+            }
+
+            .o_omni_marks_priority,
+            .o_omni_marks_tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                padding-bottom: 8px;
+            }
+
+            .o_omni_star {
+                padding: 4px 8px 4px 0;
+
+                svg {
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+
+            .o_omni_mark_tag.badge,
+            .o_omni_mark_btn {
+                height: 32px;
+                font-size: 14px;
+            }
+
+            .o_omni_mark_btn {
+                min-width: 36px;
+                border-radius: 16px;
+            }
+
+            .o_omni_mark_remove {
+                padding: 6px 4px;
+            }
+
             // the bot's mode: its own row, label shown
             .o_omni_mode {
                 align-self: stretch;

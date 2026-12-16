@@ -131,7 +131,7 @@
                             <group string="Handling">
                                 <field name="operator_id" placeholder="Nobody yet"/>
                                 <field name="team_id" placeholder="Choose a team"/>
-                                <field name="priority" widget="priority"/>
+                                <field name="priority" widget="omni_priority"/>
                                 <field name="tag_ids" widget="omni_tags" placeholder="Add a tag"
                                        options="{'color_field': 'color', 'no_create_edit': True}"/>
                                 <field name="close_reason_id"
