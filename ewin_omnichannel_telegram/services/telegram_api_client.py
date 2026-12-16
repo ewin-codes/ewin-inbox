@@ -18,6 +18,9 @@ NON_RETRIABLE = (
     "not enough rights",
 )
 
+ALLOWED_UPDATES = '["message", "message_reaction"]'
+UPDATES_LIMIT = 100
+
 
 class TelegramApiError(Exception):
     def __init__(self, code, description, retriable=True):
@@ -56,8 +59,15 @@ class TelegramApiClient:
 
     def set_webhook(self, url, secret):
         return self._call("setWebhook", {
-            "url": url, "secret_token": secret,
-            "allowed_updates": '["message", "message_reaction"]'})
+            "url": url, "secret_token": secret, "allowed_updates": ALLOWED_UPDATES})
+
+    def get_updates(self, offset=0):
+        """The updates Telegram keeps for a bot without a webhook, up to UPDATES_LIMIT at once. Asking from
+        ``offset`` on tells it that the earlier ones have arrived."""
+        payload = {"limit": UPDATES_LIMIT, "timeout": 0, "allowed_updates": ALLOWED_UPDATES}
+        if offset:
+            payload["offset"] = offset
+        return self._call("getUpdates", payload)
 
     def delete_webhook(self):
         return self._call("deleteWebhook")

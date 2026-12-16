@@ -1,0 +1,104 @@
+// the button in the top bar: a pill, apart from Odoo's own icons
+.o_omni_extras_bar {
+    display: flex;
+    align-items: center;
+}
+
+.o_omni_extras_button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border: 0;
+    border-radius: 1rem;
+    background-color: $white;
+    color: $primary;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+        background-color: mix($primary, $white, 15%);
+    }
+
+    @include media-breakpoint-down(lg) {
+        padding: 0.35rem;
+
+        span:last-child:not(.o_omni_icon) {
+            display: none;
+        }
+    }
+}
+
+// the page: a card for each thing
+.o_omni_extras {
+    overflow: auto;
+    background-color: $gray-100;
+
+    .o_omni_extras_page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+    }
+
+    .o_omni_extras_title {
+        margin: 0 0 0.35rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    .o_omni_extras_cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0;
+
+        @include media-breakpoint-down(lg) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .o_omni_extras_card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+        padding: 1.5rem;
+        border: 1px solid $border-color;
+        border-radius: 0.6rem;
+        background-color: $white;
+
+        .btn {
+            margin-top: auto;
+        }
+    }
+
+    .o_omni_extras_icons {
+        display: flex;
+        gap: 0.5rem;
+
+        img {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+        }
+    }
+
+    .o_omni_extras_name {
+        margin: 0.25rem 0 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .o_omni_extras_text {
+        margin-bottom: 0.5rem;
+        color: $text-muted;
+    }
+
+    .o_omni_extras_status {
+        font-weight: 600;
+        color: $success;
+    }
+}

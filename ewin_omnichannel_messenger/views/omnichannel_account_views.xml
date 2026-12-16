@@ -5,7 +5,7 @@
         <field name="model">omnichannel.account</field>
         <field name="inherit_id" ref="ewin_omnichannel_core.view_account_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//sheet" position="inside">
+            <xpath expr="//group[@name='omni_advanced']" position="before">
                 <div class="alert alert-info" role="alert" colspan="2"
                      invisible="channel_code != 'messenger'">
                     <b>Setup — connect your Facebook Page (in the Meta
@@ -66,16 +66,17 @@
                                groups="ewin_omnichannel_core.group_omni_admin"/>
                     </group>
                     <group string="Options">
-                        <field name="mg_graph_version" string="Graph API Version"/>
-                        <field name="mg_download_files" string="Download Files"/>
-                        <field name="mg_max_file_size"
-                               string="Max File Size (MB)"/>
                         <field name="mg_create_contacts"
                                string="Auto-create Contacts"/>
                         <field name="mg_fetch_profile"
                                string="Fetch User Profiles"/>
                     </group>
                 </group>
+            </xpath>
+            <xpath expr="//group[@name='omni_advanced']" position="inside">
+                <field name="mg_graph_version" string="Graph API Version" invisible="channel_code != 'messenger'"/>
+                <field name="mg_download_files" string="Download Files" invisible="channel_code != 'messenger'"/>
+                <field name="mg_max_file_size" string="Max File Size (MB)" invisible="channel_code != 'messenger'"/>
             </xpath>
             <xpath expr="//header" position="inside">
                 <button name="action_mg_check_connection" type="object"

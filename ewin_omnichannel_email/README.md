@@ -93,7 +93,10 @@ on a host with no public HTTPS endpoint at all.
 
 ## Configuring an account
 
-Go to **EWIN Inbox → Configuration → Accounts**, create a record with channel
+The setup wizard (**EWIN Inbox → Configuration → Setup Wizard**) asks for the
+same values and checks them; the steps below do it by hand.
+
+Go to **EWIN Inbox → Configuration → Connections**, create a record with channel
 **Email**, and fill in:
 
 | Field | Notes |

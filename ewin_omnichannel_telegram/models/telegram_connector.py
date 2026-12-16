@@ -1,11 +1,12 @@
 import logging
+from urllib.parse import urlsplit
 
 from odoo import _, _lt, api, fields, models
 from odoo.exceptions import UserError
 
 from odoo.addons.ewin_omnichannel_core.tools.security import secret_equals
 
-from ..services.telegram_api_client import TelegramApiClient, TelegramApiError
+from ..services.telegram_api_client import UPDATES_LIMIT, TelegramApiClient, TelegramApiError
 
 _logger = logging.getLogger(__name__)
 
@@ -55,19 +56,100 @@ class TelegramConnector(models.AbstractModel):
         return f"{base}/omnichannel/webhook/telegram/{account.webhook_uuid}"
 
     @api.model
-    def connect(self, account):
+    def _tg_identify(self, account):
+        """Ask Telegram whose token this is. Returns the message of a refusal, or False once the bot is known."""
         try:
             me = self._client(account).get_me()
         except TelegramApiError as err:
             account._set_error(err.description)
-            return self._notify_ui(self._friendly(err), kind="danger")
+            return self._friendly(err)
         account.sudo().write({
             "tg_bot_username": me.get("username"),
             "tg_bot_external_id": str(me.get("id")),
             "state": "connected",
             "last_error": False,
         })
-        return self._notify_ui(_("Connected as @%s", me.get("username")))
+        return False
+
+    @api.model
+    def connect(self, account):
+        refused = self._tg_identify(account)
+        if refused:
+            return self._notify_ui(refused, kind="danger")
+        if account.tg_webhook_status != "registered" and not account._omni_public_url():
+            refused = self._tg_start_polling(account)
+            if refused:
+                return self._notify_ui(refused, kind="danger")
+        return self._notify_ui(_("Connected as @%s", account.tg_bot_username))
+
+    @api.model
+    def _tg_start_polling(self, account):
+        """Fetch this bot's messages from now on: Telegram cannot deliver them to an Odoo without a public https
+        address. A bot that delivers to another address is left alone (a copy of the database on a test server must
+        not take the messages of the real one). Returns the message of a refusal, or False."""
+        try:
+            url = self._client(account).get_webhook_info().get("url")
+        except TelegramApiError as err:
+            account._set_error(err.description)
+            return self._friendly(err)
+        if url:
+            message = _("The bot already sends its messages to %s. Disconnect it there or make a new bot.",
+                        urlsplit(url).hostname or url)
+            account._set_error(message)
+            return message
+        account.sudo().write({
+            "tg_polling": True, "tg_webhook_status": False, "state": "connected", "last_error": False})
+        return False
+
+    # ---- inbound polling ----
+    @api.model
+    def poll_all(self):
+        accounts = self.env["omnichannel.account"].sudo().search([
+            ("channel_code", "=", "telegram"), ("tg_polling", "=", True), ("state", "=", "connected")])
+        for account in accounts:
+            try:
+                self.poll_account(account)
+            except TelegramApiError as err:
+                _logger.warning("Telegram poll of account %s failed: %s", account.id, err.description)
+                if err.code == 401 or "webhook is active" in err.description.lower():
+                    account._set_error(err.description)
+                else:
+                    account.last_error = err.description
+            except Exception as err:  # noqa: BLE001 - isolate accounts
+                self.env.cr.rollback()
+                self.env["omnichannel.error.log"].log(
+                    "provider", "Telegram poll failed", account=account, technical=str(err))
+        return True
+
+    @api.model
+    def poll_account(self, account):
+        """Every update is stored and committed on its own, and the next one to ask for with it: a stop half way
+        neither loses a message nor brings it twice."""
+        client = self._client(account)
+        while True:
+            updates = client.get_updates(account.tg_update_offset)
+            for update in updates:
+                try:
+                    self._receive_update(account, update)
+                except Exception:  # noqa: BLE001 - one bad update must not hold the others back
+                    _logger.exception("Telegram update of account %s failed; queuing for retry", account.id)
+                    self.env.cr.rollback()
+                    self.env["omnichannel.job"].sudo().enqueue(
+                        model="omnichannel.connector.telegram", method="receive_update_job",
+                        args={"account_id": account.id, "payload": update}, company_id=account.company_id.id)
+                account.tg_update_offset = update["update_id"] + 1
+                self.env.cr.commit()
+            if len(updates) < UPDATES_LIMIT:
+                break
+        if account.last_error:
+            account.last_error = False
+        return True
+
+    @api.model
+    def receive_update_job(self, account_id, payload):
+        account = self.env["omnichannel.account"].browse(account_id).exists()
+        if account:
+            self._receive_update(account, payload)
 
     @api.model
     def register_webhook(self, account):
@@ -82,6 +164,7 @@ class TelegramConnector(models.AbstractModel):
         account.sudo().write({
             "tg_webhook_secret": secret,
             "tg_webhook_status": "registered",
+            "tg_polling": False,
             "state": "connected",
         })
         return self._notify_ui(_("Webhook registered."))
@@ -113,7 +196,7 @@ class TelegramConnector(models.AbstractModel):
             self._client(account).delete_webhook()
         except TelegramApiError as err:
             return self._notify_ui(self._friendly(err), kind="danger")
-        account.sudo().write({"tg_webhook_status": "removed"})
+        account.sudo().write({"tg_webhook_status": "removed", "tg_polling": False})
         return self._notify_ui(_("Webhook removed."))
 
     @api.model
@@ -131,11 +214,6 @@ class TelegramConnector(models.AbstractModel):
         return self._notify_ui(str(info))
 
     @api.model
-    def tg_send_test(self, account):
-        raise UserError(_("Open a conversation to send a message; "
-                          "test send requires a known chat id."))
-
-    @api.model
     def parse_webhook(self, account, payload, headers):
         secret = account.sudo().tg_webhook_secret or ""
         got = headers.get("X-Telegram-Bot-Api-Secret-Token") or ""
@@ -145,6 +223,11 @@ class TelegramConnector(models.AbstractModel):
             _logger.warning("Telegram webhook secret mismatch for account %s",
                             account.id)
             return False
+        return self._receive_update(account, payload)
+
+    @api.model
+    def _receive_update(self, account, payload):
+        """Take in one update, delivered or fetched; one that was handled before is skipped."""
         normalizer = self.env["omnichannel.telegram.normalizer"]
         event_id = normalizer.event_id_for(payload)
         event, created = self.env["omnichannel.event"].record(

@@ -18,8 +18,18 @@ Depends on `base`, `mail`, `contacts`.
   `omnichannel.identity` (the customer as the provider knows them) and, from
   there, to a `res.partner`. The same person writing again reuses the existing
   identity, contact and open conversation — no duplicates. The conversation
-  header shows the identity's channel address beside the contact name, so a
-  display name shared by two people is never ambiguous.
+  header shows the channel's logo, the contact name and the identity's channel
+  address, so a display name shared by two people is never ambiguous; the
+  block under the name has the whole address with a button that copies it.
+  The connection a customer wrote to is read only there, and shown only when
+  the channel has more than one: a reply through another would not reach them.
+- **Tags and priority.** Both stand on the line above the conversation, between
+  the buttons and the status, and change there without opening the block (which
+  has them too). As the line narrows the buttons go into *Actions* one by one,
+  then the tags are counted (*+3*), then they become one button with their
+  number. On a phone both are in the conversation's menu. The filter menu over the
+  list has the tags and an *Important* filter, and a card carries one star for
+  a high priority, two for an urgent one.
 - **Replying takes the conversation.** Answering an unassigned conversation
   assigns it to you — there is no separate Take click on the normal path. An
   internal note does not take it (writing a note is not answering the
@@ -85,10 +95,69 @@ Depends on `base`, `mail`, `contacts`.
   wait by itself, arriving unread: the conversation goes back to *Open* if it has an operator,
   and back to *New* — the queue the Inbox shows to whoever is free — if it
   does not.
-- **Statistics.** An overview page counts requests (each "the customer wrote,
+- **Statistics.** One page counts requests (each "the customer wrote,
   the question was closed"): how many came in, got an answer, how fast, through
-  which channel and who answered. Graph and pivot views over conversations and
-  message volume stay beside it. See [Statistics](#statistics).
+  which channel and who answered, with the messages and the first response by
+  day. See [Statistics](#statistics).
+
+## Connecting channels
+
+**EWIN Inbox → Configuration → Setup Wizard** opens a window that connects
+channels one after another.
+
+1. **Channels.** Pick the channels; each card says what it needs. Personal
+   Telegram and WhatsApp accounts and a channel that is not on the list stand
+   apart: EWIN connects them on request, the cards lead to the site. A channel
+   whose module is missing links to Odoo Apps. A system administrator can
+   install an available connector from the window: the page reloads and the
+   window comes back on the next step. Other Inbox administrators are asked to
+   turn to their Odoo administrator.
+2. **One step per channel.** Telegram asks for the token of a new or an existing
+   bot. Email asks for
+   the address and password; the servers of Gmail, Yandex, Mail.ru and iCloud
+   are filled in, other domains get the IMAP and SMTP fields, Microsoft 365 is
+   not supported yet. Live Chat asks for the chat and who answers in it, and
+   puts a new chat on a website that has none. WhatsApp, Messenger and
+   Instagram ask for the values from the Meta app and give back the webhook
+   address and verify token to paste there. Viber asks for the token of a bot
+   Viber has issued. **Check and continue** checks the connection with the
+   service and moves on once it is connected.
+3. **Done** lists each connection with how to try it, and warns when Odoo is
+   not reachable from the internet and a connected channel needs it to be
+   (Viber and the Meta channels do, Telegram fetches its messages itself); the
+   warning opens a short list of what to do about it.
+
+The window writes into a draft connection. Leaving half way keeps the draft,
+and the next wizard picks it up. Secrets typed in the window go to the
+connection and never come back to the browser.
+
+**Configuration → Channels** shows the same cards as a kanban: Connect for
+what is not connected yet (it installs the connector when needed), Connections
+and Add for what is. One connection opens as its form, several as a list.
+**Configuration → Connections** lists the
+connections themselves, with the technical settings in the form's *Advanced*
+group. **Channel Types** (developer mode) keeps the technical channel records.
+An Inbox without a connected channel offers the wizard on its empty screens to
+Inbox administrators.
+
+**More features**, the button in the top bar, opens the page of what EWIN sets
+up on request: an AI consultant, personal accounts, other channels. Only Inbox
+administrators see it, and Configuration → Settings can hide it. The links go
+to `ewin.codes/go/inbox/` and carry only the topic and the reader's language;
+the site picks the page. A module that brings one of these features extends
+`omnichannel.extras.overview()` and fills the item's `status` and `action`.
+
+### The configuration pages
+
+The sections under Configuration share one header (`static/src/config`): the
+title, Save and Cancel as buttons with words, an Actions button, and a guide
+that says what the section is for and how to use it, opened and closed with
+*How it works*. A record is saved with the button, and by itself when the user
+leaves the page or, in a list, goes to another row; *Save* is inactive while
+there is nothing to save and says *Saving...* while a save runs. A view gets the header
+with `js_class="omni_config_list"` or `js_class="omni_config_form"`; the texts
+of its guide go into `configSections`, by model, and a connector adds its own
+the same way (see `ewin_omnichannel_whatsapp/static/src/template_section.js`).
 
 ## Data model
 
@@ -209,24 +278,20 @@ would not, because a commit releases every lock a transaction holds at once,
 not one row at a time. `SKIP LOCKED` is what keeps two overlapping cron runs
 off each other's rows instead of one blocking on the other.
 
-- **Visible, without taking the chat's room.** A **Scheduled *n*** tab appears
-  above the thread as soon as a reply is waiting and disappears when none is —
+- **Visible, without taking the chat's room.** A **Scheduled *n*** button appears
+  on the reply card as soon as a reply is waiting and disappears when none is —
   the chat itself is never shortened. Opening it swaps the thread for the
   waiting replies drawn the same way: a bubble each, with the avatar and name
   of whoever scheduled it, grouped under the day it is due. Its count follows
   the same `omni.inbox` bus signal the thread does, so a reply the cron has
-  just released leaves the tab on its own rather than at the next page reload.
+  just released leaves the list on its own rather than at the next page reload.
   The pane reads its rows straight from the server rather than through a
   one2many of the conversation, because a one2many can only be refreshed by
   reloading the whole record — which would throw away whatever is half-typed in
   the composer. The conversation list carries a clock badge, and
   **EWIN Inbox → Scheduled** shows every pending send across all conversations.
-  The Message Volume report
-  excludes the `scheduled` and `cancelled` states by default — a removable
-  "Real Volume" filter, not a hard domain, so a reply that has not gone out —
-  or never will — does not inflate outbound volume, and the Scheduled and
-  Cancelled filters on the same search view stay reachable for a reader who
-  wants to see them.
+  Statistics counts a reply once it has gone out, so a scheduled or a cancelled
+  one is in none of its numbers.
 - **Editable until it leaves.** Wording and send time can both be changed, and
   the reply can be sent early or cancelled, while the message is `scheduled`;
   afterwards `write` refuses. The rule lives in the model, not in the view,
@@ -413,7 +478,7 @@ pass, over the same conversations, once its own override is in force — see
 
 ## Statistics
 
-**Statistics → Overview** answers the questions an owner or a manager comes
+**Statistics** is one page. It answers the questions an owner or a manager comes
 with: how many people wrote, how many got an answer, how fast, through which
 channels, and who did the answering. Every number is a link: a click opens
 the list of what it counts.
@@ -465,7 +530,9 @@ length right before it; a time going down is shown as good.
 Times are medians, so one conversation left overnight does not move the
 number, and they are calendar time: a request that came in at night counts
 the night. Below the tiles: new requests by hour, day or week (weeks past 60
-days), requests per channel with each channel's first response, a table per
+days), requests per channel with each channel's first response, messages
+received and sent, the median first response over the same hours, days or
+weeks, a table per
 operator (requests answered first, first response, closed, time to resolve,
 plus a Bot row) and the top five tags, or close reasons when there are no
 tags, the rest gathered as Other. On the days the clocks change, Today has 23
@@ -476,10 +543,11 @@ number: the page counts within `omnichannel.conversation._omni_queue_domain()`,
 which the add-on that makes them extends. Record rules apply as everywhere
 else, so a manager sees their companies only.
 
-**Conversations Analysis** and **Message Volume** stay under the same menu for
-the questions the overview does not ask. Both are line charts by day; the
-first one measures the average first response in minutes over the answered
-conversations.
+The messages chart counts what customers wrote and what reached them (sent,
+delivered or read), by the time it arrived or went out. Internal notes and
+replies still scheduled, queued, cancelled or failed are in neither column.
+With an operator chosen it counts the conversations assigned to them. A click
+on a column opens those messages.
 
 ## The connector contract
 
@@ -641,6 +709,15 @@ reasonable reading would put the control elsewhere:
    — the address a customer writes to (a mailbox, `@bot`, phone, page), read
    under `sudo()`, an empty string when unknown — and call `super()` for every
    other code. The Telegram notifier names the inbox by it.
+8. Give the setup wizard a step: a `data/omnichannel_setup_channel_data.xml`
+   record in the core lists the channel; your addon inherits
+   `omnichannel.setup.wizard` with `_omni_setup_step_<code>()` (the step's
+   title, instructions, fields, copy blocks and notes over the defaults),
+   `_omni_setup_write_<code>(fields)` (typed values into the draft connection;
+   `_omni_setup_store` does it for plain fields) and
+   `_omni_setup_check_<code>()` (check the connection, return a message when
+   it fails). Override `_omni_setup_hint` for the Done line. No JavaScript is
+   needed.
 
 If your connector needs to react when a conversation actually closes (ending
 a live session, notifying a third party, and so on), override

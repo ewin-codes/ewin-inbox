@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 
 class OmnichannelAccount(models.Model):
@@ -16,6 +16,12 @@ class OmnichannelAccount(models.Model):
         copy=False)
     tg_webhook_status = fields.Char(
         string="Telegram Webhook Status", readonly=True)
+    tg_polling = fields.Boolean(
+        string="Telegram Fetches Messages", readonly=True, copy=False,
+        help="Odoo is not reachable from the internet, so it asks Telegram for new messages every minute. "
+             "Registering a webhook ends this.")
+    tg_update_offset = fields.Integer(
+        string="Telegram Next Update", readonly=True, copy=False)
     tg_api_base_url = fields.Char(
         string="Telegram API Base URL", default="https://api.telegram.org")
     tg_download_files = fields.Boolean(
@@ -53,6 +59,14 @@ class OmnichannelAccount(models.Model):
         return records
 
     def write(self, vals):
+        if "tg_bot_token" in vals:
+            # another bot numbers its updates its own way
+            changed = self.filtered(lambda acc: acc.sudo().tg_bot_token != vals["tg_bot_token"])
+            if changed and changed != self:
+                (self - changed).write(vals)
+                return changed.write(vals)
+            if changed:
+                vals = dict(vals, tg_update_offset=0)
         res = super().write(vals)
         if "tg_create_contacts" in vals:
             self._tg_sync_config()
@@ -79,4 +93,11 @@ class OmnichannelAccount(models.Model):
         return self._run_connector_action("tg_webhook_info")
 
     def action_tg_send_test(self):
-        return self._run_connector_action("tg_send_test")
+        """Ask who gets the test: a bot writes only to those who wrote to it first."""
+        self.ensure_one()
+        self.check_access("write")
+        wizard = self.env["omnichannel.telegram.test.wizard"].create({"account_id": self.id})
+        return {
+            "type": "ir.actions.act_window", "name": _("Send a Test Message"), "res_model": wizard._name,
+            "res_id": wizard.id, "view_mode": "form", "views": [(False, "form")], "target": "new",
+        }

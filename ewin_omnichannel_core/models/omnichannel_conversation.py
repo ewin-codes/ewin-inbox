@@ -96,6 +96,14 @@ class OmnichannelConversation(models.Model):
         related="identity_id.handle", string="Handle",
         help="Channel address of the customer (email, @username or phone), "
              "shown in the conversation header.")
+    identity_name = fields.Char(
+        compute="_compute_identity_name", string="Name on the Channel",
+        help="What the customer calls themselves on the channel, when the "
+             "contact goes by another name. Empty when the two are the same.")
+    has_other_accounts = fields.Boolean(
+        compute="_compute_has_other_accounts",
+        help="The channel has more than one connection, so it matters which "
+             "one the customer wrote to.")
     partner_id = fields.Many2one("res.partner", index=True)
     company_id = fields.Many2one(
         related="account_id.company_id", store=True, index=True)
@@ -477,6 +485,21 @@ class OmnichannelConversation(models.Model):
         for conv in self:
             conv.customer_has_avatar = bool(
                 conv.partner_id.with_context(bin_size=True).image_128)
+
+    @api.depends("partner_id.name", "identity_id.display_name")
+    def _compute_identity_name(self):
+        for conv in self:
+            name = conv.identity_id.display_name
+            conv.identity_name = name if name != conv.partner_id.name else False
+
+    @api.depends("channel_id", "company_id")
+    def _compute_has_other_accounts(self):
+        for conv in self:
+            # sudo: an operator need not read the connections to be told there are two
+            accounts = self.env["omnichannel.account"].sudo().search([
+                ("channel_id", "=", conv.channel_id.id), ("state", "!=", "draft"),
+                ("company_id", "in", [False, conv.company_id.id])])
+            conv.has_other_accounts = bool(accounts - conv.account_id)
 
     @api.depends("partner_id", "identity_id", "name")
     def _compute_customer_name(self):

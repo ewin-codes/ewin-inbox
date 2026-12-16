@@ -31,3 +31,7 @@ access_conversation_seen_operator,conversation.seen.operator,model_omnichannel_c
 access_conversation_seen_admin,conversation.seen.admin,model_omnichannel_conversation_seen,ewin_omnichannel_core.group_omni_admin,1,1,1,1
 access_episode_operator,episode.operator,model_omnichannel_episode,ewin_omnichannel_core.group_omni_operator,1,0,0,0
 access_episode_admin,episode.admin,model_omnichannel_episode,ewin_omnichannel_core.group_omni_admin,1,1,1,1
+access_setup_channel_admin,setup.channel.admin,model_omnichannel_setup_channel,ewin_omnichannel_core.group_omni_admin,1,0,0,0
+access_setup_channel_system,setup.channel.system,model_omnichannel_setup_channel,base.group_system,1,1,1,1
+access_setup_wizard_admin,setup.wizard.admin,model_omnichannel_setup_wizard,ewin_omnichannel_core.group_omni_admin,1,1,1,1
+access_setup_wizard_line_admin,setup.wizard.line.admin,model_omnichannel_setup_wizard_line,ewin_omnichannel_core.group_omni_admin,1,1,1,1

@@ -280,6 +280,77 @@ class TestStatistics(OmnichannelCase):
         self.assertEqual(topics["kind"], "tags")
         self.assertEqual([(r["name"], r["value"]) for r in topics["rows"]], [("Prices", 1)])
 
+    def _message(self, when, direction="inbound", state=None, conversation=None, **vals):
+        """A message that arrived or went out at ``when``."""
+        vals["received_at" if direction == "inbound" else "sent_at"] = when
+        return self.env["omnichannel.message"].create({
+            "conversation_id": (conversation or self.e_none.conversation_id).id,
+            "direction": direction,
+            "sender_type": "customer" if direction == "inbound" else "operator",
+            "state": state or ("received" if direction == "inbound" else "sent"), **vals})
+
+    def test_messages_by_day_count_what_came_in_and_what_went_out(self):
+        """A note goes nowhere, a scheduled, cancelled or failed reply never
+        reached the customer: none of them is a message sent."""
+        self._message("2026-12-09 22:30:00")  # 01:30 on the 10th in Moscow
+        self._message("2026-12-10 09:00:00")
+        self._message("2026-12-10 09:01:00", "outbound")
+        self._message("2026-12-10 09:01:00", "outbound", state="read")
+        self._message("2026-12-10 09:02:00", "outbound", is_internal=True)
+        self._message("2026-12-10 09:02:00", "outbound", state="cancelled")
+        self._message("2026-12-10 09:02:00", "outbound", state="failed")
+        self._message("2026-12-10 09:02:00", "outbound", state="scheduled",
+                      scheduled_at="2026-12-12 09:00:00")
+        self._message("2026-12-04 09:00:00")  # before the period
+        rows = self.Stats.get_overview("7d")["messages"]
+        self.assertEqual([r["key"] for r in rows][-2:], ["2026-12-10", "2026-12-11"])
+        self.assertEqual(len(rows), 7)
+        self.assertEqual([(r["inbound"], r["outbound"]) for r in rows],
+                         [(0, 0)] * 5 + [(2, 2), (0, 0)])
+        for row in rows:
+            self.assertEqual(self.env["omnichannel.message"].search_count(row["domain"]),
+                             row["inbound"] + row["outbound"], row)
+
+    def test_messages_follow_the_filters(self):
+        mine = self._conversation(operator_id=self.anna.id)
+        self._message("2026-12-10 09:00:00", conversation=mine)
+        self._message("2026-12-10 09:00:00")
+        other = self.env["omnichannel.channel"].create({"name": "Other", "code": "other"})
+
+        def total(**filters):
+            return sum(r["inbound"] for r in self.Stats.get_overview("7d", **filters)["messages"])
+        self.assertEqual(total(), 2)
+        self.assertEqual(total(operator_id=self.anna.id), 1)
+        self.assertEqual(total(channel_id=self.channel.id), 2)
+        self.assertEqual(total(channel_id=other.id), 0)
+
+    def test_messages_of_another_company_are_not_counted(self):
+        company = self.env["res.company"].create({"name": "Elsewhere"})
+        account = self.env["omnichannel.account"].create({
+            "name": "Away", "channel_id": self.channel.id, "company_id": company.id})
+        self._message("2026-12-10 09:00:00", conversation=self._conversation(account))
+        self._message("2026-12-10 09:00:00")
+        manager = new_test_user(self.env, login="boss_msg", tz="Europe/Moscow",
+                                groups="base.group_user,ewin_omnichannel_core.group_omni_manager")
+        rows = self.Stats.with_user(manager).get_overview("7d")["messages"]
+        self.assertEqual(sum(r["inbound"] for r in rows), 1)
+
+    def test_first_response_by_day(self):
+        """The median of the day's requests a person answered; a day without
+        one has no time rather than a zero."""
+        self._episode("2026-12-10 11:00:00", reply="2026-12-10 11:05:00", person=self.bob)
+        rows = self.Stats.get_overview("7d")["series"]
+        self.assertEqual([r["first_response"] for r in rows],
+                         [None, None, None, None, 180, 180, None])
+        self.assertEqual([self.Episode.search_count(r["answered_domain"]) for r in rows],
+                         [0, 0, 0, 0, 1, 2, 0])
+
+    def test_statistics_is_one_page_without_a_submenu(self):
+        menu = self.env.ref("ewin_omnichannel_core.menu_omni_reporting")
+        self.assertFalse(menu.child_id)
+        self.assertEqual(menu.action, self.env.ref("ewin_omnichannel_core.action_statistics"))
+        self.assertEqual(menu.action.tag, "ewin_omnichannel_core.statistics")
+
     def test_filters_offer_the_channels_in_use_and_the_operators(self):
         filters = self.Stats.get_filters()
         self.assertIn(self.channel.id, [c["id"] for c in filters["channels"]])

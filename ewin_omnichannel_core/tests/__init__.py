@@ -2,6 +2,7 @@ from . import test_channel_team
 from . import test_account
 from . import test_identity
 from . import test_conversation
+from . import test_customer_block
 from . import test_message
 from . import test_connector_contract
 from . import test_inbound_flow
@@ -33,3 +34,8 @@ from . import test_translations
 from . import test_search
 from . import test_episode
 from . import test_statistics
+from . import test_setup_catalog
+from . import test_setup_wizard
+from . import test_setup_offer
+from . import test_extras
+from . import test_config_sections

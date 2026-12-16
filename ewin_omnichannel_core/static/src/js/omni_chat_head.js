@@ -1,15 +1,25 @@
 /** @odoo-module **/
 
-import { Component, onMounted, onWillUnmount, useEffect, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onWillStart, onWillUnmount, useEffect, useRef, useState } from "@odoo/owl";
+import { browser } from "@web/core/browser/browser";
+import { _t } from "@web/core/l10n/translation";
+import { usePopover } from "@web/core/popover/popover_hook";
 import { registry } from "@web/core/registry";
+import { user } from "@web/core/user";
+import { useService } from "@web/core/utils/hooks";
+import { Many2ManyTagsField, many2ManyTagsField } from "@web/views/fields/many2many_tags/many2many_tags_field";
+import { PriorityField, priorityField } from "@web/views/fields/priority/priority_field";
+import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
 import { StatusBarButtons } from "@web/views/form/status_bar_buttons/status_bar_buttons";
 import { FormRenderer } from "@web/views/form/form_renderer";
+import { OmniSetupIcon } from "../setup/icon";
 
 /**
  * Who the conversation is with, at the left end of the form's own status bar:
- * the name and a chip with the channel. A click opens the customer and routing
- * block under the bar, the same block a phone opens from its header name.
+ * the channel's logo, the name and the address on the channel (@username, phone,
+ * email). A click opens the customer and routing block under the bar, the same
+ * block a phone opens from its header name.
  */
 export class OmniChatHead extends Component {
     static template = "ewin_omnichannel_core.OmniChatHead";
@@ -21,11 +31,6 @@ export class OmniChatHead extends Component {
 
     get data() {
         return this.props.record.data;
-    }
-
-    get channel() {
-        const channel = this.data.channel_id;
-        return (channel && (channel.display_name || channel[1])) || "";
     }
 
     _details(ev) {
@@ -45,21 +50,246 @@ export class OmniChatHead extends Component {
 
 registry.category("view_widgets").add("omni_chat_head", { component: OmniChatHead });
 
+/** The customer's address on the channel, whole, with a button that copies it. */
+export class OmniHandleField extends Component {
+    static template = "ewin_omnichannel_core.OmniHandleField";
+    static components = { OmniSetupIcon };
+    static props = { ...standardFieldProps };
+
+    setup() {
+        this.notification = useService("notification");
+        // a browser gives the clipboard to https pages only; elsewhere the text can still be selected
+        this.canCopy = Boolean(browser.navigator.clipboard);
+    }
+
+    get value() {
+        return this.props.record.data[this.props.name] || "";
+    }
+
+    async copy() {
+        await browser.navigator.clipboard.writeText(this.value);
+        this.notification.add(_t("Copied"), { type: "success" });
+    }
+}
+
+registry.category("fields").add("omni_handle", { component: OmniHandleField, supportedTypes: ["char"] });
+
+/** Tags in a box of the whole width: a click anywhere in it opens the list, the cross takes a tag away. */
+export class OmniTagsField extends Many2ManyTagsField {
+    static template = "ewin_omnichannel_core.OmniTagsField";
+
+    openList(ev) {
+        if (ev.target.closest("input, a, button, .o-autocomplete--dropdown-menu")) {
+            return;
+        }
+        const input = ev.currentTarget.querySelector("input");
+        input?.focus();
+        input?.click();
+    }
+}
+
+registry.category("fields").add("omni_tags", {
+    ...many2ManyTagsField,
+    component: OmniTagsField,
+    additionalClasses: ["o_field_many2many_tags"],
+});
+
+/** Odoo's priority drawn with Lucide stars, in the block and in the line above the conversation; saved at once. */
+export class OmniPriorityField extends PriorityField {
+    static template = "ewin_omnichannel_core.OmniPriorityField";
+
+    async updateRecord(value) {
+        await this.props.record.update({ [this.props.name]: value });
+        await this.props.record.save();
+    }
+}
+
+registry.category("fields").add("omni_priority", {
+    ...priorityField,
+    component: OmniPriorityField,
+    additionalClasses: ["o_field_priority"],
+});
+
 /**
- * The form's buttons on one line, whatever the width: those that do not fit
- * fold into a menu at the end of the line instead of wrapping onto a second
- * one, which would take back the height the compact header gave the chat.
+ * The tags to choose from: a search, the tags with a check on the conversation's own,
+ * and a new tag out of the text typed for those who may add tags.
+ */
+export class OmniTagMenu extends Component {
+    static template = "ewin_omnichannel_core.OmniTagMenu";
+    static props = { chosen: Array, setTag: Function, close: { type: Function, optional: true } };
+
+    setup() {
+        this.orm = useService("orm");
+        this.state = useState({ text: "", active: 0, chosen: [...this.props.chosen], tags: [] });
+        this.inputRef = useRef("input");
+        this.canCreate = false;
+        onWillStart(async () => {
+            [this.state.tags, this.canCreate] = await Promise.all([
+                this.orm.searchRead("omnichannel.tag", [], ["name", "color"]),
+                user.checkAccessRight("omnichannel.tag", "create"),
+            ]);
+        });
+        onMounted(() => this.inputRef.el?.focus());
+    }
+
+    get text() {
+        return this.state.text.trim();
+    }
+
+    get items() {
+        const text = this.text.toLowerCase();
+        const items = this.state.tags
+            .filter((tag) => tag.name.toLowerCase().includes(text))
+            .map((tag) => ({ id: tag.id, tag }));
+        if (text && this.canCreate && !this.state.tags.some((tag) => tag.name.toLowerCase() === text)) {
+            items.push({ id: "new", create: this.text });
+        }
+        return items;
+    }
+
+    isChosen(tag) {
+        return this.state.chosen.includes(tag.id);
+    }
+
+    onInput() {
+        this.state.active = 0;
+    }
+
+    onKeydown(ev) {
+        const items = this.items;
+        if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+            ev.preventDefault();
+            const step = ev.key === "ArrowDown" ? 1 : items.length - 1;
+            this.state.active = items.length ? (this.state.active + step) % items.length : 0;
+        } else if (ev.key === "Enter" && items[this.state.active]) {
+            ev.preventDefault();
+            this.choose(items[this.state.active]);
+        }
+    }
+
+    async choose(item) {
+        let tag = item.tag;
+        if (!tag) {
+            if (this.creating) {
+                return;
+            }
+            this.creating = true;
+            try {
+                const [id, name] = await this.orm.call("omnichannel.tag", "name_create", [item.create]);
+                tag = { id, name, color: 0 };
+            } finally {
+                this.creating = false;
+            }
+            this.state.tags.push(tag);
+            this.state.text = "";
+            this.state.active = 0;
+        }
+        const on = !this.isChosen(tag);
+        this.state.chosen = on
+            ? [...this.state.chosen, tag.id]
+            : this.state.chosen.filter((id) => id !== tag.id);
+        await this.props.setTag(tag.id, on);
+    }
+}
+
+/**
+ * The priority and the tags on the line above the conversation, changed there and saved at
+ * once. `shown` says how many tags have room: the others are counted ("+3"), and with none
+ * of them the tags are one button with their number. Whatever is not drawn stays rendered,
+ * hidden and out of the flow, so it can be measured (OmniStatusBarButtons does).
+ */
+export class OmniMarks extends Component {
+    static template = "ewin_omnichannel_core.OmniMarks";
+    static components = { OmniPriorityField };
+    static props = { record: Object, shown: Number, onChange: Function };
+
+    setup() {
+        this.tagsRef = useRef("tags");
+        this.menu = usePopover(OmniTagMenu, { position: "bottom-end", arrow: false, popoverClass: "o_omni_tag_popover" });
+        useEffect(() => this.props.onChange());
+    }
+
+    get tags() {
+        return this.props.record.data.tag_ids.records.map((record) => ({
+            id: record.resId,
+            name: record.data.display_name,
+            color: record.data.color || 0,
+        }));
+    }
+
+    /** The tags past the room there is. */
+    get rest() {
+        return Math.max(this.tags.length - this.props.shown, 0);
+    }
+
+    /** No tag fits: one button stands for them all. */
+    get folded() {
+        return this.tags.length > 0 && this.props.shown < 1;
+    }
+
+    openMenu() {
+        if (this.menu.isOpen) {
+            this.menu.close();
+            return;
+        }
+        // the row, not the button: the button gives its place to another one as tags come and go
+        this.menu.open(this.tagsRef.el, {
+            chosen: this.tags.map((tag) => tag.id),
+            setTag: (id, on) => this.setTag(id, on),
+        });
+    }
+
+    async setTag(id, on) {
+        const record = this.props.record;
+        await record.data.tag_ids.addAndRemove(on ? { add: [id] } : { remove: [id] });
+        await record.save();
+    }
+}
+
+/** An element's width with its margins; nothing for one that is not drawn. */
+function outerWidth(el) {
+    const width = el.getBoundingClientRect().width;
+    if (!width) {
+        return 0;
+    }
+    const style = getComputedStyle(el);
+    return width + (parseFloat(style.marginLeft) || 0) + (parseFloat(style.marginRight) || 0);
+}
+
+/** Widths one after another with the gap between them. */
+function span(widths, gap) {
+    return widths.reduce((sum, width) => sum + width, 0) + gap * Math.max(widths.length - 1, 0);
+}
+
+function gapOf(el) {
+    return parseFloat(getComputedStyle(el).columnGap) || 0;
+}
+
+// the customer's name with its logo and address takes no more than this
+const HEAD_MAX = 440;
+// and narrows to its logo and the start of the name
+const HEAD_MIN = 100;
+
+/**
+ * The form's buttons, the priority and the tags on one line, whatever the width. As the
+ * line narrows the buttons go into a menu one by one (Take stays: it is the first thing
+ * an operator does), then the tags are counted, then they become one button, then the
+ * customer's address leaves the name. Nothing wraps onto a second line, which would take
+ * back the height the compact header gave the chat.
  *
  * Every button stays rendered in the line so it can be measured; the ones past
  * the edge are hidden there and drawn again in the menu.
  */
 export class OmniStatusBarButtons extends StatusBarButtons {
     static template = "ewin_omnichannel_core.OmniStatusBarButtons";
+    static components = { ...StatusBarButtons.components, OmniMarks };
+    static props = { ...StatusBarButtons.props, record: { type: Object, optional: true } };
 
     setup() {
         super.setup?.();
         this.rowRef = useRef("row");
-        this.state = useState({ fit: Infinity });
+        this.state = useState({ fit: Infinity, shown: Infinity });
+        this.measure = this.measure.bind(this);
         useEffect(() => this.measure());
         let observer = null;
         let barWidth = null;
@@ -88,39 +318,135 @@ export class OmniStatusBarButtons extends StatusBarButtons {
         onWillUnmount(() => observer?.disconnect());
     }
 
+    get isSmall() {
+        return this.env.isSmall;
+    }
+
     measure() {
         const row = this.rowRef.el;
-        if (!row) {
+        const slot = row?.parentElement;
+        const bar = row?.closest(".o_form_statusbar");
+        if (!bar) {
             return;
         }
-        // a phone shows the buttons as a list in the header's menu: nothing folds
-        if (this.env.isSmall) {
-            if (this.state.fit !== Infinity) {
-                this.state.fit = Infinity;
-            }
+        const head = bar.querySelector(":scope > .o_widget_omni_chat_head");
+        // a phone shows it all as a list in the header's menu: nothing folds
+        if (this.isSmall) {
+            slot.style.minWidth = "";
+            this.setFit({ fit: Infinity, shown: Infinity });
             return;
         }
-        // Every button stays in the row, the folded ones hidden and out of
-        // the flow, so each is measured even while it sits in the menu.
-        const slot = row.parentElement;
-        const items = [...row.children];
-        const available = slot.clientWidth;
-        const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-        const widths = items.map((item) => item.offsetWidth);
-        const span = (count) =>
-            widths.slice(0, count).reduce((sum, width) => sum + width, 0) +
-            gap * Math.max(count - 1, 0);
-        let fit = items.length;
-        if (span(fit) > available + 0.5) {
-            // the menu's button takes its place at the end of the row
-            const more = slot.querySelector(".o_omni_sbb_more")?.offsetWidth || 110;
-            const slotGap = parseFloat(getComputedStyle(slot).columnGap) || 0;
-            while (fit > 0 && span(fit) + slotGap + more > available + 0.5) {
-                fit--;
-            }
+        const slotGap = gapOf(slot);
+        const buttons = [...row.children];
+        const buttonWidths = buttons.map(outerWidth);
+        const buttonGap = gapOf(row);
+        if (!bar.classList.contains("o_omni_tiny")) {
+            this.moreWidth = slot.querySelector(".o_omni_sbb_more")?.offsetWidth || this.moreWidth || 110;
         }
+        const buttonsWidth = (fit) =>
+            span(buttonWidths.slice(0, fit), buttonGap) +
+            (fit < buttons.length ? (fit ? slotGap : 0) + this.moreWidth : 0);
+        const count = buttons.length;
+        let least = buttons[0]?.querySelector("[name='action_take']") ? 1 : 0;
+        if (least >= count || buttonsWidth(least) >= buttonsWidth(count)) {
+            least = count; // a menu wider than the buttons it would hold saves nothing
+        }
+
+        const marks = slot.querySelector(".o_omni_marks");
+        const tagWidths = marks ? [...marks.querySelectorAll(".o_omni_mark_tag")].map(outerWidth) : [];
+        const marksWidth = (shown) => {
+            if (!marks) {
+                return 0;
+            }
+            const width = (selector) => outerWidth(marks.querySelector(selector));
+            const tags = marks.querySelector(".o_omni_marks_tags");
+            const parts = tagWidths.slice(0, shown);
+            if (tagWidths.length && !shown) {
+                parts.push(width(".o_omni_tags_count"));
+            } else {
+                if (shown < tagWidths.length) {
+                    parts.push(width(".o_omni_tags_rest"));
+                }
+                parts.push(width(".o_omni_tags_add"));
+            }
+            return slotGap + width(".o_omni_marks_priority") + gapOf(marks) + span(parts, gapOf(tags));
+        };
+
+        // what the rest of the line leaves; the name counts whole, its subject gives way
+        const statusButtons = [...bar.querySelectorAll(".o_field_statusbar button")].filter((el) => el.offsetWidth);
+        const statusFolded = statusButtons.length === 1;
+        const style = getComputedStyle(bar);
+        const others = [...bar.children]
+            .filter((el) => el !== slot && el !== head)
+            // a status folded into one button may be squeezed under it
+            .map((el) => Math.max(outerWidth(el), statusFolded && el.contains(statusButtons[0]) ? statusButtons[0].offsetWidth : 0))
+            .filter(Boolean);
+        const parts = others.length + 1 + (head ? 1 : 0);
+        const room = bar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+            - others.reduce((sum, width) => sum + width, 0) - gapOf(bar) * (parts - 1);
+        const name = this.headWidths(head);
+
+        // from everything on the line to the least there can be; the first that fits stays
+        const steps = [];
+        for (let fit = count; fit >= least; fit--) {
+            steps.push({ fit, shown: tagWidths.length });
+        }
+        for (let shown = tagWidths.length - 1; shown >= 0; shown--) {
+            steps.push({ fit: least, shown });
+        }
+        const need = (step) => buttonsWidth(step.fit) + marksWidth(step.shown);
+        const found = steps.find((step) => need(step) + name.whole <= room + 0.5);
+        let chosen = found || steps.at(-1);
+        let minimum = need(chosen);
+        // A tablet held upright: the status is one button already and the line is still too
+        // long, so Take goes into the menu as well, then the menu's button loses its word
+        // and the customer keeps the logo alone.
+        let tiny = false;
+        if (!found && statusFolded && minimum + HEAD_MIN > room) {
+            chosen = { fit: least === count && count < 2 ? count : 0, shown: 0 };
+            minimum = need(chosen);
+            tiny = minimum + HEAD_MIN > room;
+        }
+        bar.classList.toggle("o_omni_tiny", tiny);
+        // without its address the name still has room of its own
+        bar.classList.toggle("o_omni_tight", !found);
+        if (head) {
+            head.style.maxWidth = `${Math.min(HEAD_MAX, Math.max(found ? name.whole : name.short, Math.floor(room - need(chosen))))}px`;
+        }
+        // the line's other parts narrow before the least that always stays
+        slot.style.minWidth = tiny ? "max-content" : `${Math.ceil(found ? Math.min(...steps.map(need)) : minimum)}px`;
+        this.setFit(chosen);
+    }
+
+    /** The customer's button with the address on the channel and without it. */
+    headWidths(head) {
+        const button = head?.querySelector(".o_omni_head");
+        if (!button) {
+            return { whole: 0, short: 0 };
+        }
+        const style = getComputedStyle(button);
+        const edges = ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"]
+            .reduce((sum, name) => sum + (parseFloat(style[name]) || 0), 0);
+        const width = (selector) => {
+            const el = button.querySelector(selector);
+            return el ? Math.max(el.scrollWidth, Math.ceil(el.getBoundingClientRect().width)) : 0;
+        };
+        const gap = gapOf(button);
+        const short = edges + span(
+            [".o_omni_head_logo", ".o_omni_head_name", ".o_omni_head_chevron"].map(width).filter(Boolean), gap);
+        const handle = width(".o_omni_head_handle");
+        return {
+            short: Math.min(short, HEAD_MAX),
+            whole: Math.min(handle ? short + gap + handle : short, HEAD_MAX),
+        };
+    }
+
+    setFit({ fit, shown }) {
         if (fit !== this.state.fit) {
             this.state.fit = fit;
+        }
+        if (shown !== this.state.shown) {
+            this.state.shown = shown;
         }
     }
 

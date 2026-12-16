@@ -48,3 +48,17 @@ class TestEmailClientImap(TransactionCase):
         context = conn.starttls.call_args.args[0]
         self.assertTrue(context.check_hostname)
         self.assertEqual(context.verify_mode, ssl.CERT_REQUIRED)
+
+    def test_a_refused_login_and_an_unreachable_server_read_differently(self):
+        import imaplib
+        from odoo.addons.ewin_omnichannel_email.services.email_client import EmailError
+        conn = self._connect()
+        conn.login.side_effect = imaplib.IMAP4.error(b"[AUTHENTICATIONFAILED] Invalid credentials (Failure)")
+        with patch(f"{CLIENT}.imaplib.IMAP4_SSL", return_value=conn), self.assertRaises(EmailError) as refused:
+            EmailClient(self.account).connect_imap()
+        self.assertIn("login refused", str(refused.exception))
+        with patch(f"{CLIENT}.imaplib.IMAP4_SSL", side_effect=OSError("[Errno -2] Name or service not known")), \
+                self.assertRaises(EmailError) as unreachable:
+            EmailClient(self.account).connect_imap()
+        self.assertIn("cannot reach the IMAP server", str(unreachable.exception))
+        self.assertNotIn("login", str(unreachable.exception))

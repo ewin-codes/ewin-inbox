@@ -1,0 +1,56 @@
+// the setup offer on an empty list of conversations or connections, and the Channels cards
+
+.o_omni_setup_offer {
+    max-width: 30rem;
+    padding: 2rem 1rem;
+    pointer-events: auto;
+
+    .o_omni_setup_offer_icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 4.5rem;
+        height: 4.5rem;
+        margin-bottom: 1.5rem;
+        border-radius: 1rem;
+        background-color: rgba($primary, 0.12);
+        color: $primary;
+
+        svg {
+            width: 2rem;
+            height: 2rem;
+        }
+    }
+
+    .o_omni_setup_offer_title {
+        margin-bottom: 0.75rem;
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: $body-color;
+    }
+
+    .o_omni_setup_offer_text {
+        margin-bottom: 1.5rem;
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: $text-muted;
+    }
+
+    .o_omni_setup_offer_button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+
+        svg {
+            width: 1.1rem;
+            height: 1.1rem;
+        }
+    }
+
+    .o_omni_setup_offer_note {
+        margin: 1rem 0 0;
+        font-size: 0.875rem;
+        color: $body-color;
+    }
+}

@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ewin_omnichannel_core.InboxSetupWizard">
+        <div class="o_omni_setup o_inbox_setup" t-if="state.data">
+            <t t-set="data" t-value="state.data"/>
+            <div class="o_omni_setup_body">
+                <OmniSetupStepper steps="data.steps" current="data.current"/>
+
+                <!-- 1. the channels -->
+                <t t-if="data.step === 'channels'">
+                    <div class="o_inbox_setup_intro">
+                        <h3 class="o_omni_setup_title">Where do your customers write?</h3>
+                        <div class="text-muted">Pick one or more channels. The others can be connected later.</div>
+                    </div>
+                    <div class="o_inbox_setup_cards">
+                        <t t-foreach="channelCards" t-as="card" t-key="card.code">
+                            <div t-attf-class="o_inbox_setup_pick {{ card.selected ? 'is-selected' : '' }} {{ card.selectable ? '' : 'is-off' }}"
+                                 t-att-role="card.selectable ? 'checkbox' : undefined"
+                                 t-att-aria-checked="card.selectable ? (card.selected ? 'true' : 'false') : undefined"
+                                 t-att-tabindex="card.selectable ? 0 : undefined"
+                                 t-on-click="() => this.toggle(card)"
+                                 t-on-keydown="(ev) => (ev.key === ' ' or ev.key === 'Enter') and this.toggle(card)">
+                                <img t-if="card.image_url" class="o_inbox_setup_logo" t-att-src="card.image_url" alt=""/>
+                                <div class="o_inbox_setup_pick_text">
+                                    <div class="o_inbox_setup_pick_name">
+                                        <t t-esc="card.name"/>
+                                        <span t-if="card.connected_label" class="o_inbox_setup_tag text-success" t-esc="card.connected_label"/>
+                                        <span t-elif="card.module_state === 'installable' and !card.selectable" class="o_inbox_setup_tag text-muted">Not installed</span>
+                                    </div>
+                                    <div class="o_inbox_setup_pick_need" t-esc="card.need"/>
+                                </div>
+                                <div class="o_inbox_setup_pick_end">
+                                    <a t-if="card.module_state === 'missing'" t-att-href="card.apps_url" target="_blank" rel="noopener"
+                                       t-on-click.stop="">Get it on Odoo Apps <OmniSetupIcon name="'external-link'" size="13"/></a>
+                                    <span t-elif="card.selectable" class="o_inbox_setup_check">
+                                        <OmniSetupIcon t-if="card.selected" name="'check'" size="14"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    <div t-if="hasInstallable" class="o_inbox_setup_info">
+                        <OmniSetupIcon name="'info'" size="14"/>
+                        <span t-if="data.can_install">The modules they need are installed automatically.</span>
+                        <span t-else="">A channel that is not installed is added by your Odoo administrator.</span>
+                    </div>
+                    <!-- on request: a personal account, or a channel that is not above -->
+                    <div t-if="personalCards.length" class="o_inbox_setup_personal">
+                        <div class="o_inbox_setup_personal_title">We connect on request</div>
+                        <div class="o_inbox_setup_personal_row">
+                            <a t-foreach="personalCards" t-as="card" t-key="card.code" class="o_inbox_setup_personal_item"
+                               t-att-href="card.contact_url" target="_blank" rel="noopener" t-att-title="card.need">
+                                <img t-if="card.image_url" t-att-src="card.image_url" alt=""/>
+                                <span class="o_inbox_setup_personal_name" t-esc="card.name"/>
+                                <span class="o_inbox_setup_personal_link">
+                                    Contact us <OmniSetupIcon name="'arrow-up-right'" size="14"/>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- 2. the modules to install -->
+                <t t-if="data.step === 'install'">
+                    <div class="o_omni_setup_head">
+                        <span class="o_omni_setup_head_icon"><OmniSetupIcon name="'plug'" size="22"/></span>
+                        <div>
+                            <h3 class="o_omni_setup_title">Install the channel modules</h3>
+                            <div class="text-muted">Odoo restarts and the wizard opens again.</div>
+                        </div>
+                    </div>
+                    <div class="o_omni_setup_box">
+                        <div t-foreach="data.install" t-as="row" t-key="row.module" class="o_omni_setup_box_row">
+                            <div class="o_omni_setup_box_title">
+                                <span t-esc="row.name"/>
+                                <span class="o_inbox_setup_module" t-esc="row.module"/>
+                            </div>
+                            <div t-if="row.apps" class="o_omni_setup_box_text" t-esc="appsLabel(row)"/>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- 3. a channel, as its connector describes it -->
+                <t t-if="data.step === 'channel'">
+                    <t t-set="channel" t-value="data.channel"/>
+                    <div class="o_omni_setup_head">
+                        <span class="o_omni_setup_head_icon o_inbox_setup_head_logo">
+                            <img t-if="channel.image_url" t-att-src="channel.image_url" alt=""/>
+                            <OmniSetupIcon t-else="" name="'plug'" size="22"/>
+                        </span>
+                        <div>
+                            <h3 class="o_omni_setup_title" t-esc="channel.title"/>
+                            <div class="text-muted" t-esc="channel.lead"/>
+                        </div>
+                    </div>
+                    <div t-if="channel.instructions.length" class="o_omni_setup_box">
+                        <div t-foreach="channel.instructions" t-as="item" t-key="item_index" class="o_omni_setup_box_row">
+                            <div class="o_omni_setup_box_title">
+                                <span><t t-if="channel.instructions.length > 1"><t t-esc="item_index + 1"/>. </t><t t-esc="item.title"/></span>
+                                <a t-if="item.url" t-att-href="item.url" target="_blank" rel="noopener">
+                                    <t t-esc="item.url_label or item.url"/> <OmniSetupIcon name="'external-link'" size="13"/>
+                                </a>
+                            </div>
+                            <div t-if="item.text" class="o_omni_setup_box_text" t-esc="item.text"/>
+                            <OmniSetupDisclosure t-if="item.details" title="detailsTitle">
+                                <div class="o_omni_setup_hint mt-0" t-esc="item.details"/>
+                            </OmniSetupDisclosure>
+                        </div>
+                    </div>
+                    <div t-if="channel.more" class="o_inbox_setup_more">
+                        <OmniSetupDisclosure title="channel.more.title">
+                            <div class="text-muted" t-esc="channel.more.text"/>
+                        </OmniSetupDisclosure>
+                    </div>
+                    <div class="o_inbox_setup_fields">
+                    <div t-foreach="channel.fields" t-as="field" t-key="field.name"
+                         t-attf-class="o_omni_setup_field {{ field.size ? 'is-' + field.size : '' }}">
+                        <label class="o_omni_setup_label" t-att-for="'o_inbox_setup_' + field.name" t-esc="field.label"/>
+                        <select t-if="field.type === 'select'" t-att-id="'o_inbox_setup_' + field.name" class="form-select"
+                                t-att-disabled="state.busy" t-on-change="(ev) => this.onChange(field, ev)">
+                            <t t-foreach="field.options" t-as="option" t-key="option_index">
+                                <option t-att-value="option[0]" t-att-selected="isChosen(field, option)"
+                                        t-esc="option[1]"/>
+                            </t>
+                        </select>
+                        <div t-elif="field.type === 'secret'" class="o_inbox_setup_secret">
+                            <input t-att-id="'o_inbox_setup_' + field.name" type="text" autocomplete="off" spellcheck="false"
+                                   t-attf-class="form-control {{ state.shown[field.name] ? '' : 'o_inbox_setup_secret_hidden' }}"
+                                   t-att-placeholder="field.placeholder or ''" t-att-value="state.values[field.name]"
+                                   t-on-input="(ev) => this.onInput(field, ev)"
+                                   t-on-keydown="(ev) => ev.key === 'Enter' and this.check()"/>
+                            <button type="button" class="o_inbox_setup_eye" t-att-title="eyeTitle(field)"
+                                    t-on-click="() => state.shown[field.name] = !state.shown[field.name]">
+                                <OmniSetupIcon name="state.shown[field.name] ? 'eye-off' : 'eye'" size="18"/>
+                            </button>
+                        </div>
+                        <input t-else="" t-att-id="'o_inbox_setup_' + field.name" t-att-type="inputType(field)" class="form-control"
+                               autocomplete="off" t-att-placeholder="field.placeholder or ''" t-att-value="state.values[field.name]"
+                               t-on-input="(ev) => this.onInput(field, ev)" t-on-change="(ev) => this.onChange(field, ev)"
+                               t-on-keydown="(ev) => ev.key === 'Enter' and !field.refresh and this.check()"/>
+                        <div t-if="field.type === 'secret' and field.saved" class="o_omni_setup_hint">
+                            <OmniSetupIcon name="'lock'" size="13"/> <t t-esc="savedHint"/>
+                        </div>
+                        <div t-elif="field.hint" class="o_omni_setup_hint">
+                            <OmniSetupIcon t-if="field.type === 'secret'" name="'lock'" size="13"/> <t t-esc="field.hint"/>
+                        </div>
+                    </div>
+                    </div>
+                    <div t-foreach="channel.copy" t-as="row" t-key="row_index" class="o_omni_setup_field">
+                        <span class="o_omni_setup_label" t-esc="row.label"/>
+                        <div class="o_inbox_setup_copy">
+                            <code t-esc="row.value"/>
+                            <button type="button" class="btn btn-link p-0" t-on-click="() => this.copy(row.value)">
+                                <OmniSetupIcon name="'copy'" size="14"/> Copy
+                            </button>
+                        </div>
+                    </div>
+                    <div t-foreach="channel.notes" t-as="note" t-key="note_index" t-attf-class="o_omni_setup_note {{ note.info ? 'is-info' : '' }}">
+                        <div t-if="note.title" class="o_omni_setup_note_title">
+                            <OmniSetupIcon name="note.info ? 'info' : 'triangle-alert'" size="16"/> <t t-esc="note.title"/>
+                        </div>
+                        <div class="o_omni_setup_note_text">
+                            <t t-esc="note.text"/>
+                            <OmniSetupDisclosure t-if="note.help === 'public_url'" title="offlineHelpTitle">
+                                <t t-call="ewin_omnichannel_core.InboxSetupOfflineHelp"/>
+                            </OmniSetupDisclosure>
+                        </div>
+                    </div>
+                    <div t-if="data.check_message" t-attf-class="mt-3 {{ data.check_ok ? 'text-success' : 'text-danger' }} o_inbox_setup_result"
+                         t-esc="data.check_message"/>
+                </t>
+
+                <!-- 4. done -->
+                <t t-if="data.step === 'done'">
+                    <div class="text-center mb-4">
+                        <span class="o_inbox_setup_ready"><OmniSetupIcon name="'check'" size="28"/></span>
+                        <h3 class="o_omni_setup_title mt-3">Your channels are connected</h3>
+                        <div class="text-muted">Write to each one yourself: the message appears in the Inbox.</div>
+                    </div>
+                    <div t-foreach="data.done" t-as="row" t-key="row_index" class="o_omni_setup_card d-flex gap-3 align-items-center">
+                        <img t-if="row.image_url" class="o_inbox_setup_logo" t-att-src="row.image_url" alt=""/>
+                        <div>
+                            <div class="fw-bold" t-esc="row.name"/>
+                            <div class="text-muted" t-esc="row.hint"/>
+                        </div>
+                    </div>
+                    <div t-if="data.done_offline" class="o_omni_setup_note">
+                        <div class="o_omni_setup_note_title">
+                            <OmniSetupIcon name="'triangle-alert'" size="16"/> Odoo is not reachable from the internet
+                        </div>
+                        <div class="o_omni_setup_note_text">
+                            Viber, WhatsApp, Messenger and Instagram deliver messages only once Odoo opens at an https address reachable from the internet. Telegram, email and the website chat work as they are.
+                            <OmniSetupDisclosure title="offlineHelpTitle">
+                                <t t-call="ewin_omnichannel_core.InboxSetupOfflineHelp"/>
+                            </OmniSetupDisclosure>
+                        </div>
+                    </div>
+                    <button type="button" class="o_inbox_setup_extras" t-on-click="openExtras">
+                        <span class="o_omni_setup_head_icon"><OmniSetupIcon name="'sparkles'" size="20"/></span>
+                        <span class="o_inbox_setup_extras_text">
+                            <span class="fw-bold">What else the Inbox can do</span>
+                            <span class="text-muted">An AI consultant, personal accounts, other channels</span>
+                        </span>
+                        <OmniSetupIcon name="'arrow-right'" size="16"/>
+                    </button>
+                </t>
+            </div>
+
+            <div class="o_omni_setup_footer">
+                <button t-if="data.step !== 'channels'" type="button" class="btn btn-secondary"
+                        t-att-disabled="state.busy" t-on-click="back">
+                    <OmniSetupIcon name="'arrow-left'" size="14"/> Back
+                </button>
+                <span t-elif="selectedCount" class="o_inbox_setup_selected" t-esc="selectedLabel"/>
+                <div class="o_omni_setup_footer_end">
+                    <span t-if="data.step !== 'done'" class="o_omni_setup_count" t-esc="stepCount"/>
+                    <button t-if="data.step === 'channels'" type="button" class="btn btn-primary"
+                            t-att-disabled="state.busy or !selectedCount" t-on-click="next">
+                        Next step <OmniSetupIcon name="'arrow-right'" size="14"/>
+                    </button>
+                    <button t-if="data.step === 'install'" type="button" class="btn btn-primary"
+                            t-att-disabled="state.busy" t-on-click="install">
+                        <OmniSetupIcon t-if="state.busy" name="'loader-circle'" size="14" className="'o_inbox_setup_spin'"/> Install
+                    </button>
+                    <button t-if="data.step === 'channel'" type="button" class="btn btn-primary"
+                            t-att-disabled="state.busy" t-on-click="check">
+                        <t t-esc="checkLabel"/> <OmniSetupIcon name="'arrow-right'" size="14"/>
+                    </button>
+                    <button t-if="data.step === 'done'" type="button" class="btn btn-primary" t-on-click="openInbox">
+                        Open Inbox <OmniSetupIcon name="'arrow-right'" size="14"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- what to do when the channels cannot reach Odoo -->
+    <t t-name="ewin_omnichannel_core.InboxSetupOfflineHelp">
+        <ol class="o_inbox_setup_offline">
+            <li>Give Odoo a domain name with an https certificate: whoever runs your server can do it.</li>
+            <li>Sign in to Odoo at the new address as an administrator: Odoo remembers it.</li>
+            <li>Open the connection in Configuration, Connections. For Viber press Register Webhook; for WhatsApp, Messenger and Instagram paste the new webhook address into the Meta app.</li>
+        </ol>
+    </t>
+</templates>

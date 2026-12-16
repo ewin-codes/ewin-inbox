@@ -1,6 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
 
+    <t t-name="ewin_omnichannel_core.OmniStatsChart">
+        <section class="o_omni_stats_card">
+            <div class="o_omni_stats_card_head">
+                <h2 t-esc="props.title"/>
+                <t t-if="props.legend and props.top">
+                    <span t-foreach="props.legend" t-as="item" t-key="item.tone" class="o_omni_stats_legend">
+                        <span class="o_omni_stats_swatch" t-att-data-tone="item.tone"/>
+                        <t t-esc="item.name"/>
+                    </span>
+                </t>
+            </div>
+            <t t-if="props.top">
+                <div class="o_omni_stats_top" t-esc="props.top"/>
+                <div class="o_omni_stats_columns" t-att-class="{ o_omni_stats_columns_two: props.legend }">
+                    <button t-foreach="props.rows" t-as="row" t-key="row.key" type="button"
+                            class="o_omni_stats_column" t-on-click="() => this.props.onOpen(row)"
+                            t-att-aria-label="describe(row)">
+                        <span t-foreach="row.bars" t-as="bar" t-key="bar_index" class="o_omni_stats_column_bar"
+                              t-att-data-tone="bar.tone" t-att-style="'height: ' + bar.height + '%'"/>
+                        <span class="o_omni_stats_tip" t-att-data-side="row.side">
+                            <t t-esc="row.label"/>:
+                            <t t-foreach="row.tip" t-as="part" t-key="part_index">
+                                <t t-if="part.name" t-esc="part.name + ' '"/><b t-esc="part.value"/><t t-if="!part_last">, </t>
+                            </t>
+                        </span>
+                    </button>
+                </div>
+                <div class="o_omni_stats_axis">
+                    <span t-foreach="props.rows" t-as="row" t-key="row.key" t-esc="row.showLabel ? row.label : ''"/>
+                </div>
+            </t>
+            <p t-else="" class="o_omni_stats_hint" t-esc="props.empty"/>
+        </section>
+    </t>
+
     <t t-name="ewin_omnichannel_core.OmniStatistics">
         <div class="o_action o_omni_stats">
             <div class="o_omni_stats_head">
@@ -43,20 +78,7 @@
                 <p t-if="isEmpty" class="o_omni_stats_empty">No requests in this period.</p>
 
                 <div class="o_omni_stats_row">
-                    <section class="o_omni_stats_card o_omni_stats_card_wide">
-                        <h2 t-esc="seriesTitle"/>
-                        <div class="o_omni_stats_columns">
-                            <button t-foreach="series" t-as="bar" t-key="bar.key" type="button"
-                                    class="o_omni_stats_column" t-on-click="() => this.open(bar.label, bar.domain)"
-                                    t-att-aria-label="bar.label + ': ' + bar.value">
-                                <span class="o_omni_stats_column_bar" t-att-style="'height: ' + bar.height + '%'"/>
-                                <span class="o_omni_stats_tip"><t t-esc="bar.label"/>: <b t-esc="bar.value"/></span>
-                            </button>
-                        </div>
-                        <div class="o_omni_stats_axis">
-                            <span t-foreach="series" t-as="bar" t-key="bar.key" t-esc="bar.showLabel ? bar.label : ''"/>
-                        </div>
-                    </section>
+                    <OmniStatsChart t-props="requestsChart"/>
                     <section class="o_omni_stats_card">
                         <h2>Where they write</h2>
                         <t t-if="state.data.channels.length">
@@ -79,8 +101,13 @@
                     </section>
                 </div>
 
+                <div class="o_omni_stats_row o_omni_stats_row_even">
+                    <OmniStatsChart t-props="messagesChart"/>
+                    <OmniStatsChart t-props="responseChart"/>
+                </div>
+
                 <div class="o_omni_stats_row">
-                    <section class="o_omni_stats_card o_omni_stats_card_wide">
+                    <section class="o_omni_stats_card">
                         <h2>Operators</h2>
                         <table t-if="state.data.operators.length" class="o_omni_stats_table">
                             <thead>

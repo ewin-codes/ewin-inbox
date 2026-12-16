@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 14:01+0000\n"
-"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"POT-Creation-Date: 2026-12-14 16:31+0000\n"
+"PO-Revision-Date: 2026-12-14 16:31+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -18,6 +18,12 @@ msgstr ""
 #. module: ewin_omnichannel_viber
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_viber.view_account_form_viber
 msgid "API Base URL"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Apply for a Viber bot"
 msgstr ""
 
 #. module: ewin_omnichannel_viber
@@ -43,6 +49,17 @@ msgstr ""
 #. module: ewin_omnichannel_viber
 #: model:ir.model.fields,field_description:ewin_omnichannel_viber.field_omnichannel_account__viber_bot_uri
 msgid "Bot URI"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Bot token"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#: model:ir.model,name:ewin_omnichannel_viber.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
 msgstr ""
 
 #. module: ewin_omnichannel_viber
@@ -75,6 +92,18 @@ msgstr ""
 #. module: ewin_omnichannel_viber
 #: model:ir.model,name:ewin_omnichannel_viber.model_omnichannel_account
 msgid "Omnichannel Channel Account"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste the bot token"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Paste the token of the bot Viber issued"
 msgstr ""
 
 #. module: ewin_omnichannel_viber
@@ -210,8 +239,26 @@ msgstr ""
 
 #. module: ewin_omnichannel_viber
 #. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Viber for Business"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "Viber issues a bot only after an application and a contract"
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
 #: code:addons/ewin_omnichannel_viber/models/viber_connector.py:0
 msgid "Viber rejected the message data."
+msgstr ""
+
+#. module: ewin_omnichannel_viber
+#. odoo-python
+#: code:addons/ewin_omnichannel_viber/wizards/omnichannel_setup_wizard.py:0
+msgid "We can help: info@ewin.codes"
 msgstr ""
 
 #. module: ewin_omnichannel_viber

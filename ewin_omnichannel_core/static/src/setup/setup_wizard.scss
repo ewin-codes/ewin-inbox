@@ -1,0 +1,332 @@
+// the setup window of EWIN Inbox (the shared parts are in setup.scss)
+.o_inbox_setup {
+    .o_inbox_setup_logo {
+        flex: 0 0 auto;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.4rem;
+    }
+
+    .o_omni_setup_head .o_inbox_setup_head_logo {
+        background-color: transparent;
+
+        img {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+        }
+    }
+
+    .o_inbox_setup_intro {
+        margin-bottom: 0.9rem;
+    }
+
+    // the channels to pick: two columns of cards
+    .o_inbox_setup_cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+
+        @include media-breakpoint-down(md) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .o_inbox_setup_pick {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.6rem 0.9rem;
+        border: 1px solid $border-color;
+        border-radius: 0.6rem;
+        background-color: $white;
+        cursor: pointer;
+
+        &:focus {
+            outline: none;
+        }
+
+        &:hover,
+        &:focus-visible {
+            border-color: rgba($primary, 0.5);
+        }
+
+        &.is-selected {
+            border-color: $primary;
+            background-color: rgba($primary, 0.06);
+        }
+
+        &.is-off {
+            cursor: default;
+            background-color: $gray-100;
+
+            &:hover {
+                border-color: $border-color;
+            }
+        }
+    }
+
+    .o_inbox_setup_pick_text {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .o_inbox_setup_pick_name {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        font-weight: 600;
+    }
+
+    .o_inbox_setup_pick_need {
+        font-size: 0.875rem;
+        color: $text-muted;
+    }
+
+    .o_inbox_setup_tag {
+        font-size: 0.8rem;
+        font-weight: normal;
+    }
+
+    .o_inbox_setup_pick_end {
+        display: flex;
+        flex: 0 0 auto;
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+
+    // the box of a card that can be picked: several can be
+    .o_inbox_setup_check {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.25rem;
+        height: 1.25rem;
+        border: 1px solid $gray-500;
+        border-radius: 0.25rem;
+        color: $white;
+    }
+
+    .o_inbox_setup_pick.is-selected .o_inbox_setup_check {
+        border-color: $primary;
+        background-color: $primary;
+    }
+
+    .o_inbox_setup_info {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        color: $text-muted;
+    }
+
+    // on request (a personal account, another channel), apart from the channels the wizard connects
+    .o_inbox_setup_personal {
+        margin-top: 0.6rem;
+        padding-top: 0.6rem;
+        border-top: 1px solid $border-color;
+    }
+
+    .o_inbox_setup_personal_title {
+        font-weight: 600;
+    }
+
+    .o_inbox_setup_personal_row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.6rem;
+        margin-top: 0.4rem;
+
+        @include media-breakpoint-down(md) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .o_inbox_setup_personal_item {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        align-items: center;
+        column-gap: 0.75rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 0.6rem;
+        background-color: $gray-100;
+        color: $body-color;
+
+        &:hover,
+        &:focus-visible {
+            background-color: $o-omni-setup-tint;
+            color: $body-color;
+        }
+
+        img {
+            grid-row: 1 / span 2;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+        }
+    }
+
+    .o_inbox_setup_personal_name {
+        font-weight: 600;
+    }
+
+    .o_inbox_setup_personal_link {
+        font-size: 0.875rem;
+        color: $link-color;
+    }
+
+    // the last step: the way to the page of what else there is
+    .o_inbox_setup_extras {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        width: 100%;
+        margin-top: 1rem;
+        padding: 0.8rem 1rem;
+        border: 0;
+        border-radius: 0.6rem;
+        background-color: $gray-100;
+        color: $body-color;
+        text-align: left;
+
+        &:hover,
+        &:focus-visible {
+            background-color: $o-omni-setup-tint;
+        }
+    }
+
+    .o_inbox_setup_extras_text {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+    }
+
+    .o_inbox_setup_selected {
+        font-weight: 600;
+        color: $primary;
+    }
+
+    .o_inbox_setup_more {
+        margin-top: 0.9rem;
+    }
+
+    .o_inbox_setup_offline {
+        margin: 0;
+        padding-left: 1.25rem;
+
+        li + li {
+            margin-top: 0.25rem;
+        }
+    }
+
+    .o_inbox_setup_module {
+        margin-left: auto;
+        font-weight: normal;
+        font-family: $font-family-monospace;
+        font-size: 0.8rem;
+        color: $text-muted;
+    }
+
+    // the fields of a channel: one a row, or a wide one and a small one side by side (a server and its port)
+    .o_inbox_setup_fields {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem 1rem;
+        margin-top: 1.1rem;
+
+        .o_omni_setup_field {
+            flex: 1 1 100%;
+            min-width: 0;
+            margin-top: 0;
+
+            &.is-wide {
+                flex: 1 1 0;
+            }
+
+            &.is-small {
+                flex: 0 0 8rem;
+            }
+        }
+
+        & + .o_omni_setup_field {
+            margin-top: 1.25rem;
+        }
+    }
+
+    // a secret: a text field whose letters are dots until the eye shows them (a password field makes the browser
+    // offer a password of its own)
+    .o_inbox_setup_secret {
+        position: relative;
+
+        input {
+            padding-right: 2.75rem;
+        }
+
+        .o_inbox_setup_secret_hidden {
+            -webkit-text-security: disc;
+        }
+
+        .o_inbox_setup_eye {
+            position: absolute;
+            top: 50%;
+            right: 0.5rem;
+            transform: translateY(-50%);
+            padding: 0.25rem;
+            border: 0;
+            background: none;
+            color: $text-muted;
+        }
+    }
+
+    // a value to paste into the channel's own settings
+    .o_inbox_setup_copy {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.5rem;
+        background-color: $gray-100;
+
+        code {
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            color: $body-color;
+        }
+
+        .btn {
+            flex: 0 0 auto;
+            text-decoration: none;
+        }
+    }
+
+    .o_inbox_setup_result {
+        white-space: pre-line;
+    }
+
+    .o_omni_setup_card .o_inbox_setup_logo + div {
+        min-width: 0;
+    }
+
+    .o_inbox_setup_ready {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        background-color: rgba($success, 0.15);
+        color: $success;
+    }
+
+    .o_inbox_setup_spin svg {
+        animation: o_inbox_setup_spin 1s linear infinite;
+    }
+}
+
+@keyframes o_inbox_setup_spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

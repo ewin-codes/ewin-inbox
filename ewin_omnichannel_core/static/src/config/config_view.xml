@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ewin_omnichannel_core.ConfigPanel">
+        <div class="o_control_panel o_omni_config_panel" t-ref="root" data-command-category="actions">
+            <div class="o_omni_config_bar">
+                <div class="o_omni_config_head">
+                    <button t-if="parent" type="button" class="btn btn-secondary o_omni_config_back" t-on-click="parent.onSelected"
+                            aria-label="Back to the list" data-tooltip="Back to the list">
+                        <OmniSetupIcon name="'arrow-left'" size="18"/>
+                    </button>
+                    <div class="o_omni_config_titles">
+                        <a t-if="parent" class="o_omni_config_parent" t-att-href="parent.url" t-on-click.prevent="parent.onSelected" t-esc="parent.name"/>
+                        <h1 class="o_omni_config_title" t-esc="title"/>
+                    </div>
+                </div>
+                <div class="o_omni_config_buttons d-print-none" t-ref="mainButtons">
+                    <t t-slot="control-panel-create-button"/>
+                    <t t-slot="layout-buttons"/>
+                    <t t-slot="control-panel-always-buttons"/>
+                    <t t-slot="control-panel-status-indicator"/>
+                    <t t-slot="control-panel-additional-actions"/>
+                </div>
+                <button t-if="section.title" type="button" class="btn btn-link o_omni_config_help" t-att-class="{ o_omni_config_help_open: guide.open }"
+                        t-att-aria-expanded="guide.open ? 'true' : 'false'" t-on-click="toggleGuide">
+                    <OmniSetupIcon name="'info'" size="16"/> How it works <OmniSetupIcon name="'chevron-down'" size="14" className="'o_omni_config_chevron'"/>
+                </button>
+                <div class="o_omni_config_search">
+                    <t t-if="isList" t-slot="layout-actions"/>
+                    <t t-slot="control-panel-navigation-additional"/>
+                    <t t-slot="control-panel-selection-actions"/>
+                </div>
+                <div t-if="pagerProps and pagerProps.total > 0" class="o_cp_pager text-nowrap" role="search">
+                    <Pager t-props="pagerProps"/>
+                </div>
+            </div>
+            <OmniConfigGuide t-if="guide.open" section="section" onHide.bind="toggleGuide"/>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigGuide">
+        <div class="o_omni_guide">
+            <div class="o_omni_guide_head">
+                <span class="o_omni_guide_icon"><OmniSetupIcon name="props.section.icon" size="22"/></span>
+                <div class="o_omni_guide_what">
+                    <div class="o_omni_guide_title" t-esc="props.section.title"/>
+                    <div t-esc="props.section.text"/>
+                </div>
+                <button type="button" class="btn btn-link o_omni_guide_hide" t-on-click="() => props.onHide()">
+                    <OmniSetupIcon name="'x'" size="16"/> Hide
+                </button>
+            </div>
+            <ol class="o_omni_guide_steps">
+                <li t-foreach="props.section.steps" t-as="step" t-key="step_index">
+                    <span class="o_omni_guide_number" t-esc="step_index + 1"/>
+                    <div>
+                        <t t-esc="step.text"/>
+                        <OmniSetupIcon t-if="step.icon" name="step.icon" size="16" className="'o_omni_guide_mark'"/>
+                        <a t-if="step.link" class="o_omni_guide_link" t-att-href="step.link.url" target="_blank" rel="noopener">
+                            <t t-esc="step.link.label"/> <OmniSetupIcon name="'arrow-up-right'" size="14"/>
+                        </a>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigFormButtons">
+        <div class="o_form_status_indicator o_omni_form_buttons" t-att-class="{ o_omni_form_pending: props.model.root.isNew or displayButtons }">
+            <button type="button" class="btn btn-primary o_form_button_save" data-hotkey="s" t-att-disabled="!canSave" t-on-click.stop="save">
+                <t t-call="ewin_omnichannel_core.ConfigSaveLabel"/>
+            </button>
+            <button t-if="props.model.root.isNew or displayButtons" type="button" class="btn btn-secondary o_form_button_cancel" data-hotkey="j" t-on-click.stop="discard">
+                <t t-if="props.model.root.isNew">Cancel</t>
+                <t t-else="">Discard changes</t>
+            </button>
+            <span t-if="!props.model.root.isNew and indicatorMode === 'invalid'" class="text-danger">Fill in the highlighted fields</span>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigSaveLabel">
+        <t t-if="saves.count"><OmniSetupIcon name="'loader-circle'" size="16" className="'o_omni_config_loader'"/> Saving...</t>
+        <t t-else="">Save</t>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigListButtons">
+        <div t-if="props.showButtons and (editedRecord or saves.count)" class="o_list_buttons" role="toolbar" aria-label="Main actions">
+            <button type="button" class="btn btn-primary o_list_button_save" data-hotkey="s" t-att-disabled="!canSaveRow" t-on-click.stop="onClickSave">
+                <t t-call="ewin_omnichannel_core.ConfigSaveLabel"/>
+            </button>
+            <button t-if="editedRecord" type="button" class="btn btn-secondary o_list_button_discard" data-hotkey="j" t-on-click.stop="onClickDiscard" t-on-mousedown="onMouseDownDiscard">
+                Discard
+            </button>
+        </div>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigFormActions" t-inherit="web.FormCogMenu" t-inherit-mode="primary">
+        <xpath expr="//button[@data-hotkey='u']" position="replace">
+            <button type="button" class="btn btn-secondary d-print-none o_omni_actions_button" data-hotkey="u">
+                Actions <OmniSetupIcon name="'chevron-down'" size="14"/>
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigListActions" t-inherit="web.ListCogMenu" t-inherit-mode="primary">
+        <xpath expr="//button[@data-hotkey='u']" position="replace">
+            <button type="button" class="btn btn-secondary d-print-none o_omni_actions_button" data-hotkey="u">
+                Actions <OmniSetupIcon name="'chevron-down'" size="14"/>
+            </button>
+        </xpath>
+    </t>
+
+    <!-- The last one: Odoo 18 fills the slot of this button twice and draws the second -->
+    <t t-name="ewin_omnichannel_core.ConfigFormView" t-inherit="web.FormView" t-inherit-mode="primary">
+        <xpath expr="(//button[hasclass('o_form_button_create')])[last()]" position="replace">
+            <button t-if="canCreate" type="button" class="btn btn-secondary o_form_button_create" data-hotkey="c" t-on-click.stop="create">
+                <OmniSetupIcon name="'plus'" size="16"/> <t t-esc="createLabel"/>
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.ConfigListView" t-inherit="web.ListView" t-inherit-mode="primary">
+        <xpath expr="//button[hasclass('o_list_button_add')]" position="replace">
+            <button t-if="!editedRecord and !saves.count and activeActions.create and props.showButtons" type="button" class="btn btn-primary o_list_button_add" data-hotkey="c" t-on-click="onClickCreate" data-bounce-button="">
+                <OmniSetupIcon name="'plus'" size="16"/> <t t-esc="createLabel"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

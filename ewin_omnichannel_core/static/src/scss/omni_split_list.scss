@@ -213,6 +213,22 @@ $omni-brand: #714B67;
     color: $body-color;
 }
 
+.o_omni_card_stars {
+    flex: 0 0 auto;
+    display: inline-flex;
+    gap: 1px;
+    color: #d97706;
+
+    &.o_omni_card_urgent {
+        color: #dc2626;
+    }
+}
+
+.o_omni_tag_filters {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
 .o_omni_card_time {
     flex: 0 0 auto;
     font-size: 12px;
@@ -343,7 +359,7 @@ $omni-brand: #714B67;
 }
 
 // ---- a conversation on a phone ----
-// One header line (back, who, the channel, a menu), the thread, the reply card:
+// One header line (back, the channel's logo, who, a menu), the thread, the reply card:
 // nothing else takes a line. The form's buttons and status wait behind the menu,
 // the customer block opens from the name.
 
@@ -376,22 +392,6 @@ $omni-brand: #714B67;
         text-overflow: ellipsis;
         font-weight: 700;
         font-size: 15px;
-    }
-
-    .o_omni_chip {
-        flex: 0 0 auto;
-        max-width: 45%;
-        overflow: hidden;
-        white-space: nowrap;
-
-        img {
-            width: 14px;
-            height: 14px;
-        }
-    }
-
-    .o_omni_chip_logo {
-        display: inline-flex;
     }
 }
 
@@ -475,6 +475,51 @@ $omni-brand: #714B67;
 
             .o_omni_sbb_more {
                 display: none;
+            }
+
+            // the priority and the tags: two rows under the actions
+            .o_omni_marks {
+                display: block;
+                margin: 0;
+                padding: 10px 6px 4px;
+                border-top: 1px solid $border-color;
+
+                .o_omni_menu_label {
+                    display: block;
+                    flex: 1 0 100%;
+                }
+            }
+
+            .o_omni_marks_priority,
+            .o_omni_marks_tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                padding-bottom: 8px;
+            }
+
+            .o_omni_star {
+                padding: 4px 8px 4px 0;
+
+                svg {
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+
+            .o_omni_mark_tag.badge,
+            .o_omni_mark_btn {
+                height: 32px;
+                font-size: 14px;
+            }
+
+            .o_omni_mark_btn {
+                min-width: 36px;
+                border-radius: 16px;
+            }
+
+            .o_omni_mark_remove {
+                padding: 6px 4px;
             }
 
             // the bot's mode: its own row, label shown

@@ -1,10 +1,13 @@
+from bisect import bisect_right
 from collections import defaultdict
 from datetime import datetime, time, timedelta
+from statistics import median as median_of
 
 import pytz
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import SQL
 
 # What a median may be taken of: fixed SQL over omnichannel_episode, never
 # anything a caller sends.
@@ -22,8 +25,8 @@ TOPICS_SHOWN = 5
 class OmnichannelStatistics(models.AbstractModel):
     """The Statistics page's numbers for a period, in one call.
 
-    Everything but the "waiting now" tile counts requests
-    (``omnichannel.episode``). Each number comes with the domain that lists
+    Everything but the "waiting now" tile and the messages by day counts
+    requests (``omnichannel.episode``). Each number comes with the domain that lists
     exactly the records it was made of: the page opens that list on a click,
     so the number and the list cannot disagree. Records are always fetched
     through ``search`` (record rules apply); the aggregates then run in SQL
@@ -55,6 +58,7 @@ class OmnichannelStatistics(models.AbstractModel):
         bot_alone = requests.filtered(lambda e: e.bot_replied and not e.operator_replied)
         resolved = Episode.search(closed)
         median = self._omni_median
+        buckets = self._omni_buckets(bounds)
         tiles = {
             "requests": {"value": len(requests),
                          "previous": Episode.search_count(started_before),
@@ -79,7 +83,8 @@ class OmnichannelStatistics(models.AbstractModel):
                        "end": bounds["last_day"].isoformat(),
                        "bucket": bounds["bucket"]},
             "tiles": tiles,
-            "series": self._omni_series(requests, base, bounds),
+            "series": self._omni_series(requests, responded, base, base + answered_by_person, buckets),
+            "messages": self._omni_messages(buckets, channel_id, operator_id),
             "channels": self._omni_channels(requests, responded, started),
             "operators": self._omni_operators(
                 requests, responded, resolved, started, closed, bot_alone,
@@ -186,9 +191,9 @@ class OmnichannelStatistics(models.AbstractModel):
         return None if value is None else int(round(value))
 
     @api.model
-    def _omni_series(self, requests, base, bounds):
-        """New requests per hour, day or week of the period, every bucket
-        present."""
+    def _omni_buckets(self, bounds):
+        """The hours, days or weeks of the period as (key, start, end), the
+        bounds in naive UTC."""
         tz = self._omni_tz()
         buckets = []
         if bounds["bucket"] == "hour":
@@ -210,15 +215,66 @@ class OmnichannelStatistics(models.AbstractModel):
                                 max(self._omni_utc(tz, day), bounds["start"]),
                                 min(self._omni_utc(tz, day + timedelta(days=step)), bounds["end"])))
                 day += timedelta(days=step)
-        starts = sorted(requests.mapped("started_at"))
-        series = []
-        for key, start, end in buckets:
-            series.append({
-                "key": key,
-                "value": sum(1 for s in starts if start <= s < end),
-                "domain": base + self._omni_between("started_at", start, end),
-            })
-        return series
+        return buckets
+
+    @api.model
+    def _omni_series(self, requests, responded, base, answered, buckets):
+        """Per bucket: the new requests and the median time to a person's
+        first reply over those a person answered (None without any)."""
+        starts = [start for _key, start, _end in buckets]
+        counts = [0] * len(buckets)
+        times = [[] for _bucket in buckets]
+        for request in requests:
+            counts[bisect_right(starts, request.started_at) - 1] += 1
+        for request in responded:
+            times[bisect_right(starts, request.started_at) - 1].append(request.first_response_seconds)
+        return [{
+            "key": key,
+            "value": count,
+            "domain": base + self._omni_between("started_at", start, end),
+            "first_response": int(round(median_of(seconds))) if seconds else None,
+            "answered_domain": answered + self._omni_between("started_at", start, end),
+        } for (key, start, end), count, seconds in zip(buckets, counts, times)]
+
+    @api.model
+    def _omni_messages(self, buckets, channel_id=None, operator_id=None):
+        """Per bucket: the messages customers wrote and the ones that reached
+        them. Notes and replies that have not gone out are neither. With an
+        operator, the messages of the conversations assigned to them."""
+        Message = self.env["omnichannel.message"]
+        domain = [("is_internal", "=", False)]
+        queue = self.env["omnichannel.conversation"]._omni_queue_domain()
+        if queue:
+            domain.append(("conversation_id", "any", queue))
+        if channel_id:
+            domain.append(("channel_id", "=", channel_id))
+        if operator_id:
+            domain.append(("conversation_id.operator_id", "=", operator_id))
+        self.env.flush_all()
+        # a busy Inbox has too many messages to load: counted in the database,
+        # over the same search as the list behind a column
+        found = Message._search(domain + self._omni_moved(buckets[0][1], buckets[-1][2]))
+        self.env.cr.execute(SQL(
+            "SELECT width_bucket(CASE direction WHEN 'inbound' THEN received_at ELSE sent_at END,"
+            " %s::timestamp[]), direction, count(*)"
+            " FROM omnichannel_message WHERE id IN %s GROUP BY 1, 2",
+            [start for _key, start, _end in buckets], found.subselect()))
+        counts = {(bucket - 1, direction): count for bucket, direction, count in self.env.cr.fetchall()}
+        return [{
+            "key": key,
+            "inbound": counts.get((index, "inbound"), 0),
+            "outbound": counts.get((index, "outbound"), 0),
+            "domain": domain + self._omni_moved(start, end),
+        } for index, (key, start, end) in enumerate(buckets)]
+
+    @api.model
+    def _omni_moved(self, start, end):
+        """The messages that arrived or went out between two moments: the
+        times requests are counted by, so the two charts agree."""
+        arrived = [("direction", "=", "inbound")] + self._omni_between("received_at", start, end)
+        left = ([("direction", "=", "outbound"), ("state", "in", ["sent", "delivered", "read"])]
+                + self._omni_between("sent_at", start, end))
+        return ["|"] + ["&"] * (len(arrived) - 1) + arrived + ["&"] * (len(left) - 1) + left
 
     @api.model
     def _omni_channels(self, requests, responded, started):

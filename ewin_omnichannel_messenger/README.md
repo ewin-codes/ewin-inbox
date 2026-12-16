@@ -19,7 +19,7 @@ docker compose exec -T odoo odoo -d <your-db> -i ewin_omnichannel_messenger --st
 
 (Or from the Odoo Apps UI: install **EWIN Inbox Core**, then **EWIN Inbox
 Messenger**.) After install, create a **Messenger** account under **Inbox →
-Configuration → Accounts** — see below.
+Configuration → Connections** — see below.
 
 ## What it does
 
@@ -78,7 +78,10 @@ Configuration → Accounts** — see below.
 
 ## Configuring the account in Odoo
 
-1. Go to **Inbox → Configuration → Accounts** and create a new account with
+The setup wizard (**EWIN Inbox → Configuration → Setup Wizard**) asks for the
+same values and checks them; the steps below do it by hand.
+
+1. Go to **Inbox → Configuration → Connections** and create a new account with
    channel **Messenger**.
 2. Fill in:
    - **Page ID**

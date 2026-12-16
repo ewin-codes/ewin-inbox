@@ -4,3 +4,4 @@ from . import test_outbound
 from . import test_bridge
 from . import test_lifecycle
 from . import test_public_address
+from . import test_setup_wizard

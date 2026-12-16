@@ -1,7 +1,7 @@
 {
     "name": "EWIN Inbox: WhatsApp",
     "summary": "WhatsApp Business (Meta Cloud API) connector for EWIN Inbox",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.2.0",
     "category": "Productivity/Discuss",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
@@ -20,6 +20,11 @@
         "views/whatsapp_send_template_views.xml",
         "views/omnichannel_conversation_views.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "ewin_omnichannel_whatsapp/static/src/template_section.js",
+        ],
+    },
     "application": False,
     "installable": True,
 }

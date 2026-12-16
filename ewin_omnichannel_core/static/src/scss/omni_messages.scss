@@ -832,7 +832,7 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     // over the menu and the status off the line. The menu always fits.
     .o_omni_sbb {
         flex: 1 1 0;
-        min-width: 34px;
+        min-width: 34px; // OmniStatusBarButtons sets its own
         flex-wrap: nowrap !important;
     }
 
@@ -843,11 +843,12 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         min-width: 0;
     }
 
-    // a long name ends in "…" at 260 px: the line's other parts keep their place
+    // room for a name and its address; past it they end in "…" and the line's other parts keep their place
     .o_widget_omni_chat_head {
-        flex: 0 1 auto;
-        min-width: 120px;
-        max-width: 260px;
+        // narrows alone while it can: a hair taken from the status would fold its steps
+        flex: 0 100000 auto;
+        min-width: 100px;
+        max-width: 440px;
     }
 
     .o_widget_omni_thread_search,
@@ -856,11 +857,32 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     }
 }
 
-// Tight lines keep the essentials: first the login and the subject go from
-// the name, then the bot's mode keeps only its icon.
+// Tight lines keep the essentials: the bot's mode keeps only its icon, then the
+// subject goes. The buttons, the tags and the address give way by the room there is
+// (OmniStatusBarButtons); the block under the name shows the address anyway.
 @container (max-width: 900px) {
     .o_omni_statusbar .o_omni_head .o_omni_head_extra {
         display: none !important;
+    }
+}
+
+// hidden, still measured: the address comes back as soon as it has room
+.o_omni_statusbar.o_omni_tight .o_omni_head .o_omni_head_handle {
+    position: absolute;
+    width: max-content;
+    visibility: hidden;
+}
+
+.o_omni_statusbar.o_omni_tight .o_omni_head .o_omni_head_extra,
+.o_omni_statusbar.o_omni_tiny .o_omni_sbb_more_label {
+    display: none !important;
+}
+
+.o_omni_statusbar.o_omni_tiny .o_widget_omni_chat_head {
+    min-width: 62px;
+
+    .o_omni_head_name {
+        min-width: 0;
     }
 }
 
@@ -883,7 +905,7 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 }
 
 // One block, as tall as the buttons beside it (it is a .btn too), on a light
-// grey of its own so the name, the channel and the chevron read as one thing.
+// grey of its own so the logo, the name and the chevron read as one thing.
 .o_omni_head {
     @include omni-vrow(8px);
     // the buttons' own line height, so the block is exactly as tall as they are
@@ -900,36 +922,27 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         border-color: #d9dbe0;
     }
 
-    // the name is what the line is for: the chip and the rest give way first
     // a block, not the row's inline-flex: an ellipsis needs a block to end in
     .o_omni_head_name {
         display: block !important;
         flex: 0 4 auto;
-        min-width: 56px;
+        min-width: 30px;
         overflow: hidden;
         text-overflow: ellipsis;
         font-weight: 700;
     }
 
-    .o_omni_chip {
+    // a cut address is of no use: the subject gives way first, then the name
+    .o_omni_head_handle {
         flex: 0 1 auto;
-        min-width: 26px;
+        min-width: 0;
         overflow: hidden;
-        padding-top: 0;
-        padding-bottom: 0;
-
-        img {
-            width: 14px;
-            height: 14px;
-        }
-    }
-
-    .o_omni_chip_logo {
-        display: inline-flex;
+        text-overflow: ellipsis;
+        font-size: 13px;
     }
 
     .o_omni_head_extra {
-        flex: 0 8 auto;
+        flex: 0 24 auto;
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -947,6 +960,92 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 
     &.o_omni_head_open .o_omni_head_chevron svg {
         transform: rotate(180deg);
+    }
+}
+
+// the channel's logo before the customer's name, on a phone too
+.o_omni_head_logo {
+    display: inline-flex;
+    flex: 0 0 auto;
+}
+
+.o_omni_handle_field {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+
+    .o_omni_handle_value {
+        overflow-wrap: anywhere;
+        user-select: all;
+    }
+
+    .o_omni_handle_copy {
+        display: inline-flex;
+        padding: 2px;
+    }
+}
+
+// "Telegram  @lena": the channel is the label of the line
+.o_omni_address_label .o_field_widget {
+    margin: 0;
+    font-weight: 500;
+    color: $o-gray-900;
+
+    @include media-breakpoint-down(md) {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-normal;
+        color: $text-muted;
+    }
+}
+
+.o_omni_address {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 10px;
+
+    .o_field_widget {
+        width: auto;
+        margin: 0;
+    }
+
+    .o_omni_address_name {
+        color: $text-muted;
+    }
+}
+
+.o_omni_info[open] {
+    // the arrow that opens the contact is there without a hover
+    .o_field_many2one[name="partner_id"] .o_external_button {
+        visibility: visible;
+    }
+
+    .o_field_omni_tags {
+        width: 100%;
+
+        .o_field_tags {
+            width: 100%;
+            align-items: center;
+            border: 0;
+            cursor: text;
+        }
+
+        // the cross stands on the tag's middle line, as far from its edge as the name is from the other
+        .o_tag .o_delete {
+            margin-right: -3px;
+            line-height: 1;
+
+            .oi {
+                display: block;
+                line-height: 1;
+            }
+        }
+
+        .o_field_many2many_selection {
+            flex: 1 1 90px;
+            width: auto !important;
+        }
     }
 }
 
@@ -981,6 +1080,189 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     align-items: center;
     gap: 4px;
     white-space: nowrap;
+}
+
+// ---- the priority and the tags after the buttons ----
+.o_omni_marks {
+    @include omni-vrow(8px);
+    position: relative;
+    flex: 0 0 auto;
+
+    .o_omni_menu_label {
+        display: none;
+    }
+}
+
+.o_omni_marks_priority {
+    display: inline-flex;
+    flex: 0 0 auto;
+}
+
+.o_omni_marks_tags {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 4px;
+}
+
+.o_omni_stars {
+    display: inline-flex !important;
+    align-items: center;
+}
+
+.o_omni_star {
+    display: inline-flex;
+    padding: 3px 2px;
+    border: 0;
+    background: none;
+    color: $o-gray-500;
+    line-height: 1;
+
+    svg path {
+        fill: none;
+    }
+
+    &.o_omni_star_on {
+        color: $o-main-favorite-color;
+
+        svg path {
+            fill: currentColor;
+        }
+    }
+}
+
+.o_omni_mark_tag.badge {
+    display: inline-flex;
+    max-width: none; // the name has its own limit: Odoo's 100% would cut a hidden one and mislead the measuring
+    align-items: center;
+    gap: 3px;
+    height: 24px;
+    padding: 0 6px 0 9px;
+    line-height: 1;
+    white-space: nowrap;
+
+    .o_omni_mark_name {
+        max-width: 130px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.4;
+    }
+}
+
+.o_omni_mark_remove {
+    display: inline-flex;
+    padding: 2px;
+    border: 0;
+    background: none;
+    color: inherit;
+    opacity: 0.7;
+
+    &:hover,
+    &:focus-visible {
+        opacity: 1;
+    }
+}
+
+.o_omni_mark_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 5px;
+    border: 0;
+    border-radius: 13px;
+    background: none;
+    color: $o-gray-700;
+    font-size: 13px;
+    font-weight: 500;
+
+    &:hover,
+    &:focus-visible {
+        background: $o-gray-200;
+    }
+
+    &.o_omni_tags_rest {
+        background: $o-gray-200;
+    }
+}
+
+// no room for it: still measured, but it holds none (after the rules above it must win over)
+.o_omni_marks .o_omni_mark_off {
+    position: absolute;
+    width: max-content; // the width it has in the line, whatever is left beside it
+    visibility: hidden;
+}
+
+.o_omni_tag_menu {
+    display: flex;
+    flex-direction: column;
+    width: 260px;
+    max-width: 90vw;
+
+    .o_omni_tag_search {
+        width: auto;
+        min-width: 0;
+        margin: 8px 8px 4px;
+        padding: 5px 10px;
+        border: 1px solid $border-color;
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+        outline: none;
+
+        &:focus {
+            border-color: $primary;
+        }
+    }
+
+    .o_omni_tag_list {
+        display: flex;
+        flex-direction: column;
+        max-height: 264px;
+        padding: 4px;
+        overflow-y: auto;
+    }
+
+    .o_omni_tag_item {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 8px;
+        min-height: 32px;
+        padding: 4px 8px;
+        border: 0;
+        border-radius: 6px;
+        background: none;
+        color: inherit;
+        text-align: left;
+
+        &:hover,
+        &.o_omni_tag_active {
+            background: $o-gray-200;
+        }
+
+        .badge {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    .o_omni_tag_new {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .o_omni_tag_check {
+        display: inline-flex;
+        margin-left: auto;
+        color: $primary;
+    }
+
+    .o_omni_tag_none {
+        padding: 6px 8px;
+    }
 }
 
 .o_omni_sbb_menu .o_omni_sbb_menu_item {

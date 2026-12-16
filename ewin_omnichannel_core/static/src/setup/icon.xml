@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ewin_omnichannel_core.OmniSetupIcon">
+        <span t-attf-class="o_omni_icon {{ props.className }}" t-out="svg"/>
+    </t>
+</templates>

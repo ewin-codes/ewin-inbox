@@ -5,7 +5,7 @@
         <field name="model">omnichannel.account</field>
         <field name="inherit_id" ref="ewin_omnichannel_core.view_account_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//sheet" position="inside">
+            <xpath expr="//group[@name='omni_advanced']" position="before">
                 <group string="Live Chat"
                        invisible="channel_code != 'livechat'">
                     <field name="channel_code" invisible="1"/>

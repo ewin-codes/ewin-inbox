@@ -29,7 +29,7 @@ Depends on `ewin_omnichannel_core`.
 
 - `TelegramApiClient` — thin wrapper over the Bot API (`getMe`, `sendMessage`,
   `sendPhoto`, `sendDocument`, `getFile`, `setWebhook`, `deleteWebhook`,
-  `getWebhookInfo`). Classifies errors as retriable or terminal and keeps the
+  `getWebhookInfo`, `getUpdates`). Classifies errors as retriable or terminal and keeps the
   bot token out of any error text.
 - `omnichannel.connector.telegram` — the connector: verifies the webhook
   secret, records the event, normalizes the update, sends outbound messages and
@@ -43,17 +43,21 @@ Depends on `ewin_omnichannel_core`.
 
 ## Connecting a bot
 
+The setup wizard (**EWIN Inbox → Configuration → Setup Wizard**) asks for the
+same values and checks them; the steps below do it by hand.
+
 1. Create a bot with [@BotFather](https://t.me/BotFather) and copy the token it
    gives you.
 2. In Odoo, as an **EWIN Inbox / Administrator**, go to
-   **EWIN Inbox → Configuration → Accounts** and create a record:
+   **EWIN Inbox → Configuration → Connections** and create a record:
    - **Channel:** Telegram
    - **Bot Token:** the BotFather token (admin-only — other roles see a masked
      value)
    - optionally a default team and operator, and the file-download /
      max-size / auto-create-contact preferences
 3. Click **Check Connection**. This calls `getMe` and fills in the bot username
-   and bot id if the token is valid.
+   and bot id if the token is valid. Where Odoo has no public address it also
+   starts fetching the bot's messages, and steps 4 and 5 are not needed.
 4. Click **Register Webhook** to point Telegram at this Odoo instance.
 5. Click **Webhook Status** to confirm Telegram has the webhook on file.
 6. Message the bot from Telegram. The conversation appears in the **Inbox**
@@ -64,13 +68,20 @@ Technical → System Parameters) that Telegram's servers can actually reach — 
 local `http://localhost:8069` will not work. Registration also generates a
 random per-account webhook secret, which is checked on every incoming request.
 
-Use **Remove Webhook** to disconnect. The account's **state** and **last error**
+**Without a public address** (a local or office server) Odoo fetches the
+messages itself: the *EWIN Telegram Poll* scheduled action asks `getUpdates`
+once a minute for every connected bot marked *Fetches Messages Every Minute*.
+The setup wizard also falls back to this when Telegram refuses the webhook
+address. Registering a webhook ends it. A bot that already delivers to another
+address is refused, never taken over: a copy of the database on a test server
+must not take the messages of the real one.
+
+Use **Remove Webhook** to disconnect; it ends the fetching too. The account's **state** and **last error**
 fields are the at-a-glance health check.
 
-> **Send Test** is deliberately not a smoke test: Telegram cannot be messaged
-> without a known chat id, so the button raises an explanatory error until a
-> real conversation exists. Verify outbound delivery by replying to an actual
-> conversation.
+**Send Test** asks who gets the message and sends it at once. Telegram lets a bot
+write only to those who wrote to it first, so the list holds the chats of this
+bot; while it is empty, the window says to write to the bot and gives its link.
 
 ## Security
 
@@ -105,5 +116,3 @@ These are intentionally not implemented in this version:
 - **Editing and deleting messages** — Telegram `edited_message` updates and
   message deletions are not reflected in Inbox.
 - **Groups and channels** — the connector targets one-to-one customer chats.
-- **Polling mode** — updates arrive by webhook only; there is no `getUpdates`
-  long-poll fallback for hosts without a public HTTPS endpoint.

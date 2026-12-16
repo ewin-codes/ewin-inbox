@@ -65,6 +65,25 @@
         </xpath>
     </t>
 
+    <t t-name="ewin_omnichannel_core.OmniSearchBarMenu" t-inherit="web.SearchBarMenu" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_group_by_menu')]/.." position="before">
+            <OmniTagFilters/>
+        </xpath>
+    </t>
+
+    <t t-name="ewin_omnichannel_core.OmniTagFilters">
+        <div t-if="tags.length" class="o_dropdown_container o_omni_tag_filters w-100 w-lg-auto h-100 px-3 mb-4 mb-lg-0 border-end">
+            <div class="px-3 fs-5 mb-2">
+                <span class="me-2 text-primary"><t t-call="ewin_omnichannel_core.Lucide"><t t-set="lucide" t-value="'tag'"/></t></span>
+                <h5 class="o_dropdown_title d-inline">Tags</h5>
+            </div>
+            <CheckboxItem t-foreach="tags" t-as="tag" t-key="tag.id" class="{ 'o_menu_item text-truncate': true, selected: isChosen(tag) }"
+                          checked="isChosen(tag)" closingMode="'none'" onSelected="() => this.toggle(tag)">
+                <t t-esc="tag.name"/>
+            </CheckboxItem>
+        </div>
+    </t>
+
     <t t-name="ewin_omnichannel_core.OmniListSearch">
         <div class="o_omni_list_search" role="search">
             <!-- Odoo's menu of filters and groupings: its own button lies, unseen, over the icon -->
@@ -106,6 +125,11 @@
             <div class="o_omni_card_main">
                 <div class="o_omni_card_row">
                     <span class="o_omni_card_name" t-esc="name"/>
+                    <span t-if="stars.length" class="o_omni_card_stars" t-att-class="{ o_omni_card_urgent: stars.length > 1 }" t-att-title="priorityLabel">
+                        <t t-foreach="stars" t-as="star" t-key="star" t-call="ewin_omnichannel_core.Lucide">
+                            <t t-set="lucide" t-value="'star'"/><t t-set="lucideSize" t-value="13"/>
+                        </t>
+                    </span>
                     <span class="o_omni_card_time" t-esc="time"/>
                 </div>
                 <div class="o_omni_card_row">
@@ -125,7 +149,7 @@
     <t t-name="ewin_omnichannel_core.SplitPanel">
         <div class="o_omni_split_panel_inner" t-att-class="{'o_omni_phone_menu_open': state.menuOpen}"
              t-on-click.capture="onPanelClick">
-            <!-- A phone: one line on top, as in a messenger: back, who, the channel, and a menu
+            <!-- A phone: one line on top, as in a messenger: back, the channel's logo, who, and a menu
                  with the conversation's buttons (Take, Close...) and its status. -->
             <div t-if="props.isSmall" class="o_omni_phone_head">
                 <button type="button" class="btn o_omni_icon_btn o_omni_split_back" title="Back" aria-label="Back"
@@ -134,11 +158,8 @@
                 </button>
                 <button type="button" class="btn o_omni_phone_title" title="Customer and routing"
                         t-on-click="toggleInfo">
+                    <span t-if="props.title?.icon" class="o_omni_head_logo" t-out="props.title.icon"/>
                     <span class="o_omni_phone_name" t-esc="props.title?.name or ''"/>
-                    <span t-if="props.title?.channel" class="o_omni_chip">
-                        <span class="o_omni_chip_logo" t-out="props.title.icon"/>
-                        <span t-esc="props.title.channel"/>
-                    </span>
                 </button>
                 <button type="button" class="btn o_omni_icon_btn o_omni_phone_search" title="Search messages"
                         aria-label="Search messages" t-on-click="toggleSearch">
