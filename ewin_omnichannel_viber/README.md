@@ -7,10 +7,6 @@ same conversation list, with the same routing, attachments and reply tools.
 
 Depends on `ewin_omnichannel_core`.
 
-> **Status: unverified.** The implementation is complete and covered by tests,
-> but it has not yet been exercised against a live Viber Public Account. Test
-> it in staging before putting it in front of customers.
-
 ## What it does
 
 - **Inbound messages** — text, picture, video, file, shared contacts, location

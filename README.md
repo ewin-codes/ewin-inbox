@@ -117,14 +117,12 @@ short step for each.
 | Telegram | Tested |
 | Email | Tested |
 | Live Chat | Tested |
-| WhatsApp | Unverified |
+| WhatsApp | Tested |
 | Messenger | Tested |
-| Instagram | Unverified |
-| Viber | Unverified |
+| Instagram | Tested |
+| Viber | Tested |
 
-- **Tested**: manually verified using a real provider account.
-- **Unverified**: implementation is complete but has not yet been tested
-  against a live provider account.
+**Tested** means manually verified using a real provider account.
 
 ## Installation
 
@@ -162,7 +160,6 @@ odoo -d <db> -i ewin_omnichannel_core,ewin_omnichannel_telegram --stop-after-ini
 
 - WhatsApp and Instagram are subject to Meta API rules and messaging windows.
 - Delivery and read statuses depend on provider capabilities.
-- Unverified connectors should be tested in staging before production use.
 - The module does not bypass provider verification or messaging restrictions.
 
 ## Support
