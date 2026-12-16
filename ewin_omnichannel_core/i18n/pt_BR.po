@@ -803,17 +803,9 @@ msgstr "Conversa lida por um operador"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation_link_wizard__conversation_ids
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_partner__omni_conversation_ids
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_res_users__omni_conversation_ids
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_graph
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_pivot
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_partner_form_omni
 msgid "Conversations"
 msgstr "Conversas"
-
-#. module: ewin_omnichannel_core
-#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_report_conversations
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_report_conversations
-msgid "Conversations Analysis"
-msgstr "Análise de conversas"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
@@ -1631,12 +1623,6 @@ msgid "Message Type"
 msgstr "Tipo de mensagem"
 
 #. module: ewin_omnichannel_core
-#: model:ir.actions.act_window,name:ewin_omnichannel_core.action_report_messages
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_report_messages
-msgid "Message Volume"
-msgstr "Volume de mensagens"
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_template__body
 msgid "Message text. Use {{name}} to insert the customer's name."
 msgstr "Texto da mensagem. Use {{name}} para inserir o nome do cliente."
@@ -1644,8 +1630,6 @@ msgstr "Texto da mensagem. Use {{name}} para inserir o nome do cliente."
 #. module: ewin_omnichannel_core
 #: model:ir.actions.act_window,name:ewin_omnichannel_core.action_message
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__message_ids
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_graph
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_pivot
 msgid "Messages"
 msgstr "Mensagens"
 
@@ -1827,12 +1811,14 @@ msgstr "Nenhuma resposta agendada"
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
 msgid "No requests in this period."
 msgstr "Nenhuma solicitação neste período."
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
 msgid "Nobody answered in this period."
 msgstr "Ninguém respondeu neste período."
@@ -2107,12 +2093,6 @@ msgid "Outbound"
 msgstr "Saída"
 
 #. module: ewin_omnichannel_core
-#: model:ir.actions.client,name:ewin_omnichannel_core.action_statistics_overview
-#: model:ir.ui.menu,name:ewin_omnichannel_core.menu_statistics_overview
-msgid "Overview"
-msgstr "Visão geral"
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__partner_id
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__partner_id
 msgid "Partner"
@@ -2267,16 +2247,13 @@ msgid "Read At"
 msgstr "Lida em"
 
 #. module: ewin_omnichannel_core
-#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_message_search
-msgid "Real Volume"
-msgstr "Volume real"
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_wizard__reason_id
 msgid "Reason"
 msgstr "Motivo"
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__received
 msgid "Received"
 msgstr "Recebida"
@@ -2583,6 +2560,7 @@ msgstr "Envia em"
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_message_patch.js:0
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_message__state__sent
 msgid "Sent"
 msgstr "Enviada"
@@ -2668,6 +2646,7 @@ msgstr "Estado"
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
+#: model:ir.actions.client,name:ewin_omnichannel_core.action_statistics
 #: model:ir.ui.menu,name:ewin_omnichannel_core.menu_omni_reporting
 msgid "Statistics"
 msgstr "Estatísticas"
@@ -4563,3 +4542,45 @@ msgstr "Nenhuma etiqueta encontrada"
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 msgid "Remove"
 msgstr "Remover"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "First response by day, median"
+msgstr "Primeira resposta por dia, mediana"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "First response by hour, median"
+msgstr "Primeira resposta por hora, mediana"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "First response by week, median"
+msgstr "Primeira resposta por semana, mediana"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Messages by day"
+msgstr "Mensagens por dia"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Messages by hour"
+msgstr "Mensagens por hora"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "Messages by week"
+msgstr "Mensagens por semana"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
+msgid "No messages in this period."
+msgstr "Nenhuma mensagem neste período."
