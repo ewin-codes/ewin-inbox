@@ -33,7 +33,10 @@ class OmnichannelSetupChannel(models.Model):
     image_url = fields.Char(compute="_compute_image_url")
     contact_url = fields.Char(compute="_compute_contact_url")
 
-    _sql_constraints = [("code_uniq", "unique(code)", "The channel code must be unique.")]
+    _code_uniq = models.Constraint(
+        "unique(code)",
+        "The channel code must be unique.",
+    )
 
     @api.depends("module_name", "setup_kind")
     def _compute_module_state(self):
