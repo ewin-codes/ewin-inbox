@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 17:33+0000\n"
-"PO-Revision-Date: 2026-12-15 17:33+0000\n"
+"POT-Creation-Date: 2026-12-16 11:59+0000\n"
+"PO-Revision-Date: 2026-12-16 11:59+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -304,6 +304,8 @@ msgid "Add a reaction"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
 msgid "Add a tag"
 msgstr ""
@@ -358,6 +360,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
 msgid "All operators"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "All tags"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -1147,6 +1155,12 @@ msgid "Create your first team"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "Create:"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_channel__create_uid
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_close_reason__create_uid
@@ -1563,6 +1577,12 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "Find a tag"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
 msgid ""
 "Find conversations by tag with the filter icon over the list. Statistics "
@@ -1841,17 +1861,18 @@ msgid "Important"
 msgstr ""
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
-msgid ""
-"In a conversation, open Customer and routing and choose one or more tags."
-msgstr ""
-
-#. module: ewin_omnichannel_core
 #: model_terms:ir.actions.act_window,help:ewin_omnichannel_core.action_message_scheduled
 msgid ""
 "In a conversation, open the arrow next to Send and pick Send later: the "
 "reply waits here until its time."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
+msgid ""
+"In a conversation, press the plus beside the stars and choose one or more "
+"tags."
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -2454,6 +2475,12 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "No tags found"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_statistics.xml:0
 msgid "Nobody answered in this period."
 msgstr ""
@@ -2942,6 +2969,8 @@ msgid "Policy"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__priority
 msgid "Priority"
 msgstr ""
@@ -3055,6 +3084,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_event__received_at
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_message__received_at
 msgid "Received At"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "Remove"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -3600,6 +3635,7 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
 #: code:addons/ewin_omnichannel_core/static/src/xml/omni_split_list.xml:0
 #: model:ir.actions.act_window,name:ewin_omnichannel_core.action_tag
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__tag_ids
