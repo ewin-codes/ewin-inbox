@@ -80,7 +80,13 @@ class TestFormFields(BaseCase):
     def test_objects_inside_a_list_and_deep_ones(self):
         self.assertEqual(flatten({"items": [{"sku": "A"}, {"sku": "B"}]}), [("sku", "A"), ("sku", "B")])
         self.assertEqual(flatten({"a": {"b": {"c": "3"}}}), [("c", "3")])
-        self.assertEqual(flatten({"a": {"b": {"c": {"d": "4"}}}}), [])
+        self.assertEqual(flatten({"a": {"b": {"c": {"d": "4"}}}}), [("c", '{"d": "4"}')])
+
+    def test_lists_inside_lists_lose_nothing(self):
+        self.assertEqual(flatten({"matrix": [[1, 2], [3, [4]]], "answers": [["Size", "L"], {"Colour": "red"}]}),
+                         [("matrix", "1, 2, 3, 4"), ("answers", "Size, L"), ("Colour", "red")])
+        self.assertEqual(flatten({"ok": ["x", {"deep": {"deeper": {"deepest": "here"}}}]}),
+                         [("ok", "x"), ("deeper", '{"deepest": "here"}')])
 
     def test_the_host_of_an_address(self):
         for address, expected in (("https://Example.com/x", "example.com"), ("example.com", "example.com"),

@@ -59,6 +59,16 @@ class TestFormIntake(FormCase):
         partner = self.env["omnichannel.identity.service"].ensure_partner(conv.identity_id, True)
         self.assertEqual((partner.name, partner.email, partner.phone), ("Anna", "anna@mail.com", "+34 600"))
 
+    def test_a_stranger_changes_nothing_in_the_contact_of_a_customer(self):
+        # anybody can type somebody else's address into a form, and our reply does not prove it
+        partner = self.env["res.partner"].create({"name": "Anna Known", "email": "anna@mail.com", "lang": False})
+        self.env["omnichannel.identity"].create({
+            "account_id": self.mailbox.id, "external_id": "anna@mail.com", "partner_id": partner.id})
+        conv = self.request({"name": "M.", "email": "anna@mail.com", "phone": "666", "lang": "en", "message": "Hi"})
+        self.assertEqual(self.env["omnichannel.identity.service"].ensure_partner(conv.identity_id, True), partner)
+        self.assertEqual((partner.name, partner.phone, partner.lang), ("Anna Known", False, False))
+        self.assertIn("666", self.env["omnichannel.message"].search([("conversation_id", "=", conv.id)]).body)
+
     def test_the_contact_speaks_the_language_of_the_form(self):
         self.env["res.lang"]._activate_lang("es_ES")
         conv = self.request({"email": "anna@mail.com", "lang": "es", "message": "Hola"})

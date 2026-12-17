@@ -64,12 +64,19 @@ The body is JSON, `application/x-www-form-urlencoded` or `multipart/form-data`.
 |---|---|
 | `email` | Who the reply goes to |
 | `name`, or `first_name` and `last_name` | The name of the customer |
-| `phone` | Shown in the message, kept on the contact |
+| `phone` | Shown in the message, kept on the contact the reply creates |
 | `message` | The text of the request |
 | `lang` | The language of the visitor, `es` or `pt-BR`: the subject of the reply, the language of a new contact |
 | `page` | The page the request was sent from |
-| `request_id` | The number of the request on the website: the same number is never a second request |
+| `request_id` | The number of the request on the website: for 30 days the same number is not a second request |
 | anything else | Listed in the message as `name: value` |
+
+The number belongs to the whole connection. Two forms that count their requests
+separately need different ones, `quote-17` and `contact-17`: otherwise the second
+request is taken for a repeat of the first.
+
+A contact that already exists is never changed by a request: anybody can type
+somebody else's address into a form. What the form says stays in the conversation.
 
 Fields whose names start with `_`, captcha answers and cookies are skipped. A file
 is not taken: the message names it and says that it stayed on the website.
@@ -95,7 +102,8 @@ the same `request_id`. On another `4xx` repeating will not help.
   it can send requests here. **New Key** on the connection replaces it at once.
 - A website builder that has no place for a header gets one address:
   `https://<your Odoo>/omnichannel/webhook/form/<id>?key=YOUR_KEY`. An address ends
-  up in the logs of web servers, so your own website should use the header.
+  up in the logs of Odoo and of the web server in front of it, so your own website
+  should use the header.
 - A connection takes 60 requests an hour; change the number on the connection, 0
   switches the limit off. The first refusal of the hour is written to the error log.
 

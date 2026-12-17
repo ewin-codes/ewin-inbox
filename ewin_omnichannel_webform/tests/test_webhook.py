@@ -123,6 +123,13 @@ class TestFormWebhook(HttpCase):
         for body in ("not json", "[1, 2]", '"text"', b"\xff\xfe"):
             self.refused(self.post(body), 400, "bad_request")
 
+    def test_a_body_nested_without_end(self):
+        for depth in (500, 20000):
+            body = '{"email": "a@b.co", "x": %s1%s}' % ("[" * depth, "]" * depth)
+            self.assertIn(self.post(body).status_code, (200, 400), depth)
+            body = '{"email": "a@b.co", "x": %s1%s}' % ('{"y":' * (depth // 4), "}" * (depth // 4))
+            self.assertIn(self.post(body).status_code, (200, 400), depth)
+
     def test_a_request_without_a_contact_and_a_text(self):
         for body in ({}, {"name": "Anna"}, {"_wpnonce": "1", "formid": "f"}, {"message": "  "}):
             self.refused(self.post(body), 400, "empty")

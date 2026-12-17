@@ -444,3 +444,14 @@ msgstr "p. ej., https://example.com"
 #: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
 msgid "Website request"
 msgstr "Solicitud del sitio web"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_setup_wizard__form_without_email
+msgid "Form Without Email"
+msgstr "Formulario sin email"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "The form has no email"
+msgstr "El formulario no tiene email"
