@@ -53,6 +53,7 @@ msgstr "Создать возможность"
 
 #. module: ewin_omnichannel_crm
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_account__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__display_name
 msgid "Display Name"
@@ -69,6 +70,7 @@ msgstr ""
 
 #. module: ewin_omnichannel_crm
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_crm_lead__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_account__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__id
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__id
 msgid "ID"
@@ -152,3 +154,37 @@ msgstr ""
 #: code:addons/ewin_omnichannel_crm/models/crm_lead.py:0
 msgid "lead_id"
 msgstr "lead_id"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__lead_is_lead
+msgid "CRM Uses Leads"
+msgstr "В CRM включены лиды"
+
+#. module: ewin_omnichannel_crm
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_form_crm
+msgid "Create Deal"
+msgstr "Создать сделку"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_account__create_lead_auto
+msgid "Create a deal from every new request"
+msgstr "Создавать сделку из каждого нового обращения"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__lead_is_open
+msgid "Lead Is Open"
+msgstr "Сделка открыта"
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,help:ewin_omnichannel_crm.field_omnichannel_account__create_lead_auto
+msgid ""
+"Off: a deal is created with the button in the conversation. Leave it off "
+"where bots write too: each of them would get a deal."
+msgstr ""
+"Выключено: сделка создаётся кнопкой в диалоге. Оставьте выключенным там, где"
+" пишут и боты: каждый из них получил бы сделку."
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model,name:ewin_omnichannel_crm.model_omnichannel_account
+msgid "Omnichannel Channel Account"
+msgstr "Аккаунт омниканального канала"

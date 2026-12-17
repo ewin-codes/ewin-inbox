@@ -49,7 +49,7 @@ class TestAutoLead(OmnichannelCrmCase):
         salesman = self.env["res.users"].create({
             "name": "First only", "login": "first_only", "company_id": self.env.company.id,
             "company_ids": [(6, 0, self.env.company.ids)],
-            "groups_id": [(4, self.env.ref("sales_team.group_sale_manager").id)]})
+            "group_ids": [(4, self.env.ref("sales_team.group_sale_manager").id)]})
         Lead = self.env["crm.lead"].with_user(salesman)
         self.assertFalse(Lead.search([("id", "=", conv.lead_id.id)]))
         # the contact comes with the first reply and must not open the deal to everybody
@@ -168,11 +168,11 @@ class TestAutoLead(OmnichannelCrmCase):
     def test_the_button_is_called_as_crm_calls_its_records(self):
         conv = self._new_conv()
         group = self.env.ref("crm.group_use_lead")
-        self.env.user.groups_id = [(3, group.id)]
+        self.env.user.group_ids = [(3, group.id)]
         self.env.ref("base.group_user").implied_ids = [(3, group.id)]
         conv.invalidate_recordset()
         self.assertFalse(conv.with_user(self.env.user).lead_is_lead)
-        self.env.user.groups_id = [(4, group.id)]
+        self.env.user.group_ids = [(4, group.id)]
         conv.invalidate_recordset()
         self.assertTrue(conv.with_user(self.env.user).lead_is_lead)
 

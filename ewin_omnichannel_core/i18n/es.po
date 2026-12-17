@@ -3813,18 +3813,6 @@ msgstr ""
 "webhook en la app de Meta."
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
-msgid ""
-"Viber, WhatsApp, Messenger and Instagram deliver messages only once Odoo "
-"opens at an https address reachable from the internet. Telegram, email and "
-"the website chat work as they are."
-msgstr ""
-"Viber, WhatsApp, Messenger e Instagram entregan mensajes solo cuando Odoo se"
-" abre en una dirección https accesible desde internet. Telegram, el correo y"
-" el chat del sitio web funcionan tal cual."
-
-#. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
 msgid "with an error"
 msgstr "con error"
@@ -4598,3 +4586,53 @@ msgstr "No hay mensajes en este período."
 #: model:ir.model.constraint,message:ewin_omnichannel_core.constraint_omnichannel_setup_channel_code_uniq
 msgid "The channel code must be unique."
 msgstr "El código del canal debe ser único."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__reply_channel_name
+msgid "Answered In"
+msgstr "Se responde por"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_webform
+msgid "Requests from the forms on your website"
+msgstr "Solicitudes desde los formularios de su sitio web"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__reply_blocked
+msgid ""
+"Set when the channel has no way to answer this customer, for example a "
+"request from a website form without an email."
+msgstr ""
+"Se rellena cuando el canal no puede responder a este cliente, por ejemplo, "
+"una solicitud de un formulario web sin correo electrónico."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__reply_channel_name
+msgid ""
+"The channel a reply goes out in: not always the one the customer wrote in."
+msgstr ""
+"El canal por el que sale la respuesta: no siempre es aquel en el que "
+"escribió el cliente."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Viber, WhatsApp, Messenger, Instagram and website forms deliver messages "
+"only once Odoo opens at an https address reachable from the internet. "
+"Telegram, email and the website chat work as they are."
+msgstr ""
+"Viber, WhatsApp, Messenger, Instagram y los formularios del sitio web "
+"entregan mensajes solo cuando Odoo se abre en una dirección https accesible "
+"desde internet. Telegram, el correo y el chat del sitio web funcionan tal "
+"cual."
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_webform
+msgid "Website forms"
+msgstr "Formularios web"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__reply_blocked
+msgid "Why It Cannot Be Answered"
+msgstr "Por qué no se puede responder"
