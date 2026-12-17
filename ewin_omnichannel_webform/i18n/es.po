@@ -1,0 +1,109 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:01+0000\n"
+"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_email_field
+msgid "Email Field"
+msgstr "Campo del correo electrónico"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,help:ewin_omnichannel_webform.field_omnichannel_account__form_reply_subject
+msgid ""
+"Empty: \"Your request on\" and the website, in the language of the request."
+msgstr ""
+"Vacío: «Su solicitud en» y el sitio web, en el idioma de la solicitud."
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_key
+msgid "Form Key"
+msgstr "Clave del formulario"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_last_request
+msgid "Form Last Request"
+msgstr "Última solicitud del formulario"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_message_field
+msgid "Message Field"
+msgstr "Campo del mensaje"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_name_field
+msgid "Name Field"
+msgstr "Campo del nombre"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_account
+msgid "Omnichannel Channel Account"
+msgstr "Cuenta de canal omnicanal"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_phone_field
+msgid "Phone Field"
+msgstr "Campo del teléfono"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_mailbox_id
+msgid "Replies Go From"
+msgstr "Las respuestas salen de"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/omnichannel_account.py:0
+msgid "Replies can only go from a mailbox of the same company."
+msgstr "Las respuestas solo pueden salir de un buzón de la misma empresa."
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,help:ewin_omnichannel_webform.field_omnichannel_account__form_hourly_limit
+msgid ""
+"Requests above this number are refused until the hour is over. 0 switches "
+"the limit off."
+msgstr ""
+"Las solicitudes que superen este número se rechazan hasta que termine la "
+"hora. 0 desactiva el límite."
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_hourly_limit
+msgid "Requests an Hour"
+msgstr "Solicitudes por hora"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_reply_subject
+msgid "Subject of the Reply"
+msgstr "Asunto de la respuesta"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,help:ewin_omnichannel_webform.field_omnichannel_account__form_mailbox_id
+msgid ""
+"The mailbox your replies are sent from. The customer's answer comes back to "
+"the same conversation."
+msgstr ""
+"El buzón desde el que se envían sus respuestas. La respuesta del cliente "
+"vuelve a la misma conversación."
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,help:ewin_omnichannel_webform.field_omnichannel_account__form_key
+msgid ""
+"The website sends it with every request. Keep it on the server of the "
+"website: whoever has the key can send requests here."
+msgstr ""
+"El sitio web la envía con cada solicitud. Guárdela en el servidor del sitio:"
+" quien tenga la clave puede enviar solicitudes aquí."
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_website
+msgid "Website Address"
+msgstr "Dirección del sitio web"
