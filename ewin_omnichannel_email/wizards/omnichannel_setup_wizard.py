@@ -60,6 +60,9 @@ class OmnichannelSetupWizard(models.TransientModel):
             {"name": "password", "label": _("Password"), "type": "secret", "value": "",
              "saved": bool(account.email_password), "placeholder": _("Paste the password"),
              "hint": _("The password is kept only in your Odoo."), "required": True},
+            {"name": "from_name", "label": _("Sender name"), "type": "text", "value": account.email_from_name or "",
+             "placeholder": (account.company_id or self.env.company).name,
+             "hint": _("Customers see it as the sender of your letters. Empty: the name of the company.")},
         ]
         if domain and not preset and domain not in MICROSOFT_DOMAINS:
             fields += [
@@ -127,6 +130,8 @@ class OmnichannelSetupWizard(models.TransientModel):
                     vals[f"email_{key}"] = int(fields[key])
             if fields.get("smtp_security") in ("starttls", "ssl"):
                 vals["email_smtp_security"] = fields["smtp_security"]
+        if "from_name" in fields:
+            vals["email_from_name"] = (fields["from_name"] or "").strip()
         if fields.get("password"):
             vals["email_password"] = fields["password"]
         account.sudo().write(vals)

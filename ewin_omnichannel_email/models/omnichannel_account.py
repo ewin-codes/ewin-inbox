@@ -8,8 +8,8 @@ class OmnichannelAccount(models.Model):
     email_address = fields.Char(string="Email Address", copy=False)
     email_from_name = fields.Char(
         string="Sender Name",
-        help="Display name the customer sees as the email sender "
-             "(e.g. 'BenidormHomes Support'). Defaults to the account name.")
+        help="Who the customer sees as the sender of your letters, for example "
+             "\"BenidormHomes Support\". Empty: the name of the company.")
     email_password = fields.Char(
         string="Password", groups="ewin_omnichannel_core.group_omni_admin",
         copy=False)
@@ -109,7 +109,7 @@ class OmnichannelAccount(models.Model):
     def _email_sender(self):
         """(display name, address) the customer sees in the From line."""
         self.ensure_one()
-        return (self.email_from_name or self.name, self.email_address)
+        return (self.email_from_name or self.company_id.name, self.email_address)
 
     def _get_public_address(self):
         self.ensure_one()

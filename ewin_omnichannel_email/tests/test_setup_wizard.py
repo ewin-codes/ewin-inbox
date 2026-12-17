@@ -24,7 +24,7 @@ class TestSetupWizardEmail(TransactionCase):
     def test_the_step_starts_with_address_and_password_and_no_draft(self):
         wizard = self._wizard()
         state = wizard.wizard_state()
-        self.assertEqual(self._names(state), ["address", "password"])
+        self.assertEqual(self._names(state), ["address", "password", "from_name"])
         self.assertFalse(wizard.account_id)
 
     def test_a_gmail_address_fills_the_servers(self):
@@ -34,7 +34,7 @@ class TestSetupWizardEmail(TransactionCase):
         self.assertEqual((account.email_imap_host, account.email_imap_port), ("imap.gmail.com", 993))
         self.assertEqual((account.email_smtp_host, account.email_smtp_port, account.email_smtp_security),
                          ("smtp.gmail.com", 587, "starttls"))
-        self.assertEqual(self._names(state), ["address", "password"])
+        self.assertEqual(self._names(state), ["address", "password", "from_name"])
         self.assertIn("app password", state["channel"]["instructions"][0]["title"])
         self.assertEqual(state["channel"]["instructions"][0]["url"], "https://myaccount.google.com/apppasswords")
 
@@ -42,7 +42,7 @@ class TestSetupWizardEmail(TransactionCase):
         wizard = self._wizard()
         state = wizard.wizard_write({"fields": {"address": "anna@example.org", "password": ""}})
         self.assertEqual(self._names(state),
-                         ["address", "password", "imap_host", "imap_port", "smtp_host", "smtp_port", "smtp_security"])
+                         ["address", "password", "from_name", "imap_host", "imap_port", "smtp_host", "smtp_port", "smtp_security"])
         state = wizard.wizard_write({"fields": {"address": "anna@example.org", "imap_host": "mail.example.org",
                                                 "imap_port": "993", "smtp_host": "mail.example.org",
                                                 "smtp_port": "465", "smtp_security": "ssl"}})
@@ -127,3 +127,14 @@ class TestSetupWizardEmail(TransactionCase):
             state = wizard.action_check()
         self.assertNotIn("did not take", state["check_message"])
         self.assertIn("cannot reach the IMAP server", state["check_message"])
+
+    def test_the_sender_name_is_typed_here_and_the_company_is_the_default(self):
+        self.env.company.name = "Acme Homes"
+        wizard = self._wizard()
+        field = wizard.wizard_state()["channel"]["fields"][2]
+        self.assertEqual((field["name"], field["value"], field["placeholder"]), ("from_name", "", "Acme Homes"))
+        self.assertFalse(field.get("required"))
+        wizard.wizard_write({"fields": {"address": "anna@googlemail.com", "from_name": " Acme Support "}})
+        self.assertEqual(wizard.account_id._email_sender()[0], "Acme Support")
+        wizard.wizard_write({"fields": {"address": "anna@googlemail.com", "from_name": ""}})
+        self.assertEqual(wizard.account_id._email_sender()[0], "Acme Homes")

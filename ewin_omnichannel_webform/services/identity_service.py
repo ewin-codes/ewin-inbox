@@ -1,6 +1,6 @@
 from odoo import api, models
 
-from ..tools.fields import languages
+from odoo.addons.ewin_omnichannel_core.tools.languages import languages
 
 
 class IdentityService(models.AbstractModel):
