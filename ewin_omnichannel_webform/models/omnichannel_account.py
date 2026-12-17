@@ -2,8 +2,9 @@ import secrets
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools.translate import code_translations
 
-from ..tools.fields import host
+from ..tools.fields import host, languages
 
 
 class OmnichannelAccount(models.Model):
@@ -56,3 +57,31 @@ class OmnichannelAccount(models.Model):
         if self.channel_code != "webform":
             return super()._get_public_address()
         return host(self.sudo().form_website)
+
+    # ---- the letters that answer a request ----
+
+    def _email_mailbox(self):
+        self.ensure_one()
+        if self.channel_code != "webform":
+            return super()._email_mailbox()
+        return self.sudo().form_mailbox_id
+
+    def _email_subject(self, conversation):
+        self.ensure_one()
+        if self.channel_code != "webform":
+            return super()._email_subject(conversation)
+        return self.form_reply_subject or self._form_subject(conversation.identity_id.language_code)
+
+    def _form_subject(self, language):
+        """"Your request on example.com" in the language of the request, whether Odoo has that language switched on
+        or not; in the language of the company when there is no translation."""
+        source = "Your request on %s"
+        site = host(self.form_website) or self.name
+        known = self.env["res.lang"].sudo().with_context(active_test=False).search([]).mapped("code")
+        for lang in languages(language, known):
+            if lang.startswith("en_"):
+                return source % site
+            translation = code_translations.get_python_translations("ewin_omnichannel_webform", lang).get(source)
+            if translation:
+                return translation % site
+        return self.with_context(lang=self.company_id.partner_id.lang).env._("Your request on %s", site)
