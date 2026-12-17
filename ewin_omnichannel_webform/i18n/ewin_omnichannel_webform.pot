@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:08+0000\n"
-"PO-Revision-Date: 2026-12-17 13:08+0000\n"
+"POT-Creation-Date: 2026-12-17 13:13+0000\n"
+"PO-Revision-Date: 2026-12-17 13:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -27,6 +27,12 @@ msgid ""
 msgstr ""
 
 #. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "File: %s (stayed on the website)"
+msgstr ""
+
+#. module: ewin_omnichannel_webform
 #: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_key
 msgid "Form Key"
 msgstr ""
@@ -42,6 +48,12 @@ msgid "Message Field"
 msgstr ""
 
 #. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "More requests than %s an hour: the rest are refused"
+msgstr ""
+
+#. module: ewin_omnichannel_webform
 #: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_name_field
 msgid "Name Field"
 msgstr ""
@@ -52,8 +64,25 @@ msgid "Omnichannel Channel Account"
 msgstr ""
 
 #. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_identity_service
+msgid "Omnichannel Identity Service"
+msgstr ""
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "Page: %s"
+msgstr ""
+
+#. module: ewin_omnichannel_webform
 #: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_phone_field
 msgid "Phone Field"
+msgstr ""
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "Phone: %s"
 msgstr ""
 
 #. module: ewin_omnichannel_webform
@@ -101,4 +130,9 @@ msgstr ""
 #. module: ewin_omnichannel_webform
 #: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_website
 msgid "Website Address"
+msgstr ""
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_connector_webform
+msgid "Website Form Connector"
 msgstr ""

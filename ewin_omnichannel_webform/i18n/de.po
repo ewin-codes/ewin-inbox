@@ -108,3 +108,37 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_website
 msgid "Website Address"
 msgstr "Website-Adresse"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "File: %s (stayed on the website)"
+msgstr "Datei: %s (auf der Website geblieben)"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "More requests than %s an hour: the rest are refused"
+msgstr "Mehr als %s Anfragen pro Stunde: weitere werden abgelehnt"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_identity_service
+msgid "Omnichannel Identity Service"
+msgstr "Omnichannel-Identitätsdienst"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "Page: %s"
+msgstr "Seite: %s"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "Phone: %s"
+msgstr "Telefon: %s"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_connector_webform
+msgid "Website Form Connector"
+msgstr "Website-Formular-Konnektor"
