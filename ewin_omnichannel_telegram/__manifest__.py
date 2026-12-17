@@ -1,14 +1,13 @@
 {
     "name": "EWIN Inbox: Telegram",
     "summary": "Telegram Bot connector for EWIN Inbox",
-    "version": "20.0.1.3.0",
-    "category": "Productivity/Discuss",
+    "version": "20.0.1.3.1",
+    "category": "Hidden",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
     "website": "https://ewin.codes",
     "support": "info@ewin.codes",
     "license": "LGPL-3",
-    "images": ["static/description/banner.png", "static/description/account_screenshot.png"],
     "depends": [
         "ewin_omnichannel_core",
     ],

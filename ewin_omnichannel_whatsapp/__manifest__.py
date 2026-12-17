@@ -1,14 +1,13 @@
 {
     "name": "EWIN Inbox: WhatsApp",
     "summary": "WhatsApp Business (Meta Cloud API) connector for EWIN Inbox",
-    "version": "20.0.1.2.0",
-    "category": "Productivity/Discuss",
+    "version": "20.0.1.2.1",
+    "category": "Hidden",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
     "website": "https://ewin.codes",
     "support": "info@ewin.codes",
     "license": "LGPL-3",
-    "images": ["static/description/banner.png"],
     "depends": [
         "ewin_omnichannel_core",
     ],

@@ -11,7 +11,7 @@ assignment, delivery statuses, canned replies, retries and statistics.
 
 Developed and maintained by [EWIN.codes](https://ewin.codes).
 
-![Odoo](https://img.shields.io/badge/Odoo-20.0-714B67) ![License](https://img.shields.io/badge/license-LGPL--3-blue) ![Status](https://img.shields.io/badge/status-active%20development-orange) [![Odoo Apps](https://img.shields.io/badge/Odoo%20Apps-EWIN%20Inbox-714B67)](https://apps.odoo.com/apps/modules/20.0/ewin_omnichannel_core)
+![Odoo](https://img.shields.io/badge/Odoo-20.0-714B67) ![License](https://img.shields.io/badge/license-LGPL--3-blue) ![Status](https://img.shields.io/badge/status-active%20development-orange) [![Odoo Apps](https://img.shields.io/badge/Odoo%20Apps-Omnichannel%20Inbox-714B67)](https://apps.odoo.com/apps/modules/20.0/ewin_omnichannel_inbox)
 
 ![EWIN Inbox: the queue as cards, the open conversation beside it](screenshots/inbox.png)
 
@@ -133,24 +133,30 @@ short step for each.
 
 ## Installation
 
-Every module is also published on the
-[Odoo Apps Store](https://apps.odoo.com/apps/modules/20.0/ewin_omnichannel_core),
-free, where each one can be downloaded on its own. From this repository:
+On the Odoo Apps Store EWIN Inbox is called
+[Omnichannel Inbox](https://apps.odoo.com/apps/modules/20.0/ewin_omnichannel_inbox):
+one free download with the inbox, seven channels and the Telegram alerts. From
+this repository:
 
-1. Clone the repository on the branch of your Odoo version: `20.0` here,
-   `19.0` for Odoo 19, `18.0` for Odoo 18.
+1. Clone the repository (branch `20.0`).
 2. Add the repository path to the Odoo `addons_path`.
 3. Update the Apps list.
-4. Install EWIN Inbox.
-5. Install the required channel connectors.
+4. Install **Omnichannel Inbox** (`ewin_omnichannel_inbox`). The app in the menu
+   is EWIN Inbox; its setup wizard connects the channels.
+5. Two add-ons are installed on their own, because each needs another Odoo app:
+   **Omnichannel Inbox: CRM** (`ewin_omnichannel_crm`) needs CRM,
+   **Omnichannel: Live Chat** (`ewin_omnichannel_livechat`) needs Website.
 6. Grant your operators their EWIN Inbox role. The `admin` user gets the
    Administrator role on install.
 
-Or install from the command line, the core plus the channels you need:
+Or install from the command line:
 
 ```bash
-odoo -d <db> -i ewin_omnichannel_core,ewin_omnichannel_telegram --stop-after-init
+odoo -d <db> -i ewin_omnichannel_inbox --stop-after-init
 ```
+
+To have only some of the channels, install the core with the ones you need
+instead, for example `-i ewin_omnichannel_core,ewin_omnichannel_telegram`.
 
 > Menus that read `omnichannel.*` are visible only to users in an EWIN Inbox
 > security group. The install puts the `admin` user into **EWIN Inbox /
@@ -239,10 +245,11 @@ links below.
 | Viber | [`ewin_omnichannel_viber`](ewin_omnichannel_viber/README.md) | Bot webhook |
 | Website forms | [`ewin_omnichannel_webform`](ewin_omnichannel_webform/README.md) | HTTP API with a key; replies over the Email connector |
 
-Two modules are not channels:
+Three modules are not channels:
 
 | Module | What it adds |
 |---|---|
+| [`ewin_omnichannel_inbox`](ewin_omnichannel_inbox/README.md) | Holds no code: installs the core, seven channels and the Telegram alerts at once |
 | [`ewin_omnichannel_crm`](ewin_omnichannel_crm/README.md) | Links conversations to CRM leads and mirrors their texts into the lead's history |
 | [`ewin_omnichannel_notify_telegram`](ewin_omnichannel_notify_telegram/README.md) | Notifies operators in Telegram when a customer writes: a second bot, not the connector's |
 
@@ -252,6 +259,7 @@ All modules use Odoo model names in the `omnichannel.*` namespace (e.g.
 ## Repository layout
 
 ```
+ewin_omnichannel_inbox/       # everything at once: the core, seven channels and the alerts
 ewin_omnichannel_core/        # shared domain + services + Discuss mirror + reporting
 ewin_omnichannel_telegram/    # Telegram bot connector
 ewin_omnichannel_email/       # Email (IMAP/SMTP) connector
