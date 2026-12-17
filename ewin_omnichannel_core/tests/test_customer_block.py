@@ -72,3 +72,13 @@ class TestCustomerBlock(OmnichannelCase):
         ours = [("account_id", "=", self.account.id)]
         self.assertEqual(Conversation.search(ours + literal_eval(domain[0])), urgent)
         self.assertEqual(Conversation.search(ours + [("tag_ids", "=", tag.id)]), urgent)
+
+    def test_the_operator_sees_the_language_of_the_customer(self):
+        self.env["res.lang"]._activate_lang("es_ES")
+        for code, name in (("es", "Spanish"), ("pt-BR", "Portuguese"), ("uk_UA", "Ukrainian"),
+                           ("Deutsch", "Deutsch"), (False, False)):
+            self.identity.language_code = code
+            self.assertEqual(self.conv.customer_language, name, code)
+        self.identity.language_code = "es"
+        self.assertEqual(self.conv.with_context(lang="es_ES").customer_language, "Español")
+        self.assertEqual(self._block()["customer_language"].get("invisible"), "not customer_language")

@@ -45,15 +45,6 @@ msgid "Connection check failed — %s"
 msgstr "Falha na verificação da conexão: %s"
 
 #. module: ewin_omnichannel_email
-#: model:ir.model.fields,help:ewin_omnichannel_email.field_omnichannel_account__email_from_name
-msgid ""
-"Display name the customer sees as the email sender (e.g. 'BenidormHomes "
-"Support'). Defaults to the account name."
-msgstr ""
-"Nome exibido ao cliente como remetente do e-mail (por exemplo, 'Suporte "
-"BenidormHomes'). Por padrão, o nome da conta."
-
-#. module: ewin_omnichannel_email
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
 msgid "Download Files"
 msgstr "Baixar arquivos"
@@ -477,3 +468,28 @@ msgstr "O servidor de e-mail não aceitou o endereço e a senha"
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_setup_wizard__email_typed_address
 msgid "Email Typed Address"
 msgstr "Endereço de e-mail digitado"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Customers see it as the sender of your letters. Empty: the name of the "
+"company."
+msgstr ""
+"Os clientes o veem como remetente dos seus e-mails. Vazio: o nome da "
+"empresa."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Sender name"
+msgstr "Nome do remetente"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,help:ewin_omnichannel_email.field_omnichannel_account__email_from_name
+msgid ""
+"Who the customer sees as the sender of your letters, for example "
+"\"BenidormHomes Support\". Empty: the name of the company."
+msgstr ""
+"Quem o cliente vê como remetente dos seus e-mails, por exemplo "
+"\"BenidormHomes Support\". Vazio: o nome da empresa."

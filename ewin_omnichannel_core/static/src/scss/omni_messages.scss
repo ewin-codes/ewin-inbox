@@ -878,6 +878,7 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 }
 
 .o_omni_statusbar.o_omni_tight .o_omni_head .o_omni_head_extra,
+.o_omni_statusbar.o_omni_tiny .o_omni_head .o_omni_head_lang,
 .o_omni_statusbar.o_omni_tiny .o_omni_sbb_more_label {
     display: none !important;
 }
@@ -950,6 +951,13 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
+        font-size: 13px;
+    }
+
+    // which language to answer in: short, and never cut
+    .o_omni_head_lang {
+        gap: 4px;
+        flex: 0 0 auto;
         font-size: 13px;
     }
 

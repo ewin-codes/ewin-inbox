@@ -17,8 +17,8 @@ import { OmniSetupIcon } from "../setup/icon";
 
 /**
  * Who the conversation is with, at the left end of the form's own status bar:
- * the channel's logo, the name and the address on the channel (@username, phone,
- * email). A click opens the customer and routing block under the bar, the same
+ * the channel's logo, the name, the address on the channel (@username, phone,
+ * email) and the language of the customer. A click opens the customer and routing block under the bar, the same
  * block a phone opens from its header name.
  */
 export class OmniChatHead extends Component {
@@ -433,7 +433,7 @@ export class OmniStatusBarButtons extends StatusBarButtons {
         };
         const gap = gapOf(button);
         const short = edges + span(
-            [".o_omni_head_logo", ".o_omni_head_name", ".o_omni_head_chevron"].map(width).filter(Boolean), gap);
+            [".o_omni_head_logo", ".o_omni_head_name", ".o_omni_head_lang", ".o_omni_head_chevron"].map(width).filter(Boolean), gap);
         const handle = width(".o_omni_head_handle");
         return {
             short: Math.min(short, HEAD_MAX),

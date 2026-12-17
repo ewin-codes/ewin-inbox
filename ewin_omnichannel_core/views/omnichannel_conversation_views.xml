@@ -122,6 +122,7 @@
                                     <field name="identity_name" nolabel="1" readonly="1" class="o_omni_address_name"
                                            invisible="not identity_name"/>
                                 </div>
+                                <field name="customer_language" readonly="1" invisible="not customer_language"/>
                                 <!-- Read only: a reply leaves through the connection the customer wrote to,
                                      another one does not know them. -->
                                 <field name="has_other_accounts" invisible="1"/>

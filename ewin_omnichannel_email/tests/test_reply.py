@@ -268,3 +268,14 @@ class TestEmailReply(TransactionCase):
         self.assertFalse(conv.omni_message_ids.filtered(
             lambda m: m.direction == "outbound"))
 
+    def test_the_quote_speaks_the_language_of_the_customer(self):
+        """Known from the website form or the messenger, whether Odoo has that language switched on or not; a
+        customer whose language nobody knows gets the operator's."""
+        conv = self._inbound("<in1@x.com>", "Dove e il mio ordine?").conversation_id
+        conv.omni_message_ids.received_at = fields.Datetime.to_datetime("2026-03-05 10:00:00")
+        for code, line in (("es", "5 mar 2026"), ("de-DE", "05.03.2026"), ("en", "Mar 5, 2026"), ("xx", "Mar 5, 2026"),
+                           (False, "Mar 5, 2026")):
+            conv.identity_id.language_code = code
+            quote = str(self.env["omnichannel.email.reply"].quote_for_next_reply(conv))
+            self.assertIn(line, quote, code)
+            self.assertEqual("wrote:" in quote, code not in ("es", "de-DE"), code)

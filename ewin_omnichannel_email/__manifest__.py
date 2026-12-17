@@ -1,7 +1,7 @@
 {
     "name": "EWIN Inbox: Email",
     "summary": "Email (IMAP/SMTP) connector for EWIN Inbox",
-    "version": "18.0.1.5.0",
+    "version": "18.0.1.6.0",
     "category": "Productivity/Discuss",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",

@@ -4609,3 +4609,23 @@ msgid ""
 msgstr ""
 "Le canal par lequel part la réponse : ce n'est pas toujours celui où le "
 "client a écrit."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__customer_language
+msgid "Language"
+msgstr "Langue"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "Language of the customer"
+msgstr "Langue du client"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__customer_language
+msgid ""
+"The language the customer uses: of the page with the website form or of "
+"their messenger. Empty when the channel does not tell it."
+msgstr ""
+"La langue du client : celle de la page du formulaire ou de sa messagerie. "
+"Vide si le canal ne l'indique pas."
