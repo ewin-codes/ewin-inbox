@@ -1,14 +1,13 @@
 {
     "name": "EWIN Inbox: Website forms",
     "summary": "Requests from the forms of any website as conversations in EWIN Inbox, answered by email",
-    "version": "19.0.1.0.0",
-    "category": "Productivity/Discuss",
+    "version": "19.0.1.0.1",
+    "category": "Hidden",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
     "website": "https://ewin.codes",
     "support": "info@ewin.codes",
     "license": "LGPL-3",
-    "images": ["static/description/banner.png"],
     "depends": [
         "ewin_omnichannel_email",
     ],
