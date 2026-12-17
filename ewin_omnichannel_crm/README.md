@@ -14,9 +14,22 @@ an installation that has no sales pipeline never sees any of this.
 - Every message of a linked conversation is copied into the lead's chatter as an
   internal log note, live, with its own timestamp and attachments. A salesperson
   reading the lead sees the whole exchange without opening the Inbox.
-- **Create Lead** on a conversation opens a lead prefilled from what the channel
+- **Create Deal** on a conversation opens a deal prefilled from what the channel
   knows about the customer — name, phone, email — already linked, so its chatter
-  fills up immediately.
+  fills up immediately. With Leads switched on in CRM the button reads
+  **Create Lead**. It is there while the conversation has no open deal: once the
+  deal is won or lost, the customer can get a new one, and the closed deal keeps
+  its history.
+- **Create a deal from every new request** on a connection does the same without
+  the button. It is off by default; leave it off on a channel where bots write
+  too. A request is the one the statistics count: a customer who comes back after
+  the conversation was closed starts a new one. While the deal is open, what the
+  customer writes goes into it, and no second deal is made. The salesperson is
+  the operator of the conversation, else the default operator of the connection,
+  else nobody. If the deal cannot be created, the message still arrives and the
+  reason goes to the error log.
+- A contact linked to the conversation later is put on its open deal, if the deal
+  has none.
 - **Conversations** on the lead counts and opens what is linked; **Link
   Conversation** opens core's picker wizard (`omnichannel.conversation.link.wizard`,
   the same one a contact uses) extended here with a `lead_id`, so pressing it
@@ -62,7 +75,7 @@ Linking uses ordinary Odoo access rules: an operator who cannot read a lead
 cannot select it. The two buttons carry different groups because they do
 different things, and only one of them writes to the pipeline:
 
-- **Create Lead** creates a `crm.lead`, so it is gated on
+- **Create Deal** (**Create Lead**) creates a `crm.lead`, so it is gated on
   `sales_team.group_sale_salesman`.
 - **Link Conversation** creates no lead — it writes `lead_id` on conversations,
   and write access to `omnichannel.conversation` belongs to
