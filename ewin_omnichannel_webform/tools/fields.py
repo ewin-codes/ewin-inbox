@@ -111,3 +111,11 @@ def recognize(fields, chosen):
     else:
         result["name"] = " ".join(filter(None, (first, last)))[:ONE_LINE["name"]]
     return {**result, "extra": extra}
+
+
+def languages(code, known):
+    """The ones of ``known`` that a visitor's "es", "es-MX" or "pt_BR" may mean, the exact one first."""
+    code = (code or "").replace("-", "_").lower()
+    base = code.split("_")[0]
+    same = [lang for lang in known if base and lang.lower().split("_")[0].split("@")[0] == base]
+    return sorted(same, key=lambda lang: lang.lower() != code)

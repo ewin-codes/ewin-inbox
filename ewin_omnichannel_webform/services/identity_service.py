@@ -1,5 +1,7 @@
 from odoo import api, models
 
+from ..tools.fields import languages
+
 
 class IdentityService(models.AbstractModel):
     _inherit = "omnichannel.identity.service"
@@ -46,11 +48,7 @@ class IdentityService(models.AbstractModel):
     def _fill_from_form(self, partner, identity, is_new):
         values = {name: identity[name] for name in ("email", "phone") if identity[name] and not partner[name]}
         if is_new or not partner.lang:
-            code = (identity.language_code or "").replace("-", "_")
             installed = [lang for lang, _name in self.env["res.lang"].get_installed()]
-            lang = next((lang for lang in installed if lang == code), None) or next(
-                (lang for lang in installed if code and lang.split("_")[0] == code.split("_")[0].lower()), None)
-            if lang:
-                values["lang"] = lang
+            values.update({"lang": lang for lang in languages(identity.language_code, installed)[:1]})
         if values:
             partner.write(values)
