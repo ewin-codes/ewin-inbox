@@ -8,8 +8,15 @@
         <field name="arch" type="xml">
             <xpath expr="//header/button[@name='action_set_pending']"
                    position="before">
+                <!-- one button, named as CRM names its records: with Leads
+                     switched on there a request starts as a lead -->
+                <field name="lead_is_open" invisible="1"/>
+                <field name="lead_is_lead" invisible="1"/>
+                <button name="action_create_lead" string="Create Deal"
+                        type="object" invisible="lead_is_open or lead_is_lead"
+                        groups="sales_team.group_sale_salesman"/>
                 <button name="action_create_lead" string="Create Lead"
-                        type="object" invisible="lead_id"
+                        type="object" invisible="lead_is_open or not lead_is_lead"
                         groups="sales_team.group_sale_salesman"/>
             </xpath>
             <!-- Anchored with an explicit xpath, not `<field name="partner_id"

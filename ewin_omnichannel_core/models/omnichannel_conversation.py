@@ -435,6 +435,10 @@ class OmnichannelConversation(models.Model):
         The snapshot is taken before ``super`` and compared after, so the hook
         never needs to know which field changed or which models a bridge
         module added — only that the set of targets moved.
+
+        ``omni_keep_history`` in the context leaves the copies on the record
+        the conversation moves on from: for a link that was right and is over
+        (a closed deal), not one made by mistake.
         """
         if vals.get("subject") and "last_message_preview" not in vals:
             # a channel that carries a subject (email) is recognised by it in
@@ -451,7 +455,7 @@ class OmnichannelConversation(models.Model):
                     if key not in after]
             added = [record for key, record in after.items()
                      if key not in before[conv.id]]
-            if gone:
+            if gone and not self.env.context.get("omni_keep_history"):
                 history.purge(conv, gone)
             if added:
                 history.backfill(conv, added)

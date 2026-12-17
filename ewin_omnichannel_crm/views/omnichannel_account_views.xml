@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_form_crm" model="ir.ui.view">
+        <field name="name">omnichannel.account.form.crm</field>
+        <field name="model">omnichannel.account</field>
+        <field name="inherit_id" ref="ewin_omnichannel_core.view_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_user_id']" position="after">
+                <field name="create_lead_auto"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
