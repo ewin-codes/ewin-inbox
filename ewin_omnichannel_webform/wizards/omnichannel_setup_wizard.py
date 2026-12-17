@@ -1,6 +1,8 @@
-from odoo import _, models
+from odoo import _, fields, models
 
 from ..tools.fields import host
+
+NO_EMAIL = "no email"  # a choice of the step, not a name of a field
 
 # What a developer copies. The key is not in them: the example ends up in chats and repositories.
 CURL_EXAMPLE = """\
@@ -42,6 +44,8 @@ class OmnichannelSetupWizard(models.TransientModel):
 
     _inherit = "omnichannel.setup.wizard"
 
+    form_without_email = fields.Boolean()
+
     def _omni_form_mailboxes(self):
         return self.env["omnichannel.account"].search([
             ("channel_code", "=", "email"), ("state", "=", "connected"), ("company_id", "=", self.env.company.id)])
@@ -76,9 +80,10 @@ class OmnichannelSetupWizard(models.TransientModel):
         if last and not last.get("email"):
             fields.append({
                 "name": "email_field", "label": _("Which field holds the email?"), "type": "select",
-                "value": account.form_email_field or "",
+                "value": NO_EMAIL if self.form_without_email else account.form_email_field or "",
                 "options": [["", _("Choose the field")]] + [
-                    [name, f"{name}: {value[:60]}"] for name, value in last.get("fields") or []]})
+                    [name, f"{name}: {value[:60]}"] for name, value in last.get("fields") or []
+                ] + [[NO_EMAIL, _("The form has no email")]]})
         notes += [
             {"title": _("Keep the captcha on your website"), "info": True,
              "text": _("A bot that fills in the form sends a real request, and it lands in the Inbox.")},
@@ -126,7 +131,8 @@ class OmnichannelSetupWizard(models.TransientModel):
             vals["form_mailbox_id"] = next(
                 (box.id for box in self._omni_form_mailboxes() if str(box.id) == str(fields["mailbox"])), False)
         if fields.get("email_field"):
-            vals["form_email_field"] = fields["email_field"]
+            self.form_without_email = fields["email_field"] == NO_EMAIL
+            vals["form_email_field"] = False if self.form_without_email else fields["email_field"]
         account.write(vals)
 
     def _omni_setup_check_webform(self):
@@ -141,7 +147,7 @@ class OmnichannelSetupWizard(models.TransientModel):
         last = account.form_last_request
         if not last:
             return _("No request has arrived yet. Send one from your form and press Check again")
-        if not last.get("email"):
+        if not last.get("email") and not self.form_without_email:
             if account.form_email_field:
                 return _("Send one more request and press Check")
             return _("The request has arrived, but its email was not recognized. Choose the field that holds it")

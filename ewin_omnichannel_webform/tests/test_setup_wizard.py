@@ -124,7 +124,7 @@ class TestSetupWizardForm(TransactionCase):
         state = self.check(wizard)
         self.assertEqual((state["step"], account.state), ("channel", "draft"))
         field = next(f for f in state["channel"]["fields"] if f["name"] == "email_field")
-        self.assertEqual([option[0] for option in field["options"]], ["", "field_7", "field_8", "note"])
+        self.assertEqual([option[0] for option in field["options"]], ["", "field_7", "field_8", "note", "no email"])
         self.assertIn("anna@mail.com", field["options"][1][1])
         self.assertIn("Choose the field", state["check_message"])
         state = self.check(wizard, email_field="field_7")
@@ -133,6 +133,19 @@ class TestSetupWizardForm(TransactionCase):
         self.send(account, {"field_7": "carl@mail.com", "note": "Hi"})
         self.assertEqual(self.check(wizard)["step"], "done")
         self.assertEqual(account.form_last_request["email"], "carl@mail.com")
+
+    def test_a_form_without_an_email_can_be_connected(self):
+        box = self.mailbox()
+        wizard = self.wizard()
+        account = wizard.account_id
+        self.check(wizard, website="example.com", mailbox=str(box.id))
+        self.send(account, {"phone": "+34 600", "note": "Call me"})
+        self.assertIn("Choose the field", self.check(wizard)["check_message"])
+        state = self.check(wizard, email_field="no email")
+        self.assertEqual((state["step"], account.state), ("done", "connected"))
+        self.assertFalse(account.form_email_field)
+        self.send(account, {"email": "anna@mail.com", "message": "Hi"})
+        self.assertEqual(account.form_last_request["email"], "anna@mail.com")
 
     def test_without_a_mailbox_the_check_says_so(self):
         box = self.mailbox()

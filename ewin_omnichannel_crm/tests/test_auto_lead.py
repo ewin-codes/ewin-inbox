@@ -41,6 +41,24 @@ class TestAutoLead(OmnichannelCrmCase):
         self.account.write({"create_lead_auto": True, "default_user_id": self.env.user.id})
         self.assertEqual(self.inbound("Hi").conversation_id.lead_id.user_id, self.env.user)
 
+    def test_the_deal_of_a_company_is_not_seen_from_another(self):
+        company = self.env["res.company"].create({"name": "Second"})
+        self.account.write({"create_lead_auto": True, "company_id": company.id, "connector_config": {"create_contacts": False}})
+        conv = self.inbound("Hi").conversation_id
+        self.assertEqual(conv.lead_id.company_id, company)
+        salesman = self.env["res.users"].create({
+            "name": "First only", "login": "first_only", "company_id": self.env.company.id,
+            "company_ids": [(6, 0, self.env.company.ids)],
+            "groups_id": [(4, self.env.ref("sales_team.group_sale_manager").id)]})
+        Lead = self.env["crm.lead"].with_user(salesman)
+        self.assertFalse(Lead.search([("id", "=", conv.lead_id.id)]))
+        # the contact comes with the first reply and must not open the deal to everybody
+        conv.partner_id = self.env["res.partner"].create({"name": "Bob"})
+        self.assertEqual(conv.lead_id.partner_id, conv.partner_id)
+        self.env.flush_all()
+        self.assertEqual(conv.lead_id.company_id, company)
+        self.assertFalse(Lead.search([("id", "=", conv.lead_id.id)]))
+
     def test_a_webhook_of_nobody_creates_the_deal(self):
         self.account.create_lead_auto = True
         public = self.env.ref("base.public_user")
