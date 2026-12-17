@@ -293,6 +293,18 @@
             min-width: 0;
             overflow-wrap: anywhere;
             color: $body-color;
+
+            &.o_inbox_setup_secret_hidden {
+                -webkit-text-security: disc;
+            }
+
+            // a code sample keeps its lines
+            &.is-long {
+                align-self: flex-start;
+                max-height: 18rem;
+                overflow: auto;
+                white-space: pre-wrap;
+            }
         }
 
         .btn {

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 13:25+0000\n"
-"PO-Revision-Date: 2026-12-16 13:25+0000\n"
+"POT-Creation-Date: 2026-12-17 13:01+0000\n"
+"PO-Revision-Date: 2026-12-17 13:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -3173,6 +3173,11 @@ msgid "Requests"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_webform
+msgid "Requests from the forms on your website"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
 msgid "Requests without an answer"
@@ -3450,6 +3455,13 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.res_config_settings_view_form
 msgid "Set up close reasons"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__reply_blocked
+msgid ""
+"Set when the channel has no way to answer this customer, for example a "
+"request from a website form without an email."
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -4055,6 +4067,11 @@ msgid "Webhook Uuid"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_webform
+msgid "Website forms"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
 msgid "What close reasons are for"
@@ -4208,6 +4225,11 @@ msgstr ""
 msgid ""
 "Who the conversation is with, as plain text: the contact, or the channel "
 "address when there is no contact. Card and header."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__reply_blocked
+msgid "Why It Cannot Be Answered"
 msgstr ""
 
 #. module: ewin_omnichannel_core

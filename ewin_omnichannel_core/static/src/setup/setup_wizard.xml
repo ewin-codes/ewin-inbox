@@ -147,13 +147,13 @@
                     </div>
                     </div>
                     <div t-foreach="channel.copy" t-as="row" t-key="row_index" class="o_omni_setup_field">
-                        <span class="o_omni_setup_label" t-esc="row.label"/>
-                        <div class="o_inbox_setup_copy">
-                            <code t-esc="row.value"/>
-                            <button type="button" class="btn btn-link p-0" t-on-click="() => this.copy(row.value)">
-                                <OmniSetupIcon name="'copy'" size="14"/> Copy
-                            </button>
-                        </div>
+                        <OmniSetupDisclosure t-if="row.folded" title="row.label">
+                            <t t-call="ewin_omnichannel_core.InboxSetupCopy"/>
+                        </OmniSetupDisclosure>
+                        <t t-else="">
+                            <span class="o_omni_setup_label" t-esc="row.label"/>
+                            <t t-call="ewin_omnichannel_core.InboxSetupCopy"/>
+                        </t>
                     </div>
                     <div t-foreach="channel.notes" t-as="note" t-key="note_index" t-attf-class="o_omni_setup_note {{ note.info ? 'is-info' : '' }}">
                         <div t-if="note.title" class="o_omni_setup_note_title">
@@ -231,6 +231,21 @@
                     </button>
                 </div>
             </div>
+        </div>
+    </t>
+
+    <!-- a value to paste into the channel's own settings; a secret one is shown as dots, the copy is the value itself -->
+    <t t-name="ewin_omnichannel_core.InboxSetupCopy">
+        <div class="o_inbox_setup_copy">
+            <code t-attf-class="{{ row.secret and !state.shown[row.label] ? 'o_inbox_setup_secret_hidden' : '' }} {{ row.folded ? 'is-long' : '' }}"
+                  t-esc="row.value"/>
+            <button t-if="row.secret" type="button" class="btn btn-link p-0" t-att-title="eyeTitle({ name: row.label })"
+                    t-on-click="() => state.shown[row.label] = !state.shown[row.label]">
+                <OmniSetupIcon name="state.shown[row.label] ? 'eye-off' : 'eye'" size="16"/>
+            </button>
+            <button type="button" class="btn btn-link p-0" t-on-click="() => this.copy(row.value)">
+                <OmniSetupIcon name="'copy'" size="14"/> Copy
+            </button>
         </div>
     </t>
 

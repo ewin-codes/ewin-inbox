@@ -61,6 +61,11 @@ export class OmniSendButtonField extends Component {
         return Boolean(this.data.composer_is_internal);
     }
 
+    /** The channel has no way to answer this customer: only a note can be saved. */
+    get blocked() {
+        return !this.isNote && Boolean(this.data.reply_blocked);
+    }
+
     get editing() {
         return Boolean(this.data.composer_editing_message_id);
     }
@@ -112,7 +117,7 @@ export class OmniSendButtonField extends Component {
 
     /** A note is saved, not sent: there is nothing to defer about it. */
     get hasMenu() {
-        return !this.isNote;
+        return !this.isNote && !this.blocked;
     }
 
     /** Editing keeps a send time: the way out is the Editing strip's Cancel. */

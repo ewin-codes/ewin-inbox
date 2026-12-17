@@ -4546,3 +4546,27 @@ msgstr "Mensagens por semana"
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_statistics.js:0
 msgid "No messages in this period."
 msgstr "Nenhuma mensagem neste período."
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_webform
+msgid "Requests from the forms on your website"
+msgstr "Solicitações dos formulários do seu site"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__reply_blocked
+msgid ""
+"Set when the channel has no way to answer this customer, for example a "
+"request from a website form without an email."
+msgstr ""
+"Preenchido quando o canal não consegue responder a este cliente, por "
+"exemplo, uma solicitação de formulário sem e-mail."
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_webform
+msgid "Website forms"
+msgstr "Formulários do site"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__reply_blocked
+msgid "Why It Cannot Be Answered"
+msgstr "Por que não é possível responder"

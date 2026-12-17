@@ -330,6 +330,8 @@ class MessageService(models.AbstractModel):
         if reply_to and reply_to.conversation_id != conversation:
             raise UserError(_(
                 "A reply can only quote a message of its own conversation."))
+        if not is_internal:
+            self._check_can_reply(conversation)
         operator = sender_type == "operator"
         extra = {
             "sender_type": sender_type,
@@ -365,6 +367,12 @@ class MessageService(models.AbstractModel):
         self._finalize_send(conversation, message, is_internal,
                             operator=operator)
         return message
+
+    @api.model
+    def _check_can_reply(self, conversation):
+        blocked = conversation._omni_reply_blocked()
+        if blocked:
+            raise UserError(blocked)
 
     @api.model
     def _quote_vals(self, quote):
@@ -499,6 +507,7 @@ class MessageService(models.AbstractModel):
             [("mail_message_id", "=", mail_message.id)], limit=1)
         if existing:
             return existing
+        self._check_can_reply(conversation)
         now = fields.Datetime.now()
         # An operator answering from the mirrored Discuss channel also takes
         # the conversation if it is still unassigned.
