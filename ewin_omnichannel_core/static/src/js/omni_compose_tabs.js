@@ -58,9 +58,9 @@ export class OmniComposeTabsField extends Component {
         return Boolean(this.data.composer_editing_message_id);
     }
 
+    /** The channel the reply goes out in: a website form is answered by email. */
     get channelName() {
-        const channel = this.data.channel_id;
-        return (channel && (channel.display_name || channel[1])) || "";
+        return this.data.reply_channel_name || "";
     }
 
     /** A phone has room for one word per tab. */

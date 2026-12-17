@@ -147,13 +147,13 @@
                     </div>
                     </div>
                     <div t-foreach="channel.copy" t-as="row" t-key="row_index" class="o_omni_setup_field">
-                        <span class="o_omni_setup_label" t-out="row.label"/>
-                        <div class="o_inbox_setup_copy">
-                            <code t-out="row.value"/>
-                            <button type="button" class="btn btn-link p-0" t-on-click="() => this.copy(row.value)">
-                                <OmniSetupIcon name="'copy'" size="14"/> Copy
-                            </button>
-                        </div>
+                        <OmniSetupDisclosure t-if="row.folded" title="row.label">
+                            <t t-call="ewin_omnichannel_core.InboxSetupCopy" row="row"/>
+                        </OmniSetupDisclosure>
+                        <t t-else="">
+                            <span class="o_omni_setup_label" t-out="row.label"/>
+                            <t t-call="ewin_omnichannel_core.InboxSetupCopy" row="row"/>
+                        </t>
                     </div>
                     <div t-foreach="channel.notes" t-as="note" t-key="note_index" t-attf-class="o_omni_setup_note {{ note.info ? 'is-info' : '' }}">
                         <div t-if="note.title" class="o_omni_setup_note_title">
@@ -189,7 +189,7 @@
                             <OmniSetupIcon name="'triangle-alert'" size="16"/> Odoo is not reachable from the internet
                         </div>
                         <div class="o_omni_setup_note_text">
-                            Viber, WhatsApp, Messenger and Instagram deliver messages only once Odoo opens at an https address reachable from the internet. Telegram, email and the website chat work as they are.
+                            Viber, WhatsApp, Messenger, Instagram and website forms deliver messages only once Odoo opens at an https address reachable from the internet. Telegram, email and the website chat work as they are.
                             <OmniSetupDisclosure title="this.offlineHelpTitle">
                                 <t t-call="ewin_omnichannel_core.InboxSetupOfflineHelp"/>
                             </OmniSetupDisclosure>
@@ -231,6 +231,21 @@
                     </button>
                 </div>
             </div>
+        </div>
+    </t>
+
+    <!-- a value to paste into the channel's own settings; a secret one is shown as dots, the copy is the value itself -->
+    <t t-name="ewin_omnichannel_core.InboxSetupCopy">
+        <div class="o_inbox_setup_copy">
+            <code t-attf-class="{{ row.secret and !this.state.shown[row.label] ? 'o_inbox_setup_secret_hidden' : '' }} {{ row.folded ? 'is-long' : '' }}"
+                  t-out="row.value"/>
+            <button t-if="row.secret" type="button" class="btn btn-link p-0" t-att-title="this.eyeTitle({ name: row.label })"
+                    t-on-click="() => this.state.shown[row.label] = !this.state.shown[row.label]">
+                <OmniSetupIcon name="this.state.shown[row.label] ? 'eye-off' : 'eye'" size="16"/>
+            </button>
+            <button type="button" class="btn btn-link p-0" t-on-click="() => this.copy(row.value)">
+                <OmniSetupIcon name="'copy'" size="14"/> Copy
+            </button>
         </div>
     </t>
 

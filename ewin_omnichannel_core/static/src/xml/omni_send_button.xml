@@ -5,7 +5,7 @@
         <div class="o_omni_send_group" t-ref="this.anchorRef">
             <span class="o_omni_send_hint text-muted" t-out="this.hint"/>
             <div class="o_omni_send_split" t-att-class="{'o_omni_send_note': this.isNote}">
-                <button type="button" class="btn btn-primary o_omni_send" t-att-class="{'o_omni_send_plain': this.isPlain}" t-att-title="this.label" t-on-click="this.send">
+                <button type="button" class="btn btn-primary o_omni_send" t-att-class="{'o_omni_send_plain': this.isPlain}" t-att-title="this.label" t-att-disabled="this.blocked" t-on-click="this.send">
                     <t t-call="ewin_omnichannel_core.Lucide" lucide="this.icon"/>
                     <span t-out="this.label"/>
                 </button>

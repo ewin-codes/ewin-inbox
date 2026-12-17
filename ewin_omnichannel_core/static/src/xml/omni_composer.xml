@@ -4,7 +4,8 @@
         <div class="o_omni_composer_wrap">
             <!-- One box, as in a mail client: the reply, its signature and,
                  folded under them, what the channel sends with it. -->
-            <div class="o_omni_composer_box form-control" t-on-click="this.onBoxClick">
+            <div t-if="this.blocked" class="o_omni_composer_blocked text-muted" t-out="this.blocked"/>
+            <div class="o_omni_composer_box form-control" t-att-class="{ 'd-none': this.blocked }" t-on-click="this.onBoxClick">
                 <textarea class="o_omni_composer_input"
                           t-ref="this.textareaRef"
                           rows="2"

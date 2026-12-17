@@ -125,6 +125,11 @@ export class OmniComposerField extends Component {
         return this.data.send_shortcut || "ctrl_enter";
     }
 
+    /** Why the customer cannot be answered: shown in place of the box. A note is written as usual. */
+    get blocked() {
+        return (!this.data.composer_is_internal && this.data.reply_blocked) || "";
+    }
+
     /**
      * Whether the channel sends anything under this reply by itself.
      *

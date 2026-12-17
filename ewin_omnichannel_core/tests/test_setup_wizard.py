@@ -38,7 +38,7 @@ class TestSetupWizard(TransactionCase):
 
     def test_start_lists_the_catalog(self):
         state = self._wizard().wizard_state()
-        self.assertEqual(len(state["cards"]), 10)
+        self.assertEqual(len(state["cards"]), 11)
         self.assertEqual((state["step"], state["current"]), ("channels", 0))
 
     def test_start_with_an_installed_channel_goes_to_its_step(self):

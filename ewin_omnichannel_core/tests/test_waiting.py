@@ -113,6 +113,7 @@ class TestWaiting(OmnichannelCase):
     def test_a_failed_reply_brings_it_back(self):
         conv = self._inbound()
         connector = MagicMock()
+        connector.reply_blocked.return_value = ""
         connector.send_message.side_effect = NonRetriableError("blocked by the user")
         with self._with_connector(connector):
             message = self.service.create_outbound(conv, "Respuesta")
