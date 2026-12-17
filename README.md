@@ -3,7 +3,8 @@
 Open-source omnichannel customer inbox for Odoo 19.
 
 Receive and answer customer messages from Telegram, Email, Live Chat,
-WhatsApp, Messenger, Instagram and Viber in one Odoo-native interface.
+WhatsApp, Messenger, Instagram, Viber and the forms of your website in one
+Odoo-native interface.
 
 Messages are linked to Odoo contacts and mirrored into Discuss, with agent
 assignment, delivery statuses, canned replies, retries and statistics.
@@ -18,8 +19,11 @@ Developed and maintained by [EWIN.codes](https://ewin.codes).
 
 - A setup wizard: pick the channels, follow the short steps, and each
   connection is checked with the service before the next one
-- One inbox for Telegram, Email, Live Chat, WhatsApp, Messenger, Instagram and
-  Viber, with the same tools whatever the channel
+- One inbox for Telegram, Email, Live Chat, WhatsApp, Messenger, Instagram,
+  Viber and website forms, with the same tools whatever the channel
+- Requests from the forms of any website: it sends them to one address with a
+  key, you answer from the Inbox, the customer gets an email and the answer comes
+  back to the same conversation (`ewin_omnichannel_webform`)
 - Conversations as cards beside the open one, like a messenger: the
   customer's avatar with the channel's logo, the start of the last message and
   its time; a click opens the conversation on the right, the arrow keys move
@@ -53,6 +57,8 @@ Developed and maintained by [EWIN.codes](https://ewin.codes).
   the customer too
 - Customer history: every message copied into the chatter of the linked
   contact, and of the linked CRM lead with `ewin_omnichannel_crm`
+- CRM deals from a conversation with one button, or from every new request by
+  themselves, set for each connection (`ewin_omnichannel_crm`)
 - Telegram alerts: the assigned operator, or the team chat, gets a message in
   Telegram the moment a customer writes, with a link back into the
   conversation (`ewin_omnichannel_notify_telegram`)
@@ -121,6 +127,7 @@ short step for each.
 | Messenger | Tested |
 | Instagram | Tested |
 | Viber | Tested |
+| Website forms | In testing |
 
 **Tested** means manually verified using a real provider account.
 
@@ -152,8 +159,8 @@ odoo -d <db> -i ewin_omnichannel_core,ewin_omnichannel_telegram --stop-after-ini
 ## Requirements
 
 - Odoo 19 (Odoo 18: branch `18.0`)
-- Public HTTPS endpoint for WhatsApp, Messenger, Instagram and Viber;
-  Telegram, Email and Live Chat work without one
+- Public HTTPS endpoint for WhatsApp, Messenger, Instagram, Viber and website
+  forms; Telegram, Email and Live Chat work without one
 - Provider accounts and API credentials for selected channels
 - IMAP and SMTP credentials for Email
 
@@ -188,7 +195,7 @@ webhook/poll entry point, not re-implementing the inbox.
 
 ```mermaid
 flowchart LR
-    P["Providers<br/>Telegram · WhatsApp · Email<br/>Instagram · Messenger · Viber · Live Chat"]
+    P["Providers<br/>Telegram · WhatsApp · Email · Instagram<br/>Messenger · Viber · Live Chat · Website forms"]
     subgraph Connector["Connector addon, one per channel"]
       W[webhook / poll] --> N[normalizer]
       S[send_message] --> A[api_client]
@@ -230,6 +237,7 @@ links below.
 | Messenger | [`ewin_omnichannel_messenger`](ewin_omnichannel_messenger/README.md) | Meta Graph API (Pages) |
 | Instagram | [`ewin_omnichannel_instagram`](ewin_omnichannel_instagram/README.md) | Instagram Graph API (business login) |
 | Viber | [`ewin_omnichannel_viber`](ewin_omnichannel_viber/README.md) | Bot webhook |
+| Website forms | [`ewin_omnichannel_webform`](ewin_omnichannel_webform/README.md) | HTTP API with a key; replies over the Email connector |
 
 Two modules are not channels:
 
@@ -252,6 +260,7 @@ ewin_omnichannel_whatsapp/    # WhatsApp Business (Meta Cloud API) connector
 ewin_omnichannel_messenger/   # Facebook Messenger (Pages) connector
 ewin_omnichannel_instagram/   # Instagram Direct (business login) connector
 ewin_omnichannel_viber/       # Viber bot connector
+ewin_omnichannel_webform/     # Website forms: an HTTP API with a key, replies by email
 ewin_omnichannel_crm/         # CRM bridge: conversations ↔ leads (optional)
 ewin_omnichannel_notify_telegram/  # Telegram notifications for operators (optional)
 ```
@@ -261,7 +270,8 @@ ewin_omnichannel_notify_telegram/  # Telegram notifications for operators (optio
 - Provider secrets (tokens, app secrets) are stored under an admin-only security
   group and never logged.
 - Webhooks are authenticated per provider (e.g. WhatsApp and Instagram validate the
-  `X-Hub-Signature-256` HMAC over the raw body with the Meta App Secret, constant-time),
+  `X-Hub-Signature-256` HMAC over the raw body with the Meta App Secret, constant-time;
+  a website form sends the secret key of its connection),
   and every connector fails closed: no secret configured means the request is rejected,
   not waved through.
 - Mail transports verify the server's certificate (IMAP and SMTP, implicit TLS and
