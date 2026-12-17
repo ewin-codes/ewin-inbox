@@ -59,7 +59,9 @@ class OmnichannelConversation(models.Model):
             # the deal of a request can be older than its contact
             for conv in self:
                 if conv._omni_lead_open() and not conv.sudo().lead_id.partner_id:
-                    conv.sudo().lead_id.partner_id = conv.partner_id
+                    lead = conv.sudo().lead_id
+                    # the company goes along: crm would count it again, and a deal of nobody would lose it
+                    lead.write({"partner_id": conv.partner_id.id, "company_id": lead.company_id.id})
         return result
 
     # ---- a deal for every new request
@@ -87,6 +89,8 @@ class OmnichannelConversation(models.Model):
             with self.env.cr.savepoint():
                 values = conv._prepare_lead_values()
                 values["user_id"] = conv.operator_id.id or conv.account_id.default_user_id.id
+                # crm leaves a deal of nobody without a company, and then every company sees it
+                values["company_id"] = company.id
                 conv.lead_id = conv.env["crm.lead"].create(values)
         except Exception as err:  # noqa: BLE001
             _logger.exception("No deal for conversation %s", self.id)

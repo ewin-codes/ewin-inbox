@@ -1,5 +1,6 @@
 """How a request of somebody's website form is read. Plain Python, no Odoo environment."""
 
+import json
 import re
 from urllib.parse import urlsplit
 
@@ -32,20 +33,32 @@ def _text(value):
     return clean(value).strip()
 
 
+def _items(value):
+    """What a value holds, with the lists inside lists opened."""
+    result, queue = [], [value]
+    while queue:
+        item = queue.pop()
+        if isinstance(item, (list, tuple)):
+            queue.extend(reversed(item))
+        elif item is not None and item != {}:
+            result.append(item)
+    return result
+
+
 def flatten(data, depth=1):
     """The fields of a request as (name, value) pairs in their order: a list is one line, an object gives its own
-    fields, what is empty or lies too deep goes."""
+    fields, one that lies too deep is written as it came. Only what is empty goes."""
     result = []
     for name, value in data.items():
-        values = value if isinstance(value, (list, tuple)) else [value]
+        items = _items(value)
+        inner = [item for item in items if isinstance(item, dict) and depth < MAX_DEPTH]
         line = ", ".join(filter(None, (
-            _text(item) for item in values if item is not None and not isinstance(item, (dict, list, tuple)))))
+            _text(json.dumps(item, ensure_ascii=False) if isinstance(item, dict) else item)
+            for item in items if not isinstance(item, dict) or depth >= MAX_DEPTH)))
         if line:
             result.append((clean(name), line))
-        if depth < MAX_DEPTH:
-            for item in values:
-                if isinstance(item, dict):
-                    result += flatten(item, depth + 1)
+        for item in inner:
+            result += flatten(item, depth + 1)
     return result
 
 

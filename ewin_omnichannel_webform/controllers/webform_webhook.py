@@ -82,7 +82,10 @@ class FormWebhookController(http.Controller):
             if not isinstance(data, dict):
                 return None
             files = []
-        fields = [[name, value] for name, value in flatten(data) if squeeze(name) not in SERVICE_NAMES]
+        try:
+            fields = [[name, value] for name, value in flatten(data) if squeeze(name) not in SERVICE_NAMES]
+        except RecursionError:
+            return None
         return {"fields": fields, "files": files}
 
     def _answer(self, **extra):

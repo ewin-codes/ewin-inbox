@@ -11,7 +11,8 @@ class IdentityService(models.AbstractModel):
         """One customer of a form and of the mailbox that answers it is one contact.
 
         A request never makes a contact by itself (``create_contacts`` is off on the connection): it is made when
-        somebody answers, and then takes what the form knows. What the contact already says stays.
+        somebody answers, and then takes what the form knows. A contact that was there before stays as it is: anybody
+        can type somebody else's address into a form.
         """
         if identity.partner_id:
             partner = identity.partner_id
@@ -19,11 +20,10 @@ class IdentityService(models.AbstractModel):
             partner = self._form_twin(identity)
             if partner:
                 identity.partner_id = partner
-        is_new = not partner
         if not partner:
             partner = super().ensure_partner(identity, auto_create)
-        if partner and auto_create and identity.account_id.channel_code == "webform":
-            self._fill_from_form(partner, identity, is_new)
+            if partner and identity.account_id.channel_code == "webform":
+                self._fill_from_form(partner, identity)
         return partner
 
     @api.model
@@ -45,10 +45,9 @@ class IdentityService(models.AbstractModel):
         ], limit=1).partner_id
 
     @api.model
-    def _fill_from_form(self, partner, identity, is_new):
-        values = {name: identity[name] for name in ("email", "phone") if identity[name] and not partner[name]}
-        if is_new or not partner.lang:
-            installed = [lang for lang, _name in self.env["res.lang"].get_installed()]
-            values.update({"lang": lang for lang in languages(identity.language_code, installed)[:1]})
+    def _fill_from_form(self, partner, identity):
+        values = {name: identity[name] for name in ("email", "phone") if identity[name]}
+        installed = [lang for lang, _name in self.env["res.lang"].get_installed()]
+        values.update({"lang": lang for lang in languages(identity.language_code, installed)[:1]})
         if values:
             partner.write(values)
