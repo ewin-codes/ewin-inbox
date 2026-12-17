@@ -140,3 +140,40 @@ msgstr "Teléfono: %s"
 #: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_connector_webform
 msgid "Website Form Connector"
 msgstr "Conector de formulario web"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "No email in this request"
+msgstr "Esta solicitud no tiene correo electrónico"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_conversation_service
+msgid "Omnichannel Conversation Service"
+msgstr "Servicio de conversaciones omnicanal"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_message_service
+msgid "Omnichannel Message Service"
+msgstr "Servicio de mensajes omnicanal"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid ""
+"The connection has no mailbox to reply from: choose one in its settings."
+msgstr ""
+"La conexión no tiene un buzón desde el que responder: elíjalo en su "
+"configuración."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "The mailbox %s is not connected, so the reply was not sent."
+msgstr "El buzón %s no está conectado, por eso la respuesta no se envió."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/omnichannel_account.py:0
+msgid "Your request on %s"
+msgstr "Su solicitud en %s"

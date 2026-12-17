@@ -7,6 +7,7 @@ from datetime import timedelta
 from markupsafe import Markup, escape
 
 from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 from ..tools.fields import recognize
 
@@ -145,3 +146,32 @@ class WebformConnector(models.AbstractModel):
         lines += [texts.env._("File: %s (stayed on the website)", name) for name in payload["files"]]
         text = "\n\n".join(filter(None, (request["message"], "\n".join(lines))))
         return Markup("<p>%s</p>") % Markup("<br/>").join(escape(line) for line in text.splitlines())
+
+    # ---- the reply: a letter out of the mailbox of the connection ----
+
+    @api.model
+    def reply_blocked(self, conversation):
+        if conversation.identity_id.external_id.startswith(("phone:", "request:")):
+            return _("No email in this request")
+        return ""
+
+    @api.model
+    def composer_signature(self, conversation):
+        if not conversation.account_id._email_mailbox():
+            return ""
+        return self.env["omnichannel.connector.email"].composer_signature(conversation)
+
+    @api.model
+    def composer_quote(self, conversation):
+        if not conversation.account_id._email_mailbox():
+            return ""
+        return self.env["omnichannel.connector.email"].composer_quote(conversation)
+
+    @api.model
+    def send_message(self, account, message):
+        mailbox = account._email_mailbox()
+        if not mailbox:
+            raise UserError(_("The connection has no mailbox to reply from: choose one in its settings."))
+        if not mailbox.active or mailbox.state in ("draft", "disabled"):
+            raise UserError(_("The mailbox %s is not connected, so the reply was not sent.", mailbox.name))
+        return self.env["omnichannel.connector.email"].send_message(account, message)

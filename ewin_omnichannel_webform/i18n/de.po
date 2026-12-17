@@ -142,3 +142,41 @@ msgstr "Telefon: %s"
 #: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_connector_webform
 msgid "Website Form Connector"
 msgstr "Website-Formular-Konnektor"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "No email in this request"
+msgstr "Diese Anfrage enthält keine E-Mail-Adresse"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_conversation_service
+msgid "Omnichannel Conversation Service"
+msgstr "Omnichannel-Unterhaltungsdienst"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_message_service
+msgid "Omnichannel Message Service"
+msgstr "Omnichannel-Nachrichtendienst"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid ""
+"The connection has no mailbox to reply from: choose one in its settings."
+msgstr ""
+"Die Verbindung hat kein Postfach zum Antworten: Wählen Sie eines in den "
+"Einstellungen."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "The mailbox %s is not connected, so the reply was not sent."
+msgstr ""
+"Das Postfach %s ist nicht verbunden, daher wurde die Antwort nicht gesendet."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/omnichannel_account.py:0
+msgid "Your request on %s"
+msgstr "Ihre Anfrage auf %s"
