@@ -132,6 +132,11 @@ class TestFormReply(FormCase):
         self.reply(conv)
         self.assertEqual((conv.partner_id, partner.email, partner.phone), (partner, "other@mail.com", "222"))
 
+    def test_the_reply_tab_says_that_the_answer_is_an_email(self):
+        email = self.env.ref("ewin_omnichannel_email.channel_email").name
+        conv = self.request({"email": "a@b.co", "message": "Hi"})
+        self.assertEqual(conv.reply_channel_name, email)
+
     def test_a_request_without_an_email_takes_no_reply(self):
         conv = self.request({"phone": "+34 600", "message": "Call me"})
         self.assertEqual(conv.reply_blocked, "No email in this request")

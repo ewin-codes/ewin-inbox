@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_form_webform" model="ir.ui.view">
+        <field name="name">omnichannel.account.form.webform</field>
+        <field name="model">omnichannel.account</field>
+        <field name="inherit_id" ref="ewin_omnichannel_core.view_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='omni_advanced']" position="before">
+                <group string="Website Form" invisible="channel_code != 'webform'">
+                    <field name="channel_code" invisible="1"/>
+                    <field name="form_website" placeholder="e.g. https://example.com"/>
+                    <field name="form_mailbox_id" options="{'no_create': True}"/>
+                    <field name="form_reply_subject" placeholder="e.g. Your request on example.com"/>
+                    <field name="form_hourly_limit"/>
+                </group>
+                <group string="For the Website" invisible="channel_code != 'webform'">
+                    <field name="form_webhook_url" widget="CopyClipboardChar"/>
+                    <field name="form_key" string="Key" readonly="1" widget="CopyClipboardChar"
+                           groups="ewin_omnichannel_core.group_omni_admin"/>
+                </group>
+            </xpath>
+            <xpath expr="//group[@name='omni_advanced']" position="inside">
+                <field name="form_email_field" invisible="channel_code != 'webform'"/>
+                <field name="form_name_field" invisible="channel_code != 'webform'"/>
+                <field name="form_phone_field" invisible="channel_code != 'webform'"/>
+                <field name="form_message_field" invisible="channel_code != 'webform'"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_form_check_connection" type="object" string="Check Connection"
+                        invisible="channel_code != 'webform'"/>
+                <button name="action_form_new_key" type="object" string="New Key"
+                        invisible="channel_code != 'webform'" groups="ewin_omnichannel_core.group_omni_admin"
+                        confirm="The old key stops working at once: put the new one on the website. Make a new key?"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
