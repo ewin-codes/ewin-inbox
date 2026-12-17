@@ -4607,3 +4607,23 @@ msgstr "Формы сайта"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__reply_blocked
 msgid "Why It Cannot Be Answered"
 msgstr "Почему нельзя ответить"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__customer_language
+msgid "Language"
+msgstr "Язык"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "Language of the customer"
+msgstr "Язык клиента"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__customer_language
+msgid ""
+"The language the customer uses: of the page with the website form or of "
+"their messenger. Empty when the channel does not tell it."
+msgstr ""
+"Язык клиента: язык страницы с формой или его мессенджера. Пусто, если канал "
+"его не сообщает."

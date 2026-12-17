@@ -55,15 +55,6 @@ msgid "Display Name"
 msgstr "Nom d'affichage"
 
 #. module: ewin_omnichannel_email
-#: model:ir.model.fields,help:ewin_omnichannel_email.field_omnichannel_account__email_from_name
-msgid ""
-"Display name the customer sees as the email sender (e.g. 'BenidormHomes "
-"Support'). Defaults to the account name."
-msgstr ""
-"Nom affiché que le client voit comme expéditeur de l'email (par exemple "
-"'Support BenidormHomes'). Par défaut, le nom du compte."
-
-#. module: ewin_omnichannel_email
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_email.view_account_form_email
 msgid "Download Files"
 msgstr "Télécharger les fichiers"
@@ -499,3 +490,28 @@ msgstr "Le serveur de messagerie n'a pas accepté l'adresse et le mot de passe"
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_setup_wizard__email_typed_address
 msgid "Email Typed Address"
 msgstr "Adresse e-mail saisie"
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Customers see it as the sender of your letters. Empty: the name of the "
+"company."
+msgstr ""
+"Les clients le voient comme expéditeur de vos e-mails. Vide : le nom de la "
+"société."
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Sender name"
+msgstr "Nom de l'expéditeur"
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,help:ewin_omnichannel_email.field_omnichannel_account__email_from_name
+msgid ""
+"Who the customer sees as the sender of your letters, for example "
+"\"BenidormHomes Support\". Empty: the name of the company."
+msgstr ""
+"L'expéditeur de vos e-mails tel que le client le voit, par exemple "
+"\"BenidormHomes Support\". Vide : le nom de la société."
