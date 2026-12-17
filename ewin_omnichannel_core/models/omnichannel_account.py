@@ -56,6 +56,11 @@ class OmnichannelAccount(models.Model):
         except ValueError:
             return "." in host
 
+    def _omni_reply_channel(self):
+        """The channel a reply of this connection goes out in."""
+        self.ensure_one()
+        return self.channel_id
+
     def _get_connector(self, missing_ok=False):
         """Return the connector model for this account's channel code.
 

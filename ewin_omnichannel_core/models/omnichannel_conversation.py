@@ -212,6 +212,9 @@ class OmnichannelConversation(models.Model):
         compute="_compute_reply_blocked", string="Why It Cannot Be Answered",
         help="Set when the channel has no way to answer this customer, for "
              "example a request from a website form without an email.")
+    reply_channel_name = fields.Char(
+        compute="_compute_reply_channel_name", string="Answered In",
+        help="The channel a reply goes out in: not always the one the customer wrote in.")
     scheduled_count = fields.Integer(
         compute="_compute_scheduled", string="Scheduled Count")
     scheduled_badge = fields.Html(
@@ -238,6 +241,12 @@ class OmnichannelConversation(models.Model):
     def _compute_reply_blocked(self):
         for conv in self:
             conv.reply_blocked = conv._omni_reply_blocked()
+
+    @api.depends("account_id", "channel_id")
+    @api.depends_context("lang")
+    def _compute_reply_channel_name(self):
+        for conv in self:
+            conv.reply_channel_name = (conv.account_id and conv.account_id._omni_reply_channel() or conv.channel_id).name
 
     def _omni_reply_blocked(self):
         """Why the channel cannot answer this conversation, "" when it can."""
