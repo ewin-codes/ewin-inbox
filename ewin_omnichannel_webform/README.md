@@ -66,7 +66,7 @@ The body is JSON, `application/x-www-form-urlencoded` or `multipart/form-data`.
 | `name`, or `first_name` and `last_name` | The name of the customer |
 | `phone` | Shown in the message, kept on the contact the reply creates |
 | `message` | The text of the request |
-| `lang` | The language of the visitor, `es` or `pt-BR`: the subject of the reply, the language of a new contact |
+| `lang` | The language of the visitor, `es` or `pt-BR`. The operator sees it above the conversation; the subject of the reply, the line above the quote and a new contact take it |
 | `page` | The page the request was sent from |
 | `request_id` | The number of the request on the website: for 30 days the same number is not a second request |
 | anything else | Listed in the message as `name: value` |

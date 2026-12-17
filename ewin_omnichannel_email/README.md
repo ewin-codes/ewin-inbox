@@ -29,7 +29,9 @@ on a host with no public HTTPS endpoint at all.
   one inside the other. Internal notes, failed and still-scheduled replies are
   left out, a quoted message with files names them (the files travel only with
   their own email), and a scheduled reply quotes what the customer wrote while
-  it waited. On by default, switchable per account.
+  it waited. The *On …, … wrote:* line is in the language of the customer when
+  the website form or the messenger told it, in the operator's otherwise. On by
+  default, switchable per account.
 - **The quote in the reply box** — as in a mail client, the quote sits folded
   behind a `•••` at the bottom of the reply box, under the signature. Unfolded
   it is part of the text, greyed, and editable: what the operator leaves there
@@ -102,7 +104,7 @@ Go to **EWIN Inbox → Configuration → Connections**, create a record with cha
 | Field | Notes |
 |---|---|
 | **Email Address** | The mailbox address. Also the SMTP login and the `From` of every reply. |
-| **From Name** | Display name on outgoing mail. Defaults to the account name. |
+| **Sender Name** | Who your letters are from. Empty: the name of the company. The name of the connection is for operators only. |
 | **Password** | Admin-only; other roles see a masked value. Use an app password where the provider requires one. |
 | **IMAP Host / Port / SSL** | Defaults to port 993 with SSL. |
 | **SMTP Host / Port / Security** | Defaults to port 587 with STARTTLS. |

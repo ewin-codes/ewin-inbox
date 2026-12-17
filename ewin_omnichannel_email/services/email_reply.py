@@ -1,8 +1,12 @@
+import babel.dates
 from lxml import html as lxml_html
 from markupsafe import Markup, escape
 
 from odoo import api, fields, models
 from odoo.tools import format_datetime
+from odoo.tools.misc import babel_locale_parse
+
+from odoo.addons.ewin_omnichannel_core.tools.languages import translated
 
 # States in which an outbound message is known to have reached the customer.
 # A failed, cancelled or still-scheduled reply was never in their inbox, so it
@@ -105,10 +109,13 @@ class EmailReply(models.AbstractModel):
         """The message's own words, with the names of its files: the files
         themselves travel only with the email that carried them."""
         html = message.body or Markup()
-        names = message.attachment_ids.mapped("name")
+        names = ", ".join(message.attachment_ids.mapped("name"))
         if names:
-            html += Markup("<p><i>%s</i></p>") % self._operator_env(
-                message.conversation_id)._("Attachments: %s", ", ".join(names))
+            conversation = message.conversation_id
+            text, _lang = self._for_customer(conversation, "Attachments: %s")
+            html += Markup("<p><i>%s</i></p>") % (
+                text % names if text
+                else self._operator_env(conversation)._("Attachments: %s", names))
         return html
 
     @api.model
@@ -137,12 +144,21 @@ class EmailReply(models.AbstractModel):
 
     @api.model
     def _attribution(self, message):
-        """The "On <date>, <who> wrote:" line above a quote, in the
-        operator's language and time zone — they are the one writing."""
+        """The "On <date>, <who> wrote:" line above a quote: in the language
+        of the customer, who reads it, or in the operator's when nobody knows
+        the customer's; in the operator's time zone."""
         name, address = self._author(message)
         who = "%s <%s>" % (name, address) if name and address \
             else name or address or ""
         operator = self._operator(message.conversation_id)
+        text, lang = self._for_customer(
+            message.conversation_id, "On %(date)s, %(author)s wrote:")
+        if text:
+            # not Odoo's format_datetime: it knows the languages that are switched on only
+            moment = fields.Datetime.context_timestamp(
+                self.with_context(tz=operator.tz or "UTC"), self._moment(message))
+            return text % {"author": who, "date": babel.dates.format_datetime(
+                moment, "medium", locale=babel_locale_parse(lang))}
         when = format_datetime(
             self.env, self._moment(message), tz=operator.tz or "UTC",
             dt_format="medium", lang_code=operator.lang)
@@ -211,6 +227,13 @@ class EmailReply(models.AbstractModel):
     @api.model
     def _operator(self, conversation):
         return conversation.operator_id or self.env.user
+
+    @api.model
+    def _for_customer(self, conversation, source):
+        """(``source`` in the customer's language, the language), or
+        (None, None) when the language is not known."""
+        return translated(self.env, "ewin_omnichannel_email", source,
+                          conversation.identity_id.language_code)
 
     @api.model
     def _operator_env(self, conversation):

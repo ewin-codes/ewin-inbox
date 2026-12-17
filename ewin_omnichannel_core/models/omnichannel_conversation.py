@@ -7,6 +7,8 @@ from odoo.exceptions import UserError
 from odoo.tools import BinaryBytes, file_open, plaintext2html
 from odoo.tools.mail import html_to_inner_content
 
+from ..tools.languages import language_name
+
 PREVIEW_SIZE = 120
 # A request nobody closed ends after this many days without a message.
 REQUEST_QUIET_DAYS = 3
@@ -88,6 +90,10 @@ class OmnichannelConversation(models.Model):
         compute="_compute_identity_name", string="Name on the Channel",
         help="What the customer calls themselves on the channel, when the "
              "contact goes by another name. Empty when the two are the same.")
+    customer_language = fields.Char(
+        compute="_compute_customer_language", string="Language",
+        help="The language the customer uses: of the page with the website form or of their messenger. Empty when "
+             "the channel does not tell it.")
     has_other_accounts = fields.Boolean(
         compute="_compute_has_other_accounts",
         help="The channel has more than one connection, so it matters which "
@@ -510,6 +516,12 @@ class OmnichannelConversation(models.Model):
         for conv in self:
             name = conv.identity_id.name
             conv.identity_name = name if name != conv.partner_id.name else False
+
+    @api.depends("identity_id.language_code")
+    @api.depends_context("lang")
+    def _compute_customer_language(self):
+        for conv in self:
+            conv.customer_language = language_name(conv.identity_id.language_code, self.env.lang or "en_US")
 
     @api.depends("channel_id", "company_id")
     def _compute_has_other_accounts(self):
