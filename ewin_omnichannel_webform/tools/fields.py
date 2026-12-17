@@ -21,10 +21,15 @@ def squeeze(name):
     return re.sub(r"[\s\-_\[\]]+", "", name).casefold()
 
 
+def clean(value):
+    """Text the database can hold: PostgreSQL takes no NUL, UTF-8 no half of a surrogate pair."""
+    return str(value).replace("\x00", "").encode("utf-8", "replace").decode("utf-8")
+
+
 def _text(value):
     if isinstance(value, bool):
         return "yes" if value else "no"
-    return str(value).strip()
+    return clean(value).strip()
 
 
 def flatten(data, depth=1):
@@ -36,7 +41,7 @@ def flatten(data, depth=1):
         line = ", ".join(filter(None, (
             _text(item) for item in values if item is not None and not isinstance(item, (dict, list, tuple)))))
         if line:
-            result.append((str(name), line))
+            result.append((clean(name), line))
         if depth < MAX_DEPTH:
             for item in values:
                 if isinstance(item, dict):
@@ -73,7 +78,7 @@ def recognize(fields, chosen):
     taken = set(chosen.values())
     extra = []
     for name, value in fields:
-        value = value.replace("\x00", "").strip()
+        value = clean(value).strip()
         squeezed = squeeze(name)
         role = chosen.get(squeezed)
         if not role:

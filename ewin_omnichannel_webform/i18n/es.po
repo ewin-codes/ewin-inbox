@@ -22,8 +22,7 @@ msgstr "Campo del correo electrónico"
 #: model:ir.model.fields,help:ewin_omnichannel_webform.field_omnichannel_account__form_reply_subject
 msgid ""
 "Empty: \"Your request on\" and the website, in the language of the request."
-msgstr ""
-"Vacío: «Su solicitud en» y el sitio web, en el idioma de la solicitud."
+msgstr "Vacío: \"Su solicitud en\" y el sitio web, en el idioma de la solicitud."
 
 #. module: ewin_omnichannel_webform
 #: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_key
@@ -107,3 +106,37 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_website
 msgid "Website Address"
 msgstr "Dirección del sitio web"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "File: %s (stayed on the website)"
+msgstr "Archivo: %s (se quedó en el sitio web)"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "More requests than %s an hour: the rest are refused"
+msgstr "Más de %s solicitudes por hora: el resto se rechaza"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_identity_service
+msgid "Omnichannel Identity Service"
+msgstr "Servicio de identidades omnicanal"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "Page: %s"
+msgstr "Página: %s"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "Phone: %s"
+msgstr "Teléfono: %s"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_connector_webform
+msgid "Website Form Connector"
+msgstr "Conector de formulario web"
