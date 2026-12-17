@@ -1,14 +1,13 @@
 {
     "name": "EWIN Inbox",
     "summary": "Omnichannel customer inbox for Odoo",
-    "version": "18.0.1.21.0",
-    "category": "Productivity/Discuss",
+    "version": "18.0.1.21.1",
+    "category": "Hidden",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
     "website": "https://ewin.codes",
     "support": "info@ewin.codes",
     "license": "LGPL-3",
-    "images": ["static/description/banner.png", "static/description/main_screenshot.png"],
     "depends": [
         "base",
         "mail",
@@ -102,6 +101,6 @@
         ],
     },
     "post_init_hook": "post_init_hook",
-    "application": True,
+    "application": False,
     "installable": True,
 }

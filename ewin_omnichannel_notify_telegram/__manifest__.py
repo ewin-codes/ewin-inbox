@@ -1,14 +1,13 @@
 {
     "name": "EWIN Inbox: Alerts",
     "summary": "Notify operators in Telegram when a customer writes",
-    "version": "18.0.1.0.1",
-    "category": "Productivity/Discuss",
+    "version": "18.0.1.0.2",
+    "category": "Hidden",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
     "website": "https://ewin.codes",
     "support": "info@ewin.codes",
     "license": "LGPL-3",
-    "images": ["static/description/banner.png"],
     "depends": [
         "ewin_omnichannel_core",
     ],

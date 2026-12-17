@@ -5,7 +5,7 @@
         <field name="code">telegram</field>
         <field name="name">Telegram</field>
         <field name="module_name">ewin_omnichannel_telegram</field>
-        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_telegram</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_inbox</field>
         <field name="setup_kind">full</field>
         <field name="need">A free Telegram bot</field>
         <field name="sequence">10</field>
@@ -14,7 +14,7 @@
         <field name="code">email</field>
         <field name="name">Email</field>
         <field name="module_name">ewin_omnichannel_email</field>
-        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_email</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_inbox</field>
         <field name="setup_kind">full</field>
         <field name="need">Access to the mailbox</field>
         <field name="sequence">20</field>
@@ -23,7 +23,7 @@
         <field name="code">webform</field>
         <field name="name">Website forms</field>
         <field name="module_name">ewin_omnichannel_webform</field>
-        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_webform</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_inbox</field>
         <field name="setup_kind">full</field>
         <field name="need">Requests from the forms on your website</field>
         <field name="sequence">25</field>
@@ -41,7 +41,7 @@
         <field name="code">whatsapp</field>
         <field name="name">WhatsApp</field>
         <field name="module_name">ewin_omnichannel_whatsapp</field>
-        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_whatsapp</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_inbox</field>
         <field name="setup_kind">short</field>
         <field name="need">A WhatsApp Business account</field>
         <field name="sequence">40</field>
@@ -50,7 +50,7 @@
         <field name="code">messenger</field>
         <field name="name">Messenger</field>
         <field name="module_name">ewin_omnichannel_messenger</field>
-        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_messenger</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_inbox</field>
         <field name="setup_kind">short</field>
         <field name="need">A Facebook page and a Meta app</field>
         <field name="sequence">50</field>
@@ -59,7 +59,7 @@
         <field name="code">instagram</field>
         <field name="name">Instagram</field>
         <field name="module_name">ewin_omnichannel_instagram</field>
-        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_instagram</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_inbox</field>
         <field name="setup_kind">short</field>
         <field name="need">A professional Instagram account</field>
         <field name="sequence">60</field>
@@ -68,7 +68,7 @@
         <field name="code">viber</field>
         <field name="name">Viber</field>
         <field name="module_name">ewin_omnichannel_viber</field>
-        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_viber</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_inbox</field>
         <field name="setup_kind">short</field>
         <field name="need">A bot approved by Viber, from 100 eur/month</field>
         <field name="sequence">70</field>
