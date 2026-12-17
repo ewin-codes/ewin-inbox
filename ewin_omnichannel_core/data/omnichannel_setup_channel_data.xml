@@ -23,7 +23,7 @@
         <field name="code">webform</field>
         <field name="name">Website forms</field>
         <field name="module_name">ewin_omnichannel_webform</field>
-        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_webform</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/19.0/ewin_omnichannel_webform</field>
         <field name="setup_kind">full</field>
         <field name="need">Requests from the forms on your website</field>
         <field name="sequence">25</field>

@@ -446,3 +446,23 @@ msgstr "Форма без email"
 #: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
 msgid "The form has no email"
 msgstr "В форме нет email"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_connector_webform__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_conversation_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_identity_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_message_service__display_name
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_setup_wizard__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_connector_webform__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_conversation_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_identity_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_message_service__id
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_setup_wizard__id
+msgid "ID"
+msgstr "ID"

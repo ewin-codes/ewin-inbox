@@ -19,7 +19,7 @@ class TestFormConnection(TransactionCase):
     def _user(self, group):
         return self.env["res.users"].create({
             "name": group, "login": f"webform_{group}",
-            "groups_id": [(4, self.env.ref(f"ewin_omnichannel_core.{group}").id)]})
+            "group_ids": [(4, self.env.ref(f"ewin_omnichannel_core.{group}").id)]})
 
     def test_a_form_connection_gets_its_key(self):
         self.assertGreaterEqual(len(self.account.form_key), 40)

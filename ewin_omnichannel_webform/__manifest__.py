@@ -1,7 +1,7 @@
 {
     "name": "EWIN Inbox: Website forms",
     "summary": "Requests from the forms of any website as conversations in EWIN Inbox, answered by email",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Productivity/Discuss",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
