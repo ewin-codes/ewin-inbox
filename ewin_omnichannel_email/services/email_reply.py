@@ -61,7 +61,7 @@ class EmailReply(models.AbstractModel):
         """The quote a reply written now would carry, for the composer to
         show folded under the textarea. Empty when quoting is off or there
         is nothing to quote yet."""
-        if not conversation.account_id.email_quote_history:
+        if not conversation.account_id._email_mailbox().email_quote_history:
             return Markup()
         previous = self._seen(conversation).sorted(self._chronology)[-1:]
         return self._quote(previous, depth=1) if previous else Markup()
@@ -88,13 +88,13 @@ class EmailReply(models.AbstractModel):
         """
         if message.direction == "inbound":
             return self._content(message)
-        account = message.conversation_id.account_id
+        mailbox = message.conversation_id.account_id._email_mailbox()
         html = self._content(message)
         if message.quote_edited:
             # The operator opened the quote in the composer and changed it:
             # theirs goes out as they left it, deleted parts and all.
             return html + self._restyled(message.quote_body)
-        if account.email_quote_history and depth < MAX_QUOTE_DEPTH:
+        if mailbox.email_quote_history and depth < MAX_QUOTE_DEPTH:
             previous = self._previous(message)
             if previous:
                 html += self._quote(previous, depth + 1)
@@ -154,7 +154,7 @@ class EmailReply(models.AbstractModel):
         """(name, address) of whoever sent ``message``, as the customer's
         client displayed it."""
         if message.direction == "outbound":
-            return message.conversation_id.account_id._email_sender()
+            return message.conversation_id.account_id._email_mailbox()._email_sender()
         partner = message.author_partner_id
         identity = message.conversation_id.identity_id
         return (partner.name or identity.display_name,

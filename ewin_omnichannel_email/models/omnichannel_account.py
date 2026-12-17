@@ -95,6 +95,17 @@ class OmnichannelAccount(models.Model):
                     "Email Address is required for an email account (it is the "
                     "mailbox login and the From address)."))
 
+    def _email_mailbox(self):
+        """The email connection whose address, server, signature and quoting the letters of this one use. A channel
+        without a mailbox of its own points it at one."""
+        self.ensure_one()
+        return self
+
+    def _email_subject(self, conversation):
+        """The subject of the letters of ``conversation``, without the "Re:"."""
+        self.ensure_one()
+        return conversation.subject or conversation.name or "(no subject)"
+
     def _email_sender(self):
         """(display name, address) the customer sees in the From line."""
         self.ensure_one()

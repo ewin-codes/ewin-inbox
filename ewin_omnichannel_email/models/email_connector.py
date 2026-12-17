@@ -209,7 +209,7 @@ class EmailConnector(models.AbstractModel):
         in an HTML editor; the composer is a textarea, so they arrive as text,
         a line per line.
         """
-        account = conversation.account_id
+        account = conversation.account_id._email_mailbox()
         signatures = []
         if account.email_signature_operator:
             signatures.append(self.env.user.signature)
@@ -244,10 +244,11 @@ class EmailConnector(models.AbstractModel):
         from ..services.email_client import EmailClient, EmailError
         conv = message.conversation_id
         to_addr = conv.identity_id.external_id
+        mailbox = account._email_mailbox()
         # The From address is the mailbox address (also the auth login). It is
         # required by a constraint, but guard defensively so a bad record fails
         # clearly instead of a cryptic smtplib error on a False address.
-        from_name, from_addr = account._email_sender()
+        from_name, from_addr = mailbox._email_sender()
         if not from_addr:
             from odoo.addons.ewin_omnichannel_core.models.omnichannel_job \
                 import NonRetriableError
@@ -262,7 +263,7 @@ class EmailConnector(models.AbstractModel):
             ("external_message_id", "!=", False),
         ], order="id desc", limit=1)
         in_reply_to = last_inbound.external_message_id or None
-        subject = conv.subject or conv.name or "(no subject)"
+        subject = account._email_subject(conv)
         # "Re:" only on a reply. A first email to someone who has never
         # written to us is not one, and a stranger reading "Re:" goes looking
         # for a letter they never sent.
@@ -273,7 +274,7 @@ class EmailConnector(models.AbstractModel):
         # The body as the customer receives it — the reply, the signatures,
         # the conversation quoted — and the whole thread in References.
         reply = self.env["omnichannel.email.reply"]
-        client = EmailClient(account)
+        client = EmailClient(mailbox)
         try:
             client.send(
                 from_addr=from_addr, from_name=from_name,
