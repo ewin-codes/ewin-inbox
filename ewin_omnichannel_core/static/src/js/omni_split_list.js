@@ -1,6 +1,7 @@
 /** @odoo-module **/
 
 import { Component, onMounted, onWillStart, onWillUnmount, onWillUpdateProps, status, useEffect, useRef, useState, useSubEnv } from "@odoo/owl";
+import { Domain } from "@web/core/domain";
 import { registry } from "@web/core/registry";
 import { listView } from "@web/views/list/list_view";
 import { formView } from "@web/views/form/form_view";
@@ -11,6 +12,7 @@ import { CallbackRecorder, useSetupAction } from "@web/search/action_hook";
 import { SearchBarMenu } from "@web/search/search_bar_menu/search_bar_menu";
 import { CheckboxItem } from "@web/core/dropdown/checkbox_item";
 import { useDropdownState } from "@web/core/dropdown/dropdown_hooks";
+import { user } from "@web/core/user";
 import { useBus } from "@web/core/utils/hooks";
 import { useDebounced } from "@web/core/utils/timing";
 import { useService } from "@web/core/utils/hooks";
@@ -351,6 +353,9 @@ export class OmniSplitListController extends OmniConversationListController {
         this.split = useState({ resId: null, open: !this.env.inDialog });
         this.splitRef = useRef("split");
         this.recorder = new CallbackRecorder();
+        // Conversations opened since this page was: an answer takes a conversation out of the Inbox, and
+        // the list would lose it, with the last one the whole list, while it is still open beside it.
+        this.opened = new Set();
         // what the open conversation's card said, for when it leaves the list. A plain object of
         // the controller's own: a template calls getters on a context made from the controller,
         // and a value set on `this` there is gone by the next render.
@@ -368,14 +373,20 @@ export class OmniSplitListController extends OmniConversationListController {
             this.splitRef.el?.removeEventListener("scroll", this.onScroll, true);
         });
         // Nothing opens by itself: an open conversation is a read one, and the newest
-        // would never stay red. One that is open stays open when it leaves the list
-        // (taken, answered, set to wait): only a click changes it.
+        // would never stay red. One that is open stays open when the filters no longer
+        // find it (taken, answered, set to wait): only a click changes it.
         // Another filter or grouping is another list: the panel waits for a click.
         onWillUpdateProps(async (next) => {
             const key = (props) => JSON.stringify([props.domain, props.groupBy]);
             // a draft that could not be saved keeps its conversation open
-            if (key(next) !== key(this.props) && (await this.saveDraft())) {
-                this.split.resId = null;
+            if (key(next) !== key(this.props)) {
+                const saved = await this.saveDraft();
+                this.opened.clear();
+                if (saved) {
+                    this.split.resId = null;
+                } else {
+                    this.opened.add(this.split.resId);
+                }
             }
         });
         // rows of a grouped list mark the open conversation themselves
@@ -451,6 +462,7 @@ export class OmniSplitListController extends OmniConversationListController {
             return;
         }
         this.split.resId = record.resId;
+        this.opened.add(record.resId);
     }
 
     async onBack() {
@@ -473,7 +485,16 @@ export class OmniSplitListController extends OmniConversationListController {
         if (status(this) === "destroyed") {
             return;
         }
-        await this.model.root.load();
+        await this.omniReload();
+    }
+
+    /** What the search finds and, until the page is left or searched anew, what was opened here. */
+    omniReload() {
+        const { domain } = this.props;
+        const stays = this.opened.size && domain.length;
+        return this.model.root.load({
+            domain: stays ? Domain.or([domain, [["id", "in", [...this.opened]]]]).toList(user.context) : domain,
+        });
     }
 
     move(delta) {

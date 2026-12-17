@@ -19,7 +19,7 @@ export class OmniConversationListController extends ListController {
         const reload = () => {
             clearTimeout(timer);
             // small debounce: a burst of messages triggers a single reload
-            timer = setTimeout(() => this.model.load(), 400);
+            timer = setTimeout(() => this.omniReload(), 400);
         };
         this._omniOnNewMessage = () => reload();
         bus.subscribe("discuss.channel/new_message", this._omniOnNewMessage);
@@ -40,6 +40,10 @@ export class OmniConversationListController extends ListController {
             bus.unsubscribe("omni.inbox", this._omniOnEvent);
             bus.unsubscribe("omni.menu.counters", this._omniOnCounters);
         });
+    }
+
+    omniReload() {
+        return this.model.load();
     }
 }
 
