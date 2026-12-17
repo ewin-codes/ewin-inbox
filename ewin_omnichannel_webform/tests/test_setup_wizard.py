@@ -10,7 +10,7 @@ class TestSetupWizardForm(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env["ir.config_parameter"].set_param("web.base.url", "https://odoo.example.com")
+        cls.env["ir.config_parameter"].set_str("web.base.url", "https://odoo.example.com")
         cls.Account = cls.env["omnichannel.account"]
         cls.Account.search([("channel_code", "in", ("email", "webform"))]).unlink()
 

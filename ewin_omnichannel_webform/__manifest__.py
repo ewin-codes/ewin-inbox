@@ -1,7 +1,7 @@
 {
     "name": "EWIN Inbox: Website forms",
     "summary": "Requests from the forms of any website as conversations in EWIN Inbox, answered by email",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Productivity/Discuss",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
@@ -14,7 +14,6 @@
     ],
     "data": [
         "data/webform_channel_data.xml",
-        "security/ir.model.access.csv",
         "views/omnichannel_account_views.xml",
     ],
     "application": False,

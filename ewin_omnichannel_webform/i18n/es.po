@@ -475,3 +475,17 @@ msgstr "Nombre para mostrar"
 #: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_setup_wizard__id
 msgid "ID"
 msgstr "ID"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_webform
+msgid "EWIN Inbox: Website forms"
+msgstr "EWIN Inbox: formularios web"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_webform
+msgid ""
+"Requests from the forms of any website as conversations in EWIN Inbox, "
+"answered by email"
+msgstr ""
+"Solicitudes de los formularios de cualquier sitio web como conversaciones en"
+" EWIN Inbox, con respuesta por correo electrónico"

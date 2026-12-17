@@ -466,3 +466,16 @@ msgstr "Отображаемое имя"
 #: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_setup_wizard__id
 msgid "ID"
 msgstr "ID"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_webform
+msgid "EWIN Inbox: Website forms"
+msgstr "EWIN Inbox: формы сайта"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.module.module,summary:base.module_ewin_omnichannel_webform
+msgid ""
+"Requests from the forms of any website as conversations in EWIN Inbox, "
+"answered by email"
+msgstr ""
+"Заявки с форм любого сайта как разговоры в EWIN Inbox, ответ уходит по email"

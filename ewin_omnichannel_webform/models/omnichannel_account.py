@@ -52,7 +52,7 @@ class OmnichannelAccount(models.Model):
 
     @api.depends("webhook_uuid", "channel_code")
     def _compute_form_webhook_url(self):
-        base = self.env["ir.config_parameter"].sudo().get_param("web.base.url") or ""
+        base = self.env["ir.config_parameter"].sudo().get_str("web.base.url") or ""
         for account in self:
             account.form_webhook_url = (
                 f"{base}/omnichannel/webhook/form/{account.webhook_uuid}"
