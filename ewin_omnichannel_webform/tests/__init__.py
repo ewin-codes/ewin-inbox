@@ -4,3 +4,4 @@ from . import test_intake
 from . import test_webhook
 from . import test_reply
 from . import test_setup_wizard
+from . import test_deal

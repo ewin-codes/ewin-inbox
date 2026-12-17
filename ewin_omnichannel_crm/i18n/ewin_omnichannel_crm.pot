@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 14:01+0000\n"
-"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"POT-Creation-Date: 2026-12-17 13:35+0000\n"
+"PO-Revision-Date: 2026-12-17 13:35+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -19,6 +19,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_crm/models/omnichannel_conversation.py:0
 msgid "%(channel)s conversation with %(customer)s"
+msgstr ""
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__lead_is_lead
+msgid "CRM Uses Leads"
 msgstr ""
 
 #. module: ewin_omnichannel_crm
@@ -42,7 +47,17 @@ msgstr ""
 
 #. module: ewin_omnichannel_crm
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_form_crm
+msgid "Create Deal"
+msgstr ""
+
+#. module: ewin_omnichannel_crm
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_form_crm
 msgid "Create Lead"
+msgstr ""
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_account__create_lead_auto
+msgid "Create a deal from every new request"
 msgstr ""
 
 #. module: ewin_omnichannel_crm
@@ -64,6 +79,11 @@ msgstr ""
 #. module: ewin_omnichannel_crm
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation_link_wizard__lead_partner_id
 msgid "Lead Contact"
+msgstr ""
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_omnichannel_conversation__lead_is_open
+msgid "Lead Is Open"
 msgstr ""
 
 #. module: ewin_omnichannel_crm
@@ -99,8 +119,20 @@ msgid "No lead"
 msgstr ""
 
 #. module: ewin_omnichannel_crm
+#: model:ir.model.fields,help:ewin_omnichannel_crm.field_omnichannel_account__create_lead_auto
+msgid ""
+"Off: a deal is created with the button in the conversation. Leave it off "
+"where bots write too: each of them would get a deal."
+msgstr ""
+
+#. module: ewin_omnichannel_crm
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_crm_lead__omni_conversation_count
 msgid "Omni Conversation Count"
+msgstr ""
+
+#. module: ewin_omnichannel_crm
+#: model:ir.model,name:ewin_omnichannel_crm.model_omnichannel_account
+msgid "Omnichannel Channel Account"
 msgstr ""
 
 #. module: ewin_omnichannel_crm
