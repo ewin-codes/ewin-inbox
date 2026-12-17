@@ -122,7 +122,9 @@ class OmnichannelSetupWizard(models.TransientModel):
             # {"name", "label", "type", "value", "saved", "placeholder", "hint", "required", "refresh", "options", "size"};
             # size "wide" and "small" put two fields side by side (a server and its port)
             "fields": [],
-            "copy": [],  # {"label", "value"}
+            # {"label", "value", "secret", "folded"}: secret is shown as dots until asked, folded puts a long value
+            # (a code sample) under a line that opens on a click
+            "copy": [],
             # {"title", "text", "help", "info"}; help "public_url" adds how to open Odoo to the internet, info makes
             # the note news instead of a warning
             "notes": [],

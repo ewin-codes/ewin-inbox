@@ -34,13 +34,13 @@ CHANNEL_ICON_DEFAULT = ("fa-comments-o", "#6c757d")
 # sidebar (which shows an avatar, not the FontAwesome list icon).
 CHANNEL_AVATAR_CODES = (
     "telegram", "viber", "email", "messenger", "whatsapp", "instagram",
-    "livechat")
+    "livechat", "webform")
 CHANNEL_AVATAR_URL = "/ewin_omnichannel_core/static/src/img/channel_%s.png"
 
 # Channel codes drawn from that brand PNG in the lists too, because Odoo
 # bundles FontAwesome 4.7 and it carries no glyph for Viber or Messenger — an
 # <i class="fa fa-viber"> is a valid-looking tag that renders as a blank cell.
-CHANNEL_IMAGE_ICONS = ("viber", "messenger")
+CHANNEL_IMAGE_ICONS = ("viber", "messenger", "webform")
 
 # How hard the Close button asks why: "off" | "optional" | "required".
 CLOSE_REASON_POLICY_PARAM = "ewin_omnichannel.close_reason_policy"
@@ -208,6 +208,10 @@ class OmnichannelConversation(models.Model):
         string="Sent With the Reply",
         help="What the channel adds under the next reply by itself — for "
              "email, the conversation so far, quoted.")
+    reply_blocked = fields.Char(
+        compute="_compute_reply_blocked", string="Why It Cannot Be Answered",
+        help="Set when the channel has no way to answer this customer, for "
+             "example a request from a website form without an email.")
     scheduled_count = fields.Integer(
         compute="_compute_scheduled", string="Scheduled Count")
     scheduled_badge = fields.Html(
@@ -229,6 +233,21 @@ class OmnichannelConversation(models.Model):
                 continue
             conv.composer_signature = connector.composer_signature(conv)
             conv.composer_quote = connector.composer_quote(conv)
+
+    @api.depends("account_id", "identity_id.email")
+    def _compute_reply_blocked(self):
+        for conv in self:
+            conv.reply_blocked = conv._omni_reply_blocked()
+
+    def _omni_reply_blocked(self):
+        """Why the channel cannot answer this conversation, "" when it can."""
+        self.ensure_one()
+        connector = self.account_id and self.account_id._get_connector(
+            missing_ok=True)
+        # an empty AbstractModel recordset is falsy: tested against None
+        if not self.account_id or connector is None:
+            return ""
+        return connector.reply_blocked(self) or ""
 
     @api.depends_context("uid")
     @api.depends("state", "omni_message_ids", "omni_message_ids.state")

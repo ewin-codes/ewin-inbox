@@ -105,6 +105,13 @@ class OmnichannelConnector(models.AbstractModel):
         return ""
 
     @api.model
+    def reply_blocked(self, conversation):
+        """Why this conversation cannot be answered through the channel: a
+        short text shown in place of the reply box. Empty when it can. A note
+        is written either way."""
+        return ""
+
+    @api.model
     def _notify_ui(self, message, kind="success"):
         """A toast on the account form, and how a button answers.
 

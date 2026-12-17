@@ -30,6 +30,7 @@ from . import test_no_test_chat
 from . import test_chat_split
 from . import test_unread
 from . import test_waiting
+from . import test_reply_blocked
 from . import test_translations
 from . import test_search
 from . import test_episode

@@ -24,6 +24,7 @@ class OmnichannelCase(TransactionCase):
         connector does.
         """
         connector = MagicMock()
+        connector.reply_blocked.return_value = ""
 
         def send_message(account, message):
             message.write({
