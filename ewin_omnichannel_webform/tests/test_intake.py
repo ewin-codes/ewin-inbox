@@ -66,6 +66,9 @@ class TestFormIntake(FormCase):
         other = self.request({"email": "ivan@mail.com", "lang": "xx", "message": "Hi"})
         self.assertTrue(self.env["omnichannel.identity.service"].ensure_partner(other.identity_id, True))
 
+    def test_a_request_of_nobody_is_called_a_request(self):
+        self.assertEqual(self.request({"message": "Hi"}).name, "Website request")
+
     def test_only_a_phone(self):
         conv = self.request({"phone": "+34 600-11", "message": "Call me"})
         self.assertEqual(conv.identity_id.external_id, "phone:3460011")

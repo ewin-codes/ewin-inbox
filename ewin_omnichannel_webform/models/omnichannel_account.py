@@ -18,7 +18,8 @@ class OmnichannelAccount(models.Model):
     form_key = fields.Char(
         string="Form Key", groups="ewin_omnichannel_core.group_omni_admin", copy=False,
         help="The website sends it with every request. Keep it on the server of the website: whoever has the key "
-             "can send requests here.")
+             "can send requests here. A website builder that cannot send it gets one address: add ?key= and the key "
+             "to the address.")
     form_hourly_limit = fields.Integer(
         string="Requests an Hour", default=60,
         help="Requests above this number are refused until the hour is over. 0 switches the limit off.")
@@ -28,6 +29,9 @@ class OmnichannelAccount(models.Model):
     form_name_field = fields.Char(string="Name Field")
     form_phone_field = fields.Char(string="Phone Field")
     form_message_field = fields.Char(string="Message Field")
+    form_webhook_url = fields.Char(
+        string="Address", compute="_compute_form_webhook_url",
+        help="Where the website sends its requests.")
     form_last_request = fields.Json(groups="ewin_omnichannel_core.group_omni_admin", copy=False)
 
     @api.model_create_multi
@@ -46,6 +50,17 @@ class OmnichannelAccount(models.Model):
             if mailbox and (mailbox.channel_code != "email" or mailbox.company_id != account.company_id):
                 raise ValidationError(_("Replies can only go from a mailbox of the same company."))
 
+    @api.depends("webhook_uuid", "channel_code")
+    def _compute_form_webhook_url(self):
+        base = self.env["ir.config_parameter"].sudo().get_param("web.base.url") or ""
+        for account in self:
+            account.form_webhook_url = (
+                f"{base}/omnichannel/webhook/form/{account.webhook_uuid}"
+                if account.channel_code == "webform" and account.webhook_uuid else "")
+
+    def action_form_check_connection(self):
+        return self._run_connector_action("connect")
+
     def action_form_new_key(self):
         """A new key; the old one stops working at once."""
         self.ensure_one()
@@ -59,6 +74,12 @@ class OmnichannelAccount(models.Model):
         return host(self.sudo().form_website)
 
     # ---- the letters that answer a request ----
+
+    def _omni_reply_channel(self):
+        self.ensure_one()
+        if self.channel_code != "webform":
+            return super()._omni_reply_channel()
+        return self.env.ref("ewin_omnichannel_email.channel_email")
 
     def _email_mailbox(self):
         self.ensure_one()

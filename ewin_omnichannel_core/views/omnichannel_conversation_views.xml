@@ -192,6 +192,7 @@
                         <field name="composer_quote_edited" invisible="1"/>
                         <field name="composer_quote_body" invisible="1"/>
                         <field name="reply_blocked" invisible="1"/>
+                        <field name="reply_channel_name" invisible="1"/>
                         <!-- One card, as in a helpdesk: what it writes on top
                              (a reply through the channel, or a note that
                              stays in Odoo), the text, and below it the tools

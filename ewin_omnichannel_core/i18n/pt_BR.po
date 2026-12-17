@@ -3769,18 +3769,6 @@ msgstr ""
 "webhook no app da Meta."
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
-msgid ""
-"Viber, WhatsApp, Messenger and Instagram deliver messages only once Odoo "
-"opens at an https address reachable from the internet. Telegram, email and "
-"the website chat work as they are."
-msgstr ""
-"Viber, WhatsApp, Messenger e Instagram só entregam mensagens quando o Odoo "
-"abre em um endereço https acessível pela internet. Telegram, e-mail e o chat"
-" do site funcionam assim mesmo."
-
-#. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
 msgid "with an error"
 msgstr "com erro"
@@ -4570,3 +4558,28 @@ msgstr "Formulários do site"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__reply_blocked
 msgid "Why It Cannot Be Answered"
 msgstr "Por que não é possível responder"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Viber, WhatsApp, Messenger, Instagram and website forms deliver messages "
+"only once Odoo opens at an https address reachable from the internet. "
+"Telegram, email and the website chat work as they are."
+msgstr ""
+"Viber, WhatsApp, Messenger, Instagram e os formulários do site só entregam "
+"mensagens quando o Odoo abre em um endereço https acessível pela internet. "
+"Telegram, e-mail e o chat do site funcionam assim mesmo."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__reply_channel_name
+msgid "Answered In"
+msgstr "Respondido por"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__reply_channel_name
+msgid ""
+"The channel a reply goes out in: not always the one the customer wrote in."
+msgstr ""
+"O canal pelo qual a resposta sai: nem sempre é aquele em que o cliente "
+"escreveu."

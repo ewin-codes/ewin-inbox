@@ -3756,18 +3756,6 @@ msgstr ""
 "адрес вебхука в приложение Meta."
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
-msgid ""
-"Viber, WhatsApp, Messenger and Instagram deliver messages only once Odoo "
-"opens at an https address reachable from the internet. Telegram, email and "
-"the website chat work as they are."
-msgstr ""
-"Viber, WhatsApp, Messenger и Instagram доставляют сообщения, только когда "
-"Odoo открывается по https-адресу из интернета. Telegram, почта и чат на "
-"сайте работают и так."
-
-#. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
 msgid "with an error"
 msgstr "с ошибкой"
@@ -4554,3 +4542,27 @@ msgstr "Формы сайта"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__reply_blocked
 msgid "Why It Cannot Be Answered"
 msgstr "Почему нельзя ответить"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid ""
+"Viber, WhatsApp, Messenger, Instagram and website forms deliver messages "
+"only once Odoo opens at an https address reachable from the internet. "
+"Telegram, email and the website chat work as they are."
+msgstr ""
+"Viber, WhatsApp, Messenger, Instagram и формы сайта доставляют сообщения, "
+"только когда Odoo открывается по https-адресу из интернета. Telegram, почта "
+"и чат на сайте работают и так."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__reply_channel_name
+msgid "Answered In"
+msgstr "Канал ответа"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__reply_channel_name
+msgid ""
+"The channel a reply goes out in: not always the one the customer wrote in."
+msgstr ""
+"Канал, которым уходит ответ: это не всегда тот, в котором написал клиент."

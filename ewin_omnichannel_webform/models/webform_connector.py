@@ -125,7 +125,8 @@ class WebformConnector(models.AbstractModel):
             "event_id": event_id,
             "external_user": {
                 "id": external_id,
-                "name": request["name"] or known.display_name or request["email"] or request["phone"] or None,
+                "name": request["name"] or known.display_name or request["email"] or request["phone"]
+                or self._texts(account)._("Website request"),
                 "email": request["email"] or None,
                 "phone": request["phone"] or None,
                 "language_code": request["lang"] or None,
@@ -134,16 +135,21 @@ class WebformConnector(models.AbstractModel):
         }
 
     @api.model
+    def _texts(self, account):
+        """An environment in the language of the company: the website calls as nobody, with no language of its own."""
+        return self.with_context(lang=account.company_id.partner_id.lang or self.env.lang).env
+
+    @api.model
     def _body(self, account, payload, request):
         """The request as the operator reads it, in the language of the company; every value is escaped."""
-        texts = self.with_context(lang=account.company_id.partner_id.lang or self.env.lang)
+        texts = self._texts(account)
         lines = []
         if request["phone"]:
-            lines.append(texts.env._("Phone: %s", request["phone"]))
+            lines.append(texts._("Phone: %s", request["phone"]))
         lines += [f"{name}: {value}" for name, value in request["extra"]]
         if request["page"]:
-            lines.append(texts.env._("Page: %s", request["page"]))
-        lines += [texts.env._("File: %s (stayed on the website)", name) for name in payload["files"]]
+            lines.append(texts._("Page: %s", request["page"]))
+        lines += [texts._("File: %s (stayed on the website)", name) for name in payload["files"]]
         text = "\n\n".join(filter(None, (request["message"], "\n".join(lines))))
         return Markup("<p>%s</p>") % Markup("<br/>").join(escape(line) for line in text.splitlines())
 
@@ -168,10 +174,28 @@ class WebformConnector(models.AbstractModel):
         return self.env["omnichannel.connector.email"].composer_quote(conversation)
 
     @api.model
-    def send_message(self, account, message):
+    def _mailbox_problem(self, account):
+        """Why replies cannot go out of the mailbox of the connection, "" when they can."""
         mailbox = account._email_mailbox()
         if not mailbox:
-            raise UserError(_("The connection has no mailbox to reply from: choose one in its settings."))
+            return _("The connection has no mailbox to reply from: choose one in its settings.")
         if not mailbox.active or mailbox.state in ("draft", "disabled"):
-            raise UserError(_("The mailbox %s is not connected, so the reply was not sent.", mailbox.name))
+            return _("The mailbox %s is not connected, so replies cannot be sent.", mailbox.name)
+        return ""
+
+    @api.model
+    def connect(self, account):
+        """Requests come by themselves; what can be checked is whether they can be answered."""
+        problem = self._mailbox_problem(account)
+        if problem:
+            account._set_error(problem)
+            return self._notify_ui(problem, kind="danger")
+        account.sudo().write({"state": "connected", "last_error": False})
+        return self._notify_ui(_("Replies go from %s.", account._email_mailbox().email_address))
+
+    @api.model
+    def send_message(self, account, message):
+        problem = self._mailbox_problem(account)
+        if problem:
+            raise UserError(problem)
         return self.env["omnichannel.connector.email"].send_message(account, message)

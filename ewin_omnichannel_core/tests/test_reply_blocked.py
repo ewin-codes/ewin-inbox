@@ -48,6 +48,9 @@ class TestReplyBlocked(OmnichannelCase):
                 self.conv, "<p>Hi</p>", scheduled_at=fields.Datetime.now() + timedelta(hours=1))
         self.assertFalse(self.conv.omni_message_ids)
 
+    def test_the_reply_tab_names_the_channel_of_the_answer(self):
+        self.assertEqual(self.conv.reply_channel_name, self.channel.name)
+
     def test_a_note_is_still_written(self):
         note = self.service.create_outbound(self.conv, "<p>Call them</p>", is_internal=True)
         self.assertTrue(note.is_internal)

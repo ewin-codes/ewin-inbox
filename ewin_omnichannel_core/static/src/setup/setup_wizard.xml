@@ -189,7 +189,7 @@
                             <OmniSetupIcon name="'triangle-alert'" size="16"/> Odoo is not reachable from the internet
                         </div>
                         <div class="o_omni_setup_note_text">
-                            Viber, WhatsApp, Messenger and Instagram deliver messages only once Odoo opens at an https address reachable from the internet. Telegram, email and the website chat work as they are.
+                            Viber, WhatsApp, Messenger, Instagram and website forms deliver messages only once Odoo opens at an https address reachable from the internet. Telegram, email and the website chat work as they are.
                             <OmniSetupDisclosure title="offlineHelpTitle">
                                 <t t-call="ewin_omnichannel_core.InboxSetupOfflineHelp"/>
                             </OmniSetupDisclosure>

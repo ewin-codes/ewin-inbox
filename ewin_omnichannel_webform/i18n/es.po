@@ -94,15 +94,6 @@ msgstr ""
 "vuelve a la misma conversación."
 
 #. module: ewin_omnichannel_webform
-#: model:ir.model.fields,help:ewin_omnichannel_webform.field_omnichannel_account__form_key
-msgid ""
-"The website sends it with every request. Keep it on the server of the "
-"website: whoever has the key can send requests here."
-msgstr ""
-"El sitio web la envía con cada solicitud. Guárdela en el servidor del sitio:"
-" quien tenga la clave puede enviar solicitudes aquí."
-
-#. module: ewin_omnichannel_webform
 #: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_website
 msgid "Website Address"
 msgstr "Dirección del sitio web"
@@ -168,12 +159,288 @@ msgstr ""
 
 #. module: ewin_omnichannel_webform
 #. odoo-python
-#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
-msgid "The mailbox %s is not connected, so the reply was not sent."
-msgstr "El buzón %s no está conectado, por eso la respuesta no se envió."
-
-#. module: ewin_omnichannel_webform
-#. odoo-python
 #: code:addons/ewin_omnichannel_webform/models/omnichannel_account.py:0
 msgid "Your request on %s"
 msgstr "Su solicitud en %s"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"A bot that fills in the form sends a real request, and it lands in the "
+"Inbox."
+msgstr ""
+"Un bot que rellena el formulario envía una solicitud real, y esta llega al "
+"Inbox."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_webhook_url
+msgid "Address"
+msgstr "Dirección"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_setup_wizard
+msgid "Channel Setup Wizard"
+msgstr "Asistente de conexión de canales"
+
+#. module: ewin_omnichannel_webform
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_webform.view_account_form_webform
+msgid "Check Connection"
+msgstr "Comprobar conexión"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Choose the field"
+msgstr "Elija el campo"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Connect a mailbox first: your replies go out of it"
+msgstr "Conecte primero un buzón: sus respuestas salen de él"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Connect the forms of your website"
+msgstr "Conecte los formularios de su sitio web"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Every request becomes a conversation; you answer it right in Odoo, the "
+"customer gets an email."
+msgstr ""
+"Cada solicitud se convierte en una conversación; usted responde en Odoo y el"
+" cliente recibe un correo."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Example for a developer: WordPress"
+msgstr "Ejemplo para un desarrollador: WordPress"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Example for a developer: curl"
+msgstr "Ejemplo para un desarrollador: curl"
+
+#. module: ewin_omnichannel_webform
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_webform.view_account_form_webform
+msgid "For the Website"
+msgstr "Para el sitio web"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Give the address and the key to whoever looks after your website"
+msgstr "Dé la dirección y la clave a quien se ocupa de su sitio web"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Go back, pick Email and connect it, then come back to this step."
+msgstr "Vuelva atrás, elija Email, conéctelo y regrese a este paso."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Is the website made in a builder, such as Tilda?"
+msgstr "¿El sitio está hecho en un creador de sitios, como Tilda?"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Keep the captcha on your website"
+msgstr "Mantenga el captcha en su sitio web"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_webform.view_account_form_webform
+msgid "Key"
+msgstr "Clave"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Make the email a required field"
+msgstr "Haga obligatorio el campo de correo"
+
+#. module: ewin_omnichannel_webform
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_webform.view_account_form_webform
+msgid "New Key"
+msgstr "Clave nueva"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"No request has arrived yet. Send one from your form and press Check again"
+msgstr ""
+"Aún no ha llegado ninguna solicitud. Envíe una desde su formulario y pulse "
+"Comprobar de nuevo"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "One address with the key, for a website builder"
+msgstr "Una sola dirección con la clave, para un creador de sitios"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Open \"One address with the key\" below and paste that address where the "
+"builder asks for a webhook: in Tilda it is the Webhook service for forms."
+msgstr ""
+"Abra abajo \"Una sola dirección con la clave\" y pegue esa dirección donde "
+"el creador pida un webhook: en Tilda es el servicio Webhook de los "
+"formularios."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Press Check and continue"
+msgstr "Pulse Comprobar y continuar"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Replies from the Inbox go by email: a request without one can only be read."
+msgstr ""
+"Las respuestas del Inbox salen por correo: una solicitud sin correo solo se "
+"puede leer."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Replies go from"
+msgstr "Las respuestas salen de"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "Replies go from %s."
+msgstr "Las respuestas salen de %s."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Send a request from your form"
+msgstr "Envíe una solicitud desde su formulario"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Send a request from your website: it appears in the Inbox."
+msgstr "Envíe una solicitud desde su sitio web: aparecerá en el Inbox."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Send one more request and press Check"
+msgstr "Envíe otra solicitud y compruebe de nuevo"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "The mailbox %s is not connected, so replies cannot be sent."
+msgstr ""
+"El buzón %s no está conectado, por eso no se pueden enviar respuestas."
+
+#. module: ewin_omnichannel_webform
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_webform.view_account_form_webform
+msgid ""
+"The old key stops working at once: put the new one on the website. Make a "
+"new key?"
+msgstr ""
+"La clave anterior deja de funcionar al momento: ponga la nueva en el sitio "
+"web. ¿Crear una clave nueva?"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"The request has arrived, but its email was not recognized. Choose the field "
+"that holds it"
+msgstr ""
+"La solicitud ha llegado, pero no se reconoció el correo. Elija el campo que "
+"lo contiene"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"The website keeps its requests as before and sends a copy of each one here."
+msgstr ""
+"El sitio web guarda sus solicitudes como antes y envía aquí una copia de "
+"cada una."
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,help:ewin_omnichannel_webform.field_omnichannel_account__form_key
+msgid ""
+"The website sends it with every request. Keep it on the server of the "
+"website: whoever has the key can send requests here. A website builder that "
+"cannot send it gets one address: add ?key= and the key to the address."
+msgstr ""
+"El sitio web la envía con cada solicitud. Guárdela en el servidor del sitio:"
+" quien tenga la clave puede enviar solicitudes aquí. Si un creador de sitios"
+" no puede enviarla, dele una sola dirección: añada ?key= y la clave a la "
+"dirección."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Type an email of your own in it."
+msgstr "Escriba en él un correo suyo."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Type the website address, for example https://example.com"
+msgstr "Escriba la dirección del sitio web, por ejemplo https://example.com"
+
+#. module: ewin_omnichannel_webform
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_webform.view_account_form_webform
+msgid "Website Form"
+msgstr "Formulario web"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Website address"
+msgstr "Dirección del sitio web"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,help:ewin_omnichannel_webform.field_omnichannel_account__form_webhook_url
+msgid "Where the website sends its requests."
+msgstr "Adónde envía el sitio web sus solicitudes."
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/wizards/omnichannel_setup_wizard.py:0
+msgid "Which field holds the email?"
+msgstr "¿Qué campo contiene el correo?"
+
+#. module: ewin_omnichannel_webform
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_webform.view_account_form_webform
+msgid "e.g. Your request on example.com"
+msgstr "p. ej., Su solicitud en example.com"
+
+#. module: ewin_omnichannel_webform
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_webform.view_account_form_webform
+msgid "e.g. https://example.com"
+msgstr "p. ej., https://example.com"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/webform_connector.py:0
+msgid "Website request"
+msgstr "Solicitud del sitio web"
