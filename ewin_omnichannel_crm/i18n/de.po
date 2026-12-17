@@ -70,8 +70,8 @@ msgstr ""
 
 #. module: ewin_omnichannel_crm
 #: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_crm
-msgid "EWIN Inbox: CRM"
-msgstr "EWIN Inbox: CRM"
+msgid "Omnichannel Inbox: CRM"
+msgstr "Omnichannel Inbox: CRM"
 
 #. module: ewin_omnichannel_crm
 #: model:ir.model.fields,field_description:ewin_omnichannel_crm.field_crm_lead__id
@@ -120,8 +120,8 @@ msgstr "Unterhaltungen mit einem Kundendatensatz verknüpfen"
 
 #. module: ewin_omnichannel_crm
 #: model:ir.module.module,summary:base.module_ewin_omnichannel_crm
-msgid "Link EWIN Inbox conversations to CRM leads"
-msgstr "Verknüpft EWIN-Inbox-Unterhaltungen mit CRM-Leads"
+msgid "Turn chats from WhatsApp, Telegram, Email and other channels into CRM leads and deals"
+msgstr "Aus Chats in WhatsApp, Telegram, E-Mail und anderen Kanälen werden Leads und Verkaufschancen im CRM"
 
 #. module: ewin_omnichannel_crm
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_crm.view_conversation_search_crm

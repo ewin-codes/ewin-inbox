@@ -50,8 +50,8 @@ msgstr "Отображаемое имя"
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_livechat
-msgid "EWIN Inbox: Live Chat"
-msgstr "EWIN Inbox: Live Chat"
+msgid "Omnichannel: Live Chat"
+msgstr "Omnichannel: Live Chat"
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.actions.server,name:ewin_omnichannel_livechat.cron_livechat_bridge_presence_ir_actions_server
@@ -108,8 +108,8 @@ msgstr "Сообщение"
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.module.module,summary:base.module_ewin_omnichannel_livechat
-msgid "Odoo website Live Chat connector for EWIN Inbox"
-msgstr "Коннектор Live Chat сайта Odoo для EWIN Inbox"
+msgid "Answer Odoo website Live Chat from Omnichannel Inbox, next to WhatsApp, Telegram and Email"
+msgstr "Ответы на Live Chat сайта Odoo в Omnichannel Inbox, рядом с WhatsApp, Telegram и почтой"
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.model,name:ewin_omnichannel_livechat.model_omnichannel_account

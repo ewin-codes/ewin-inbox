@@ -78,7 +78,7 @@ msgstr ""
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_livechat
-msgid "EWIN Inbox: Live Chat"
+msgid "Omnichannel: Live Chat"
 msgstr ""
 
 #. module: ewin_omnichannel_livechat
@@ -147,7 +147,7 @@ msgstr ""
 
 #. module: ewin_omnichannel_livechat
 #: model:ir.module.module,summary:base.module_ewin_omnichannel_livechat
-msgid "Odoo website Live Chat connector for EWIN Inbox"
+msgid "Answer Odoo website Live Chat from Omnichannel Inbox, next to WhatsApp, Telegram and Email"
 msgstr ""
 
 #. module: ewin_omnichannel_livechat

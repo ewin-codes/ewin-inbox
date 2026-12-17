@@ -82,7 +82,7 @@ msgstr ""
 
 #. module: ewin_omnichannel_crm
 #: model:ir.module.module,shortdesc:base.module_ewin_omnichannel_crm
-msgid "EWIN Inbox: CRM"
+msgid "Omnichannel Inbox: CRM"
 msgstr ""
 
 #. module: ewin_omnichannel_crm
@@ -137,7 +137,7 @@ msgstr ""
 
 #. module: ewin_omnichannel_crm
 #: model:ir.module.module,summary:base.module_ewin_omnichannel_crm
-msgid "Link EWIN Inbox conversations to CRM leads"
+msgid "Turn chats from WhatsApp, Telegram, Email and other channels into CRM leads and deals"
 msgstr ""
 
 #. module: ewin_omnichannel_crm
