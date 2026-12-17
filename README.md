@@ -127,7 +127,7 @@ short step for each.
 | Messenger | Tested |
 | Instagram | Tested |
 | Viber | Tested |
-| Website forms | In testing |
+| Website forms | Tested |
 
 **Tested** means manually verified using a real provider account.
 
