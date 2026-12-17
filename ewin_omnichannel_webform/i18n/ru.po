@@ -1,0 +1,107 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:01+0000\n"
+"PO-Revision-Date: 2026-12-09 14:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_email_field
+msgid "Email Field"
+msgstr "Поле email"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,help:ewin_omnichannel_webform.field_omnichannel_account__form_reply_subject
+msgid ""
+"Empty: \"Your request on\" and the website, in the language of the request."
+msgstr "Пусто: \"Ваша заявка на\" и адрес сайта, на языке заявки."
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_key
+msgid "Form Key"
+msgstr "Ключ формы"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_last_request
+msgid "Form Last Request"
+msgstr "Последняя заявка с формы"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_message_field
+msgid "Message Field"
+msgstr "Поле сообщения"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_name_field
+msgid "Name Field"
+msgstr "Поле имени"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model,name:ewin_omnichannel_webform.model_omnichannel_account
+msgid "Omnichannel Channel Account"
+msgstr "Аккаунт омниканального канала"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_phone_field
+msgid "Phone Field"
+msgstr "Поле телефона"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_mailbox_id
+msgid "Replies Go From"
+msgstr "Ответы уходят с ящика"
+
+#. module: ewin_omnichannel_webform
+#. odoo-python
+#: code:addons/ewin_omnichannel_webform/models/omnichannel_account.py:0
+msgid "Replies can only go from a mailbox of the same company."
+msgstr "Ответы могут уходить только с почтового ящика той же компании."
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,help:ewin_omnichannel_webform.field_omnichannel_account__form_hourly_limit
+msgid ""
+"Requests above this number are refused until the hour is over. 0 switches "
+"the limit off."
+msgstr ""
+"Заявки сверх этого числа отклоняются до конца часа. 0 отключает ограничение."
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_hourly_limit
+msgid "Requests an Hour"
+msgstr "Заявок в час"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_reply_subject
+msgid "Subject of the Reply"
+msgstr "Тема ответа"
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,help:ewin_omnichannel_webform.field_omnichannel_account__form_mailbox_id
+msgid ""
+"The mailbox your replies are sent from. The customer's answer comes back to "
+"the same conversation."
+msgstr ""
+"Почтовый ящик, с которого уходят ваши ответы. Ответ клиента вернётся в этот "
+"же диалог."
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,help:ewin_omnichannel_webform.field_omnichannel_account__form_key
+msgid ""
+"The website sends it with every request. Keep it on the server of the "
+"website: whoever has the key can send requests here."
+msgstr ""
+"Сайт передаёт его с каждой заявкой. Храните его на сервере сайта: любой, у "
+"кого есть ключ, может присылать сюда заявки."
+
+#. module: ewin_omnichannel_webform
+#: model:ir.model.fields,field_description:ewin_omnichannel_webform.field_omnichannel_account__form_website
+msgid "Website Address"
+msgstr "Адрес сайта"
