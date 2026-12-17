@@ -17,7 +17,7 @@ export class OmniConversationListController extends ListController {
         const reload = () => {
             clearTimeout(timer);
             // small debounce: a burst of messages triggers a single reload
-            timer = setTimeout(() => this.model.load(), 400);
+            timer = setTimeout(() => this.omniReload(), 400);
         };
         // One function per subscription: the bus keeps a subscription by its
         // function, so one function on several types would leave all but the
@@ -37,6 +37,10 @@ export class OmniConversationListController extends ListController {
             clearTimeout(timer);
             unsubscribe.forEach((off) => off());
         });
+    }
+
+    omniReload() {
+        return this.model.load();
     }
 }
 

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:13+0000\n"
-"PO-Revision-Date: 2026-12-17 14:13+0000\n"
+"POT-Creation-Date: 2026-12-17 15:22+0000\n"
+"PO-Revision-Date: 2026-12-17 15:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -70,6 +70,14 @@ msgstr ""
 #. module: ewin_omnichannel_email
 #. odoo-python
 #: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid ""
+"Customers see it as the sender of your letters. Empty: the name of the "
+"company."
+msgstr ""
+
+#. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
 msgid "Customers write to this address; replies go from it."
 msgstr ""
 
@@ -81,13 +89,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_email_reply__display_name
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_setup_wizard__display_name
 msgid "Display Name"
-msgstr ""
-
-#. module: ewin_omnichannel_email
-#: model:ir.model.fields,help:ewin_omnichannel_email.field_omnichannel_account__email_from_name
-msgid ""
-"Display name the customer sees as the email sender (e.g. 'BenidormHomes "
-"Support'). Defaults to the account name."
 msgstr ""
 
 #. module: ewin_omnichannel_email
@@ -409,6 +410,12 @@ msgid "Sender Name"
 msgstr ""
 
 #. module: ewin_omnichannel_email
+#. odoo-python
+#: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
+msgid "Sender name"
+msgstr ""
+
+#. module: ewin_omnichannel_email
 #: model:ir.model.fields,field_description:ewin_omnichannel_email.field_omnichannel_account__email_signature
 msgid "Signature"
 msgstr ""
@@ -462,6 +469,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_email/wizards/omnichannel_setup_wizard.py:0
 msgid "Type the password"
+msgstr ""
+
+#. module: ewin_omnichannel_email
+#: model:ir.model.fields,help:ewin_omnichannel_email.field_omnichannel_account__email_from_name
+msgid ""
+"Who the customer sees as the sender of your letters, for example "
+"\"BenidormHomes Support\". Empty: the name of the company."
 msgstr ""
 
 #. module: ewin_omnichannel_email

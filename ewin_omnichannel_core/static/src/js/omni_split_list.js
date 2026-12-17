@@ -1,5 +1,7 @@
 import { Component, onMounted, onPatched, onWillDestroy, onWillStart, proxy, signal, status, t, useOnChange, useProps } from "@odoo/owl";
+import { Domain } from "@web/core/domain";
 import { registry } from "@web/core/registry";
+import { user } from "@web/core/user";
 import { listView } from "@web/views/list/list_view";
 import { formView } from "@web/views/form/form_view";
 import { FormController } from "@web/views/form/form_controller";
@@ -354,6 +356,9 @@ export class OmniSplitListController extends OmniConversationListController {
         this.split = proxy({ resId: null, open: !this.env.inDialog });
         this.splitRef = signal.ref();
         this.recorder = new CallbackRecorder();
+        // Conversations opened since this page was: an answer takes a conversation out of the Inbox, and
+        // the list would lose it, with the last one the whole list, while it is still open beside it.
+        this.opened = new Set();
         // what the open conversation's card said, for when it leaves the list. A plain object of
         // the controller's own: a template calls getters on a context made from the controller,
         // and a value set on `this` there is gone by the next render.
@@ -375,15 +380,19 @@ export class OmniSplitListController extends OmniConversationListController {
             scrolled?.removeEventListener("scroll", this.onScroll, true);
         });
         // Nothing opens by itself: an open conversation is a read one, and the newest
-        // would never stay red. One that is open stays open when it leaves the list
-        // (taken, answered, set to wait): only a click changes it.
+        // would never stay red. One that is open stays open when the filters no longer
+        // find it (taken, answered, set to wait): only a click changes it.
         // Another filter or grouping is another list: the panel waits for a click.
         useOnChange(
             () => [JSON.stringify([this.props.domain, this.props.groupBy])],
             async () => {
                 // a draft that could not be saved keeps its conversation open
-                if (await this.saveDraft()) {
+                const saved = await this.saveDraft();
+                this.opened.clear();
+                if (saved) {
                     this.split.resId = null;
+                } else {
+                    this.opened.add(this.split.resId);
                 }
             },
             { initialRun: false }
@@ -461,6 +470,7 @@ export class OmniSplitListController extends OmniConversationListController {
             return;
         }
         this.split.resId = record.resId;
+        this.opened.add(record.resId);
     }
 
     async onBack() {
@@ -483,7 +493,16 @@ export class OmniSplitListController extends OmniConversationListController {
         if (status(this) === "destroyed") {
             return;
         }
-        await this.model.root.load();
+        await this.omniReload();
+    }
+
+    /** What the search finds and, until the page is left or searched anew, what was opened here. */
+    omniReload() {
+        const { domain } = this.props;
+        const stays = this.opened.size && domain.length;
+        return this.model.root.load({
+            domain: stays ? Domain.or([domain, [["id", "in", [...this.opened]]]]).toList(user.context) : domain,
+        });
     }
 
     move(delta) {

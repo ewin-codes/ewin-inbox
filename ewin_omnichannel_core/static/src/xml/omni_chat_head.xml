@@ -9,6 +9,10 @@
             <span t-if="this.data.channel_icon" class="o_omni_head_logo" t-out="this.data.channel_icon"/>
             <span class="o_omni_head_name" t-att-title="this.data.customer_name" t-out="this.data.customer_name or ''"/>
             <span t-if="this.data.identity_handle" class="o_omni_head_handle text-muted" t-att-title="this.data.identity_handle" t-out="this.data.identity_handle"/>
+            <span t-if="this.data.customer_language" class="o_omni_head_lang text-muted" title="Language of the customer">
+                <t t-call="ewin_omnichannel_core.Lucide" lucide="'languages'" lucideSize="14"/>
+                <span t-out="this.data.customer_language"/>
+            </span>
             <span t-if="this.data.subject" class="o_omni_head_extra fw-bold" t-att-title="this.data.subject" t-out="this.data.subject"/>
             <span class="o_omni_head_chevron text-muted">
                 <t t-call="ewin_omnichannel_core.Lucide" lucide="'chevron-down'" lucideSize="14"/>

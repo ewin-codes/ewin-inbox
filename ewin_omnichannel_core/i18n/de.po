@@ -4665,3 +4665,23 @@ msgstr "Website-Formulare"
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__reply_blocked
 msgid "Why It Cannot Be Answered"
 msgstr "Warum keine Antwort möglich ist"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__customer_language
+msgid "Language"
+msgstr "Sprache"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
+msgid "Language of the customer"
+msgstr "Sprache des Kunden"
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__customer_language
+msgid ""
+"The language the customer uses: of the page with the website form or of "
+"their messenger. Empty when the channel does not tell it."
+msgstr ""
+"Die Sprache des Kunden: die der Seite mit dem Formular oder seines "
+"Messengers. Leer, wenn der Kanal sie nicht mitteilt."
