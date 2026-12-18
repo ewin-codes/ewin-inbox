@@ -44,6 +44,9 @@
                     <widget name="omni_thread_search"/>
                     <button name="action_take" string="Take" type="object"
                             class="btn-primary" invisible="operator_id == uid"/>
+                    <!-- before the CRM add-on is there: where to get it (the add-on puts its own button here) -->
+                    <button name="action_offer_crm" string="Create Deal" type="object"
+                            groups="base.group_system"/>
                     <button name="action_set_pending" string="Wait for customer"
                             type="object"
                             invisible="state in ('pending', 'closed')"/>

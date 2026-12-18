@@ -4,7 +4,7 @@ from datetime import timedelta
 from markupsafe import Markup, escape
 
 from odoo import _, _lt, api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tools import file_open, plaintext2html
 from odoo.tools.mail import html_to_inner_content
 
@@ -730,6 +730,21 @@ class OmnichannelConversation(models.Model):
         if moved:
             self._notify_menu_counters(self.env.user.partner_id)
         return bool(moved)
+
+    def action_offer_crm(self):
+        """Create Deal before the CRM add-on is installed: what it does and how to get it (the add-on hides this)."""
+        if not self.env.user.has_group("base.group_system"):
+            raise AccessError(_("Only an Odoo administrator can install modules."))
+        card = self.env.ref("ewin_omnichannel_core.setup_channel_crm")
+        card._omni_find_module_folders()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Deals from conversations"),
+            "res_model": "omnichannel.setup.channel",
+            "res_id": card.id,
+            "views": [(self.env.ref("ewin_omnichannel_core.view_setup_channel_addon_offer").id, "form")],
+            "target": "new",
+        }
 
     def action_take(self):
         for conv in self:
