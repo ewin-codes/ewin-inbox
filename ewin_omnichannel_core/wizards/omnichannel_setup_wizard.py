@@ -35,6 +35,8 @@ class OmnichannelSetupWizard(models.TransientModel):
     def action_start(self, codes=None):
         """A new wizard with a line for every channel of the catalog; ``codes`` picks them and moves on."""
         cards = self.env["omnichannel.setup.channel"].search([])
+        if self._omni_setup_is_system():
+            cards._omni_find_module_folders()
         wizard = self.create({"line_ids": [fields.Command.create({"setup_channel_id": card.id}) for card in cards]})
         if codes:
             wizard._omni_setup_select(codes)
@@ -90,6 +92,8 @@ class OmnichannelSetupWizard(models.TransientModel):
                 "name": line.account_id.name, "image_url": line.image_url or "",
                 "hint": self._omni_setup_hint(line.account_id),
             } for line in channel_lines if line.account_id.state == "connected"],
+            "done_addons": [{"name": line.name, "image_url": line.image_url or ""}
+                            for line in self._omni_setup_addon_lines() if line.module_state == "installed"],
             "done_offline": self.step == "done" and not public_url and any(
                 line.needs_public_url for line in channel_lines if line.account_id.state == "connected"),
         }
@@ -238,17 +242,23 @@ class OmnichannelSetupWizard(models.TransientModel):
     def _omni_setup_channel_lines(self):
         return self.line_ids.filtered(lambda line: line.selected and line.setup_kind in ("full", "short"))
 
+    def _omni_setup_addon_lines(self):
+        return self.line_ids.filtered(lambda line: line.selected and line.setup_kind == "addon")
+
     def _omni_setup_to_install(self):
         return self.line_ids.filtered(lambda line: line.selected and line.module_state == "installable")
 
     def _omni_setup_leave_channels(self):
         lines = self._omni_setup_channel_lines()
-        if not lines:
+        if not lines and not self._omni_setup_addon_lines():
             raise UserError(_("Pick at least one channel"))
         if self._omni_setup_to_install():
             self.write({"step": "install", "current_line_id": False})
-        else:
+        elif lines:
             self._omni_setup_go_to(lines[0])
+        else:
+            # an add-on alone, already installed: nothing to connect
+            self.write({"step": "done", "current_line_id": False})
 
     def _omni_setup_go_to(self, line):
         self.write({"step": "channel", "current_line_id": line.id, "check_ok": False, "check_message": False})

@@ -35,6 +35,7 @@ from . import test_translations
 from . import test_search
 from . import test_episode
 from . import test_statistics
+from . import test_setup_addons
 from . import test_setup_catalog
 from . import test_setup_wizard
 from . import test_setup_offer

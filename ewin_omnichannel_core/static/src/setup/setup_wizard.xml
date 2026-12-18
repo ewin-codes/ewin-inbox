@@ -14,35 +14,22 @@
                     </div>
                     <div class="o_inbox_setup_cards">
                         <t t-foreach="channelCards" t-as="card" t-key="card.code">
-                            <div t-attf-class="o_inbox_setup_pick {{ card.selected ? 'is-selected' : '' }} {{ card.selectable ? '' : 'is-off' }}"
-                                 t-att-role="card.selectable ? 'checkbox' : undefined"
-                                 t-att-aria-checked="card.selectable ? (card.selected ? 'true' : 'false') : undefined"
-                                 t-att-tabindex="card.selectable ? 0 : undefined"
-                                 t-on-click="() => this.toggle(card)"
-                                 t-on-keydown="(ev) => (ev.key === ' ' or ev.key === 'Enter') and this.toggle(card)">
-                                <img t-if="card.image_url" class="o_inbox_setup_logo" t-att-src="card.image_url" alt=""/>
-                                <div class="o_inbox_setup_pick_text">
-                                    <div class="o_inbox_setup_pick_name">
-                                        <t t-esc="card.name"/>
-                                        <span t-if="card.connected_label" class="o_inbox_setup_tag text-success" t-esc="card.connected_label"/>
-                                        <span t-elif="card.module_state === 'installable' and !card.selectable" class="o_inbox_setup_tag text-muted">Not installed</span>
-                                    </div>
-                                    <div class="o_inbox_setup_pick_need" t-esc="card.need"/>
-                                </div>
-                                <div class="o_inbox_setup_pick_end">
-                                    <a t-if="card.module_state === 'missing'" t-att-href="card.apps_url" target="_blank" rel="noopener"
-                                       t-on-click.stop="">Get it on Odoo Apps <OmniSetupIcon name="'external-link'" size="13"/></a>
-                                    <span t-elif="card.selectable" class="o_inbox_setup_check">
-                                        <OmniSetupIcon t-if="card.selected" name="'check'" size="14"/>
-                                    </span>
-                                </div>
-                            </div>
+                            <t t-call="ewin_omnichannel_core.InboxSetupPick"/>
                         </t>
                     </div>
                     <div t-if="hasInstallable" class="o_inbox_setup_info">
                         <OmniSetupIcon name="'info'" size="14"/>
                         <span t-if="data.can_install">The modules they need are installed automatically.</span>
                         <span t-else="">A channel that is not installed is added by your Odoo administrator.</span>
+                    </div>
+                    <!-- add-ons: modules of their own download, with Odoo apps they need -->
+                    <div t-if="addonCards.length" class="o_inbox_setup_addons">
+                        <div class="o_inbox_setup_personal_title">Add-ons</div>
+                        <div class="o_inbox_setup_cards">
+                            <t t-foreach="addonCards" t-as="card" t-key="card.code">
+                                <t t-call="ewin_omnichannel_core.InboxSetupPick"/>
+                            </t>
+                        </div>
                     </div>
                     <!-- on request: a personal account, or a channel that is not above -->
                     <div t-if="personalCards.length" class="o_inbox_setup_personal">
@@ -174,14 +161,27 @@
                 <t t-if="data.step === 'done'">
                     <div class="text-center mb-4">
                         <span class="o_inbox_setup_ready"><OmniSetupIcon name="'check'" size="28"/></span>
-                        <h3 class="o_omni_setup_title mt-3">Your channels are connected</h3>
-                        <div class="text-muted">Write to each one yourself: the message appears in the Inbox.</div>
+                        <t t-if="data.done.length">
+                            <h3 class="o_omni_setup_title mt-3">Your channels are connected</h3>
+                            <div class="text-muted">Write to each one yourself: the message appears in the Inbox.</div>
+                        </t>
+                        <t t-else="">
+                            <h3 class="o_omni_setup_title mt-3">The add-on is installed</h3>
+                            <div class="text-muted">Open a conversation: its buttons are there.</div>
+                        </t>
                     </div>
                     <div t-foreach="data.done" t-as="row" t-key="row_index" class="o_omni_setup_card d-flex gap-3 align-items-center">
                         <img t-if="row.image_url" class="o_inbox_setup_logo" t-att-src="row.image_url" alt=""/>
                         <div>
                             <div class="fw-bold" t-esc="row.name"/>
                             <div class="text-muted" t-esc="row.hint"/>
+                        </div>
+                    </div>
+                    <div t-foreach="data.done_addons" t-as="row" t-key="row_index" class="o_omni_setup_card d-flex gap-3 align-items-center">
+                        <img t-if="row.image_url" class="o_inbox_setup_logo" t-att-src="row.image_url" alt=""/>
+                        <div>
+                            <div class="fw-bold" t-esc="row.name"/>
+                            <div class="text-muted">Add-on installed</div>
                         </div>
                     </div>
                     <div t-if="data.done_offline" class="o_omni_setup_note">
@@ -230,6 +230,34 @@
                         Open Inbox <OmniSetupIcon name="'arrow-right'" size="14"/>
                     </button>
                 </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- a card to pick: a channel or an add-on -->
+    <t t-name="ewin_omnichannel_core.InboxSetupPick">
+        <div t-attf-class="o_inbox_setup_pick {{ card.selected ? 'is-selected' : '' }} {{ card.selectable ? '' : 'is-off' }}"
+             t-att-role="card.selectable ? 'checkbox' : undefined"
+             t-att-aria-checked="card.selectable ? (card.selected ? 'true' : 'false') : undefined"
+             t-att-tabindex="card.selectable ? 0 : undefined"
+             t-on-click="() => this.toggle(card)"
+             t-on-keydown="(ev) => (ev.key === ' ' or ev.key === 'Enter') and this.toggle(card)">
+            <img t-if="card.image_url" class="o_inbox_setup_logo" t-att-src="card.image_url" alt=""/>
+            <div class="o_inbox_setup_pick_text">
+                <div class="o_inbox_setup_pick_name">
+                    <t t-esc="card.name"/>
+                    <span t-if="card.connected_label" class="o_inbox_setup_tag text-success" t-esc="card.connected_label"/>
+                    <span t-elif="card.kind === 'addon' and card.module_state === 'installed'" class="o_inbox_setup_tag text-success">Installed</span>
+                    <span t-elif="card.module_state === 'installable' and !card.selectable" class="o_inbox_setup_tag text-muted">Not installed</span>
+                </div>
+                <div class="o_inbox_setup_pick_need" t-esc="card.need"/>
+            </div>
+            <div class="o_inbox_setup_pick_end">
+                <a t-if="card.module_state === 'missing'" t-att-href="card.apps_url" target="_blank" rel="noopener"
+                   t-on-click.stop="">Get it on Odoo Apps <OmniSetupIcon name="'external-link'" size="13"/></a>
+                <span t-elif="card.selectable" class="o_inbox_setup_check">
+                    <OmniSetupIcon t-if="card.selected" name="'check'" size="14"/>
+                </span>
             </div>
         </div>
     </t>
