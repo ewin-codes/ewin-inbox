@@ -26,6 +26,16 @@ def language_name(code, reader):
     return f"{name[0].upper()}{name[1:]}" if name else code or False
 
 
+def language_short(code):
+    """The code alone, as the header shows it: "ES" for "es-MX"; False for what is no language code."""
+    base = _base(code)
+    try:
+        Locale.parse(base)
+    except (UnknownLocaleError, ValueError):
+        return False
+    return base.upper()
+
+
 def translated(env, module, source, code):
     """(``source`` in the customer's language, that language), whether Odoo has the language switched on or not;
     (None, None) when nobody knows the language or ``module`` has no translation into it."""

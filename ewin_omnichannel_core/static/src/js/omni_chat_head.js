@@ -406,16 +406,27 @@ export class OmniStatusBarButtons extends StatusBarButtons {
         // long, so Take goes into the menu as well, then the menu's button loses its word
         // and the customer keeps the logo alone.
         let tiny = false;
-        if (!found && statusFolded && minimum + HEAD_MIN > room) {
+        // the language gives way before Take does
+        const noLang = !found && minimum + name.least > room;
+        const headLeast = Math.max(HEAD_MIN, noLang ? name.bare : name.least);
+        if (!found && statusFolded && minimum + headLeast > room) {
             chosen = { fit: least === count && count < 2 ? count : 0, shown: 0 };
             minimum = need(chosen);
-            tiny = minimum + HEAD_MIN > room;
+            tiny = minimum + headLeast > room;
         }
         bar.classList.toggle("o_omni_tiny", tiny);
+        bar.classList.toggle("o_omni_nolang", noLang);
         // without its address the name still has room of its own
         bar.classList.toggle("o_omni_tight", !found);
         if (head) {
             head.style.maxWidth = `${Math.min(HEAD_MAX, Math.max(found ? name.whole : name.short, Math.floor(room - need(chosen))))}px`;
+            // The name outranks the status's steps: the room they would leave by folding to
+            // the current one is the name's, and the language and the chevron are never cut.
+            const status = statusButtons.length > 1 ? statusButtons[0].closest(".o_field_statusbar") : null;
+            const current = status?.querySelector("button.o_arrow_button_current, button[aria-checked='true']");
+            const spare = status && current ? Math.max(0, outerWidth(status) - current.offsetWidth) : 0;
+            const keep = tiny ? 0 : Math.min(name.short, Math.max(headLeast, Math.floor(room + spare - need(chosen))));
+            head.style.minWidth = keep ? `${keep}px` : "";
         }
         // the line's other parts narrow before the least that always stays
         slot.style.minWidth = tiny ? "max-content" : `${Math.ceil(found ? Math.min(...steps.map(need)) : minimum)}px`;
@@ -426,7 +437,7 @@ export class OmniStatusBarButtons extends StatusBarButtons {
     headWidths(head) {
         const button = head?.querySelector(".o_omni_head");
         if (!button) {
-            return { whole: 0, short: 0 };
+            return { whole: 0, short: 0, least: 0, bare: 0 };
         }
         const style = getComputedStyle(button);
         const edges = ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"]
@@ -439,7 +450,14 @@ export class OmniStatusBarButtons extends StatusBarButtons {
         const short = edges + span(
             [".o_omni_head_logo", ".o_omni_head_name", ".o_omni_head_lang", ".o_omni_head_chevron"].map(width).filter(Boolean), gap);
         const handle = width(".o_omni_head_handle");
+        // the logo, the start of the name, the language and the chevron: less than that cuts the chevron off
+        const nameLeast = Math.min(width(".o_omni_head_name"), parseFloat(getComputedStyle(button.querySelector(".o_omni_head_name") || button).minWidth) || 0);
+        const least = edges + span(
+            [width(".o_omni_head_logo"), nameLeast, width(".o_omni_head_lang"), width(".o_omni_head_chevron")].filter(Boolean), gap);
+        const lang = width(".o_omni_head_lang");
         return {
+            least: Math.min(least, HEAD_MAX),
+            bare: Math.min(lang ? least - lang - gap : least, HEAD_MAX),
             short: Math.min(short, HEAD_MAX),
             whole: Math.min(handle ? short + gap + handle : short, HEAD_MAX),
         };
