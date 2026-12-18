@@ -1512,3 +1512,15 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
         margin: 0;
     }
 }
+
+// The list is always in the order of sending: the column it is sorted by keeps the colour of the other headers,
+// the arrow alone shows the order.
+.o_omni_scheduled_list .o_list_table thead th.o_column_sortable.table-active {
+    --bs-table-bg-state: transparent;
+    background: transparent;
+    box-shadow: none;
+
+    .o_list_sortable_caret {
+        background: var(--ListRenderer-thead-bg-color);
+    }
+}
