@@ -1,7 +1,7 @@
 {
     "name": "EWIN Inbox",
     "summary": "Omnichannel customer inbox for Odoo",
-    "version": "18.0.1.22.0",
+    "version": "18.0.1.22.1",
     "category": "Hidden",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
