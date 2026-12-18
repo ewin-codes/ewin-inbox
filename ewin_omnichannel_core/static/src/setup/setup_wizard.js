@@ -90,12 +90,16 @@ export class InboxSetupWizard extends Component {
     }
 
     get selectedLabel() {
-        return _t("Channels selected: %s", this.selectedCount);
+        return _t("Selected: %s", this.selectedCount);
     }
 
-    /** The channels the wizard connects; what is connected on request stands apart. */
+    /** The channels the wizard connects; add-ons and what is connected on request stand apart. */
     get channelCards() {
-        return this.state.data.cards.filter((card) => card.kind !== "contact");
+        return this.state.data.cards.filter((card) => card.kind !== "contact" && card.kind !== "addon");
+    }
+
+    get addonCards() {
+        return this.state.data.cards.filter((card) => card.kind === "addon");
     }
 
     get personalCards() {
@@ -103,7 +107,7 @@ export class InboxSetupWizard extends Component {
     }
 
     get hasInstallable() {
-        return this.channelCards.some((card) => card.module_state === "installable");
+        return [...this.channelCards, ...this.addonCards].some((card) => card.module_state === "installable");
     }
 
     toggle(card) {

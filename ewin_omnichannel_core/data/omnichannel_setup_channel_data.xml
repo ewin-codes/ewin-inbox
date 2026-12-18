@@ -94,4 +94,14 @@
         <field name="need">Not on the list? We will connect it</field>
         <field name="sequence">100</field>
     </record>
+    <!-- an add-on: its own download, offered under the channels -->
+    <record id="setup_channel_crm" model="omnichannel.setup.channel">
+        <field name="code">crm</field>
+        <field name="name">CRM</field>
+        <field name="module_name">ewin_omnichannel_crm</field>
+        <field name="apps_url">https://apps.odoo.com/apps/modules/18.0/ewin_omnichannel_crm</field>
+        <field name="setup_kind">addon</field>
+        <field name="need">Leads and deals from conversations</field>
+        <field name="sequence">100</field>
+    </record>
 </odoo>

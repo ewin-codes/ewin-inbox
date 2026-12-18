@@ -1,4 +1,5 @@
 from odoo import _, api, fields, models
+from odoo.modules.module import get_module_path
 
 from .omnichannel_conversation import CHANNEL_AVATAR_CODES, CHANNEL_AVATAR_URL
 
@@ -18,7 +19,7 @@ class OmnichannelSetupChannel(models.Model):
     name = fields.Char(required=True, translate=True)
     module_name = fields.Char(help="Technical name of the connector module.")
     setup_kind = fields.Selection(
-        [("full", "Step by step"), ("short", "Short window"), ("contact", "On request")],
+        [("full", "Step by step"), ("short", "Short window"), ("contact", "On request"), ("addon", "Add-on")],
         required=True, default="short")
     need = fields.Char(string="What you need", translate=True)
     apps_url = fields.Char(string="Odoo Apps page")
@@ -51,6 +52,14 @@ class OmnichannelSetupChannel(models.Model):
                 card.module_state = "installable"
             else:
                 card.module_state = "missing"
+
+    def _omni_find_module_folders(self):
+        """A module folder copied onto the server is known to Odoo only after Update Apps List: when a card's module
+        is missing but its folder is there, refresh the list so the card can be installed at once."""
+        if any(card.module_state == "missing" and get_module_path(card.module_name, display_warning=False)
+               for card in self if card.module_name):
+            self.env["ir.module.module"].sudo().update_list()
+            self.invalidate_recordset(["module_state"])
 
     def _connection_domain(self):
         """The connections to open from a card: connected ones and those that broke. What the wizard has not finished
@@ -95,6 +104,8 @@ class OmnichannelSetupChannel(models.Model):
             card.image_url = CHANNEL_AVATAR_URL % code if code in CHANNEL_AVATAR_CODES else False
             if card.code == "other":
                 card.image_url = "/ewin_omnichannel_core/static/src/img/channel_other.svg"
+            elif card.code == "crm":
+                card.image_url = "/ewin_omnichannel_core/static/src/img/addon_crm.svg"
 
     @api.depends("code", "setup_kind")
     @api.depends_context("lang")

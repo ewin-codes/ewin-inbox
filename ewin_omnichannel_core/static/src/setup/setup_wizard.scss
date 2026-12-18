@@ -122,6 +122,16 @@
     }
 
     // on request (a personal account, another channel), apart from the channels the wizard connects
+    .o_inbox_setup_addons {
+        margin-top: 0.6rem;
+        padding-top: 0.6rem;
+        border-top: 1px solid $border-color;
+
+        .o_inbox_setup_cards {
+            margin-top: 0.5rem;
+        }
+    }
+
     .o_inbox_setup_personal {
         margin-top: 0.6rem;
         padding-top: 0.6rem;
