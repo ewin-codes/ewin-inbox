@@ -4727,3 +4727,15 @@ msgid ""
 msgstr ""
 "Die Sprache des Kunden in zwei Buchstaben, wie sie die Kopfzeile der "
 "Unterhaltung zeigt."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/channels_kanban.xml:0
+msgid "Additional channels"
+msgstr "Weitere Kanäle"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_extras.py:0
+msgid "Nothing here can be chosen."
+msgstr "Hier gibt es nichts zu wählen."
