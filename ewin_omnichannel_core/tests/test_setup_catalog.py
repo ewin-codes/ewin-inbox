@@ -12,10 +12,10 @@ class TestSetupCatalog(TransactionCase):
         cls.telegram = cls.env["omnichannel.channel"].search([("code", "=", "telegram")], limit=1) or \
             cls.env["omnichannel.channel"].create({"name": "Telegram", "code": "telegram"})
 
-    def test_the_catalog_lists_eleven_channels_in_order(self):
+    def test_the_catalog_lists_eleven_channels_and_the_crm_add_on_in_order(self):
         self.assertEqual(self.Catalog.search([]).mapped("code"), [
             "telegram", "email", "webform", "livechat", "whatsapp", "messenger",
-            "instagram", "viber", "telegram_personal", "whatsapp_personal", "other"])
+            "instagram", "viber", "telegram_personal", "whatsapp_personal", "other", "crm"])
 
     def test_module_state_follows_the_module(self):
         card = self.env.ref("ewin_omnichannel_core.setup_channel_telegram")

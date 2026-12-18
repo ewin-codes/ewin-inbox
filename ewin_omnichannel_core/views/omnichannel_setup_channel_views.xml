@@ -68,5 +68,6 @@
         <field name="res_model">omnichannel.setup.channel</field>
         <field name="view_mode">kanban</field>
         <field name="view_id" ref="view_setup_channel_kanban"/>
+        <field name="domain">[("setup_kind", "!=", "addon")]</field>
     </record>
 </odoo>
