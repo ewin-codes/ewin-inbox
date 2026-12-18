@@ -5,7 +5,7 @@ into **EWIN Inbox** as a two-way channel. Visitors on your site keep using the
 normal live-chat widget; operators answer from the same Inbox conversation
 list, routing and reply tools used for Telegram, WhatsApp, Viber and Email.
 
-Depends on `ewin_omnichannel_core` and `website_livechat`.
+Depends on `ewin_omnichannel_inbox` (the inbox with its channels) and `website_livechat`.
 
 ## How it works
 
