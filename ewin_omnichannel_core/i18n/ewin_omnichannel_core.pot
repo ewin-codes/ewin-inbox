@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 15:22+0000\n"
-"PO-Revision-Date: 2026-12-17 15:22+0000\n"
+"POT-Creation-Date: 2026-12-18 07:54+0000\n"
+"PO-Revision-Date: 2026-12-18 07:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -334,6 +334,23 @@ msgid "Add your reasons here and drag them into the order operators will see."
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__setup_kind__addon
+msgid "Add-on"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Add-on installed"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Add-ons"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model:res.groups,name:ewin_omnichannel_core.group_omni_admin
 msgid "Administrator"
 msgstr ""
@@ -585,6 +602,11 @@ msgid "Button in the top bar"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_crm
+msgid "CRM"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/config/config_view.xml:0
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
@@ -712,12 +734,6 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
-msgid "Channels selected: %s"
-msgstr ""
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_compose_tabs.js:0
 msgid "Chat"
 msgstr ""
@@ -796,6 +812,7 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
 msgid "Close"
 msgstr ""
 
@@ -1136,6 +1153,11 @@ msgid "Copy"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Create Deal"
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/config/config_sections.js:0
 msgid "Create a team, for example Sales or Support, and add its operators."
@@ -1269,6 +1291,12 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_error_log__create_date
 msgid "Date"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Deals from conversations"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -1703,6 +1731,7 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
 #: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_kanban
 msgid "Get it on Odoo Apps"
 msgstr ""
@@ -1931,6 +1960,7 @@ msgstr ""
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 #: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_wizard__step__install
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
 msgid "Install"
 msgstr ""
 
@@ -1941,6 +1971,8 @@ msgid "Install the channel modules"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 #: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__module_state__installed
 msgid "Installed"
 msgstr ""
@@ -1984,6 +2016,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 msgid "It is kept only in your Odoo."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
+msgid "It needs the Odoo CRM app and installs it if it is not there yet."
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -2121,6 +2158,11 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_account__last_webhook_at
 msgid "Last Webhook At"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_crm
+msgid "Leads and deals from conversations"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -2780,6 +2822,8 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+#: code:addons/ewin_omnichannel_core/models/omnichannel_setup_channel.py:0
 #: code:addons/ewin_omnichannel_core/wizards/omnichannel_setup_wizard.py:0
 msgid "Only an Odoo administrator can install modules."
 msgstr ""
@@ -2818,6 +2862,12 @@ msgstr ""
 msgid ""
 "Open a connection and set this team as its default team: new conversations "
 "of the channel will go to it."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Open a conversation: its buttons are there."
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -3393,6 +3443,12 @@ msgstr ""
 
 #. module: ewin_omnichannel_core
 #. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Selected: %s"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_send_button.js:0
 msgid "Send"
 msgstr ""
@@ -3762,6 +3818,25 @@ msgid ""
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
+msgid ""
+"The add-on is a download of its own: get it on Odoo Apps, put its folder "
+"next to the other Inbox modules on the server and come back here to install "
+"it."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "The add-on is installed"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
+msgid "The add-on is on the server: install it, Odoo reloads the page."
+msgstr ""
+
+#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__reply_channel_name
 msgid ""
 "The channel a reply goes out in: not always the one the customer wrote in."
@@ -3811,6 +3886,14 @@ msgstr ""
 #. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_episode__first_reply_at
 msgid "The first reply the customer got, a person's or the bot's."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
+msgid ""
+"The free CRM add-on turns a conversation into a lead or a deal in one click "
+"and can make one from every new request by itself. The customer's messages "
+"are copied into the lead."
 msgstr ""
 
 #. module: ewin_omnichannel_core
