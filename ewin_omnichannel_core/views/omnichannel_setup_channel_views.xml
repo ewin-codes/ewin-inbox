@@ -63,6 +63,32 @@
         </field>
     </record>
 
+    <!-- an add-on not installed yet, offered from where its button would be -->
+    <record id="view_setup_channel_addon_offer" model="ir.ui.view">
+        <field name="name">omnichannel.setup.channel.addon.offer</field>
+        <field name="model">omnichannel.setup.channel</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <field name="module_state" invisible="1"/>
+                <field name="apps_url" invisible="1"/>
+                <div class="o_omni_addon_offer">
+                    <p>The free CRM add-on turns a conversation into a lead or a deal in one click and can make one from every new request by itself. The customer's messages are copied into the lead.</p>
+                    <p>It needs the Odoo CRM app and installs it if it is not there yet.</p>
+                    <p invisible="module_state != 'missing'">The add-on is a download of its own: get it on Odoo Apps, put its folder next to the other Inbox modules on the server and come back here to install it.</p>
+                    <p invisible="module_state != 'installable'">The add-on is on the server: install it, Odoo reloads the page.</p>
+                </div>
+                <footer>
+                    <button name="action_install_module" string="Install" type="object" class="btn-primary"
+                            invisible="module_state != 'installable'"/>
+                    <button name="action_open_apps" string="Get it on Odoo Apps" type="object" class="btn-primary"
+                            invisible="module_state != 'missing'"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
     <record id="action_setup_channels" model="ir.actions.act_window">
         <field name="name">Channels</field>
         <field name="res_model">omnichannel.setup.channel</field>

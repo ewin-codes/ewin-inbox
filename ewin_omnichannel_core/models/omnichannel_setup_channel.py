@@ -1,4 +1,5 @@
 from odoo import _, api, fields, models
+from odoo.exceptions import AccessError
 from odoo.modules.module import get_module_path
 
 from .omnichannel_conversation import CHANNEL_AVATAR_CODES, CHANNEL_AVATAR_URL
@@ -63,6 +64,18 @@ class OmnichannelSetupChannel(models.Model):
                for card in self if card.module_name):
             self.env["ir.module.module"].sudo().update_list()
             self.invalidate_recordset(["module_state"])
+
+    def action_install_module(self):
+        """Install the card's module (an add-on's folder already on the server); Odoo reloads the page."""
+        self.ensure_one()
+        if not self.env.user.has_group("base.group_system"):
+            raise AccessError(_("Only an Odoo administrator can install modules."))
+        module = self.env["ir.module.module"].sudo().search([("name", "=", self.module_name)], limit=1)
+        return module.button_immediate_install()
+
+    def action_open_apps(self):
+        self.ensure_one()
+        return {"type": "ir.actions.act_url", "url": self.apps_url, "target": "new"}
 
     def _connection_domain(self):
         """The connections to open from a card: connected ones and those that broke. What the wizard has not finished

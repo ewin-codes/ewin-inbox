@@ -6,6 +6,8 @@
         <field name="inherit_id"
                ref="ewin_omnichannel_core.view_conversation_form"/>
         <field name="arch" type="xml">
+            <!-- the core's offer of this add-on gives way to the real button -->
+            <xpath expr="//header/button[@name='action_offer_crm']" position="replace"/>
             <xpath expr="//header/button[@name='action_set_pending']"
                    position="before">
                 <!-- one button, named as CRM names its records: with Leads
