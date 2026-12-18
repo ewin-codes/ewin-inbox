@@ -3,7 +3,7 @@
 Links **EWIN Inbox** conversations to **CRM leads**, and mirrors what the
 customer wrote into the lead's own chatter.
 
-Depends on `ewin_omnichannel_core` and `crm`. Core does not depend on `crm`, so
+Depends on `ewin_omnichannel_inbox` (the inbox with its channels) and `crm`. Core does not depend on `crm`, so
 an installation that has no sales pipeline never sees any of this.
 
 ## What it does

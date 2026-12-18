@@ -1,7 +1,7 @@
 {
     "name": "Omnichannel Inbox: CRM",
     "summary": "Turn chats from WhatsApp, Telegram, Email and other channels into CRM leads and deals",
-    "version": "20.0.1.3.0",
+    "version": "20.0.1.4.0",
     "category": "Productivity/Discuss",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
@@ -10,7 +10,7 @@
     "license": "LGPL-3",
     "images": ["static/description/cover.png"],
     "depends": [
-        "ewin_omnichannel_core",
+        "ewin_omnichannel_inbox",
         "crm",
     ],
     "data": [

@@ -1,7 +1,7 @@
 {
     "name": "Omnichannel: Live Chat",
     "summary": "Answer Odoo website Live Chat from Omnichannel Inbox, next to WhatsApp, Telegram and Email",
-    "version": "20.0.1.2.1",
+    "version": "20.0.1.3.0",
     "category": "Productivity/Discuss",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
@@ -10,7 +10,7 @@
     "license": "LGPL-3",
     "images": ["static/description/cover.png"],
     "depends": [
-        "ewin_omnichannel_core",
+        "ewin_omnichannel_inbox",
         "website_livechat",
     ],
     "data": [
