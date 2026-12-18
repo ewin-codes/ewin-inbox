@@ -41,14 +41,15 @@ class TestAddonOffer(TransactionCase):
             self.conv.action_offer_crm()
         update.assert_called_once()
 
-    def test_install_installs_the_module_and_reloads(self):
+    def test_install_installs_the_module_and_reloads_the_same_page(self):
+        """Odoo's own reload would open the new app's menu: the administrator stays in the conversation instead."""
         module = self.env["ir.module.module"].search([("state", "=", "uninstalled")], limit=1)
         self.crm.module_name = module.name
-        reload = {"type": "ir.actions.client", "tag": "reload"}
-        with patch.object(self.Module, "button_immediate_install", autospec=True, return_value=reload) as install:
+        to_menu = {"type": "ir.actions.client", "tag": "reload", "params": {"menu_id": 5}}
+        with patch.object(self.Module, "button_immediate_install", autospec=True, return_value=to_menu) as install:
             result = self.crm.action_install_module()
         self.assertEqual(install.call_args[0][0], module)
-        self.assertEqual(result, reload)
+        self.assertEqual(result, {"type": "ir.actions.client", "tag": "reload"})
 
     def test_install_needs_the_system_group(self):
         with self.assertRaises(AccessError):
