@@ -66,12 +66,14 @@ class OmnichannelSetupChannel(models.Model):
             self.invalidate_recordset(["module_state"])
 
     def action_install_module(self):
-        """Install the card's module (an add-on's folder already on the server); Odoo reloads the page."""
+        """Install the card's module (an add-on's folder already on the server) and reload the same page: Odoo's own
+        reload would open the new app's menu, away from the conversation the administrator came from."""
         self.ensure_one()
         if not self.env.user.has_group("base.group_system"):
             raise AccessError(_("Only an Odoo administrator can install modules."))
         module = self.env["ir.module.module"].sudo().search([("name", "=", self.module_name)], limit=1)
-        return module.button_immediate_install()
+        module.button_immediate_install()
+        return {"type": "ir.actions.client", "tag": "reload"}
 
     def action_open_apps(self):
         self.ensure_one()
