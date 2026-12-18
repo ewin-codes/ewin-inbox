@@ -8,7 +8,7 @@
     "website": "https://ewin.codes",
     "support": "info@ewin.codes",
     "license": "LGPL-3",
-    "images": ["static/description/cover.png"],
+    "images": ["static/description/cover.gif"],
     "depends": [
         "ewin_omnichannel_inbox",
         "crm",
