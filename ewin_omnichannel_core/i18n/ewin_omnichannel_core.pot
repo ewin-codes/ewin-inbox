@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 07:54+0000\n"
-"PO-Revision-Date: 2026-12-18 07:54+0000\n"
+"POT-Creation-Date: 2026-12-18 11:42+0000\n"
+"PO-Revision-Date: 2026-12-18 11:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -2068,14 +2068,9 @@ msgid "Language"
 msgstr ""
 
 #. module: ewin_omnichannel_core
+#: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_conversation__customer_language_code
 #: model:ir.model.fields,field_description:ewin_omnichannel_core.field_omnichannel_identity__language_code
 msgid "Language Code"
-msgstr ""
-
-#. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
-msgid "Language of the customer"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -3876,6 +3871,12 @@ msgstr ""
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_mail_mail__omni_message_ids
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_mail_message__omni_message_ids
 msgid "The conversation messages this chatter entry is a copy of."
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__customer_language_code
+msgid ""
+"The customer's language in two letters, as the conversation header shows it."
 msgstr ""
 
 #. module: ewin_omnichannel_core

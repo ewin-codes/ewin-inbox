@@ -853,9 +853,10 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
 
     // room for a name and its address; past it they end in "…" and the line's other parts keep their place
     .o_widget_omni_chat_head {
-        // narrows alone while it can: a hair taken from the status would fold its steps
+        // narrows alone while it can, down to the least OmniStatusBarButtons sets: the status
+        // folds its steps before the name is cut, and the language and the chevron stay whole
         flex: 0 100000 auto;
-        min-width: 100px;
+        min-width: min-content;
         max-width: 440px;
     }
 
@@ -874,8 +875,9 @@ body:has(.o-mail-ChatHub-bubbles .o-mail-ChatBubble) .o_omni_conversation_form .
     }
 }
 
-// hidden, still measured: the address comes back as soon as it has room
-.o_omni_statusbar.o_omni_tight .o_omni_head .o_omni_head_handle {
+// hidden, still measured: the address and the language come back as soon as they have room
+.o_omni_statusbar.o_omni_tight .o_omni_head .o_omni_head_handle,
+.o_omni_statusbar.o_omni_nolang .o_omni_head .o_omni_head_lang {
     position: absolute;
     width: max-content;
     visibility: hidden;
