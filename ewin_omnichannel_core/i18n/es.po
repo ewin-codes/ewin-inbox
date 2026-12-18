@@ -3666,12 +3666,6 @@ msgid "Access to the mailbox"
 msgstr "Acceso al buzón de correo"
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
-msgid "Channels selected: %s"
-msgstr "Canales seleccionados: %s"
-
-#. module: ewin_omnichannel_core
 #: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_telegram_personal
 msgid "Connect your own account instead of a bot"
 msgstr "Conecte su propia cuenta en lugar de un bot"
@@ -4614,3 +4608,92 @@ msgid ""
 msgstr ""
 "El idioma del cliente: el de la página con el formulario o el de su "
 "mensajero. Vacío si el canal no lo indica."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__setup_kind__addon
+msgid "Add-on"
+msgstr "Complemento"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Add-on installed"
+msgstr "Complemento instalado"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Add-ons"
+msgstr "Complementos"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_crm
+msgid "CRM"
+msgstr "CRM"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Create Deal"
+msgstr "Crear oportunidad"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Deals from conversations"
+msgstr "Oportunidades desde las conversaciones"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
+msgid "It needs the Odoo CRM app and installs it if it is not there yet."
+msgstr "Necesita la aplicación CRM de Odoo y la instala si aún no está."
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_crm
+msgid "Leads and deals from conversations"
+msgstr "Leads y oportunidades desde las conversaciones"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Open a conversation: its buttons are there."
+msgstr "Abra una conversación: sus botones están allí."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Selected: %s"
+msgstr "Seleccionados: %s"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
+msgid ""
+"The add-on is a download of its own: get it on Odoo Apps, put its folder "
+"next to the other Inbox modules on the server and come back here to install "
+"it."
+msgstr ""
+"El complemento se descarga aparte: obténgalo en Odoo Apps, coloque su "
+"carpeta junto a los demás módulos de Inbox en el servidor y vuelva aquí para"
+" instalarlo."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "The add-on is installed"
+msgstr "El complemento está instalado"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
+msgid "The add-on is on the server: install it, Odoo reloads the page."
+msgstr ""
+"El complemento ya está en el servidor: instálelo y Odoo recargará la página."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
+msgid ""
+"The free CRM add-on turns a conversation into a lead or a deal in one click "
+"and can make one from every new request by itself. The customer's messages "
+"are copied into the lead."
+msgstr ""
+"El complemento gratuito de CRM convierte una conversación en un lead o una "
+"oportunidad con un clic y puede crearlos solo a partir de cada nueva "
+"solicitud. Los mensajes del cliente se copian en el lead."
