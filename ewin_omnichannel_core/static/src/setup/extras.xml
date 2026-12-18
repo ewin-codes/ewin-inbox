@@ -2,10 +2,43 @@
 <templates xml:space="preserve">
     <t t-name="ewin_omnichannel_core.ExtrasButton">
         <div class="o_omni_extras_bar">
-            <button t-if="this.state.inInbox and this.state.visible" type="button" class="o_omni_extras_button" t-on-click="() => this.open()">
-                <OmniSetupIcon name="'sparkles'" size="15"/>
-                <span>More features</span>
-            </button>
+            <t t-if="this.state.inInbox">
+                <t t-set="status" t-value="this.state.status"/>
+                <Dropdown t-if="status" position="'bottom-end'" onOpened="() => this.load()" menuClass="'o_omni_status_menu'">
+                    <button type="button" class="o_omni_status_button" t-att-title="status.title" t-att-aria-label="status.title">
+                        <span t-attf-class="o_omni_status_dot o_omni_status_{{ status.level }}"/>
+                        <span t-out="status.name"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <div class="dropdown-header fw-bold text-wrap" t-out="status.title"/>
+                        <div t-foreach="status.rows" t-as="row" t-key="row.id" class="o_omni_status_row" t-att-data-id="row.id">
+                            <span t-attf-class="o_omni_status_dot o_omni_status_{{ row.level }}"/>
+                            <div class="o_omni_status_row_text">
+                                <div class="fw-bold" t-out="row.name"/>
+                                <div class="text-muted small" t-out="row.text"/>
+                            </div>
+                            <t t-if="row.choice">
+                                <select t-if="status.can_choose" class="form-select form-select-sm o_omni_status_choice"
+                                        t-att-aria-label="row.name" t-on-change="(ev) => this.choose(row, ev.target.value)">
+                                    <option t-foreach="status.choices" t-as="choice" t-key="choice[0]" t-att-value="choice[0]"
+                                            t-att-selected="choice[0] === row.choice" t-out="choice[1]"/>
+                                </select>
+                                <span t-else="" class="o_omni_status_choice text-muted small" t-out="this.choiceLabel(row.choice)"/>
+                            </t>
+                        </div>
+                        <t t-if="status.actions.length">
+                            <div t-if="status.rows.length" role="separator" class="dropdown-divider"/>
+                            <DropdownItem t-foreach="status.actions" t-as="way" t-key="way_index" onSelected="() => this.action.doAction(way.action)">
+                                <t t-out="way.name"/>
+                            </DropdownItem>
+                        </t>
+                    </t>
+                </Dropdown>
+                <button t-elif="this.state.button" type="button" class="o_omni_extras_button" t-on-click="() => this.open()">
+                    <OmniSetupIcon name="'sparkles'" size="15"/>
+                    <span>More features</span>
+                </button>
+            </t>
         </div>
     </t>
 

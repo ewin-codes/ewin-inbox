@@ -1,7 +1,7 @@
 {
     "name": "EWIN Inbox",
     "summary": "Omnichannel customer inbox for Odoo",
-    "version": "20.0.1.22.1",
+    "version": "20.0.1.23.0",
     "category": "Hidden",
     "author": "EWIN.codes",
     "maintainer": "EWIN.codes",
@@ -98,6 +98,8 @@
             "ewin_omnichannel_core/static/src/setup/extras.js",
             "ewin_omnichannel_core/static/src/setup/extras.xml",
             "ewin_omnichannel_core/static/src/setup/extras.scss",
+            "ewin_omnichannel_core/static/src/setup/channels_kanban.js",
+            "ewin_omnichannel_core/static/src/setup/channels_kanban.xml",
         ],
     },
     "post_init_hook": "post_init_hook",

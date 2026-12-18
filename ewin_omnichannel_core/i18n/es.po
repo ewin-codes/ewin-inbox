@@ -4744,3 +4744,15 @@ msgid ""
 msgstr ""
 "El idioma del cliente en dos letras, como lo muestra el encabezado de la "
 "conversación."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/channels_kanban.xml:0
+msgid "Additional channels"
+msgstr "Canales adicionales"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_extras.py:0
+msgid "Nothing here can be chosen."
+msgstr "Aquí no hay nada que elegir."

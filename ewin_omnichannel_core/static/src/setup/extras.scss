@@ -32,6 +32,71 @@
     }
 }
 
+// the status of what answers the customers, in place of the button: a dot and a short name, for everyone
+.o_omni_status_button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0.5rem;
+    padding: 0.25rem 0.6rem;
+    border: 0;
+    border-radius: 1rem;
+    background: transparent;
+    color: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible,
+    &.show {
+        background-color: rgba($white, 0.15);
+    }
+}
+
+.o_omni_status_dot {
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background-color: $gray-500;
+
+    &.o_omni_status_on {
+        background-color: $success;
+    }
+
+    &.o_omni_status_part {
+        background-color: $warning;
+    }
+}
+
+.o_omni_status_menu {
+    width: 26rem;
+    max-width: calc(100vw - 1rem);
+
+    .o_omni_status_row {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        padding: 0.4rem 1rem;
+
+        .o_omni_status_dot {
+            margin-top: 0.4rem;
+        }
+    }
+
+    .o_omni_status_row_text {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .o_omni_status_choice {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: 11rem;
+    }
+}
+
 // the page: a card for each thing
 .o_omni_extras {
     overflow: auto;

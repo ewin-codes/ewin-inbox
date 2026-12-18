@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ewin_omnichannel_core.SetupChannelsRenderer" t-inherit="web.KanbanRenderer" t-inherit-mode="primary">
+        <xpath expr="//KanbanRecord[@record='groupOrRecord.record']" position="before">
+            <h2 t-if="this.startsExtras(groupOrRecord.record)" class="o_omni_channels_extra_title">Additional channels</h2>
+        </xpath>
+    </t>
+</templates>
