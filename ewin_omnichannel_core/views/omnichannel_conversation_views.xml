@@ -41,6 +41,7 @@
                          at the two ends of the status bar, so the customer
                          takes no line of their own above the chat. -->
                     <widget name="omni_chat_head"/>
+                    <field name="customer_language_code" invisible="1"/>
                     <widget name="omni_thread_search"/>
                     <button name="action_take" string="Take" type="object"
                             class="btn-primary" invisible="operator_id == uid"/>

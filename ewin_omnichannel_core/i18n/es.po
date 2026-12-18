@@ -4595,12 +4595,6 @@ msgid "Language"
 msgstr "Idioma"
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/xml/omni_chat_head.xml:0
-msgid "Language of the customer"
-msgstr "Idioma del cliente"
-
-#. module: ewin_omnichannel_core
 #: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__customer_language
 msgid ""
 "The language the customer uses: of the page with the website form or of "
@@ -4697,3 +4691,11 @@ msgstr ""
 "El complemento gratuito de CRM convierte una conversación en un lead o una "
 "oportunidad con un clic y puede crearlos solo a partir de cada nueva "
 "solicitud. Los mensajes del cliente se copian en el lead."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields,help:ewin_omnichannel_core.field_omnichannel_conversation__customer_language_code
+msgid ""
+"The customer's language in two letters, as the conversation header shows it."
+msgstr ""
+"El idioma del cliente en dos letras, como lo muestra el encabezado de la "
+"conversación."

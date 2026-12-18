@@ -82,3 +82,10 @@ class TestCustomerBlock(OmnichannelCase):
         self.identity.language_code = "es"
         self.assertEqual(self.conv.with_context(lang="es_ES").customer_language, "Español")
         self.assertEqual(self._block()["customer_language"].get("invisible"), "not customer_language")
+
+    def test_the_header_names_the_language_by_its_short_code(self):
+        for code, short in (("es", "ES"), ("pt-BR", "PT"), ("uk_UA", "UK"), ("Deutsch", False), (False, False)):
+            self.identity.language_code = code
+            self.assertEqual(self.conv.customer_language_code, short, code)
+        arch = self.env["omnichannel.conversation"].get_views([(False, "form")])["views"]["form"]["arch"]
+        self.assertIn('name="customer_language_code"', arch)
