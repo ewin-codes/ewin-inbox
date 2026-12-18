@@ -3704,12 +3704,6 @@ msgid "Answer customers right in Odoo."
 msgstr "Відповідайте клієнтам прямо з Odoo."
 
 #. module: ewin_omnichannel_core
-#. odoo-javascript
-#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
-msgid "Channels selected: %s"
-msgstr "Вибрано каналів: %s"
-
-#. module: ewin_omnichannel_core
 #: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_telegram_personal
 msgid "Connect your own account instead of a bot"
 msgstr "Підключення особистого акаунта замість бота"
@@ -4640,3 +4634,94 @@ msgid ""
 msgstr ""
 "Мова клієнта: мова сторінки з формою або його месенджера. Порожньо, якщо "
 "канал її не повідомляє."
+
+#. module: ewin_omnichannel_core
+#: model:ir.model.fields.selection,name:ewin_omnichannel_core.selection__omnichannel_setup_channel__setup_kind__addon
+msgid "Add-on"
+msgstr "Доповнення"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Add-on installed"
+msgstr "Доповнення встановлено"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Add-ons"
+msgstr "Доповнення"
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,name:ewin_omnichannel_core.setup_channel_crm
+msgid "CRM"
+msgstr "CRM"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_conversation_form
+msgid "Create Deal"
+msgstr "Створити угоду"
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_conversation.py:0
+msgid "Deals from conversations"
+msgstr "Угоди з розмов"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
+msgid "It needs the Odoo CRM app and installs it if it is not there yet."
+msgstr ""
+"Йому потрібен застосунок CRM в Odoo: якщо його ще немає, він встановиться "
+"разом із доповненням."
+
+#. module: ewin_omnichannel_core
+#: model:omnichannel.setup.channel,need:ewin_omnichannel_core.setup_channel_crm
+msgid "Leads and deals from conversations"
+msgstr "Ліди та угоди з розмов"
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "Open a conversation: its buttons are there."
+msgstr "Відкрийте будь-яку розмову: кнопки доповнення вже там."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.js:0
+msgid "Selected: %s"
+msgstr "Вибрано: %s"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
+msgid ""
+"The add-on is a download of its own: get it on Odoo Apps, put its folder "
+"next to the other Inbox modules on the server and come back here to install "
+"it."
+msgstr ""
+"Доповнення завантажується окремо: візьміть його в Odoo Apps, покладіть його "
+"теку на сервері поруч з іншими модулями Inbox і поверніться сюди, щоб "
+"встановити."
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
+msgid "The add-on is installed"
+msgstr "Доповнення встановлено"
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
+msgid "The add-on is on the server: install it, Odoo reloads the page."
+msgstr ""
+"Доповнення вже на сервері: встановіть його, Odoo перезавантажить сторінку."
+
+#. module: ewin_omnichannel_core
+#: model_terms:ir.ui.view,arch_db:ewin_omnichannel_core.view_setup_channel_addon_offer
+msgid ""
+"The free CRM add-on turns a conversation into a lead or a deal in one click "
+"and can make one from every new request by itself. The customer's messages "
+"are copied into the lead."
+msgstr ""
+"Безкоштовне доповнення CRM одним кліком перетворює розмову на лід або угоду "
+"і може саме створювати їх за кожним новим зверненням. Повідомлення клієнта "
+"копіюються в лід."
