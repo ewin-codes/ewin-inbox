@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 11:42+0000\n"
-"PO-Revision-Date: 2026-12-18 11:42+0000\n"
+"POT-Creation-Date: 2026-12-18 15:40+0000\n"
+"PO-Revision-Date: 2026-12-18 15:40+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -348,6 +348,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/setup/setup_wizard.xml:0
 msgid "Add-ons"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-javascript
+#: code:addons/ewin_omnichannel_core/static/src/setup/channels_kanban.xml:0
+msgid "Additional channels"
 msgstr ""
 
 #. module: ewin_omnichannel_core
@@ -2622,6 +2628,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/ewin_omnichannel_core/static/src/js/omni_compose_tabs.js:0
 msgid "Note"
+msgstr ""
+
+#. module: ewin_omnichannel_core
+#. odoo-python
+#: code:addons/ewin_omnichannel_core/models/omnichannel_extras.py:0
+msgid "Nothing here can be chosen."
 msgstr ""
 
 #. module: ewin_omnichannel_core
